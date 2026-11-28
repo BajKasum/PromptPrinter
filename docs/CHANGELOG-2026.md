@@ -11,6 +11,30 @@ verschobene Datei zeigt auf ihren neuen Ort (`src/server/llm.ts` → `src/server
 
 ---
 
+## 2026-11-29: Sicherheits-Funde aus dem Code-Review, Teil Code (Branch `fix/sicherheit-376-385`, #376 bis #379, #382, #385)
+
+Vor jeder Werbung sollen die im Tracker beschriebenen Lücken weg sein. Kasum hat am 2026-11-29 alle Vorschläge
+angenommen; die Migrationen dazu folgen getrennt.
+
+- **#376, Anmelde-CSRF:** Beide Vorlagen bauen den Link fest aus `{{ .SiteURL }}` mit festem `next`, eine Prüfung in
+  der Route allein genügt nicht. Die Route weist doppeltes `token_hash` oder `type` ab, löst nur die vier Arten der
+  Vorlagen ein und führt einen Reset-Link immer auf `/reset-password/update`. Die App übergibt `redirectTo` weiter,
+  weil die Vorlagen im Dashboard es noch nutzen. **Offen:** das Dashboard (Kasum).
+- **#385, Passwort mit jeder Sitzung:** keine eigene Server-Route (Supabase bliebe direkt erreichbar), sondern zwei
+  Einstellungen im Dashboard (Kasum). Lokal `secure_password_change = true`; Kommentar in `recovery-session.ts` und
+  `docs/SETUP.md` ("Passwort ändern", mit dem, was offen bleibt) berichtigt.
+- **#377:** Das Löschen eines Kontos räumt die Ordner des Kontos in beiden Buckets ganz, auch Objekte ohne Zeile,
+  die bisher liegen blieben. Das Kontingent zählt erst mit der Migration die Objekte.
+- **#378 und #379, der Teil ohne Datenbank:** Dateinamen gehen höchstens 255 Zeichen lang in den Projekt-Kontext
+  und in die Analyse; der Datei-Cache liest und lädt nur Pfade im Ordner des Kontos.
+- **#382, alter Tab:** `shared/lib/saved-prompt-write.ts` liest vor jedem Schreiben frisch, ändert nur das eigene
+  Feld und schreibt nichts, wenn der Text inzwischen ein anderer ist (Meldung in fünf Sprachen, fr/it/es nicht von
+  Muttersprachlern geprüft). Ohne Migration; zwischen Lesen und Schreiben bleiben Millisekunden. Nicht abgedeckt: den
+  Stand der Freigabe liest die Karte beim Aufklappen, wer danach anderswo teilt, bekommt hier keine Rückfrage.
+- **Mutationen:** alter Tab 10, Anmeldelink 7, Speicher, Namen und Cache 10, alle erkannt.
+- **Nicht geprüft:** die Browser-Tests laufen erst in der CI (lokal lief kein Docker); die Einstellungen im
+  Dashboard.
+
 ## 2026-11-28: Vier weitere veraltete Stellen berichtigt (Branch `docs/veraltete-stellen`)
 
 Nachtrag zum Eintrag darunter (#488), Kasums Ja; jede Stelle vorher gegen GitHub-API, Live-Seite und Code geprüft:
