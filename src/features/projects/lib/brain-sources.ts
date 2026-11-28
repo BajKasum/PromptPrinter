@@ -3,8 +3,10 @@ import "server-only";
 import {
   ANALYSIS_TEXT_PER_FILE_BUDGET,
   ANALYSIS_TEXT_TOTAL_BUDGET,
+  FILE_NAME_CAP,
   MAX_ANALYSIS_IMAGES,
 } from "@/features/projects/lib/context-budgets";
+import { truncate } from "@/shared/lib/chat-limits";
 import { fileKind } from "@/features/projects/lib/project-files";
 import { fetchRepoSnapshot, parseGithubRepoUrl, type RepoSnapshot } from "@/server/brain/github";
 import type { BrainAnalysisInput } from "@/server/brain/analyze";
@@ -110,11 +112,13 @@ export async function collectBrainSources(
   }
 
   for (const file of texts) {
-    sources.push({ kind: "file", name: file.name });
-    documents.push({ label: file.name, text: file.text });
+    // Die Zeile schreibt der Browser: der Name geht begrenzt an das Modell und in die gespeicherten Quellen.
+    const name = truncate(file.name, FILE_NAME_CAP);
+    sources.push({ kind: "file", name });
+    documents.push({ label: name, text: file.text });
   }
 
-  const usedImages = images.slice(0, MAX_ANALYSIS_IMAGES);
+  const usedImages = images.slice(0, MAX_ANALYSIS_IMAGES).map((i) => ({ ...i, name: truncate(i.name, FILE_NAME_CAP) }));
   for (const image of usedImages) {
     sources.push({ kind: "image", name: image.name });
   }

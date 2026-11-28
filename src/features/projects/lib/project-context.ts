@@ -1,6 +1,7 @@
 import { truncate } from "@/shared/lib/chat-limits";
 import { getCachedFileContent } from "@/server/project-file-cache";
 import {
+  FILE_NAME_CAP,
   FILES_PER_FILE_CAP,
   FILES_PER_FILE_CAP_WITH_BRAIN,
   FILES_TOTAL_BUDGET,
@@ -221,7 +222,7 @@ async function loadProjectFiles(
   // MAX_FILES_PER_PROJECT the ceiling is small and known.
   const contents = await Promise.all(
     ordered.map((f) =>
-      getCachedFileContent(f.storage_path, async () => {
+      getCachedFileContent(userId, f.storage_path, async () => {
         try {
           const { data: blob, error } = await supabase.storage
             .from("project-files")
@@ -260,20 +261,22 @@ function renderFilesContext(files: LoadedFile[], hasBrain: boolean): string {
   let remaining = totalBudget;
 
   for (const file of files) {
+    // Der Name zählt gegen kein Budget und wird deshalb selbst begrenzt: die Zeile schreibt der Browser.
+    const name = truncate(file.name, FILE_NAME_CAP);
     if (remaining <= 0) {
-      skipped.push(file.name);
+      skipped.push(name);
       continue;
     }
     // Nur Text zählt gegen das Budget. Der Inhalt kommt aus einem fremden Speicher (server/project-file-cache.ts),
     // sein Typ ist nur eine Behauptung: ein Objekt ergäbe "[object Object]" im Prompt und ein Budget von NaN, an dem
     // keine Grenze mehr greift.
     if (typeof file.text !== "string") {
-      skipped.push(file.name);
+      skipped.push(name);
       continue;
     }
     if (!file.text) continue;
     const content = truncate(file.text, Math.min(perFileCap, remaining));
-    blocks.push(`File: ${file.name}\n${content}`);
+    blocks.push(`File: ${name}\n${content}`);
     remaining -= content.length;
   }
 

@@ -5,7 +5,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 // nach, der an `download` vorbeigeht.
 const cacheHits = vi.hoisted(() => new Map<string, unknown>());
 vi.mock("@/server/project-file-cache", () => ({
-  getCachedFileContent: async (path: string, download: () => Promise<string | null>) =>
+  getCachedFileContent: async (_owner: string, path: string, download: () => Promise<string | null>) =>
     cacheHits.has(path) ? cacheHits.get(path) : download(),
 }));
 
@@ -233,6 +233,25 @@ describe("buildProjectContext", () => {
   });
 
   describe("Dateien", () => {
+    // Die Zeile schreibt der Browser, und der Name zählt gegen kein Budget: ein Name von Megabytes ginge sonst bei
+    // jedem Zug ganz in den Systemprompt, gelesen wie auch genannt.
+    it("kürzt lange Dateinamen, im Block und in der Liste der ausgelassenen", async () => {
+      const long = (i: number) => `${i}`.padEnd(2000, "n") + ".md";
+      const files = Array.from({ length: 6 }, (_, i) => ({ name: long(i), storage_path: `p/${i}` }));
+      const context = await buildProjectContext(
+        supabaseWith(
+          { projects: PROJECT, project_files: files },
+          Object.fromEntries(files.map((f) => [f.storage_path, "x".repeat(5000)]))
+        ),
+        "u1",
+        "p1"
+      );
+      expect(context).toContain(`File: ${long(0).slice(0, 254)}…
+`);
+      expect(context).toContain("not shown due to context budget");
+      expect(context).not.toContain("n".repeat(255));
+    });
+
     it("prefers markdown, then upload order", async () => {
       const context = await buildProjectContext(
         supabaseWith(

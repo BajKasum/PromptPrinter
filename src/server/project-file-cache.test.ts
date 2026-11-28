@@ -50,8 +50,8 @@ describe("getCachedFileContent", () => {
     const { getCachedFileContent } = await import("@/server/project-file-cache");
 
     const download = vi.fn().mockResolvedValue(text);
-    expect(await getCachedFileContent(`u/p/${name}`, download)).toBe(text);
-    expect(await getCachedFileContent(`u/p/${name}`, download)).toBe(text);
+    expect(await getCachedFileContent("u", `u/p/${name}`, download)).toBe(text);
+    expect(await getCachedFileContent("u", `u/p/${name}`, download)).toBe(text);
     expect(download).toHaveBeenCalledTimes(1);
     expect(upstash).toHaveBeenCalled();
   });
@@ -68,7 +68,7 @@ describe("getCachedFileContent", () => {
     const { getCachedFileContent } = await import("@/server/project-file-cache");
 
     const download = vi.fn().mockResolvedValue('{"name":"demo"}');
-    expect(await getCachedFileContent("u/p/package.json", download)).toBe('{"name":"demo"}');
+    expect(await getCachedFileContent("u", "u/p/package.json", download)).toBe('{"name":"demo"}');
     expect(download).toHaveBeenCalledTimes(1);
   });
 
@@ -79,8 +79,8 @@ describe("getCachedFileContent", () => {
     const { getCachedFileContent } = await import("@/server/project-file-cache");
 
     const download = vi.fn().mockResolvedValue("hello");
-    expect(await getCachedFileContent("path/a", download)).toBe("hello");
-    expect(await getCachedFileContent("path/a", download)).toBe("hello");
+    expect(await getCachedFileContent("path", "path/a", download)).toBe("hello");
+    expect(await getCachedFileContent("path", "path/a", download)).toBe("hello");
     expect(download).toHaveBeenCalledTimes(2);
   });
 
@@ -97,8 +97,8 @@ describe("getCachedFileContent", () => {
     const { getCachedFileContent } = await import("@/server/project-file-cache");
 
     const download = vi.fn().mockResolvedValue("file content");
-    expect(await getCachedFileContent("path/a", download)).toBe("file content");
-    expect(await getCachedFileContent("path/a", download)).toBe("file content");
+    expect(await getCachedFileContent("path", "path/a", download)).toBe("file content");
+    expect(await getCachedFileContent("path", "path/a", download)).toBe("file content");
     expect(download).toHaveBeenCalledTimes(1);
     expect(set).toHaveBeenCalledWith("promptprinter/project-file:path/a", "file content", {
       ex: 60 * 60,
@@ -116,7 +116,30 @@ describe("getCachedFileContent", () => {
     const { getCachedFileContent } = await import("@/server/project-file-cache");
 
     const download = vi.fn().mockResolvedValue(null);
-    expect(await getCachedFileContent("path/missing", download)).toBeNull();
+    expect(await getCachedFileContent("path", "path/missing", download)).toBeNull();
+    expect(set).not.toHaveBeenCalled();
+  });
+
+  // Welchen Pfad eine Zeile nennt, bestimmt, wer sie schreibt: ein fremder Pfad bekäme sonst den Text, den dessen
+  // Besitzer in den Cache gelegt hat.
+  it.each([
+    ["u2/p/geheim.md"],
+    ["u10/p/geheim.md"],
+    ["/u1/p/geheim.md"],
+    ["u1"],
+  ])("liest und lädt nichts ausserhalb des eigenen Ordners: %s", async (path) => {
+    vi.stubEnv("UPSTASH_REDIS_REST_URL", "https://example.upstash.io");
+    vi.stubEnv("UPSTASH_REDIS_REST_TOKEN", "token");
+    const get = vi.fn().mockResolvedValue("fremder Text");
+    const set = vi.fn();
+    vi.doMock("@upstash/redis", () => ({ Redis: { fromEnv: () => ({ get, set }) } }));
+    vi.resetModules();
+    const { getCachedFileContent } = await import("@/server/project-file-cache");
+
+    const download = vi.fn().mockResolvedValue("fremder Text");
+    expect(await getCachedFileContent("u1", path, download)).toBeNull();
+    expect(get).not.toHaveBeenCalled();
+    expect(download).not.toHaveBeenCalled();
     expect(set).not.toHaveBeenCalled();
   });
 
@@ -135,6 +158,6 @@ describe("getCachedFileContent", () => {
     const { getCachedFileContent } = await import("@/server/project-file-cache");
 
     const download = vi.fn().mockResolvedValue("still works");
-    expect(await getCachedFileContent("path/a", download)).toBe("still works");
+    expect(await getCachedFileContent("path", "path/a", download)).toBe("still works");
   });
 });
