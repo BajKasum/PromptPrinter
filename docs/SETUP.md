@@ -108,6 +108,10 @@ npx --yes supabase@2.119.0 status -o env
 `status -o env` zeigt `API_URL` (`http://127.0.0.1:54321`), `ANON_KEY` und `SERVICE_ROLE_KEY`. Das
 Supabase-Studio liegt auf `http://127.0.0.1:54323`, die Mails auf `http://127.0.0.1:54324`.
 
+Die Links in den Mails baut Supabase aus der Site URL, im lokalen Stack `site_url` in `supabase/config.toml`
+(`http://localhost:3000`). Läuft die App unter einer anderen Adresse, dort eintragen, dann `supabase stop` und
+`start`; bei einem gehosteten Supabase-Projekt im Dashboard unter *Authentication → URL Configuration*.
+
 ### 3. Umgebung
 
 ```bash
@@ -510,9 +514,10 @@ heute stehen, und die dort gesetzten Limits. Nachsehen (nur lesen):
 3. *Authentication → Sign In / Providers → Email*: "Confirm email".
 4. *Authentication → Emails → Templates*: Text und Link von "Confirm signup" und
    "Reset Password".
-5. *Authentication → URL Configuration*: Site URL `https://promptprinter.app`,
-   Redirect URLs enthalten `https://promptprinter.app/**` (ohne sie ignoriert
-   Supabase das `redirectTo` der App und schickt auf die Site URL).
+5. *Authentication → URL Configuration*: Site URL `https://promptprinter.app` (daraus
+   bauen die Mail-Vorlagen ihre Links), Redirect URLs enthalten
+   `https://promptprinter.app/**` (ohne sie ignoriert Supabase das `redirectTo` der
+   Anmeldung über Google und GitHub und schickt auf die Site URL).
 
 ### Gewählt: Resend (15.10.2026)
 
@@ -528,7 +533,9 @@ Statt Brevo (der Abschnitt darunter bleibt als Alternative) läuft der Versand �
   `465`, Benutzer `resend`, Passwort = ein Resend-API-Key nur für diese Domain
   (*Sending access*), Absender `noreply@promptprinter.app`, Name `PromptPrinter`. Das
   Limit bleibt bei 30 Mails pro Stunde (Resends Gratis-Tarif erlaubt laut Plan 100 am Tag).
-- **Vorlagen** aus `supabase/templates/` im Dashboard eingefügt, auf Kasums Angabe.
+- **Vorlagen** aus `supabase/templates/` im Dashboard eingefügt, auf Kasums Angabe. **Offen (2026-11-29):** "Confirm
+  signup" und "Reset Password" haben sich mit #376 geändert und sind dort noch nicht neu eingefügt; bis dahin baut
+  das Dashboard den Link aus `.RedirectTo`.
 - **Nicht belegt:** dass je eine Mail zugestellt wurde. Es gab keinen Test mit einer
   fremden Adresse (Kasum wollte keinen). "Confirm email" bleibt deshalb **aus**: es
   einzuschalten, ohne dass der Versand je lief, ließe jede neue Registrierung ohne Zugang,
@@ -597,6 +604,18 @@ Mails pro Tag) vor der Buchung auf brevo.com selbst prüfen. Ein anderer Anbiete
    englischer Standardtext bleibt, wie er ist. **Jeder Link in den Vorlagen läuft
    über `/auth/callback`** (`token_hash` + `type`, kein `ConfirmationURL`), weil
    die Route nur diese Form und den PKCE-`code` kennt.
+
+   **Jeder Link ist fest aus der Site URL gebaut**
+   (`{{ .SiteURL }}/auth/callback?…&next=…`), nie aus `{{ .RedirectTo }}`: den Wert
+   bestimmt, wer die Mail anfordert, und `/auth/v1/recover` ist mit dem Anon-Key
+   direkt erreichbar. Ein darin mitgegebenes `token_hash` stünde vor dem echten, und
+   wer klickt, wäre in einem fremden Konto angemeldet (#376). Vor dem Einfügen die
+   Site URL prüfen (oben, Punkt 5): zeigt sie woandershin, führen alle Mail-Links
+   dorthin. Die Route löst ausserdem keinen Link mit doppeltem `token_hash` oder
+   `type` ein, nur die vier Arten der Vorlagen, und führt einen Reset-Link immer auf
+   "Neues Passwort". Wer einen eigenen Link selbst verschickt, meldet den Klickenden
+   weiter in seinem Konto an; bei einem Reset-Link steht dort die fremde Adresse.
+
    `tests/guards/auth-mail-templates.test.ts` hält die Dateien fest; **er sieht
    das Dashboard nicht**: wer eine Datei ändert, fügt sie dort neu ein.
 
@@ -762,6 +781,24 @@ Danach CLAUDE.md ("Auth") und diese Tabelle auf "an" setzen. Der Satz "Supabases
 
 Bis dahin schützen die Passwortregeln (mindestens zehn Zeichen, keine häufigen Passwörter; serverseitig nur bei der Registrierung über `/api/auth`, beim Ändern prüft sie nur der Browser, ältere Konten sind nicht erfasst) und der optionale zweite Faktor.
 
+## Passwort ändern
+
+Die App ändert Passwörter nur über den Reset (`/reset-password`), und die Seite "Neues Passwort" lässt nur eine
+Sitzung aus einem Reset-Link durch (`features/auth/lib/recovery-session.ts`). Geschrieben wird aber direkt bei
+Supabase Auth (`updateUser`), das jede Sitzung selbst aufrufen kann. Die Schranke dort sind zwei Einstellungen im
+Dashboard unter *Authentication → Sign In / Providers → Email* (#385). **Stand 2026-11-29: noch nicht eingeschaltet**
+(Kasum):
+
+| Einstellung | Wirkung |
+|---|---|
+| "Secure password change" | Eine Sitzung, die älter als 24 Stunden ist, braucht einen Code aus einer Mail an das Konto |
+| "Require current password when updating" | Wer ein Passwort hat, muss das bisherige mitgeben. Ausgenommen sind Sitzungen aus einem Mail-Link (AMR `otp`, `magiclink`, `recovery`), der Reset geht also weiter |
+
+**Was auch dann offen bleibt:** eine Sitzung aus einem Mail-Link oder der Terminal-Anmeldung (beide `otp`) und ein
+Konto ohne Passwort (nur Google oder GitHub), solange die Sitzung jünger als 24 Stunden ist. Mit zweitem Faktor
+braucht der Wechsel ausserdem AAL2. Lokal setzt `supabase/config.toml` `secure_password_change = true`; die zweite
+Einstellung kennt die CLI-Version der Tests (2.119.0) noch nicht.
+
 ## Zweiter Faktor
 
 Optional, TOTP über Supabase Auth (#237). TOTP ist auf gehosteten Projekten kostenlos und von sich aus an ([Supabase, "Multi-Factor Authentication (TOTP)"](https://supabase.com/docs/guides/auth/auth-mfa/totp)). Die Einstellungen führen durchs Einrichten, die Anmeldung fragt danach (`/login/zweiter-faktor`), alles läuft über `/api/auth/mfa`.
@@ -780,7 +817,7 @@ Optional, TOTP über Supabase Auth (#237). TOTP ist auf gehosteten Projekten kos
 
 **Frische Anmeldung und Code gelten nur in der App.** Supabase Auth selbst nimmt Einrichten, Bestätigen und Entfernen eines Faktors mit der Sitzung allein an (das Entfernen eines bestätigten Faktors mit AAL2), und das Sitzungs-Cookie ist bewusst nicht httpOnly. Die beiden letzten Zeilen der Tabelle schützen also den Weg über die App, nicht vor jemandem, der die Sitzung schon hat. Schliessen liesse sich das erst mit dem MFA Verification Hook von Supabase, den es nur ab Tarif Teams gibt; auf Free bleibt es dokumentiert. Die Wiederherstellungscodes liegen in einer eigenen Tabelle, die nur der Server schreibt, neue Codes gibt es nur über die Route.
 
-**Terminals.** Eine Terminal-Sitzung bleibt AAL1, auch wenn der Browser beim Freigeben AAL2 hatte. Das ist gewollt: mit AAL1 lehnt Supabase Auth ein neues Passwort ab, ein gestohlenes Terminal-Token kann das Konto also nicht übernehmen. Die Kehrseite: jede TOTP-Prüfung löscht alle Sitzungen des Kontos unter AAL2 (`InvalidateSessionsWithAALLessThan` in Supabase Auth), also auch die Terminals. Der Hilfe-Artikel und die Einstellungen sagen es.
+**Terminals.** Eine Terminal-Sitzung bleibt AAL1, auch wenn der Browser beim Freigeben AAL2 hatte. Das ist gewollt: hat das Konto einen zweiten Faktor, lehnt Supabase Auth mit AAL1 ein neues Passwort ab, ein gestohlenes Terminal-Token kann dieses Konto also nicht übernehmen (ohne Faktor siehe "Passwort ändern"). Die Kehrseite: jede TOTP-Prüfung löscht alle Sitzungen des Kontos unter AAL2 (`InvalidateSessionsWithAALLessThan` in Supabase Auth), also auch die Terminals. Der Hilfe-Artikel und die Einstellungen sagen es.
 
 **Rückweg bei Verlust des Geräts:**
 
@@ -1292,9 +1329,10 @@ und gehen bei späteren Antworten erneut mit, soweit sie ins Modell-Budget passe
 Storage-Objekte kaskadieren nicht mit ihrer Zeile. Wer Zeilen löscht (ein Chat, ein Projekt, ein Konto,
 ersetzte Nachrichten), entfernt die Objekte erst danach und lässt sich davon nie aufhalten: scheitert dieser
 Schritt, bleibt ein Objekt ohne Zeile im Bucket. Das kostet Speicher, sonst nichts, die Buckets sind privat.
-Beim Löschen eines Kontos stehen solche Reste als `account.*_cleanup_partial` oder `account.*_cleanup_failed`
-im Log; die Route löscht erst das Konto und entfernt danach die Dateien, ein Fehler dabei lässt also nur
-Objekte zurück, nie ein Konto ohne seine Dateien.
+Beim Löschen eines Kontos räumt die Route die Ordner des Kontos in beiden Buckets ganz, auch Objekte ohne
+Zeile. Was dabei nicht durchgeht, steht als `account.*_cleanup_partial` oder `account.*_cleanup_failed` im Log;
+die Route löscht erst das Konto und entfernt danach die Dateien, ein Fehler dabei lässt also nur Objekte
+zurück, nie ein Konto ohne seine Dateien.
 
 [`scripts/reconcile-project-files-storage.mjs`](../scripts/reconcile-project-files-storage.mjs) findet sie
 und entfernt sie auf Wunsch. Es liest den Service-Role-Zugang aus `.env.local`, sonst `.env`: zeigen die
