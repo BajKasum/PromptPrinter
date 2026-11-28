@@ -57,6 +57,9 @@ enable_signup = true
 enable_confirmations = false
 double_confirm_changes = true
 max_frequency = "1s"
+# Wie es in Produktion gelten soll: ein neues Passwort aus einer Sitzung, die älter als 24 Stunden ist, braucht einen
+# Code aus einer Mail (docs/SETUP.md, "Passwort ändern").
+secure_password_change = true
 
 # Die deutschen Mail-Vorlagen der Produktion. Dieselben Dateien fuegt man im
 # Dashboard ein (docs/SETUP.md, "Auth-Mails"), lokal liest sie der Stack von hier.

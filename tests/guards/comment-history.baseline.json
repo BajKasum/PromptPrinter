@@ -38,7 +38,6 @@
   "src/app/layout.tsx": 4,
   "src/features/auth/components/sign-in-experience.tsx": 7,
   "src/features/auth/lib/fresh-sign-in.ts": 1,
-  "src/features/auth/lib/recovery-session.ts": 6,
   "src/features/chat/components/chat-composer.tsx": 1,
   "src/features/chat/components/chat-consent-notice.tsx": 2,
   "src/features/chat/components/chat-list.tsx": 2,
