@@ -33,8 +33,8 @@ Der jeweils aktuelle Stand auf `main`, so wie er unter
 
 Die App unter promptprinter.app und der Code in diesem Repository.
 
-Nicht im Umfang sind die Dienste, auf denen PromptPrinter läuft: Supabase, Vercel, Lemon
-Squeezy, Cloudflare, Upstash und die KI-Anbieter. Lücken dort bitte direkt beim jeweiligen
+Nicht im Umfang sind die Dienste, auf denen PromptPrinter läuft: Supabase, Vercel,
+Cloudflare, Upstash und die KI-Anbieter. Lücken dort bitte direkt beim jeweiligen
 Anbieter melden.
 
 ## Regeln beim Testen

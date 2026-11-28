@@ -17,8 +17,7 @@ Zielmodell des Workspace-Umbaus bleibt [REDESIGN.md](docs/REDESIGN.md).
 - **Nav:** Chats | Projekte (Pillen-Umschalter in der Sidebar, einklappbar, Cookie
   `pp-sidebar`, Strg/⌘+B). Das Konto sitzt unten in der Sidebar (Einstellungen,
   Nutzung, Gespeicherte Prompts, Sprache, Hilfe). ⌘K ist die
-  Befehlspalette, ohne sichtbaren Button. Login landet auf `/chats/new`; `/chat` und
-  `/dashboard` leiten um.
+  Befehlspalette, ohne sichtbaren Button. Login landet auf `/chats/new`.
 - **Ein Chat (Finn):** eine gebündelte Rückfrage, nur zu dem, was für die Aufgabe zählt
   (Text: Leser, Ton, Länge; Software: Screens, Daten, Login), dann ein fertiger Prompt im Codeblock,
   der in jeder KI läuft. Systemprompt: `src/server/system-prompt.ts` (mit Test; die Regeln nutzt auch der
@@ -93,8 +92,7 @@ Auth-Mails Plan 2026-10-06; Stand der Umsetzung je Punkt im Changelog)
 - **Wartet auf Kasum:** `RESEND_API_KEY` in Vercel für das Kontaktformular (docs/SETUP.md, "Kontaktformular"); Entscheid zum Fehler-Tracker; der Eintrag bei AlternativeTo (#249, braucht sein Konto; Future Tools am 2026-11-03 eingereicht); **ab Februar 2027** die Search-Console-Zahlen der `/aufgaben`-Seiten ins Changelog;
   **Auth-Mails** (Resend, 2026-10-15 eingerichtet: Domain verifiziert, SMTP und Vorlagen im
   Dashboard, `_dmarc` angelegt, **nie getestet**, "Confirm email" bleibt aus): Test mit fremder
-  Adresse (Resend steht seit 2026-10-15 im Datenschutz, PR #103); **nach dem Ausbau der Bezahlung:** in Vercel `NEXT_PUBLIC_LEMONSQUEEZY_CHECKOUT_URL` und `LEMON_SQUEEZY_*` löschen, bei Lemon Squeezy Produkt und Live-Webhook archivieren, alte Zeilen mit `profiles.plan = 'pro'` (der Trigger `enforce_project_cap` nimmt sie von der Projekt-Grenze aus) per Update oder Migration auf Free; Dependabot alerts und security updates einschalten (beide aus,
-  am 2026-10-11 geprüft).
+  Adresse (Resend steht seit 2026-10-15 im Datenschutz, PR #103); **nach dem Ausbau der Bezahlung:** in Vercel `NEXT_PUBLIC_LEMONSQUEEZY_CHECKOUT_URL` und `LEMON_SQUEEZY_*` löschen, bei Lemon Squeezy Produkt und Live-Webhook archivieren, alte Zeilen mit `profiles.plan = 'pro'` (der Trigger `enforce_project_cap` nimmt sie von der Projekt-Grenze aus) per Update oder Migration auf Free.
 - **Juristisch zu prüfen (Aufwand bewusst klein, Entscheid 2026-10-17: Hobby- und Lernprojekt ohne Werbung, kein Jurist, keine Verträge, kein EU-Vertreter nach Art. 27 DSGVO und DSA Art. 13, keine Angebote einholen, nicht wieder vorschlagen; die Seite soll vor allem gut aussehen und laufen):** Übermittlung an Z.ai (Antwort auf Kasums Mail steht aus), Sprachmodus
   (Google/Microsoft), Speed Insights (Aufbewahrung bei Vercel nicht belegt), Resend (Region Irland gegen Vertrag USA),
   Supabase (Vertragspartner Pte. Ltd. Singapur, Daten in Irland), jeder weitere
