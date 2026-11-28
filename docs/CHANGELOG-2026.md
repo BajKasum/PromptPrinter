@@ -11,6 +11,16 @@ verschobene Datei zeigt auf ihren neuen Ort (`src/server/llm.ts` → `src/server
 
 ---
 
+## 2026-11-28: Veraltete Sätze in README, `SECURITY.md` und `CLAUDE.md` (Branch `docs/veraltete-saetze`)
+
+Beim Vorbereiten von #480 aufgefallen, Kasums Ja zum Berichtigen:
+
+- `README.md` nennt 62 Migrationen statt 60.
+- `SECURITY.md` führt Lemon Squeezy nicht mehr unter den Diensten (die Bezahlung ist ausgebaut).
+- `CLAUDE.md` behauptet nicht mehr, `/chat` und `/dashboard` leiteten um: die Weiterleitungen sind seit `54885177`
+  (Juli 2026) entfernt, beide Adressen antworten auf promptprinter.app mit 404 (nachgesehen).
+- `CLAUDE.md` führt Dependabot-Alarme und Sicherheitsupdates nicht mehr als offen: laut GitHub-API sind beide an.
+
 ## 2026-11-28: Mitmachen auf GitHub, die Teilen-Karte sagt „Open Source“ (Branch `docs/mitmachen`)
 
 - **Ziel:** Das Repo soll für Fremde zum Mitmachen bereit sein (Gemeinschaftsprofil auf GitHub 57 %, es fehlten
