@@ -105,6 +105,9 @@ npx --yes supabase@2.119.0 start
 npx --yes supabase@2.119.0 status -o env
 ```
 
+Die Rechte von `anon` und `authenticated` setzen die Migrationen je Tabelle selbst (ab 0065), unabhängig von den
+Standardrechten der Datenbank; eine ältere Installation holt das mit den neuen Migrationen nach.
+
 `status -o env` zeigt `API_URL` (`http://127.0.0.1:54321`), `ANON_KEY` und `SERVICE_ROLE_KEY`. Das
 Supabase-Studio liegt auf `http://127.0.0.1:54323`, die Mails auf `http://127.0.0.1:54324`.
 
@@ -1313,7 +1316,8 @@ und gehen bei späteren Antworten erneut mit, soweit sie ins Modell-Budget passe
 - Tabelle `message_attachments` und privater Bucket `chat-attachments`: **Migration 0045**.
   Der Bucket hat bewusst **keine insert-Policy**, geschrieben wird nur in `/api/chat`
   über den Service-Role-Client, nachdem Magic Bytes, Kodierung, Grössen und das
-  Speicherkontingent (100 MB je Konto) geprüft sind.
+  Speicherkontingent (100 MB je Konto) geprüft sind. Das Kontingent zählt die Objekte im Ordner des Kontos
+  (**Migration 0063**), auch solche ohne Zeile: sie belegen Speicher, bis sie weg sind (unten).
 - **Reihenfolge beim Deploy: erst Migration 0045 anwenden, dann den Code.** Läuft
   der Code ohne die Migration, geht der Chat weiter (Verlauf ohne Anhänge), aber
   jede Nachricht MIT Anhang scheitert mit "konnte nicht gespeichert werden".

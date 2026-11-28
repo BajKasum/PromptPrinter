@@ -11,6 +11,26 @@ verschobene Datei zeigt auf ihren neuen Ort (`src/server/llm.ts` → `src/server
 
 ---
 
+## 2026-11-29: Drei Migrationen zu den Sicherheits-Funden (Branch `fix/migrationen-0063-0065`, #377 bis #379)
+
+Zum Eintrag darunter der Teil in der Datenbank. **Auf Produktion nicht angewendet**, das braucht Kasums Ja.
+
+- **0063 (#377):** `attachment_bytes_used()` summiert die Objekte im eigenen Ordner von `chat-attachments` statt der
+  Zeilen; ein Löschen über die Data API gibt das Kontingent nicht mehr frei. `security invoker` wie bisher. Verworfen:
+  ein Abgleich per `pg_cron` (per SQL gelöschte Zeilen in `storage.objects` lassen die Datei liegen).
+- **0064 (#378):** `project_files.name` 1 bis 255 Zeichen, `mime` höchstens 255, `storage_path` höchstens 1024.
+- **0065 (#379):** Je Tabelle erst `revoke all` für `anon` und `authenticated`, dann genau die bisherigen Rechte;
+  `project_files`, `project_brains` und `user_api_keys` bekommen statt einer Policy `for all` je erlaubtem Befehl
+  eine.
+- **Produktion, nur gelesen:** Die Tabellen- und Spaltenrechte entsprechen genau dem, was 0065 ausspricht;
+  `project_files` ist leer, kein Anhang ist ohne Zeile und kein Konto nahe am Kontingent. Alle drei Migrationen
+  ändern dort nichts Bestehendes.
+- **Schranken:** in `migrations.test.ts` (jede Tabelle mit `revoke all`, die Rechte aus 0065, Zählung über Objekte,
+  Längengrenzen wie `FILE_NAME_CAP`) und Browser-Tests in `account-limits.spec.ts` (42501, 23514, Kontingent nach
+  Löschen eines Chats). Die Browser-Tests laufen nur in der CI, lokal lief kein Docker: gegen eine Datenbank sind die
+  Migrationen hier nicht ausgeführt. Mit `supabase/roles.sql` fallen die Standardrechte lokal ohnehin weg, die
+  Browser-Tests zeigen also nicht, dass 0065 sie wegräumt; das hält der Guard fest.
+
 ## 2026-11-29: Sicherheits-Funde aus dem Code-Review, Teil Code (Branch `fix/sicherheit-376-385`, #376 bis #379, #382, #385)
 
 Vor jeder Werbung sollen die im Tracker beschriebenen Lücken weg sein. Kasum hat am 2026-11-29 alle Vorschläge

@@ -149,8 +149,9 @@ How good the prompts get depends on the model you pick. Small local models have 
   stub, production refuses it.
 - **Data.** Row-level security on every table, the `anon` role holds no privileges. Memory, attachments and API
   keys are written only by the server. Per-account limits sit in the database, because the browser writes
-  to it directly. 62 SQL migrations in [`supabase/migrations/`](supabase/migrations/); a guard checks that new
-  tables come with policy and grant and that functions granted to `authenticated` are revoked from `PUBLIC`.
+  to it directly. 65 SQL migrations in [`supabase/migrations/`](supabase/migrations/); guards check that new
+  tables come with policy and grant, that no table relies on the database's default privileges, and that functions
+  granted to `authenticated` are revoked from `PUBLIC`.
 - **Security work.** User keys are encrypted with AES-256-GCM. A nonce-based Content Security Policy per request,
   Turnstile on the anonymous auth actions, an SSRF guard for user endpoints, rate limits, an append-only security
   log, an optional TOTP second factor that sensitive actions then require, and terminal sign-in through a device
