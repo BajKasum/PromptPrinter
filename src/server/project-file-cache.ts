@@ -12,6 +12,9 @@ import { rawRedis } from "@/server/security/redis-client";
  * oder gelöscht (die Zeile verschwindet). Ein Eintrag zu einer gelöschten Datei liest niemand mehr, er läuft mit der
  * TTL unten ab.
  *
+ * Nur Pfade im Ordner des Kontos (`{ownerId}/…`): ein Treffer käme sonst ohne jede Eigentümerprüfung, und welchen
+ * Pfad eine Zeile nennt, bestimmt, wer sie schreibt.
+ *
  * Ohne Upstash lädt jeder Aufruf direkt, wie in rate-limit.ts: ungecacht, aber richtig.
  */
 
@@ -19,9 +22,11 @@ const CACHE_PREFIX = "promptprinter/project-file";
 const TTL_SECONDS = 60 * 60;
 
 export async function getCachedFileContent(
+  ownerId: string,
   storagePath: string,
   download: () => Promise<string | null>
 ): Promise<string | null> {
+  if (!storagePath.startsWith(`${ownerId}/`)) return null;
   if (!rawRedis) return download();
 
   const key = `${CACHE_PREFIX}:${storagePath}`;

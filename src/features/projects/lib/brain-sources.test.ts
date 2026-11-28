@@ -127,6 +127,22 @@ describe("collectBrainSources", () => {
     ]);
   });
 
+  it("gibt Dateinamen begrenzt an das Modell und in die gespeicherten Quellen", async () => {
+    const long = "n".repeat(2000);
+    const rows: Row[] = [
+      { id: "1", name: `${long}.md`, storage_path: "p/1", size_bytes: 2 },
+      { id: "2", name: `${long}.png`, storage_path: "p/2", size_bytes: 100 },
+    ];
+    const supabase = supabaseWith(rows, (path) => (path === "p/2" ? pngBlob(64) : textBlob("hi")));
+
+    const result = await collectBrainSources(supabase, "u1", "proj1", options);
+
+    const cut = `${long.slice(0, 254)}…`;
+    expect(result.input.documents).toEqual([{ label: cut, text: "hi" }]);
+    expect(result.input.images.map((i) => [i.name, i.mediaType])).toEqual([[cut, "image/png"]]);
+    expect(result.sources.map((s) => s.name)).toEqual([cut, cut]);
+  });
+
   it("sends images as images, not as text", async () => {
     const rows: Row[] = [
       { id: "1", name: "shot.png", storage_path: "p/1", size_bytes: 100 },

@@ -8,6 +8,9 @@
 export const FILES_TOTAL_BUDGET = 12000;
 export const FILES_PER_FILE_CAP = 3000;
 
+/** So lang steht ein Dateiname höchstens im Kontext und in der Analyse; so viel nimmt auch die Datenbank an. */
+export const FILE_NAME_CAP = 255;
+
 // Mit Projekt-Gedächtnis sinken beide, das ist der Kostengewinn des Features: welcher Stack hier läuft, ist dann
 // einmal abgeleitet und steht als Block von höchstens BRAIN_PROMPT_BUDGET Zeichen (shared/lib/project-brain.ts) bereit.
 // Die Dateien bleiben trotzdem drin, sie tragen mehr als Stack-Fakten, etwa eine API-Doku oder eine
