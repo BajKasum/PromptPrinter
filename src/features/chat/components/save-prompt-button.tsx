@@ -7,6 +7,7 @@ import { createClient } from "@/shared/supabase/client";
 import { useToast } from "@/shared/ui/toast";
 import { ConfirmDialog } from "@/shared/ui/confirm-dialog";
 import { derivePromptTitle } from "@/shared/lib/saved-prompts";
+import { writeSavedPrompt } from "@/shared/lib/saved-prompt-write";
 import { offersNewVersion, type VersionTarget } from "@/shared/lib/prompt-versions";
 import { fetchShareStatus, mayBePublic, publicRisks, riskSummary, type ShareStatus } from "@/shared/lib/prompt-share-status";
 import type { PromptRisk } from "@/shared/lib/prompt-check";
@@ -21,6 +22,7 @@ type SaveState = "idle" | "choosing" | "saving" | "saved";
 // Neu oder neue Version: Gibt es einen Kandidaten (zuletzt aus diesem Chat gespeichert, sonst der Ursprung aus "Als
 // Ausgangspunkt nutzen"; server/prompt-version-target.ts) mit anderem Text, klappt Speichern zwei Wege auf. "Neue
 // Version" ändert nur den Text des Kandidaten, die Datenbank legt die Version an (Migration 0061); der Titel bleibt.
+// Wurde der Kandidat inzwischen anderswo geändert, schreibt sie nichts (shared/lib/saved-prompt-write.ts).
 // "Neuer Prompt" legt eine Zeile an und vermerkt den Chat (`conversation_id`). Ohne Kandidaten bleibt es ein Klick.
 //
 // Ein schon gespeicherter Text (`initiallySaved`) startet und bleibt im Zustand "gespeichert", damit derselbe Prompt
@@ -109,28 +111,37 @@ export function SavePromptButton({
       return;
     }
 
-    const written =
-      mode === "version" && target
-        ? await supabase
-            .from("saved_prompts")
-            .update({ outputs: { prompt, title: targetTitle } })
-            .eq("id", target.id)
-            .eq("user_id", user.id)
-            .select("id")
-        : await supabase
-            .from("saved_prompts")
-            .insert({
-              project_id: projectId ?? null,
-              conversation_id: conversationId ?? null,
-              user_id: user.id,
-              outputs: { prompt, title: derivePromptTitle(prompt, t.prompts.fallbackTitle) },
-            })
-            .select("id");
+    let outcome: "written" | "changed" | "failed";
+    if (mode === "version" && target) {
+      // Die neue Version ersetzt den Text, den dieser Chat kennt. Steht inzwischen ein anderer in der Zeile, wird
+      // nichts geschrieben.
+      const written = await writeSavedPrompt(supabase, {
+        id: target.id,
+        userId: user.id,
+        patch: { prompt },
+        expectedPrompt: target.prompt,
+      });
+      outcome = written.status;
+    } else {
+      const { data, error } = await supabase
+        .from("saved_prompts")
+        .insert({
+          project_id: projectId ?? null,
+          conversation_id: conversationId ?? null,
+          user_id: user.id,
+          outputs: { prompt, title: derivePromptTitle(prompt, t.prompts.fallbackTitle) },
+        })
+        .select("id");
+      outcome = error || !data?.length ? "failed" : "written";
+    }
 
-    // Ein Update ohne Zeile heisst: der Prompt ist inzwischen gelöscht. Dann nichts behaupten.
-    if (written.error || !written.data?.length) {
+    if (outcome !== "written") {
       setState("idle");
-      toast({ title: t.chat.saveFailed, description: t.chat.saveFailedBody, variant: "error" });
+      toast(
+        outcome === "changed"
+          ? { title: t.prompts.changedElsewhere, description: t.prompts.changedElsewhereBody, variant: "error" }
+          : { title: t.chat.saveFailed, description: t.chat.saveFailedBody, variant: "error" }
+      );
       return;
     }
 

@@ -9,6 +9,7 @@ import { ConfirmDialog } from "@/shared/ui/confirm-dialog";
 import { useCopyToClipboard } from "@/shared/lib/use-copy-to-clipboard";
 import { cn, relativeTime } from "@/shared/lib/utils";
 import type { SavedPrompt } from "@/shared/lib/saved-prompts";
+import { writeSavedPrompt } from "@/shared/lib/saved-prompt-write";
 import type { PlaceholderFill } from "@/shared/lib/placeholders";
 import { useLocale, useT } from "@/shared/i18n/provider";
 import { fmt } from "@/shared/i18n/format";
@@ -144,19 +145,9 @@ function SavedPromptCard({
     setRenaming(false);
     const undo = onRename(next);
 
-    const supabase = createClient();
-    // outputs ist eine JSONB-Spalte (prompt, title): der Text kommt aus dem Speicher der Karte mit.
-    const { error } = await supabase
-      .from("saved_prompts")
-      .update({
-        outputs: {
-          prompt: prompt.content,
-          title: next,
-        },
-      })
-      .eq("id", prompt.id)
-      .eq("user_id", userId);
-    if (error) {
+    // Nur der Titel ändert sich. Der Text bleibt, wie er in der Zeile steht, auch wenn die Karte einen älteren zeigt.
+    const written = await writeSavedPrompt(createClient(), { id: prompt.id, userId, patch: { title: next } });
+    if (written.status !== "written") {
       // Titel zurück, aber das Feld mit dem Getippten wieder öffnen, damit ein Fehler die Eingabe nicht kostet.
       undo();
       setTitle(next);
@@ -168,6 +159,7 @@ function SavedPromptCard({
       });
       return;
     }
+    if (written.prompt !== prompt.content) onTextChange(written.prompt);
     router.refresh();
   }
 
@@ -327,7 +319,6 @@ function SavedPromptCard({
           <PromptHistory
             promptId={prompt.id}
             userId={userId}
-            title={prompt.title}
             content={prompt.content}
             share={share}
             onRestored={onTextChange}
