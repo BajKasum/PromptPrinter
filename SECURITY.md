@@ -5,7 +5,10 @@ privat, bevor du sie veröffentlichst.
 
 ## So meldest du eine Lücke
 
-Schreib eine Mail an **kasumbajrami7@gmail.com**, Betreff "Sicherheitslücke PromptPrinter".
+Schreib eine Mail an **kasumbajrami7@gmail.com**, Betreff "Sicherheitslücke PromptPrinter",
+oder melde die Lücke privat über GitHub:
+<https://github.com/BajKasum/PromptPrinter/security/advisories/new> (dafür brauchst du ein
+GitHub-Konto).
 
 Bitte **keine öffentliche Issue und keinen öffentlichen Pull Request** für eine Schwachstelle,
 solange sie nicht behoben ist.
@@ -48,8 +51,11 @@ Anbieter melden.
 
 ## In English
 
-Please report security vulnerabilities privately by email to **kasumbajrami7@gmail.com**
-(subject "Security vulnerability PromptPrinter"), not through a public issue. This is a solo
-project run in my spare time: expect a reply within a few days, with no guaranteed deadline
-and no bug bounty. In scope are promptprinter.app and the code in this repository. Please test
-only with your own account and data, and do not run load tests or denial-of-service attempts.
+Please report security vulnerabilities privately, not through a public issue: email
+**kasumbajrami7@gmail.com** (subject "Security vulnerability PromptPrinter") or use GitHub's
+private vulnerability reporting at
+<https://github.com/BajKasum/PromptPrinter/security/advisories/new> (needs a GitHub account).
+This is a solo project run in my spare time: expect a reply within a few days, with no
+guaranteed deadline and no bug bounty. In scope are promptprinter.app and the code in this
+repository. Please test only with your own account and data, and do not run load tests or
+denial-of-service attempts.

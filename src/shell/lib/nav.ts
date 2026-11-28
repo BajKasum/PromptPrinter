@@ -24,9 +24,8 @@ export type NavItem = {
 // Single source of truth for the app navigation, shared by the desktop sidebar,
 // the mobile drawer and the command palette so they can never drift apart.
 //
-// Two destinations, not three (REDESIGN.md, Phase 1): "Start" ist gestrichen,
-// die Sidebar trägt Recents/Resume selbst, /dashboard leitet auf /chats um.
-// Chats = der freie Arbeitsraum, Projekte = die Arbeitsräume mit Kontext.
+// Zwei Ziele und keine eigene Startseite (REDESIGN.md, Phase 1): die Sidebar zeigt unter dem Umschalter selbst die
+// letzten Chats oder die Projekte. Chats = der freie Arbeitsraum, Projekte = die Arbeitsräume mit Kontext.
 export const primaryNav: NavItem[] = [
   { labelKey: "chats", href: "/chats", Icon: MessageSquare },
   { labelKey: "projects", href: "/projects", Icon: FolderKanban },

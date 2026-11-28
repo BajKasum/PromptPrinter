@@ -389,10 +389,9 @@ Zwei Versionen sieht Dependabot **nicht**:
 - **Playwright-Browser**: folgt dem Lockfile (Cache-Schlüssel in `e2e.yml`), also
   dem npm-Eintrag von `@playwright/test`.
 
-**Einmalig in den Repository-Einstellungen** (kein Code, nur ein Klick): unter
-*Settings → Code security* "Dependabot security updates" einschalten. Dann
-öffnet GitHub auch außerhalb des Montags einen PR, sobald ein Advisory eine
-Abhängigkeit trifft. Stand 06.10.2026: ausgeschaltet.
+**In den Repository-Einstellungen** (kein Code), unter *Settings → Code security*, sind die
+Dependabot-Alarme und "Dependabot security updates" eingeschaltet (Stand 28.11.2026). GitHub
+öffnet damit auch außerhalb des Montags einen PR, sobald ein Advisory eine Abhängigkeit trifft.
 
 ### Täglicher Audit
 
