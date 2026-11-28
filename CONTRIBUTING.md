@@ -91,7 +91,7 @@ the root folder, in the same pull request. The skill in `skill/` is no longer de
 | add a page for signed-in users or a public page | list it in `APP_PREFIXES` or `PUBLIC_PREFIXES` in `src/shared/lib/app-routes.ts` |
 | add a cookie or a `localStorage` key | list it in `src/features/marketing/lib/cookie-inventory.ts` |
 | read a new environment variable | add it to `.env.example` |
-| change the database | add a new SQL file in `supabase/migrations/` with row-level security and grants, and [regenerate the types](docs/SETUP.md#datenbank-typen). I apply migrations to production |
+| change the database | add a new SQL file in `supabase/migrations/` with row-level security, a `revoke all` for `anon` and `authenticated` and explicit grants, and [regenerate the types](docs/SETUP.md#datenbank-typen). I apply migrations to production |
 | add a file under `src/server/` | start it with `import "server-only"`. Secrets never get a `NEXT_PUBLIC_` prefix |
 | call a model | go through `src/server/llm/`, never straight through a provider SDK |
 | validate data with Zod | import `z` from `@/shared/lib/zod`, not from `zod` (in browser code as `import * as z`) |
