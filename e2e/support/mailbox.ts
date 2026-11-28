@@ -1,4 +1,4 @@
-import { localSupabase } from "./env";
+import { E2E_ORIGIN, localSupabase, stackSiteUrl } from "./env";
 
 // Das Postfach des lokalen Stacks (Mailpit, `[local_smtp]` in supabase/config.toml).
 // Mails, die Supabase Auth lokal "verschickt", landen dort statt im Netz. Der Test
@@ -74,6 +74,20 @@ export async function deleteMailsFor(to: string): Promise<void> {
   } catch {
     // Aufräumen darf einen Test nie rot machen, der sonst grün war.
   }
+}
+
+/**
+ * Der Link der Mail zu /auth/callback. Die Vorlagen bauen ihn aus der Site-URL des Stacks, nie aus `redirect_to`, das
+ * prüft diese Funktion mit. `mail` ist die Adresse, wie sie in der Mail steht; `onTestServer` dieselbe auf dem Server
+ * der Tests, der auf einem anderen Port läuft.
+ */
+export function callbackLink(html: string): { mail: URL; onTestServer: string } {
+  const mail = new URL(linkContaining(html, "token_hash="));
+  const site = new URL(stackSiteUrl());
+  if (mail.origin !== site.origin || mail.pathname !== "/auth/callback") {
+    throw new Error(`E2E: der Link der Mail führt nach ${mail.origin}${mail.pathname}, nicht zu ${site.origin}/auth/callback.`);
+  }
+  return { mail, onTestServer: `${E2E_ORIGIN}${mail.pathname}${mail.search}` };
 }
 
 /** Die Adresse hinter dem ersten Link in `html`, der `fragment` enthält. HTML-Zeichen sind aufgelöst. */

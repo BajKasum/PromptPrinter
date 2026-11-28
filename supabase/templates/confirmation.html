@@ -8,13 +8,13 @@
         Schön, dass du da bist. Mit einem Klick ist dein Konto startklar.
       </p>
       <p style="margin:0 0 24px;">
-        <a href="{{ .RedirectTo }}&token_hash={{ .TokenHash }}&type=signup" style="display:inline-block;padding:12px 20px;background:#1c1b19;color:#ffffff;text-decoration:none;border-radius:8px;font-size:15px;">E-Mail bestätigen</a>
+        <a href="{{ .SiteURL }}/auth/callback?token_hash={{ .TokenHash }}&type=signup&next=/chats/new" style="display:inline-block;padding:12px 20px;background:#1c1b19;color:#ffffff;text-decoration:none;border-radius:8px;font-size:15px;">E-Mail bestätigen</a>
       </p>
       <p style="margin:0 0 8px;font-size:13px;line-height:1.5;color:#5f5c55;">
         Der Knopf geht nicht? Kopiere diesen Link in deinen Browser:
       </p>
       <p style="margin:0 0 24px;font-size:13px;line-height:1.5;word-break:break-all;">
-        <a href="{{ .RedirectTo }}&token_hash={{ .TokenHash }}&type=signup" style="color:#1c1b19;">{{ .RedirectTo }}&token_hash={{ .TokenHash }}&type=signup</a>
+        <a href="{{ .SiteURL }}/auth/callback?token_hash={{ .TokenHash }}&type=signup&next=/chats/new" style="color:#1c1b19;">{{ .SiteURL }}/auth/callback?token_hash={{ .TokenHash }}&type=signup&next=/chats/new</a>
       </p>
       <p style="margin:0 0 16px;font-size:13px;line-height:1.5;color:#5f5c55;">
         Du hast dich nicht bei PromptPrinter angemeldet? Dann ignoriere diese Mail, es passiert nichts.
