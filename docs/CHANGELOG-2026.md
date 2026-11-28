@@ -11,6 +11,21 @@ verschobene Datei zeigt auf ihren neuen Ort (`src/server/llm.ts` → `src/server
 
 ---
 
+## 2026-11-28: Vier weitere veraltete Stellen berichtigt (Branch `docs/veraltete-stellen`)
+
+Nachtrag zum Eintrag darunter (#488), Kasums Ja; jede Stelle vorher gegen GitHub-API, Live-Seite und Code geprüft:
+
+- `docs/SETUP.md` führt Dependabot-Alarme und "Dependabot security updates" als eingeschaltet (laut GitHub-API,
+  vorher "ausgeschaltet", Stand 06.10.).
+- Der Kommentar in `shell/lib/nav.ts` behauptet nicht mehr, `/dashboard` leite um: `next.config.ts` hat keine
+  Weiterleitung, die Adresse antwortet auf promptprinter.app mit 404.
+- Der Kopfkommentar in `tests/guards/fresh-document.test.ts` nennt Lemon Squeezy und den Checkout nicht mehr (nur
+  Cloudflare Turnstile lädt noch fremden Code, `shared/lib/third-party-paths.ts`). Nur der Kommentar ist geändert,
+  die Prüfung hängt nicht daran.
+- `SECURITY.md` nennt neben der Mail GitHubs private Meldung (eingeschaltet, laut API), deutsch und englisch.
+
+`CLAUDE.md` ist nicht Teil davon: sein Satz zu den Sicherheitsmeldungen nennt nur die Mail.
+
 ## 2026-11-28: Veraltete Sätze in README, `SECURITY.md` und `CLAUDE.md` (Branch `docs/veraltete-saetze`)
 
 Beim Vorbereiten von #480 aufgefallen, Kasums Ja zum Berichtigen:
