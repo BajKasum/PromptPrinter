@@ -14,6 +14,7 @@ import { useLocale, useT } from "@/shared/i18n/provider";
 import { fmt } from "@/shared/i18n/format";
 import { LOCALE_TAGS } from "@/shared/i18n/locales";
 import { PublicRiskAlert } from "@/features/prompts/components/public-risk-alert";
+import { writeFailureToast } from "@/features/prompts/lib/write-failure";
 
 /** Zwei verglichene Fassungen samt Text: `from` ist die gewählte ältere, `to` die neuere. */
 type Pair = { from: number; to: number; older: string; newer: string };
@@ -205,19 +206,11 @@ export function PromptHistory({
     }
     setConfirming(null);
     setRestoring(true);
-    const written = await writeSavedPrompt(createClient(), {
-      id: promptId,
-      userId,
-      patch: { prompt: text },
-      expectedPrompt: content,
-    });
+    const change = { id: promptId, userId, patch: { prompt: text }, expectedPrompt: content };
+    const written = await writeSavedPrompt(createClient(), change);
     if (written.status !== "written") {
       setRestoring(false);
-      toast(
-        written.status === "changed"
-          ? { title: t.prompts.changedElsewhere, description: t.prompts.changedElsewhereBody, variant: "error" }
-          : { title: t.prompts.history.restoreFailed, description: t.prompts.tryAgain, variant: "error" }
-      );
+      toast(writeFailureToast(t, written.status, t.prompts.history.restoreFailed, t.prompts.changedElsewhereBody));
       return;
     }
     // Die neue Nummer für die Meldung; den Verlauf selbst lädt der neue Text nach (Effekte oben).
