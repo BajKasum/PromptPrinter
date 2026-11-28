@@ -1,4 +1,4 @@
-import { randomBytes } from "node:crypto";
+import { randomBytes, randomUUID } from "node:crypto";
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 import { ACCOUNT_CEILINGS, PLAN_LIMITS } from "../src/shared/lib/plans";
 import { localSupabase } from "./support/env";
@@ -169,6 +169,115 @@ test.describe("Eigentümer der Elternzeile", () => {
     } finally {
       await removeObjects(account, [ownProject]);
       await removeAccount(victim.id);
+    }
+  });
+});
+
+// Die Zeile einer Projektdatei schreibt der Browser, und ihr Name geht in jeden Zug des Projekt-Chats (0064, #378).
+test("Projektdateien: ein überlanger Name oder Typ wird abgelehnt", async ({ account }) => {
+  const client = await asUser(account);
+  const project = await createProject(client, account, "Lang");
+  const path = `${account.id}/${project}/notizen.md`;
+  const upload = await client.storage.from("project-files").upload(path, "# Notizen", { contentType: "text/plain" });
+  expect(upload.error).toBeNull();
+  const row = { project_id: project, user_id: account.id, name: "notizen.md", storage_path: path, size_bytes: 9 };
+  try {
+    const longName = await client.from("project_files").insert({ ...row, name: `${"n".repeat(297)}.md` });
+    expect(longName.error?.code, JSON.stringify(longName.error)).toBe("23514");
+    const longType = await client.from("project_files").insert({ ...row, mime: "x".repeat(256) });
+    expect(longType.error?.code, JSON.stringify(longType.error)).toBe("23514");
+    expect((await client.from("project_files").insert(row)).error).toBeNull();
+  } finally {
+    await removeObjects(account, [project]);
+  }
+});
+
+// Zählte das Kontingent Zeilen, gäbe das Löschen eines Chats über die Data API es frei (0063, #377).
+test("Anhänge: das Kontingent zählt die eigenen Dateien, auch ohne Zeile", async ({ account }) => {
+  const client = await asUser(account);
+  const other = await createAccount("anhang-fremd");
+  const admin = adminClient();
+  const bucket = admin.storage.from("chat-attachments");
+  const chat = await createChat(client, account);
+  const message = await client
+    .from("messages")
+    .insert({ conversation_id: chat, user_id: account.id, role: "user", content: "Mit Datei" })
+    .select("id")
+    .single();
+  expect(message.error).toBeNull();
+  const path = `${account.id}/${chat}/${randomUUID()}.txt`;
+  const foreign = `${other.id}/fremd/${randomUUID()}.txt`;
+  const used = async () => (await client.rpc("attachment_bytes_used")).data;
+  try {
+    for (const [target, size] of [[path, 1000], [foreign, 500]] as const) {
+      const { error } = await bucket.upload(target, "x".repeat(size), { contentType: "text/plain" });
+      expect(error).toBeNull();
+    }
+    const row = await admin.from("message_attachments").insert({
+      user_id: account.id,
+      conversation_id: chat,
+      message_id: message.data!.id,
+      name: "a.txt",
+      kind: "text",
+      media_type: "text/plain",
+      size_bytes: 1000,
+      storage_path: path,
+    });
+    expect(row.error).toBeNull();
+    expect(await used()).toBe(1000);
+
+    expect((await client.from("conversations").delete().eq("id", chat)).error).toBeNull();
+    const rows = await admin.from("message_attachments").select("id").eq("user_id", account.id);
+    expect(rows.data).toEqual([]);
+    expect(await used()).toBe(1000);
+
+    // Entfernt das Konto die Datei selbst, ist der Platz frei.
+    expect((await client.storage.from("chat-attachments").remove([path])).error).toBeNull();
+    expect(await used()).toBe(0);
+  } finally {
+    await bucket.remove([path, foreign]);
+    await removeAccount(other.id);
+  }
+});
+
+// Welche Rechte der Browser hat, sprechen die Migrationen je Tabelle aus (0065, #379): ein verbotener Befehl scheitert
+// an den Rechten (42501), nicht erst an einer Policy.
+test.describe("Rechte der Data API", () => {
+  test("was nur der Server schreibt, kann der Browser nicht schreiben", async ({ account }) => {
+    const client = await asUser(account);
+    const id = randomUUID();
+    const refused = {
+      "project_brains anlegen": await client.from("project_brains").insert({ project_id: id, user_id: account.id }),
+      "project_brains ändern": await client.from("project_brains").update({ status: "ready" }).eq("project_id", id),
+      "project_files ändern": await client.from("project_files").update({ name: "x.md" }).eq("id", id),
+      "saved_prompts umhängen": await client.from("saved_prompts").update({ project_id: id }).eq("id", id),
+      "messages ändern": await client.from("messages").update({ content: "x" }).eq("id", id),
+      "message_attachments anlegen": await client.from("message_attachments").insert({
+        user_id: account.id,
+        conversation_id: id,
+        message_id: id,
+        name: "a.txt",
+        kind: "text",
+        media_type: "text/plain",
+        size_bytes: 1,
+        storage_path: `${account.id}/a.txt`,
+      }),
+      "user_api_keys anlegen": await client
+        .from("user_api_keys")
+        .insert({ user_id: account.id, provider: "openai", encrypted_key: "egal" }),
+      "profiles.plan ändern": await client.from("profiles").update({ plan: "pro" }).eq("id", account.id),
+    };
+    for (const [what, result] of Object.entries(refused)) {
+      expect(result.error?.code, `${what}: ${JSON.stringify(result.error)}`).toBe("42501");
+    }
+  });
+
+  test("ohne Anmeldung ist keine Tabelle lesbar", async () => {
+    const { url, anonKey } = localSupabase();
+    const anon = createClient(url, anonKey, { auth: { persistSession: false, autoRefreshToken: false } });
+    for (const table of ["profiles", "projects", "conversations", "messages", "saved_prompts", "project_files"]) {
+      const { error } = await anon.from(table).select("*").limit(1);
+      expect(error?.code, table).toBe("42501");
     }
   });
 });

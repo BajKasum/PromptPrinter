@@ -1,6 +1,7 @@
 import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
+import { FILE_NAME_CAP } from "@/features/projects/lib/context-budgets";
 
 // Haelt die Konventionen fest, nach denen die Migrationen in diesem Projekt
 // geschrieben sind (Planpunkt A-5).
@@ -368,6 +369,74 @@ describe("Migrations-Konventionen", () => {
       "Feste Abfrage mit Join über Transition-Tabellen (per EXECUTE schreiben, siehe 0061 und 0062):\n  " +
         offenders.join("\n  ")
     ).toEqual([]);
+  });
+
+  // #379: Welche Rechte anon und authenticated haben, steht ganz in den Migrationen. Ohne `revoke all` gälten die
+  // Standardrechte der Datenbank, die je nach Installation mehr geben, als die Policies sollen.
+  it("entzieht jeder Tabelle in einer Migration alle Rechte von anon und authenticated", () => {
+    const all = migrationFiles().map((file) => withoutComments(read(file))).join("\n");
+    const tables = new Set([...all.matchAll(/^create table if not exists public\.(\w+)/gim)].map((m) => m[1]));
+    for (const [, from, to] of all.matchAll(/alter table public\.(\w+) rename to (\w+)/gi)) {
+      tables.delete(from);
+      tables.add(to);
+    }
+    for (const [, dropped] of all.matchAll(/^drop table if exists public\.(\w+)/gim)) tables.delete(dropped);
+    const revoked = new Set(
+      [...all.matchAll(/^revoke all on (?:table )?public\.(\w+) from ([^;]+);/gim)]
+        .filter(([, , roles]) => /\banon\b/.test(roles) && /\bauthenticated\b/.test(roles))
+        .map((m) => m[1])
+    );
+    expect(tables.size).toBeGreaterThan(10);
+    expect(
+      [...tables].filter((table) => !revoked.has(table)).sort(),
+      "Tabellen ohne `revoke all on public.<tabelle> from anon, authenticated`"
+    ).toEqual([]);
+  });
+
+  it("vergibt in 0065 je Tabelle genau die Rechte der App, ohne Policy for all", () => {
+    const sql = withoutComments(read("0065_explicit_table_privileges.sql")).replace(/\s+/g, " ");
+    const grants = [...sql.matchAll(/grant (.+?) on public\.(\w+) to ([^;]+);/g)].map(
+      ([, rights, table, role]) => `${table} ${role}: ${rights}`
+    );
+    expect(grants.sort()).toEqual(
+      [
+        "conversations authenticated: select, insert, update, delete",
+        "message_attachments authenticated: select",
+        "messages authenticated: select, insert, delete",
+        "profiles authenticated: select",
+        "profiles authenticated: update (display_name, settings, about_me)",
+        "project_brains authenticated: select",
+        "project_files authenticated: select, insert, delete",
+        "projects authenticated: select, insert, update, delete",
+        "saved_prompts authenticated: select, insert, delete",
+        "saved_prompts authenticated: update (outputs)",
+        "user_api_keys authenticated: select (id, user_id, provider, label, base_url, model, created_at, is_active)",
+      ].sort()
+    );
+    expect(sql).not.toMatch(/create policy \w+ on public\.\w+ for all/);
+    for (const table of ["project_files", "project_brains", "user_api_keys"]) {
+      expect(sql).toContain(`drop policy if exists ${table}_owner on public.${table};`);
+    }
+  });
+
+  // #377: Chats darf der Browser löschen, ihre Dateien bleiben liegen. Zählte das Kontingent Zeilen, wäre es damit frei.
+  it("zählt das Anhang-Kontingent über die Objekte im eigenen Ordner", () => {
+    const fn = latestFunctions().get("public.attachment_bytes_used");
+    expect(fn?.body).toMatch(
+      /from storage\.objects o\s+where o\.bucket_id = 'chat-attachments'\s+and o\.name like \(select auth\.uid\(\)\)::text \|\| '\/%'/
+    );
+    expect(fn?.body).not.toContain("message_attachments");
+    const sql = withoutComments(read(fn!.file));
+    expect(sql).toMatch(/security invoker/i);
+    expect(sql).toMatch(/^revoke execute on function public\.attachment_bytes_used\(\) from public, anon;$/im);
+  });
+
+  // #378: Name, Typ und Pfad einer Projektdatei schreibt der Browser.
+  it("begrenzt die Textspalten von project_files wie der Code den Namen im Kontext", () => {
+    const sql = withoutComments(read("0064_project_file_text_limits.sql"));
+    expect(sql).toContain(`check (char_length(name) between 1 and ${FILE_NAME_CAP})`);
+    expect(sql).toContain("check (char_length(mime) <= 255)");
+    expect(sql).toContain("check (char_length(storage_path) <= 1024)");
   });
 
   it("fuehrt keine Ausnahme, die es nicht mehr braucht", () => {
