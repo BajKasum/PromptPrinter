@@ -18,12 +18,12 @@ import { describe, expect, it } from "vitest";
 const ROOT = join(__dirname, "..", "..");
 const read = (path: string) => readFileSync(join(ROOT, path), "utf8").replaceAll("\r\n", "\n");
 
-/** Vorlage → erwarteter `type` der Route (EmailOtpType) und ob die App sie auslöst. */
+/** Vorlage → `type` der Route (EmailOtpType) und das feste `next` im Link. */
 const TEMPLATES = {
-  confirmation: { type: "signup", triggeredByApp: true },
-  recovery: { type: "recovery", triggeredByApp: true },
-  email_change: { type: "email_change", triggeredByApp: false },
-  invite: { type: "invite", triggeredByApp: false },
+  confirmation: { type: "signup", next: "/chats/new" },
+  recovery: { type: "recovery", next: "/reset-password/update" },
+  email_change: { type: "email_change", next: "/settings" },
+  invite: { type: "invite", next: "/chats/new" },
 } as const;
 
 const config = read("supabase/config.toml");
@@ -36,28 +36,15 @@ describe("Auth-Mail-Vorlagen", () => {
     expect(files).toEqual(Object.keys(TEMPLATES).map((n) => `${n}.html`).sort());
   });
 
-  describe.each(Object.entries(TEMPLATES))("%s", (name, { type, triggeredByApp }) => {
+  describe.each(Object.entries(TEMPLATES))("%s", (name, { type, next }) => {
     const html = read(`supabase/templates/${name}.html`);
     const links = [...html.matchAll(/href="([^"]*token_hash[^"]*)"/g)].map((m) => m[1]);
 
-    it("verlinkt über /auth/callback mit token_hash und dem richtigen type", () => {
+    it("verlinkt über /auth/callback mit token_hash, type und next, fest aus der Site-URL", () => {
       // Knopf UND sichtbarer Link zum Kopieren: zwei Stellen, dieselbe Adresse.
       expect(links.length).toBeGreaterThanOrEqual(2);
       expect(new Set(links).size, "Knopf und Kopier-Link müssen gleich sein").toBe(1);
-      const link = links[0];
-      expect(link).toContain("{{ .TokenHash }}");
-      expect(link).toContain(`type=${type}`);
-      if (triggeredByApp) {
-        // Die App übergibt redirectTo = <App>/auth/callback?next=…, die Vorlage
-        // hängt token_hash und type an. So gilt die Adresse der Umgebung, und das
-        // `next` der App bleibt erhalten.
-        expect(link).toMatch(/^\{\{ \.RedirectTo \}\}&token_hash=\{\{ \.TokenHash \}\}&type=/);
-      } else {
-        // Diese beiden löst die App nie aus (Einladung nur über das Dashboard,
-        // E-Mail-Änderung gibt es nicht). Ohne redirectTo wäre .RedirectTo die
-        // blanke Site-URL und der Link kaputt, deshalb fest verdrahtet.
-        expect(link).toMatch(/^\{\{ \.SiteURL \}\}\/auth\/callback\?token_hash=\{\{ \.TokenHash \}\}&type=\w+&next=\/[\w/-]*$/);
-      }
+      expect(links[0]).toBe(`{{ .SiteURL }}/auth/callback?token_hash={{ .TokenHash }}&type=${type}&next=${next}`);
     });
 
     it("hat keinen Weg an der Route vorbei und keine fremde Adresse", () => {
@@ -65,6 +52,9 @@ describe("Auth-Mail-Vorlagen", () => {
       // desselben Browsers: der Link bräche in einem anderen Browser.
       expect(html).not.toContain(".ConfirmationURL");
       expect(html).not.toContain(".Token }}");
+      // RedirectTo bestimmt, wer die Mail anfordert, auch ein Fremder über Supabase direkt: ein darin
+      // mitgegebenes token_hash stünde vor dem echten (Anmelde-CSRF, #376).
+      expect(html).not.toContain(".RedirectTo");
       // Jede Adresse kommt aus einer Vorlagenvariable, nie fest eingetragen.
       expect(html).not.toMatch(/https?:\/\//);
       // Kein Bild, kein Skript, kein Tracking-Pixel: eine Mail mit externer
@@ -93,13 +83,12 @@ describe("Auth-Mail-Vorlagen", () => {
     expect(new Set(subjects).size).toBe(subjects.length);
   });
 
-  it("die Route nimmt genau diese types an (EmailOtpType), und die App-Seite kennt den Weg", () => {
+  it("die Route löst genau die types der Vorlagen ein", () => {
     const route = read("src/app/auth/callback/route.ts");
-    // Die Route reicht `type` ungeprüft an verifyOtp: gültig sind nur die von
-    // Supabase benannten. Hier festgehalten, damit ein Vorlagen-type, den
-    // verifyOtp nicht kennt, nicht erst in Produktion auffällt.
     expect(route).toContain("verifyOtp({ type, token_hash: tokenHash })");
-    const valid = ["signup", "invite", "magiclink", "recovery", "email_change", "email"];
-    for (const { type } of Object.values(TEMPLATES)) expect(valid).toContain(type);
+    const list = route.match(/const MAIL_TYPES = \[([^\]]*)\] as const;/);
+    expect(list, "MAIL_TYPES fehlt in der Route").not.toBeNull();
+    const accepted = [...list![1].matchAll(/"(\w+)"/g)].map((m) => m[1]);
+    expect(accepted.sort()).toEqual(Object.values(TEMPLATES).map(({ type }) => type as string).sort());
   });
 });

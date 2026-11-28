@@ -8,13 +8,13 @@
         Für dein Konto wurde ein neues Passwort angefordert. Der Link ist nur kurz gültig und lässt sich einmal benutzen.
       </p>
       <p style="margin:0 0 24px;">
-        <a href="{{ .RedirectTo }}&token_hash={{ .TokenHash }}&type=recovery" style="display:inline-block;padding:12px 20px;background:#1c1b19;color:#ffffff;text-decoration:none;border-radius:8px;font-size:15px;">Passwort ändern</a>
+        <a href="{{ .SiteURL }}/auth/callback?token_hash={{ .TokenHash }}&type=recovery&next=/reset-password/update" style="display:inline-block;padding:12px 20px;background:#1c1b19;color:#ffffff;text-decoration:none;border-radius:8px;font-size:15px;">Passwort ändern</a>
       </p>
       <p style="margin:0 0 8px;font-size:13px;line-height:1.5;color:#5f5c55;">
         Der Knopf geht nicht? Kopiere diesen Link in deinen Browser:
       </p>
       <p style="margin:0 0 24px;font-size:13px;line-height:1.5;word-break:break-all;">
-        <a href="{{ .RedirectTo }}&token_hash={{ .TokenHash }}&type=recovery" style="color:#1c1b19;">{{ .RedirectTo }}&token_hash={{ .TokenHash }}&type=recovery</a>
+        <a href="{{ .SiteURL }}/auth/callback?token_hash={{ .TokenHash }}&type=recovery&next=/reset-password/update" style="color:#1c1b19;">{{ .SiteURL }}/auth/callback?token_hash={{ .TokenHash }}&type=recovery&next=/reset-password/update</a>
       </p>
       <p style="margin:0 0 16px;font-size:13px;line-height:1.5;color:#5f5c55;">
         Das warst nicht du? Dann ignoriere diese Mail. Dein Passwort bleibt, wie es ist.

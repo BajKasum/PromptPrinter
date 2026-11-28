@@ -2,7 +2,7 @@ import { createClient } from "@supabase/supabase-js";
 import type { APIRequestContext, Browser, BrowserContext, Page } from "@playwright/test";
 import { test, expect, adminClient, createAccount, makeAdmin, removeAccount, signIn, type Account } from "./support/fixtures";
 import { E2E_ORIGIN, localSupabase } from "./support/env";
-import { deleteMailsFor, linkContaining, waitForMail } from "./support/mailbox";
+import { callbackLink, deleteMailsFor, waitForMail } from "./support/mailbox";
 import { totpCode } from "./support/totp";
 
 // Der zweite Faktor gegen den lokalen Stack, mit echten Codes: einrichten, Anmelden mit und ohne Faktor, die heiklen Aktionen auf
@@ -238,7 +238,7 @@ test.describe("Zweiter Faktor", () => {
       const mail = await waitForMail(account.email);
 
       // Der Link führt zuerst zum Nachweis, nicht zum Formular.
-      await page.goto(linkContaining(mail.html, "token_hash="));
+      await page.goto(callbackLink(mail.html).onTestServer);
       await expect(page).toHaveURL(/\/login\/zweiter-faktor\?next=%2Freset-password%2Fupdate/, { timeout: 30_000 });
 
       await expect(page.locator("#new-password")).toHaveCount(0);

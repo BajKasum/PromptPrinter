@@ -1,18 +1,39 @@
 import { createClient } from "@supabase/supabase-js";
 import { test, expect } from "./support/fixtures";
-import { E2E_ORIGIN, localSupabase } from "./support/env";
-import { deleteMailsFor, linkContaining, waitForMail } from "./support/mailbox";
+import { localSupabase, stackSiteUrl } from "./support/env";
+import { callbackLink, deleteMailsFor, waitForMail } from "./support/mailbox";
 
 // Der Passwort-Reset über die ECHTE Mail: Formular → Mail im Postfach → Link →
-// neues Passwort → Anmeldung. Bis M9 (Betriebs-Audit) prüfte das kein Test: lokal
-// ist die Bestätigungsmail aus, und der Reset-Link ist ein Zusammenspiel aus der
-// Vorlage (supabase/templates/recovery.html), der Redirect-Liste und der Route
-// /auth/callback, das erst in Produktion auffiel, wenn es brach.
+// neues Passwort → Anmeldung. Lokal ist die Bestätigungsmail aus, und der Reset-Link
+// ist ein Zusammenspiel aus der Vorlage (supabase/templates/recovery.html), der
+// Site-URL des Stacks und der Route /auth/callback, das sonst erst in Produktion
+// auffiele, wenn es bricht.
 //
 // Geprüft wird die Vorlage aus dem Repository. Was im Dashboard der Produktion
 // steht, sieht dieser Test nicht (docs/SETUP.md, "Auth-Mails").
 
 const NEW_PASSWORD = "Birke-Sturm-Hafen-52!";
+
+// #376: `/auth/v1/recover` ist mit dem öffentlichen Anon-Key direkt erreichbar. Wer dort `redirect_to` für eine fremde
+// Adresse setzt, bringt nichts in den Link der Mail: er trägt nur das echte Token und führt auf das neue Passwort.
+test("Die Reset-Mail übernimmt nichts aus redirect_to", async ({ account }) => {
+  const { url: supabaseUrl, anonKey } = localSupabase();
+  const anon = createClient(supabaseUrl, anonKey, { auth: { persistSession: false, autoRefreshToken: false } });
+  try {
+    const { error } = await anon.auth.resetPasswordForEmail(account.email, {
+      redirectTo: `${stackSiteUrl()}/auth/callback?token_hash=fremd&type=recovery&next=/chats/new`,
+    });
+    expect(error).toBeNull();
+    const mail = await waitForMail(account.email);
+    const { mail: link } = callbackLink(mail.html);
+    expect(link.searchParams.getAll("token_hash")).toHaveLength(1);
+    expect(link.searchParams.get("next")).toBe("/reset-password/update");
+    expect(link.hash).toBe("");
+    expect(mail.html).not.toContain("fremd");
+  } finally {
+    await deleteMailsFor(account.email);
+  }
+});
 
 test("Passwort-Reset über die Mail: Link der Vorlage, neues Passwort, alte Zugangsdaten ungültig", async ({
   page,
@@ -31,11 +52,8 @@ test("Passwort-Reset über die Mail: Link der Vorlage, neues Passwort, alte Zuga
     expect(mail.html).toContain('lang="de"');
 
     // Der Link läuft über /auth/callback der App (nicht über Supabases /verify),
-    // trägt das `next` der App, den Token und den richtigen type.
-    const link = linkContaining(mail.html, "token_hash=");
-    const url = new URL(link);
-    expect(url.origin, "Link zeigt auf die App der Tests, nicht auf die Site-URL des Stacks").toBe(E2E_ORIGIN);
-    expect(url.pathname).toBe("/auth/callback");
+    // trägt das feste `next`, den Token und den richtigen type.
+    const { mail: url, onTestServer: link } = callbackLink(mail.html);
     expect(url.searchParams.get("next")).toBe("/reset-password/update");
     expect(url.searchParams.get("type")).toBe("recovery");
     expect(url.searchParams.get("token_hash")).toBeTruthy();

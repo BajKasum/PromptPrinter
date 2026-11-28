@@ -107,6 +107,14 @@ function runSecret(name: string): string {
 export const E2E_PORT = Number(process.env.E2E_PORT ?? 3100);
 export const E2E_ORIGIN = `http://localhost:${E2E_PORT}`;
 
+/** `site_url` aus supabase/config.toml: daraus bauen die Mail-Vorlagen ihre Links. */
+export function stackSiteUrl(): string {
+  const config = readFileSync(join(process.cwd(), "supabase/config.toml"), "utf8");
+  const match = config.match(/^site_url = "([^"]+)"/m);
+  if (!match) throw new Error("E2E: site_url fehlt in supabase/config.toml.");
+  return match[1];
+}
+
 /** Die Variablen, die eine Vorlage wie .env.example nennt, auch die auskommentierten, jede einmal. */
 export function templateVariables(template: string): string[] {
   const names = [...template.matchAll(/^[ \t]*(?:#[ \t]*)?([A-Z][A-Z0-9_]*)=/gm)].map((match) => match[1]);

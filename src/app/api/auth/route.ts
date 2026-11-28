@@ -300,8 +300,11 @@ async function atLeast<T>(ms: number, work: Promise<T>): Promise<T> {
   return result;
 }
 
-/** Confirmation-mail landing spot. `next` is client-supplied, so it is
- * re-validated here — the browser is no longer the last word on it. */
+/**
+ * `redirectTo` für Supabase. Die Vorlagen in supabase/templates/ bauen ihren Link aus der Site-URL und übergehen es;
+ * eine Vorlage im Dashboard, die `.RedirectTo` nutzt, braucht es. `next` kommt vom Browser und wird deshalb hier noch
+ * einmal geprüft.
+ */
 function callbackUrl(next: string | undefined): string {
   const safe = safeNextPath(next ?? null);
   return siteUrl(`/auth/callback?next=${encodeURIComponent(safe)}`);
