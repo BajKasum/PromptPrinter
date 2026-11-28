@@ -43,12 +43,18 @@ function readChain(options?: { head?: boolean }) {
   };
   return chain;
 }
+// Vor jedem Schreiben liest die Karte die Zeile (select("outputs")…maybeSingle()): `stored`, null heisst gelöscht.
+let stored: { prompt: string; title: string } | null;
+function storedRow() {
+  const chain = { eq: () => chain, maybeSingle: async () => ({ data: stored && { outputs: stored }, error: null }) };
+  return chain;
+}
 vi.mock("@/shared/supabase/client", () => ({
   createClient: () => ({
     from: (table: string) =>
       table === "saved_prompt_versions"
         ? { select: (_columns: string, options?: { head?: boolean }) => readChain(options) }
-        : { update, delete: del },
+        : { select: () => storedRow(), update, delete: del },
   }),
 }));
 
@@ -57,9 +63,12 @@ const fetchMock = vi.fn();
 const shareAnswer = (token: string | null, ok = true) =>
   Promise.resolve({ ok, json: async () => ({ token }) } as Response);
 
-/** update().eq().eq().select("id"): die Zeile ist geschrieben. */
-function writtenRow() {
-  const chain = { eq: () => chain, select: async () => ({ data: [{ id: "p1" }], error: null }) };
+/** update().eq().eq().select("id"): die Zeile ist geschrieben, oder das Schreiben scheitert. */
+function writtenRow(error: { message: string } | null = null) {
+  const chain = {
+    eq: vi.fn((_column: string, _value: unknown) => chain),
+    select: async () => ({ data: error ? null : [{ id: "p1" }], error }),
+  };
   return chain;
 }
 
@@ -83,8 +92,9 @@ describe("SavedPromptList", () => {
     update.mockReset();
     del.mockReset();
     writeText.mockClear();
-    update.mockReturnValue(okWrite());
+    update.mockReturnValue(writtenRow());
     del.mockReturnValue(okWrite());
+    stored = { prompt: prompt.content, title: prompt.title };
     versionRows = [{ version: 1, content: prompt.content, created_at: prompt.createdAt }];
     // Vorgabe: nicht geteilt.
     fetchMock.mockReset().mockImplementation(() => shareAnswer(null));
@@ -212,8 +222,8 @@ describe("SavedPromptList", () => {
   // QA finding N-1: naming is the point of a saved-prompt library
   // ("sessionStartPrompt"), so a saved prompt must be renameable.
   describe("renaming", () => {
-    it("renames the prompt, reconstructing the outputs JSONB, and refreshes", async () => {
-      const chain = okWrite();
+    it("renames the prompt, keeping the rest of the outputs JSONB, and refreshes", async () => {
+      const chain = writtenRow();
       update.mockReturnValue(chain);
       const user = userEvent.setup();
       render(<SavedPromptList userId="u1" prompts={[prompt]} />);
@@ -261,7 +271,7 @@ describe("SavedPromptList", () => {
     });
 
     it("shows a toast and stays in rename mode when the update fails", async () => {
-      update.mockReturnValue(failedWrite());
+      update.mockReturnValue(writtenRow({ message: "fail" }));
       const user = userEvent.setup();
       render(<SavedPromptList userId="u1" prompts={[prompt]} />);
 
@@ -269,8 +279,43 @@ describe("SavedPromptList", () => {
       await user.click(screen.getByRole("button", { name: "„Alter Name“ umbenennen" }));
       await user.type(screen.getByLabelText("Neuer Name für den Prompt"), " v2{Enter}");
 
-      expect(toast).toHaveBeenCalledWith(expect.objectContaining({ variant: "error" }));
+      await waitFor(() => expect(toast).toHaveBeenCalledWith(expect.objectContaining({ variant: "error" })));
       expect(screen.getByLabelText("Neuer Name für den Prompt")).toBeInTheDocument();
+    });
+
+    it("meldet auch, wenn der Prompt inzwischen gelöscht ist, und schreibt dann nichts", async () => {
+      stored = null;
+      const user = userEvent.setup();
+      render(<SavedPromptList userId="u1" prompts={[prompt]} />);
+
+      await openPrompt(user);
+      await user.click(screen.getByRole("button", { name: "„Alter Name“ umbenennen" }));
+      await user.type(screen.getByLabelText("Neuer Name für den Prompt"), " v2{Enter}");
+
+      await waitFor(() =>
+        expect(toast).toHaveBeenCalledWith(expect.objectContaining({ title: "Umbenennen fehlgeschlagen" }))
+      );
+      expect(update).not.toHaveBeenCalled();
+    });
+
+    // #382: Die Karte stammt aus einem alten Tab, in der Zeile steht inzwischen ein anderer Text (etwa eine neue Version
+    // aus dem Chat, oder ein entfernter Schlüssel). Umbenennen darf den alten Text nicht zurückschreiben.
+    it("benennt um, ohne einen anderswo geänderten Text zurückzusetzen, und zeigt ihn danach", async () => {
+      stored = { prompt: "Fassung aus dem anderen Tab.", title: prompt.title };
+      const user = userEvent.setup();
+      render(<SavedPromptList userId="u1" prompts={[prompt]} />);
+
+      await openPrompt(user);
+      await user.click(screen.getByRole("button", { name: "„Alter Name“ umbenennen" }));
+      const input = screen.getByLabelText("Neuer Name für den Prompt");
+      await user.clear(input);
+      await user.type(input, "Neu{Enter}");
+
+      await waitFor(() =>
+        expect(update).toHaveBeenCalledWith({ outputs: { prompt: "Fassung aus dem anderen Tab.", title: "Neu" } })
+      );
+      expect(await screen.findByText("Fassung aus dem anderen Tab.", { selector: "pre" })).toBeInTheDocument();
+      expect(screen.queryByText(prompt.content)).toBeNull();
     });
   });
 

@@ -19,11 +19,14 @@ let failingReads = 0;
 // Hält die Abfragen nach dem Text oder nach einer Seite auf, bis das Versprechen erfüllt ist.
 let textGate: Promise<void> | null = null;
 let pageGate: Promise<void> | null = null;
+// Was beim Wiederherstellen gerade in der Zeile von saved_prompts steht.
+let stored: { prompt: string; title: string };
 
 vi.mock("next/navigation", () => ({ useRouter: () => ({ refresh }) }));
 vi.mock("@/shared/ui/toast", () => ({ useToast: () => ({ toast }) }));
 // saved_prompt_versions wie PostgREST: `head` zählt nur, `.range()` liefert eine Seite, `.in()` die gewünschten
-// Nummern, und jede Zeile trägt nur die verlangten Spalten. saved_prompts: update().eq().eq().select().
+// Nummern, und jede Zeile trägt nur die verlangten Spalten. saved_prompts: die Zeile lesen
+// (select("outputs")…maybeSingle()) und schreiben (update()…select("id")).
 vi.mock("@/shared/supabase/client", () => ({
   createClient: () => ({
     from: (table: string) => {
@@ -40,10 +43,11 @@ vi.mock("@/shared/supabase/client", () => ({
       };
       const chain = {
         select: (columns: string, options?: Query["options"]) => {
-          if (table === "saved_prompts") return updated();
+          if (table === "saved_prompts") return columns === "outputs" ? chain : updated();
           Object.assign(query, { columns, options });
           return chain;
         },
+        maybeSingle: async () => ({ data: { outputs: stored }, error: null }),
         eq: (column: string, value: unknown) => {
           filters(table, column, value);
           return chain;
@@ -84,7 +88,8 @@ const at = "2026-11-20T10:00:00Z";
 const textReads = () => reads.mock.calls.map(([q]) => q as Query).filter((q) => q.columns.includes("content"));
 
 function renderHistory(content = "Ton: förmlich.", onRestored = vi.fn(), share: ShareStatus = { status: "private" }) {
-  render(<PromptHistory promptId="p1" userId="u1" title="Brief" content={content} share={share} onRestored={onRestored} />);
+  stored = { prompt: content, title: "Brief" };
+  render(<PromptHistory promptId="p1" userId="u1" content={content} share={share} onRestored={onRestored} />);
   return { onRestored };
 }
 
@@ -268,6 +273,39 @@ describe("PromptHistory", () => {
       )
     );
     expect(refresh).toHaveBeenCalled();
+  });
+
+  // #382: Steht inzwischen ein anderer Text in der Zeile als an der Karte, würde Wiederherstellen ihn unbemerkt ersetzen.
+  it("stellt nichts wieder her, wenn der Text inzwischen anderswo geändert wurde", async () => {
+    const { onRestored } = renderHistory();
+    const user = userEvent.setup();
+    await openHistory(user);
+    stored = { prompt: "Ton: knapp.", title: "Brief" };
+    await user.click(await screen.findByRole("button", { name: "Version 1 wiederherstellen" }));
+
+    await waitFor(() =>
+      expect(toast).toHaveBeenCalledWith(
+        expect.objectContaining({
+          title: "Inzwischen anderswo geändert",
+          description: "Nichts gespeichert. Lade die Seite neu, damit du den aktuellen Text siehst.",
+          variant: "error",
+        })
+      )
+    );
+    expect(update).not.toHaveBeenCalled();
+    expect(onRestored).not.toHaveBeenCalled();
+    expect(screen.getByRole("button", { name: "Version 1 wiederherstellen" })).toBeEnabled();
+  });
+
+  it("behält beim Wiederherstellen einen anderswo geänderten Titel", async () => {
+    const { onRestored } = renderHistory();
+    const user = userEvent.setup();
+    await openHistory(user);
+    stored = { prompt: "Ton: förmlich.", title: "Inzwischen umbenannt" };
+    await user.click(await screen.findByRole("button", { name: "Version 1 wiederherstellen" }));
+
+    await waitFor(() => expect(onRestored).toHaveBeenCalledWith("Ton: locker."));
+    expect(update).toHaveBeenCalledWith({ outputs: { prompt: "Ton: locker.", title: "Inzwischen umbenannt" } });
   });
 
   it("bietet für die aktuelle Version kein Wiederherstellen an", async () => {

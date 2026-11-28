@@ -4,6 +4,7 @@ import { useCallback, useEffect, useId, useMemo, useRef, useState } from "react"
 import { useRouter } from "next/navigation";
 import { ChevronRight, History } from "lucide-react";
 import { createClient } from "@/shared/supabase/client";
+import { writeSavedPrompt } from "@/shared/lib/saved-prompt-write";
 import { useToast } from "@/shared/ui/toast";
 import { cn, relativeTime } from "@/shared/lib/utils";
 import { diffWords, hasChanges } from "@/shared/lib/word-diff";
@@ -25,19 +26,18 @@ type Pair = { from: number; to: number; older: string; newer: string };
  * den alten Text als aktuelle Fassung zurück, die Datenbank legt ihn als neueste Version an (Migration 0061): nichts
  * geht verloren. Gelesen wird mit RLS und zusätzlich `user_id`. Bei einem Prompt, der geteilt sein kann, steht der
  * alte Text sofort unter dem Link; deshalb fragt Wiederherstellen vor Schlüsseln und persönlichen Angaben nach wie
- * Bearbeiten, nach genau dem Text, den es schreibt. Ohne geladenen Text gibt es nichts wiederherzustellen.
+ * Bearbeiten, nach genau dem Text, den es schreibt. Steht in der Zeile inzwischen ein anderer Text als an der Karte,
+ * stellt es nichts wieder her (shared/lib/saved-prompt-write.ts). Ohne geladenen Text gibt es nichts wiederherzustellen.
  */
 export function PromptHistory({
   promptId,
   userId,
-  title,
   content,
   share,
   onRestored,
 }: {
   promptId: string;
   userId: string;
-  title: string;
   /** Die aktuelle Fassung; ändert sie sich (Bearbeiten, Wiederherstellen), lädt der Verlauf neu. */
   content: string;
   /** Der Stand der Freigabe aus der Karte (features/prompts/hooks/use-share-status.ts). */
@@ -205,15 +205,19 @@ export function PromptHistory({
     }
     setConfirming(null);
     setRestoring(true);
-    const { data, error } = await createClient()
-      .from("saved_prompts")
-      .update({ outputs: { prompt: text, title } })
-      .eq("id", promptId)
-      .eq("user_id", userId)
-      .select("id");
-    if (error || !data?.length) {
+    const written = await writeSavedPrompt(createClient(), {
+      id: promptId,
+      userId,
+      patch: { prompt: text },
+      expectedPrompt: content,
+    });
+    if (written.status !== "written") {
       setRestoring(false);
-      toast({ title: t.prompts.history.restoreFailed, description: t.prompts.tryAgain, variant: "error" });
+      toast(
+        written.status === "changed"
+          ? { title: t.prompts.changedElsewhere, description: t.prompts.changedElsewhereBody, variant: "error" }
+          : { title: t.prompts.history.restoreFailed, description: t.prompts.tryAgain, variant: "error" }
+      );
       return;
     }
     // Die neue Nummer für die Meldung; den Verlauf selbst lädt der neue Text nach (Effekte oben).

@@ -3,6 +3,7 @@
 import { useId, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { createClient } from "@/shared/supabase/client";
+import { writeSavedPrompt } from "@/shared/lib/saved-prompt-write";
 import { ConfirmDialog } from "@/shared/ui/confirm-dialog";
 import { useToast } from "@/shared/ui/toast";
 import { MAX_ASSISTANT_MESSAGE_CHARS } from "@/shared/lib/chat-limits";
@@ -14,10 +15,11 @@ import { PublicRiskAlert } from "@/features/prompts/components/public-risk-alert
 /**
  * Den Text eines gespeicherten Prompts an der Karte ändern. Gespeichert wird nur der Text in
  * `outputs`, der Titel bleibt; die Datenbank legt daraus die nächste Version an (Migration 0061). Die Grenze im Feld
- * ist die einer Antwort im Chat, so viel kann Speichern aus dem Chat ohnehin übernehmen. Ist der Prompt geteilt, sagt
- * ein Hinweis, dass die Änderung sofort unter dem Link steht. Kann er geteilt sein (geteilt, Stand unbekannt oder noch
- * unterwegs), fragt die Prüfung auf Schlüssel und persönliche Angaben vor dem Speichern nach. Escape schliesst ohne
- * Änderung sofort und fragt sonst, ob die Änderungen verworfen werden sollen.
+ * ist die einer Antwort im Chat, so viel kann Speichern aus dem Chat ohnehin übernehmen. Wurde der Text inzwischen
+ * anderswo geändert (shared/lib/saved-prompt-write.ts), schreibt Speichern nichts und lässt den Entwurf stehen. Ist der
+ * Prompt geteilt, sagt ein Hinweis, dass die Änderung sofort unter dem Link steht. Kann er geteilt sein (geteilt, Stand
+ * unbekannt oder noch unterwegs), fragt die Prüfung auf Schlüssel und persönliche Angaben vor dem Speichern nach.
+ * Escape schliesst ohne Änderung sofort und fragt sonst, ob die Änderungen verworfen werden sollen.
  */
 export function PromptTextEditor({
   promptId,
@@ -46,13 +48,15 @@ export function PromptTextEditor({
   const { toast } = useToast();
   const fieldId = useId();
   const fieldRef = useRef<HTMLTextAreaElement>(null);
+  // Der Text, den der Editor beim Öffnen übernommen hat: nur auf ihm beruht die Änderung.
+  const [base] = useState(content);
   const [text, setText] = useState(content);
   const [confirmingRisks, setConfirmingRisks] = useState(false);
   const [confirmingDiscard, setConfirmingDiscard] = useState(false);
   const [saving, setSaving] = useState(false);
 
   const next = text.trim() ? text : "";
-  const unchanged = next === content;
+  const unchanged = next === base;
   // Steht die Rückfrage, gilt "trotzdem" nur für das, was sie zeigt: wird der Prompt inzwischen als privat gemeldet,
   // verschwindet sie, und Speichern ist wieder ein gewöhnliches Speichern.
   const risks = confirmingRisks ? risksBeforeWriting(share, next) : [];
@@ -64,14 +68,18 @@ export function PromptTextEditor({
       return;
     }
     setSaving(true);
-    const { data, error } = await createClient()
-      .from("saved_prompts")
-      .update({ outputs: { prompt: next, title } })
-      .eq("id", promptId)
-      .eq("user_id", userId)
-      .select("id");
+    const written = await writeSavedPrompt(createClient(), {
+      id: promptId,
+      userId,
+      patch: { prompt: next },
+      expectedPrompt: base,
+    });
     setSaving(false);
-    if (error || !data?.length) {
+    if (written.status === "changed") {
+      toast({ title: t.prompts.changedElsewhere, description: t.prompts.changedElsewhereDraft, variant: "error" });
+      return;
+    }
+    if (written.status !== "written") {
       toast({ title: t.prompts.edit.failed, description: t.prompts.tryAgain, variant: "error" });
       return;
     }
@@ -84,7 +92,7 @@ export function PromptTextEditor({
   function handleEscape(e: React.KeyboardEvent<HTMLTextAreaElement>) {
     // Während einer Eingabehilfe (IME) bricht Escape nur die Zusammensetzung ab. Beim Speichern wartet der Editor.
     if (e.key !== "Escape" || e.nativeEvent.isComposing || saving) return;
-    if (text === content) {
+    if (text === base) {
       onClose();
       return;
     }

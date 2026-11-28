@@ -19,11 +19,19 @@ vi.mock("@/shared/ui/toast", () => ({
   useToast: () => ({ toast }),
 }));
 
-// insert(...).select() und update(...).eq().eq().select() enden beide in `written`, dem Ergebnis der Datenbank.
+// insert(...).select() und update(...).eq().eq().select() enden beide in `written`, dem Ergebnis der Datenbank. Vor
+// einer neuen Version liest der Knopf die Zeile (select("outputs")…maybeSingle()): `stored`.
 vi.mock("@/shared/supabase/client", () => ({
   createClient: () => ({
     auth: { getUser },
     from: () => ({
+      select: () => {
+        const read = {
+          eq: () => read,
+          maybeSingle: async () => ({ data: stored && { outputs: stored }, error: null }),
+        };
+        return read;
+      },
       insert: (row: unknown) => {
         insert(row);
         return { select: written };
@@ -44,6 +52,8 @@ vi.mock("@/shared/supabase/client", () => ({
 }));
 
 const target = { id: "prompt-7", title: "Brief an Anna", prompt: "Alte Fassung." };
+// Was beim Speichern einer neuen Version in der Zeile des Kandidaten steht; null: gelöscht.
+let stored: { prompt: string; title: string } | null;
 
 // Der Stand der Freigabe kommt von /api/prompts/<id>/share.
 const fetchMock = vi.fn();
@@ -61,6 +71,7 @@ describe("SavePromptButton", () => {
     toast.mockReset();
     fetchMock.mockReset().mockImplementation(() => shareAnswer(null));
     vi.stubGlobal("fetch", fetchMock);
+    stored = { prompt: target.prompt, title: target.title };
   });
   afterEach(() => vi.unstubAllGlobals());
 
@@ -186,6 +197,51 @@ describe("SavePromptButton", () => {
 
       expect(await screen.findByRole("button", { name: "Speichern" })).not.toBeDisabled();
       expect(toast).toHaveBeenCalledWith(expect.objectContaining({ variant: "error" }));
+    });
+
+    it("meldet einen Fehler, wenn der Kandidat beim Lesen fehlt", async () => {
+      stored = null;
+      render(<SavePromptButton prompt="Neue Fassung." versionTarget={target} />);
+      const user = userEvent.setup();
+      await user.click(screen.getByRole("button", { name: "Speichern" }));
+      await user.click(screen.getByRole("button", { name: /Als neue Version/ }));
+
+      await waitFor(() =>
+        expect(toast).toHaveBeenCalledWith(expect.objectContaining({ title: "Speichern fehlgeschlagen" }))
+      );
+      expect(update).not.toHaveBeenCalled();
+    });
+
+    // #382: Ein anderer Tab hat den Kandidaten inzwischen geändert; die Fassung aus diesem Chat ersetzt ihn nicht.
+    it("schreibt keine neue Version, wenn der Kandidat inzwischen anderswo geändert wurde", async () => {
+      stored = { prompt: "Anderswo geändert.", title: target.title };
+      render(<SavePromptButton prompt="Neue Fassung." versionTarget={target} />);
+      const user = userEvent.setup();
+      await user.click(screen.getByRole("button", { name: "Speichern" }));
+      await user.click(screen.getByRole("button", { name: /Als neue Version/ }));
+
+      await waitFor(() =>
+        expect(toast).toHaveBeenCalledWith(
+          expect.objectContaining({
+            title: "Inzwischen anderswo geändert",
+            description: "Nichts gespeichert. Lade die Seite neu, damit du den aktuellen Text siehst.",
+            variant: "error",
+          })
+        )
+      );
+      expect(update).not.toHaveBeenCalled();
+      expect(screen.getByRole("button", { name: "Speichern" })).toBeEnabled();
+    });
+
+    it("behält bei der neuen Version den Titel, den der Prompt inzwischen hat", async () => {
+      stored = { prompt: target.prompt, title: "Inzwischen umbenannt" };
+      render(<SavePromptButton prompt="Neue Fassung." versionTarget={target} />);
+      const user = userEvent.setup();
+      await user.click(screen.getByRole("button", { name: "Speichern" }));
+      await user.click(screen.getByRole("button", { name: /Als neue Version/ }));
+
+      await screen.findByRole("button", { name: "Gespeichert" });
+      expect(update).toHaveBeenCalledWith({ outputs: { prompt: "Neue Fassung.", title: "Inzwischen umbenannt" } });
     });
   });
 

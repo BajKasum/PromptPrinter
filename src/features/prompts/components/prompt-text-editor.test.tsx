@@ -9,15 +9,19 @@ const toast = vi.fn();
 const update = vi.fn();
 const filters = vi.fn();
 const written = vi.fn();
+// Was beim Schreiben gerade in der Zeile steht: der Editor liest sie frisch (shared/lib/saved-prompt-write.ts).
+let stored: { prompt: string; title: string };
 
 vi.mock("next/navigation", () => ({ useRouter: () => ({ refresh }) }));
 vi.mock("@/shared/ui/toast", () => ({ useToast: () => ({ toast }) }));
-// Der Editor schreibt nur: update().eq().eq().select("id"). Den Stand der Freigabe bekommt er von der Karte.
+// Der Editor liest die Zeile (select("outputs")…maybeSingle()) und schreibt sie (update()…select("id")). Den Stand der
+// Freigabe bekommt er von der Karte.
 vi.mock("@/shared/supabase/client", () => ({
   createClient: () => ({
     from: (table: string) => {
       const chain = {
-        select: () => written(),
+        select: (columns: string) => (columns === "outputs" ? chain : written()),
+        maybeSingle: async () => ({ data: { outputs: stored }, error: null }),
         eq: (column: string, value: unknown) => {
           filters(table, column, value);
           return chain;
@@ -62,6 +66,7 @@ describe("PromptTextEditor", () => {
     update.mockReset();
     filters.mockReset();
     written.mockReset().mockResolvedValue({ data: [{ id: "p1" }], error: null });
+    stored = { prompt: "Alter Text.", title: "Brief" };
   });
 
   it("speichert nur den Text, mit dem Titel, für die eigene Zeile", async () => {
@@ -99,6 +104,66 @@ describe("PromptTextEditor", () => {
     expect(onSaved).not.toHaveBeenCalled();
     expect(toast).toHaveBeenCalledWith(expect.objectContaining({ variant: "error" }));
     expect(onClose).not.toHaveBeenCalled();
+  });
+
+  // #382: Ein zweiter Tab oder Gerät hat den Text inzwischen geändert. Der Entwurf darf ihn nicht überschreiben.
+  it("schreibt nichts, wenn der Text inzwischen anderswo geändert wurde, und behält den Entwurf", async () => {
+    stored = { prompt: "Anderswo geändert.", title: "Brief" };
+    const { field, onClose, onSaved } = renderEditor();
+    const user = userEvent.setup();
+    await user.type(field, " Mehr.");
+    await user.click(screen.getByRole("button", { name: "Als neue Version speichern" }));
+
+    await waitFor(() =>
+      expect(toast).toHaveBeenCalledWith(
+        expect.objectContaining({
+          title: "Inzwischen anderswo geändert",
+          description: "Nichts gespeichert, dein Entwurf bleibt im Feld. Kopier ihn und lade dann die Seite neu.",
+          variant: "error",
+        })
+      )
+    );
+    expect(update).not.toHaveBeenCalled();
+    expect(onSaved).not.toHaveBeenCalled();
+    expect(onClose).not.toHaveBeenCalled();
+    expect(field).toHaveValue("Alter Text. Mehr.");
+  });
+
+  it("behält einen anderswo geänderten Titel", async () => {
+    stored = { prompt: "Alter Text.", title: "Inzwischen umbenannt" };
+    const { field, onSaved } = renderEditor();
+    const user = userEvent.setup();
+    await user.type(field, " Mehr.");
+    await user.click(screen.getByRole("button", { name: "Als neue Version speichern" }));
+
+    await waitFor(() => expect(onSaved).toHaveBeenCalled());
+    expect(update).toHaveBeenCalledWith({ outputs: { prompt: "Alter Text. Mehr.", title: "Inzwischen umbenannt" } });
+  });
+
+  // Stellt die Karte darunter eine alte Fassung wieder her, bekommt der Editor einen neuen Text als Eigenschaft. Sein
+  // Entwurf beruht aber auf dem Text beim Öffnen und überschreibt den wiederhergestellten nicht.
+  it("beruht auf dem Text beim Öffnen, nicht auf einem späteren der Karte", async () => {
+    const view = renderEditor();
+    const user = userEvent.setup();
+    await user.type(view.field, " Mehr.");
+    stored = { prompt: "Wiederhergestellt.", title: "Brief" };
+    view.rerender(
+      <PromptTextEditor
+        promptId="p1"
+        userId="u1"
+        title="Brief"
+        content="Wiederhergestellt."
+        share={PRIVATE}
+        onSaved={view.onSaved}
+        onClose={view.onClose}
+      />
+    );
+    await user.click(screen.getByRole("button", { name: "Als neue Version speichern" }));
+
+    await waitFor(() =>
+      expect(toast).toHaveBeenCalledWith(expect.objectContaining({ title: "Inzwischen anderswo geändert" }))
+    );
+    expect(update).not.toHaveBeenCalled();
   });
 
   // Der Verlauf lädt bei einem neuen Text nach. Käme der Text vor dem Schreiben in die Karte, sähe er die alte Zahl.
@@ -192,6 +257,7 @@ describe("PromptTextEditor: Escape mit Änderungen", () => {
     toast.mockReset();
     update.mockReset();
     written.mockReset().mockResolvedValue({ data: [{ id: "p1" }], error: null });
+    stored = { prompt: "Alter Text.", title: "Brief" };
   });
 
   async function editAndPressEscape() {
