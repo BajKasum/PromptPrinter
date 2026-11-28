@@ -9,7 +9,7 @@ import { recordSecurityEvent } from "@/server/security/security-events";
 import { denied } from "@/server/security/security-log";
 import { avatarStoragePath } from "@/features/settings/lib/avatar";
 import { signedInRecently } from "@/features/auth/lib/fresh-sign-in";
-import { collectStoragePaths, removeAllPaths } from "@/shared/lib/storage-cleanup";
+import { collectStoragePaths, listObjectPaths, removeAllPaths } from "@/shared/lib/storage-cleanup";
 import { requestT } from "@/server/i18n";
 import type { Messages } from "@/shared/i18n/messages/de";
 
@@ -52,14 +52,14 @@ const OBJECT_SOURCES: readonly ObjectSource[] = [
 type CollectedObjects = { source: ObjectSource; paths: string[] }[];
 
 /**
- * Liest die Pfade aller Storage-Objekte des Kontos, mit der Sitzung des Nutzers, solange die Zeilen noch da sind.
+ * Liest die Pfade der Storage-Objekte, die Zeilen des Kontos nennen, mit der Sitzung des Nutzers, solange die Zeilen
+ * noch da sind. Nach dem Löschen liest die Route zusätzlich den Ordner selbst (removeAccountObjects).
  *
  * Seitenweise (collectStoragePaths), weil PostgREST eine Antwort bei 1000 Zeilen kappt und ein Konto beliebig viele
  * hat: Anhänge bis zum Speicherkontingent (bei lauter kleinen Textdateien weit mehr als tausend), Projektdateien als
  * Admin ohne Projektgrenze. Nach `id` sortiert, damit zwei Seiten sich weder überschneiden noch eine Zeile auslassen.
  *
- * Wirft nie. Scheitert das Lesen einer Tabelle, wird es gemeldet, und ihre Objekte bleiben nach dem Löschen liegen:
- * scripts/reconcile-project-files-storage.mjs findet sie (docs/SETUP.md).
+ * Wirft nie, ein Fehler beim Lesen wird gemeldet.
  */
 async function collectAccountObjects(supabase: UserClient, userId: string): Promise<CollectedObjects> {
   const collected: CollectedObjects = [];
@@ -81,23 +81,36 @@ function inAccountFolder(path: string, userId: string): boolean {
   return path.split("/")[0] === userId;
 }
 
+/** Die Objekte im Ordner des Kontos, aus dem Bucket selbst gelesen; bei einem Lesefehler leer und gemeldet. */
+async function listAccountFolder(admin: AdminClient, source: ObjectSource, userId: string): Promise<string[]> {
+  try {
+    return await listObjectPaths((prefix, options) => admin.storage.from(source.bucket).list(prefix, options), userId);
+  } catch (err) {
+    captureError(source.failedEvent, err, { userId });
+    return [];
+  }
+}
+
 /**
- * Entfernt die eingesammelten Objekte und den Avatar, erst wenn das Konto gelöscht ist. Mit dem Admin-Client: die
- * Sitzung gehört dann zu einem Konto, das es nicht mehr gibt.
+ * Entfernt die Objekte des Kontos und den Avatar, erst wenn das Konto gelöscht ist. Mit dem Admin-Client: die Sitzung
+ * gehört dann zu einem Konto, das es nicht mehr gibt.
  *
- * Nur Pfade im Ordner des Kontos. Der Admin-Client umgeht die RLS des Buckets, die sonst nur den eigenen Ordner
+ * Entfernt wird alles im Ordner des Kontos, auch was keine Zeile mehr nennt (etwa nach dem Löschen eines Chats über die
+ * Data API, die die Objekte liegen lässt), dazu die vorher eingesammelten Pfade, falls sich der Ordner nicht lesen
+ * lässt. Nur Pfade im Ordner des Kontos: der Admin-Client umgeht die RLS des Buckets, die sonst nur den eigenen Ordner
  * freigibt, und `project_files` schreibt der Browser selbst; dass eine Zeile nur auf ein eigenes Objekt zeigt, prüft
  * beim Einfügen ein Trigger (Migration 0042), auf den sich das Löschen nicht verlässt. Was außerhalb liegt, bleibt
  * liegen und wird nur gezählt gemeldet, nie mit Pfad.
  *
  * In Stapeln, die einzeln scheitern dürfen (removeAllPaths): ein übrig gebliebenes Objekt ist harmlos (Migration
- * 0029), alle liegen zu lassen, weil ein zu großer Aufruf scheiterte, nicht. Wirft nie: Stapel, die nicht durchgingen,
- * werden gemeldet, das Konto bleibt gelöscht.
+ * 0029), alle liegen zu lassen, weil ein zu großer Aufruf scheiterte, nicht. Wirft nie: was nicht durchging, wird
+ * gemeldet, das Konto bleibt gelöscht.
  */
 async function removeAccountObjects(admin: AdminClient, userId: string, collected: CollectedObjects): Promise<void> {
-  for (const { source, paths: collectedPaths } of collected) {
-    const paths = collectedPaths.filter((path) => inAccountFolder(path, userId));
-    const foreign = collectedPaths.length - paths.length;
+  for (const source of OBJECT_SOURCES) {
+    const rowPaths = collected.find((entry) => entry.source === source)?.paths ?? [];
+    const own = rowPaths.filter((path) => inAccountFolder(path, userId));
+    const foreign = rowPaths.length - own.length;
     if (foreign > 0) {
       captureError(
         "account.cleanup_foreign_path_skipped",
@@ -105,6 +118,8 @@ async function removeAccountObjects(admin: AdminClient, userId: string, collecte
         { userId }
       );
     }
+    const listed = await listAccountFolder(admin, source, userId);
+    const paths = [...new Set([...own, ...listed])];
     if (paths.length === 0) continue;
     const { failed } = await removeAllPaths((batch) => admin.storage.from(source.bucket).remove(batch), paths);
     if (failed > 0) {
@@ -130,7 +145,7 @@ async function removeAccountObjects(admin: AdminClient, userId: string, collecte
 // räumt sie selbst ab, in dieser Reihenfolge:
 //   1. die Pfade einsammeln, solange die Zeilen noch lesbar sind;
 //   2. das Konto löschen; scheitert das, bleibt alles, wie es war, Zeilen und Dateien;
-//   3. erst danach die Objekte entfernen, ein Schritt ohne Rückweg.
+//   3. erst danach die Ordner des Kontos in den Buckets lesen und alles darin entfernen, ein Schritt ohne Rückweg.
 // Das Aufräumen hält das Löschen nie auf: lieber ein paar verwaiste Objekte (unsichtbar, das Skript findet sie) als ein
 // Konto, das sich wegen einer Störung im Speicher nicht löschen lässt.
 export async function DELETE(req: Request) {

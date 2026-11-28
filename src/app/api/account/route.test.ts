@@ -10,6 +10,8 @@ const profileSelect = vi.fn();
 // Entfernen über den Admin-Client (der Weg nach dem Löschen) und über die Sitzung des Nutzers (darf nie vorkommen).
 const storageRemove = vi.fn();
 const userStorageRemove = vi.fn();
+// Was `list()` des Admin-Clients in einem Ordner zeigt, Seite für Seite.
+const storageList = vi.fn();
 const createAdminClient = vi.fn();
 const deleteUser = vi.fn();
 const rateLimit = vi.fn();
@@ -54,7 +56,12 @@ vi.mock("@/server/supabase/admin", () => ({
 
 const adminClient = {
   auth: { admin: { deleteUser } },
-  storage: { from: (bucket: string) => ({ remove: (paths: string[]) => storageRemove(bucket, paths) }) },
+  storage: {
+    from: (bucket: string) => ({
+      remove: (paths: string[]) => storageRemove(bucket, paths),
+      list: (prefix: string, options: unknown) => storageList(bucket, prefix, options),
+    }),
+  },
 };
 
 const recordSecurityEvent = vi.fn();
@@ -91,6 +98,7 @@ describe("DELETE /api/account", () => {
     profileSelect.mockReset();
     storageRemove.mockReset();
     userStorageRemove.mockReset();
+    storageList.mockReset().mockResolvedValue({ data: [], error: null });
     createAdminClient.mockReset();
     deleteUser.mockReset();
     rateLimit.mockReset();
@@ -454,6 +462,74 @@ describe("DELETE /api/account", () => {
         { userId: "user-1" }
       );
       expect(res.status).toBe(200);
+    });
+  });
+
+  // #377: Chats und Nachrichten darf der Browser über die Data API löschen, ihre Dateien bleiben dann ohne Zeile
+  // liegen. Das Löschen des Kontos räumt deshalb den ganzen Ordner in beiden Buckets.
+  describe("der ganze Ordner des Kontos", () => {
+    type Entry = { name: string; id: string | null };
+    const folder = (name: string): Entry => ({ name, id: null });
+    const file = (name: string): Entry => ({ name, id: `id-${name}` });
+    /** Ein Bucket als Baum: Ordner → Einträge. `list()` liefert eine Ebene, in Seiten. */
+    function tree(buckets: Record<string, Record<string, Entry[]>>) {
+      storageList.mockImplementation(async (bucket: string, prefix: string, options: { limit: number; offset: number }) => ({
+        data: (buckets[bucket]?.[prefix] ?? []).slice(options.offset, options.offset + options.limit),
+        error: null,
+      }));
+    }
+    const removed = (bucket: string) =>
+      storageRemove.mock.calls.filter(([b]) => b === bucket).flatMap(([, paths]) => paths as string[]);
+
+    it("entfernt auch Dateien ohne Zeile, in Unterordnern, nach dem Löschen", async () => {
+      tree({
+        "chat-attachments": { "user-1": [folder("conv-a")], "user-1/conv-a": [file("1.png"), file("2.txt")] },
+        "project-files": { "user-1": [folder("proj-a")], "user-1/proj-a": [file("f.md")] },
+      });
+      attachmentsRange.mockResolvedValue({ data: [{ storage_path: "user-1/conv-a/1.png" }], error: null });
+
+      const res = await DELETE(req());
+
+      expect(res.status).toBe(200);
+      // Jede Datei einmal, auch die, die zusätzlich in einer Zeile steht.
+      expect(removed("chat-attachments")).toEqual(["user-1/conv-a/1.png", "user-1/conv-a/2.txt"]);
+      expect(removed("project-files")).toEqual(["user-1/proj-a/f.md"]);
+      const deletedAt = deleteUser.mock.invocationCallOrder[0];
+      for (const listedAt of storageList.mock.invocationCallOrder) expect(listedAt).toBeGreaterThan(deletedAt);
+      for (const [, prefix] of storageList.mock.calls) expect(String(prefix).split("/")[0]).toBe("user-1");
+    });
+
+    it("liest Ordner mit mehr als 100 Einträgen Seite für Seite", async () => {
+      tree({
+        "chat-attachments": {
+          "user-1": [folder("c")],
+          "user-1/c": Array.from({ length: 150 }, (_, i) => file(`${i}.txt`)),
+        },
+      });
+
+      await DELETE(req());
+
+      expect(new Set(removed("chat-attachments")).size).toBe(150);
+    });
+
+    it("entfernt die Pfade aus den Zeilen und meldet es, wenn sich der Ordner nicht lesen lässt", async () => {
+      storageList.mockImplementation(async (bucket: string) =>
+        bucket === "chat-attachments" ? { data: null, error: new Error("storage down") } : { data: [], error: null }
+      );
+      attachmentsRange.mockResolvedValue({ data: [{ storage_path: "user-1/conv-a/1.png" }], error: null });
+
+      const res = await DELETE(req());
+
+      expect(res.status).toBe(200);
+      expect(removed("chat-attachments")).toEqual(["user-1/conv-a/1.png"]);
+      expect(captureError).toHaveBeenCalledWith("account.attachment_cleanup_failed", expect.any(Error), { userId: "user-1" });
+    });
+
+    it("liest und entfernt nichts, wenn das Löschen des Kontos scheitert", async () => {
+      deleteUser.mockResolvedValue({ error: new Error("auth down") });
+      await DELETE(req());
+      expect(storageList).not.toHaveBeenCalled();
+      expect(storageRemove).not.toHaveBeenCalled();
     });
   });
 

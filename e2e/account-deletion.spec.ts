@@ -14,6 +14,37 @@ async function addKeys(userId: string) {
   if (error) throw new Error(`E2E: Keys konnten nicht angelegt werden: ${error.message}`);
 }
 
+// Chats darf der Browser über die Data API löschen, ihre Dateien bleiben dann ohne Zeile liegen (#377).
+test("Konto löschen räumt auch Dateien ohne Zeile aus beiden Speichern", async ({ browser }) => {
+  const account = await createAccount("konto-mit-waisen");
+  const admin = adminClient();
+  const orphans = [
+    { bucket: "chat-attachments", folder: `${account.id}/geloeschter-chat`, name: "waise.txt" },
+    { bucket: "project-files", folder: `${account.id}/geloeschtes-projekt`, name: "waise.md" },
+  ];
+  const context = await browser.newContext({ baseURL: E2E_ORIGIN });
+  try {
+    for (const { bucket, folder, name } of orphans) {
+      const { error } = await admin.storage.from(bucket).upload(`${folder}/${name}`, "Waise", { contentType: "text/plain" });
+      expect(error).toBeNull();
+    }
+    const page = await context.newPage();
+    await signIn(page, account);
+    const res = await page.request.delete("/api/account", { headers: { origin: E2E_ORIGIN } });
+    expect(res.status(), await res.text()).toBe(200);
+
+    for (const { bucket, folder } of orphans) {
+      const { data, error } = await admin.storage.from(bucket).list(folder);
+      expect(error).toBeNull();
+      expect(data, bucket).toEqual([]);
+    }
+  } finally {
+    await context.close();
+    for (const { bucket, folder, name } of orphans) await admin.storage.from(bucket).remove([`${folder}/${name}`]);
+    await removeAccount(account.id);
+  }
+});
+
 test.describe("Konto mit eigenen Keys", () => {
   test("Konto mit aktivem eigenem Key lässt sich löschen", async ({ browser }) => {
     const account = await createAccount("konto-mit-key");
