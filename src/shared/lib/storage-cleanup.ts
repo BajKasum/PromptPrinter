@@ -49,6 +49,41 @@ export async function removeAllPaths(
   return { removed, failed };
 }
 
+/** So viele Einträge holt ein `list()`-Aufruf. Ohne Angabe liefert Storage 100 und sagt nicht, ob es mehr gibt. */
+export const STORAGE_LIST_PAGE = 100;
+
+type ListOptions = { limit: number; offset: number; sortBy: { column: string; order: string } };
+type ListPage = PromiseLike<{ data: { name: string; id?: string | null }[] | null; error: unknown }>;
+
+/**
+ * Alle Objekte eines Buckets unter `folder`, auch in Unterordnern: `list()` zeigt eine Ebene, ein Eintrag ohne `id` ist
+ * ein Ordner. So findet das Löschen eines Kontos auch Objekte, auf die keine Zeile mehr zeigt.
+ *
+ * WIRFT bei einem Lesefehler, statt eine halbe Liste zu liefern.
+ */
+export async function listObjectPaths(
+  list: (prefix: string, options: ListOptions) => ListPage,
+  folder: string
+): Promise<string[]> {
+  const paths: string[] = [];
+  const folders = [folder];
+  while (folders.length > 0) {
+    const prefix = folders.pop()!;
+    for (let offset = 0; ; offset += STORAGE_LIST_PAGE) {
+      const { data, error } = await list(prefix, {
+        limit: STORAGE_LIST_PAGE,
+        offset,
+        sortBy: { column: "name", order: "asc" },
+      });
+      if (error) throw error;
+      const page = data ?? [];
+      for (const entry of page) (entry.id ? paths : folders).push(`${prefix}/${entry.name}`);
+      if (page.length < STORAGE_LIST_PAGE) break;
+    }
+  }
+  return paths;
+}
+
 /** So viele Zeilen liefert PostgREST höchstens pro Antwort (Standard-max-rows). */
 export const POSTGREST_PAGE_SIZE = 1000;
 
