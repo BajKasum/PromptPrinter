@@ -125,8 +125,7 @@
     "PromptActions": {"lines":[104]}
   },
   "src/features/chat/components/save-prompt-button.tsx": {
-    "SavePromptButton": {"lines":[182],"complexity":[17]},
-    "SavePromptButton › save": {"complexity":[18]}
+    "SavePromptButton": {"lines":[177],"complexity":[17]}
   },
   "src/features/chat/components/voice-bar.tsx": {
     "VoiceBar": {"lines":[260],"complexity":[25]}
@@ -185,13 +184,13 @@
     "PromptExportPanel": {"complexity":[20]}
   },
   "src/features/prompts/components/prompt-history.tsx": {
-    "PromptHistory": {"lines":[248],"complexity":[25]}
+    "PromptHistory": {"lines":[242],"complexity":[25]}
   },
   "src/features/prompts/components/prompt-text-editor.tsx": {
-    "PromptTextEditor": {"lines":[118]}
+    "PromptTextEditor": {"lines":[115]}
   },
   "src/features/prompts/components/saved-prompt-list.tsx": {
-    "SavedPromptCard": {"lines":[245]}
+    "SavedPromptCard": {"lines":[235]}
   },
   "src/features/prompts/components/share-prompt.tsx": {
     "SharePrompt": {"lines":[129]}

@@ -11,6 +11,7 @@ import { risksBeforeWriting, type ShareStatus } from "@/shared/lib/prompt-share-
 import { fmt } from "@/shared/i18n/format";
 import { useT } from "@/shared/i18n/provider";
 import { PublicRiskAlert } from "@/features/prompts/components/public-risk-alert";
+import { writeFailureToast } from "@/features/prompts/lib/write-failure";
 
 /**
  * Den Text eines gespeicherten Prompts an der Karte ändern. Gespeichert wird nur der Text in
@@ -68,19 +69,11 @@ export function PromptTextEditor({
       return;
     }
     setSaving(true);
-    const written = await writeSavedPrompt(createClient(), {
-      id: promptId,
-      userId,
-      patch: { prompt: next },
-      expectedPrompt: base,
-    });
+    const change = { id: promptId, userId, patch: { prompt: next }, expectedPrompt: base };
+    const written = await writeSavedPrompt(createClient(), change);
     setSaving(false);
-    if (written.status === "changed") {
-      toast({ title: t.prompts.changedElsewhere, description: t.prompts.changedElsewhereDraft, variant: "error" });
-      return;
-    }
     if (written.status !== "written") {
-      toast({ title: t.prompts.edit.failed, description: t.prompts.tryAgain, variant: "error" });
+      toast(writeFailureToast(t, written.status, t.prompts.edit.failed, t.prompts.changedElsewhereDraft));
       return;
     }
     onSaved(next);
