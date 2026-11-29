@@ -259,7 +259,8 @@ ist nicht gemessen), Linux als Docker-Host, LM Studio und die übrigen Server.
 - **Release Notes** nennen, was Selbstbetreiber tun müssen (neue Migrationen, geänderte Mail-Vorlagen), und was
   ungeprüft ist. Keine Angaben zu offenen Sicherheitslücken.
 - **Terminal-App:** auf npm als `promptprinter`, eigene Nummer, eigener Weg
-  ([cli/CLAUDE.md](../cli/CLAUDE.md), "Veröffentlichung").
+  ([cli/CLAUDE.md](../cli/CLAUDE.md), "Veröffentlichung"). Dort steht auch der Eintrag im MCP-Register
+  (`cli/server.json`), der erst nach der npm-Fassung folgt.
 
 ## Scripts
 

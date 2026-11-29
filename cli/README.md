@@ -11,7 +11,7 @@ Tell Finn what you want, answer one short question, get one finished prompt that
 - **Without an account** (`--local`): Finn runs on a free open model on your own computer through [Ollama](https://ollama.com), or on any server with an OpenAI-compatible chat API (LM Studio, llama.cpp, vLLM, OpenRouter). Nothing goes to PromptPrinter.
 - **With your [PromptPrinter](https://promptprinter.app) account**: the same Finn as in the browser, your conversations show up there too.
 
-> **Status: version 0.2.1.** Both modes, chat, `/pp --kontext` (local project context, sent only after a preview), `/an claude` / `/an codex` and the MCP server (account only) work. `--local` is tested against a stand-in for the model API, not yet against a real Ollama.
+> **Status: version 0.2.2.** Both modes, chat, `/pp --kontext` (local project context, sent only after a preview), `/an claude` / `/an codex` and the MCP server (account only) work. `--local` is tested against a stand-in for the model API, not yet against a real Ollama.
 
 ```text
 > /pp landing page for a hairdresser
