@@ -30,7 +30,7 @@ describe("GET /auth/callback", () => {
     expect(exchangeCodeForSession).not.toHaveBeenCalled();
   });
 
-  it.each(["recovery", "signup", "email_change", "invite"])("löst einen Mail-Link der Art %s ein", async (type) => {
+  it.each(["recovery", "signup", "invite"])("löst einen Mail-Link der Art %s ein", async (type) => {
     verifyOtp.mockResolvedValue({ error: null });
     await GET(req(`?token_hash=abc&type=${type}`));
     expect(verifyOtp).toHaveBeenCalledWith({ type, token_hash: "abc" });
@@ -60,7 +60,8 @@ describe("GET /auth/callback", () => {
     expect(exchangeCodeForSession).not.toHaveBeenCalled();
   });
 
-  it.each(["magiclink", "email", "sms", "RECOVERY"])("löst die Art %s nicht ein", async (type) => {
+  // `email_change` gehört dazu, weil die App keinen E-Mail-Wechsel anbietet.
+  it.each(["magiclink", "email", "sms", "RECOVERY", "email_change"])("löst die Art %s nicht ein", async (type) => {
     const res = await GET(req(`?token_hash=abc&type=${type}`));
     expect(res.headers.get("location")).toBe("https://promptprinter.app/login?error=auth_callback_failed");
     expect(verifyOtp).not.toHaveBeenCalled();

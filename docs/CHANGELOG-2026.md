@@ -11,6 +11,18 @@ verschobene Datei zeigt auf ihren neuen Ort (`src/server/llm.ts` → `src/server
 
 ---
 
+## 2026-11-29: Mail-Vorlagen und Passwort-Schalter belegt, kein E-Mail-Wechsel über Mail-Links (Branch `fix/email-wechsel-links`)
+
+Schliesst #376 und #385.
+
+- **Dashboard (Kasum):** „Confirm signup“ und „Reset Password“ in der Fassung eingefügt, die den Link aus der Site URL
+  baut („Reset Password“ stand noch auf der alten). „Secure password change“ und „Require current password when
+  updating“ sind eingeschaltet. Beides am Dashboard belegt.
+- **Geprüft:** ein Passwort-Reset mit der eigenen Adresse über die echte Mail (laut Kasum).
+- **Route:** `/auth/callback` löst Links der Art `email_change` nicht ein, weil die App keinen E-Mail-Wechsel anbietet.
+  Test und Schranke ziehen mit, die Mutation (Art wieder aufnehmen) schlägt bei beiden an.
+- **Nicht geprüft:** die Zustellung an eine fremde Adresse.
+
 ## 2026-11-29: Terminal-App 0.2.2 auf npm und im MCP-Register (Branch `docs/mcp-register-live`)
 
 Kasum hat veröffentlicht: Trusted Publisher auf npmjs.com eingetragen, Tag `cli-v0.2.2` auf `b00243e3`, die gestuft

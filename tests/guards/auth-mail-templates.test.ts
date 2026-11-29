@@ -83,12 +83,16 @@ describe("Auth-Mail-Vorlagen", () => {
     expect(new Set(subjects).size).toBe(subjects.length);
   });
 
-  it("die Route löst genau die types der Vorlagen ein", () => {
+  it("die Route löst die types der Vorlagen ein, nur den E-Mail-Wechsel nicht", () => {
     const route = read("src/app/auth/callback/route.ts");
     expect(route).toContain("verifyOtp({ type, token_hash: tokenHash })");
     const list = route.match(/const MAIL_TYPES = \[([^\]]*)\] as const;/);
     expect(list, "MAIL_TYPES fehlt in der Route").not.toBeNull();
     const accepted = [...list![1].matchAll(/"(\w+)"/g)].map((m) => m[1]);
-    expect(accepted.sort()).toEqual(Object.values(TEMPLATES).map(({ type }) => type as string).sort());
+    // Die App bietet keinen E-Mail-Wechsel an, seine Vorlage bleibt deshalb ohne Gegenstück in der Route.
+    const redeemed = Object.values(TEMPLATES)
+      .map(({ type }) => type as string)
+      .filter((type) => type !== "email_change");
+    expect(accepted.sort()).toEqual(redeemed.sort());
   });
 });

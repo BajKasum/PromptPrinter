@@ -89,9 +89,9 @@ Auth-Mails Plan 2026-10-06; Stand der Umsetzung je Punkt im Changelog)
 
 - **Kritisch, nicht Teil der M-Punkte:** K1 Backup und Tarife (Supabase Free, Vercel Hobby),
   K2 Alarm-Webhook (bewusst nicht eingerichtet). K3 (der Bezahlweg) entfällt mit der Bezahlung.
-- **Wartet auf Kasum:** `RESEND_API_KEY` in Vercel für das Kontaktformular (docs/SETUP.md, "Kontaktformular"); Entscheid zum Fehler-Tracker; **Sicherheit** (`docs/SETUP.md`): im Supabase-Dashboard die Site URL prüfen, die Vorlagen "Confirm signup" und "Reset Password" neu einfügen (#376) und "Secure password change" samt "Require current password when updating" einschalten (#385); der Eintrag bei AlternativeTo (#249, braucht sein Konto; Future Tools am 2026-11-03 eingereicht); **ab Februar 2027** die Search-Console-Zahlen der `/aufgaben`-Seiten ins Changelog;
+- **Wartet auf Kasum:** `RESEND_API_KEY` in Vercel für das Kontaktformular (docs/SETUP.md, "Kontaktformular"); Entscheid zum Fehler-Tracker; der Eintrag bei AlternativeTo (#249, braucht sein Konto; Future Tools am 2026-11-03 eingereicht); **ab Februar 2027** die Search-Console-Zahlen der `/aufgaben`-Seiten ins Changelog;
   **Auth-Mails** (Resend, 2026-10-15 eingerichtet: Domain verifiziert, SMTP und Vorlagen im
-  Dashboard, `_dmarc` angelegt, **nie getestet**, "Confirm email" bleibt aus): Test mit fremder
+  Dashboard, `_dmarc` angelegt, Reset mit eigener Adresse am 2026-11-29 geprüft, **mit fremder nie**, "Confirm email" bleibt aus): Test mit fremder
   Adresse (Resend steht seit 2026-10-15 im Datenschutz, PR #103); **nach dem Ausbau der Bezahlung:** in Vercel `NEXT_PUBLIC_LEMONSQUEEZY_CHECKOUT_URL` und `LEMON_SQUEEZY_*` löschen, bei Lemon Squeezy Produkt und Live-Webhook archivieren, alte Zeilen mit `profiles.plan = 'pro'` (der Trigger `enforce_project_cap` nimmt sie von der Projekt-Grenze aus) per Update oder Migration auf Free.
 - **Juristisch zu prüfen (Aufwand bewusst klein, Entscheid 2026-10-17: Hobby- und Lernprojekt ohne Werbung, kein Jurist, keine Verträge, kein EU-Vertreter nach Art. 27 DSGVO und DSA Art. 13, keine Angebote einholen, nicht wieder vorschlagen; die Seite soll vor allem gut aussehen und laufen):** Übermittlung an Z.ai (Antwort auf Kasums Mail steht aus), Sprachmodus
   (Google/Microsoft), Speed Insights (Aufbewahrung bei Vercel nicht belegt), Resend (Region Irland gegen Vertrag USA),
