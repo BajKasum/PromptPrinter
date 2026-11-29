@@ -21,6 +21,9 @@ const alias = {
   "@tests": path.resolve(process.cwd(), "tests"),
   "server-only": path.resolve(process.cwd(), "node_modules/server-only/empty.js"),
 };
+// Nur für die jsdom-Projekte: die Datei lädt Testing Library und jest-dom, rund 0,3 s je Datei, und die Node-Tests
+// brauchen beides nicht. Sie laufen je Datei in einem eigenen Prozess, ein gesetztes `process.env` erreicht die
+// nächste Datei dort nicht.
 const setupFiles = ["./vitest.setup.ts"];
 // Der volle Lauf belegt lokal alle Kerne, dann reisst auch ein gesunder Test die Standardgrenze von 5 s. Steht in
 // jedem Projekt: die Projekte erben die Werte von `test` nicht.
@@ -61,7 +64,6 @@ export default defineConfig({
           // stehen könnten — die x.test.ts-neben-x.ts-Regel gilt für alles
           // andere weiterhin.
           include: ["src/**/*.test.ts", "tests/**/*.test.ts"],
-          setupFiles,
           testTimeout,
         },
       },

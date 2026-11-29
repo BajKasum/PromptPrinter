@@ -17,8 +17,8 @@ afterAll(() => {
   Object.assign(process.env, environment);
 });
 
-// This setup file also runs for the plain Node test project (src/lib), which
-// has no DOM globals at all — only patch the jsdom gaps when jsdom is active.
+// Nur die jsdom-Projekte laden diese Datei (vitest.config.ts); die Abfrage hält sie trotzdem in einer Umgebung ohne
+// DOM harmlos.
 if (typeof Element !== "undefined") {
   // Dem vm-Kontext (Pool `vmThreads`) fehlen die Web-Streams von Node, `@google/genai` braucht sie schon beim Laden.
   for (const name of ["ReadableStream", "WritableStream", "TransformStream", "TextDecoderStream", "TextEncoderStream"] as const) {

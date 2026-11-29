@@ -359,7 +359,10 @@ npm run audit:gate && npm run typecheck && npm run lint && npm run test && npm r
 ```
 
 [CI](../.github/workflows/ci.yml) führt genau dieselbe Kette bei jedem Pull Request (Stand nach dem
-Merge in `main`) und bei jedem Push auf `main` aus, ein Lauf je Commit (#222).
+Merge in `main`) und bei jedem Push auf `main` aus, ein Lauf je Commit (#222). Die Schritte stehen dort
+nebeneinander statt nacheinander: Audit mit Typprüfung und Lint, die Tests in drei Teilen (`--shard`), der Build. Der Job
+"Typecheck · Lint · Test · Build" wartet auf alle und ist nur grün, wenn alle grün sind; er ist die Pflichtprüfung für
+`main`, sein Name bleibt deshalb stehen.
 Ein Branch ohne PR hat keinen Lauf; von Hand: Actions, "CI", "Run workflow". Die Smoketests laufen getrennt in
 [`e2e.yml`](../.github/workflows/e2e.yml) (nur wenn etwas Betroffenes geändert wird,
 dazu wöchentlich), `docker.yml` hält den Docker-Pfad am Leben, und `audit.yml`

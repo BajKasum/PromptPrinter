@@ -128,13 +128,25 @@ const mutations = [
   ["src/project-context.mjs", "Stummel statt Absage", 'if (budget < MIN_CONTEXT_CHARS) return { kind: "noRoom" };', ""],
 ];
 
+// Aufteilung für die CI: MUTATION_SHARD="2/4" nimmt jede vierte Zeile ab der zweiten, die vier Teile zusammen jede
+// Zeile genau einmal. Ohne die Variable läuft alles.
+const shard = (process.env.MUTATION_SHARD ?? "1/1").match(/^(\d+)\/(\d+)$/);
+const [shardIndex, shardCount] = shard ? [Number(shard[1]), Number(shard[2])] : [0, 0];
+if (shardCount < 1 || shardIndex < 1 || shardIndex > shardCount) {
+  console.error(`MUTATION_SHARD="${process.env.MUTATION_SHARD}" ist keine Angabe wie 2/4`);
+  process.exit(2);
+}
+
 let missed = 0;
-for (const [file, name, from, to, only] of mutations) {
+let ran = 0;
+for (const [index, [file, name, from, to, only]] of mutations.entries()) {
+  if (index % shardCount !== shardIndex - 1) continue;
   if (filter && !name.includes(filter)) continue;
   if ((only === POSIX && process.platform === "win32") || (only === WINDOWS && process.platform !== "win32")) {
     console.log(`übersprungen  ${file}: ${name}`);
     continue;
   }
+  ran++;
   const original = readFileSync(file, "utf8");
   if (!original.includes(from)) {
     console.log(`NICHT GEFUNDEN  ${file}: ${name}`);
@@ -152,5 +164,5 @@ for (const [file, name, from, to, only] of mutations) {
   if (!caught) missed++;
   console.log(`${caught ? "erkannt " : "ÜBERLEBT"}  ${file}: ${name}`);
 }
-console.log(`${mutations.length} Mutationen, ${missed} nicht erkannt`);
+console.log(`${ran} von ${mutations.length} Mutationen geprüft (Teil ${shardIndex}/${shardCount}), ${missed} nicht erkannt`);
 process.exit(missed === 0 ? 0 : 1);

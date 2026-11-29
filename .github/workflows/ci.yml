@@ -37,14 +37,14 @@ permissions:
   contents: read
 
 jobs:
-  verify:
-    name: Typecheck · Lint · Test · Build
+  # Die Prüfung steht in drei Teilen nebeneinander statt nacheinander: Typprüfung und Lint, die Tests in drei
+  # Stücken, der Build. Jeder Teil richtet seinen Runner selbst ein (rund 20 s), dafür wartet keiner auf den
+  # anderen; der Lauf dauert so lange wie sein längster Teil. Öffentliche Repositories zahlen für die
+  # Standard-Runner nichts, mehr Jobs kosten also kein Geld.
+  checks:
+    name: Audit · Typecheck · Lint
     runs-on: ubuntu-latest
-    # Ein Lauf dauert vier bis fünf Minuten (gemessen an den letzten 30 Läufen
-    # auf main und PRs, höchstens 303 s). Die Grenze ist das Vierfache: ein
-    # hängender Test hält den Runner sonst bis zur Standardgrenze von 360
-    # Minuten (#222).
-    timeout-minutes: 20
+    timeout-minutes: 15
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
@@ -52,51 +52,82 @@ jobs:
       - name: Setup Node
         uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
         with:
-          # The version lives in .nvmrc and nowhere else in the workflows
-          # (audit.yml and e2e.yml read it the same way). It is the version
-          # Vercel runs in production (engines in package.json, the Vercel
-          # project setting) and the Docker image (node:24-alpine). Until
-          # 06.10.2026 CI tested 22 while production ran 24, so what shipped
-          # was never what was tested (audit M8). tests/guards/node-version.test.ts
-          # fails when any of these places drifts.
+          # Die Version steht nur in .nvmrc, alle Workflows lesen sie von dort; es ist die Version von Vercel
+          # (engines in package.json) und vom Docker-Image (tests/guards/node-version.test.ts).
           node-version-file: .nvmrc
           cache: npm
 
       - name: Install dependencies
         run: npm ci
 
-      # Security-Audit finding H-2: the tree had 11 advisories (one critical)
-      # that nothing was watching for. Gating on `high` keeps this actionable —
-      # moderate findings in dev-only tooling shouldn't block a release, but
-      # anything high or critical should be a decision, not a surprise.
-      # Failures are fixed by bumping, or by an explicit `overrides` entry in
-      # package.json with a comment saying why.
-      #
-      # Runs through scripts/audit-gate.mjs, which is `npm audit` at the same
-      # `high` threshold, split by tree (20.10.2026): a finding in what ships
-      # (`--omit=dev`) always fails, a finding only in a dev tool fails when a
-      # patched version exists, and is reported without failing when none does
-      # (GHSA-vfj7-8cjw-p6xm for `braces`: every version is affected, so there
-      # was nothing to bump to and no override to write). No exception list.
+      # `npm audit` ab `high`, nach Baum getrennt: ein Fund in dem, was ausgeliefert wird (`--omit=dev`), schlägt
+      # immer an, ein Fund nur in einem Entwicklungswerkzeug, wenn es eine gepatchte Version gibt, und wird ohne
+      # sie nur gemeldet. Keine Ausnahmeliste (scripts/audit-gate.mjs).
       - name: Audit dependencies
         run: node scripts/audit-gate.mjs
 
-      - name: Typecheck
-        run: npm run typecheck
+      # Typprüfung und Lint laufen gleichzeitig, der Runner hat vier Kerne. Jeder schreibt in eine eigene Datei,
+      # damit die Ausgaben nicht ineinanderlaufen; der Schritt scheitert, wenn einer der beiden scheitert.
+      - name: Typecheck und Lint
+        run: |
+          npm run typecheck > typecheck.log 2>&1 & typecheck=$!
+          npm run lint > lint.log 2>&1 & lint=$!
+          status=0
+          wait "$typecheck" || status=1
+          echo "::group::Typecheck"; cat typecheck.log; echo "::endgroup::"
+          wait "$lint" || status=1
+          echo "::group::Lint"; cat lint.log; echo "::endgroup::"
+          exit "$status"
 
-      - name: Lint
-        run: npm run lint
+  test:
+    name: Test (Teil ${{ matrix.shard }}/3)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      # Alle Teile laufen zu Ende, damit ein roter Teil nicht die Funde der anderen verdeckt.
+      fail-fast: false
+      matrix:
+        shard: [1, 2, 3]
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
 
+      - name: Setup Node
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      # Vitest teilt die Testdateien selbst auf, jede Datei läuft in genau einem Teil.
       - name: Test
-        run: npm run test
+        run: npm run test -- --shard=${{ matrix.shard }}/3
+
+  build:
+    name: Build
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+
+      - name: Setup Node
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
 
       - name: Build
         run: npm run build
         env:
-          # Public placeholder values. The Supabase clients read these lazily at
-          # runtime (every data page is force-dynamic, so nothing is prerendered
-          # against them) — these just keep `next build` from tripping on missing
-          # env on a clean runner. They are NOT secrets.
+          # Öffentliche Platzhalter, keine Geheimnisse. Die Supabase-Clients lesen sie erst zur Laufzeit (jede
+          # Datenseite ist force-dynamic), hier verhindern sie nur, dass `next build` auf einem leeren Runner an
+          # fehlenden Variablen scheitert.
           NEXT_PUBLIC_SUPABASE_URL: https://placeholder.supabase.co
           NEXT_PUBLIC_SUPABASE_ANON_KEY: placeholder-anon-key
 
@@ -104,6 +135,25 @@ jobs:
       # blockiert das erste Bild ebenfalls (scripts/check-css-chunks.mjs, tests/guards/css-chunks.test.ts).
       - name: One stylesheet
         run: node scripts/check-css-chunks.mjs
+
+  # Die Pflichtprüfung der Regeln für main heisst "Typecheck · Lint · Test · Build"; dieser Job trägt den Namen und
+  # ist grün, wenn alle Teile grün sind. `always()`, weil ein übersprungener Pflichtjob als bestanden gälte: scheitert
+  # ein Teil, muss dieser Job rot sein, nicht übersprungen.
+  verify:
+    name: Typecheck · Lint · Test · Build
+    needs: [checks, test, build]
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Alle Teile grün
+        env:
+          RESULTS: ${{ join(needs.*.result, ' ') }}
+        run: |
+          echo "Ergebnisse: $RESULTS"
+          for result in $RESULTS; do
+            [ "$result" = "success" ] || exit 1
+          done
 
   # Messung, keine Schranke (#221): welche Zeilen und Zweige die Tests
   # erreichen, damit "genug getestet" kein Gefühl bleibt. Eigener Job neben

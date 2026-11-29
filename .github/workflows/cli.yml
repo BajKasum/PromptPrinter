@@ -47,10 +47,16 @@ jobs:
       - name: Keine Laufzeit-Abhängigkeiten
         run: node -e "const p=require('./package.json');process.exit(p.dependencies||p.optionalDependencies?1:0)"
 
+  # Jede Mutation startet die ganze Testreihe neu, nacheinander dauert das rund 17 Minuten. Vier Teile auf vier
+  # Runnern teilen die Zeilen auf (MUTATION_SHARD in cli/test/mutation.mjs), zusammen jede genau einmal.
   mutation:
-    name: Mutationen
+    name: Mutationen (Teil ${{ matrix.shard }}/4)
     runs-on: ubuntu-latest
     timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2, 3, 4]
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
@@ -62,6 +68,8 @@ jobs:
 
       - name: Jede Schranke wird von einem Test bemerkt
         run: npm run mutation
+        env:
+          MUTATION_SHARD: ${{ matrix.shard }}/4
 
   mutation-windows:
     name: Mutationen unter Windows
