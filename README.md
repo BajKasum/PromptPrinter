@@ -4,7 +4,10 @@
 
 ### Turns a rough idea into one finished prompt that works in any AI.
 
+Open-source tool for your AI workflow: a web app, a terminal CLI and an MCP server. Self-host it with your own model.
+
 [![Live demo](https://img.shields.io/badge/live%20demo-promptprinter.app-2f6a9e?style=flat-square)](https://promptprinter.app)
+[![Release](https://img.shields.io/github/v/release/BajKasum/PromptPrinter?style=flat-square&color=2f6a9e)](https://github.com/BajKasum/PromptPrinter/releases/latest)
 [![CI](https://img.shields.io/github/actions/workflow/status/BajKasum/PromptPrinter/ci.yml?branch=main&label=CI&style=flat-square)](https://github.com/BajKasum/PromptPrinter/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-2f6a9e?style=flat-square)](LICENSE)
 
@@ -38,20 +41,30 @@ German, the app itself in English, German, French, Italian and Spanish.
 
 ### 2. In the terminal, without an account
 
-The terminal app in [`cli/`](cli/) brings Finn to your terminal. With `--local` it
-needs no account and talks straight to a model on your computer through [Ollama](https://ollama.com), or to any
-server with an OpenAI-compatible chat API. It is not on npm yet, so run it from source (Node 22 or newer, no
-dependencies):
+The terminal app in [`cli/`](cli/) brings Finn to your terminal (Node 22 or newer, no dependencies). It is not on
+npm yet, so install it from the [GitHub release](https://github.com/BajKasum/PromptPrinter/releases/tag/v2.0.1):
 
 ```bash
-git clone --depth 1 https://github.com/BajKasum/PromptPrinter.git
-cd PromptPrinter/cli
+npm install -g https://github.com/BajKasum/PromptPrinter/releases/download/v2.0.1/promptprinter-0.2.0.tgz --allow-remote=all
 ollama pull qwen3
-node bin/promptprinter.mjs --local
+promptprinter --local
 ```
 
-Then type `/pp` and your idea. Other servers work through `--base-url` and `--model`; the
-[CLI's README](cli/README.md) has the details.
+With `--local` it needs no account and talks straight to a model on your computer through
+[Ollama](https://ollama.com), or to any server with an OpenAI-compatible chat API (`--base-url`, `--model`). Then
+type `/pp` and your idea. Without `--local` it signs in to your PromptPrinter account. npm 12 installs from a web
+address only with `--allow-remote=all`. To run it from source instead, and for everything else, see the
+[CLI's README](cli/README.md).
+
+**Inside your AI client (MCP).** `promptprinter mcp` is an MCP server over stdio: it writes prompts and reads the
+ones you saved. It needs a PromptPrinter account, so run `promptprinter` once and sign in. In Claude Code:
+
+```bash
+claude mcp add promptprinter -- promptprinter mcp
+```
+
+Other clients, Windows and running from source are covered in the
+[CLI's README](cli/README.md#mcp-promptprinter-inside-your-ai-client).
 
 ### 3. Run the web app yourself
 
@@ -150,7 +163,7 @@ How good the prompts get depends on the model you pick. Small local models have 
   Turnstile on the anonymous auth actions, an SSRF guard for user endpoints, rate limits, an append-only security
   log, an optional TOTP second factor that sensitive actions then require, and terminal sign-in through a device
   code with sessions you can see and revoke. Reports go through [SECURITY.md](SECURITY.md).
-- **Tests.** Over 4,000 Vitest tests run on every change. More than 50 guard files in
+- **Tests.** Over 5,000 Vitest tests run on every change. More than 60 guard files in
   [`tests/guards/`](tests/guards/) hold repo-wide rules: layer boundaries, route lists, the cookie inventory
   against the cookie page, text contrast, SEO metadata, grants in migrations, pinned workflow actions, and that
   the strict settings of the hosted demo can't be loosened by self-hosting. A new safeguard counts only once
@@ -161,7 +174,7 @@ How good the prompts get depends on the model you pick. Small local models have 
   warnings, tests and production build, plus end-to-end runs, a Docker build and a daily audit. Every action is
   pinned to a commit SHA, every workflow reads the repository with `contents: read`, Dependabot runs weekly
   without auto-merge.
-- **History.** Over 200 merged pull requests. Decisions, measurements and removed features are dated in
+- **History.** Over 270 merged pull requests. Decisions, measurements and removed features are dated in
   [docs/CHANGELOG-2026.md](docs/CHANGELOG-2026.md) (in German).
 
 ## Project structure

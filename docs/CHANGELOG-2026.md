@@ -11,6 +11,38 @@ verschobene Datei zeigt auf ihren neuen Ort (`src/server/llm.ts` → `src/server
 
 ---
 
+## 2026-11-29: Terminal-App installierbar, npm vorbereitet, Release 2.0.1 (Branch `feat/cli-paket-und-release-2.0.1`)
+
+Kasums Auftrag: das Projekt für organisches Wachstum auf GitHub aufbereiten (Topics und Beschreibung, CLI auf npm
+vorbereiten, Release), ohne Produktidee oder Marke zu ändern.
+
+- **GitHub-Angaben (direkt geändert):** Beschreibung jetzt „Open-source developer tool for AI workflows: answer one
+  question, get a finished prompt for any AI. Web app, CLI and MCP server, self-hostable.“ (vorher „Open-source AI
+  chat that asks one bundled question and writes a finished prompt for any AI. Next.js and Supabase, self-hostable
+  with Ollama.“). Neue Topics `ai`, `developer-tools`, `cli`, `mcp`, `mcp-server` (18). GitHub soll Entwickler
+  ansprechen, das Versprechen „Prompts für jede KI und jede Aufgabe“ bleibt; `prompt-generator` bleibt als Suchwort.
+  „Ollama“ steht nicht mehr in der Beschreibung, weil kein echtes Ollama geprüft ist.
+- **npm-Paket:** der Name `promptprinter` ist frei (am Tag nachgesehen, auch `prompt-printer`, `promptprinter-cli`,
+  `@promptprinter/cli`). `package.json` mit `keywords`, `bugs`, `publishConfig`; `bin/promptprinter.mjs` in git
+  ausführbar. Die README steht auch auf npmjs.com, ihre Links sind deshalb vollständige Adressen. Berichtigt: ein
+  kostenloses Konto bekommt auch im Terminal zuerst die drei Gratis-Prompts.
+- **Installieren ohne npm:** `promptprinter-0.2.0.tgz` hängt am Release `v2.0.1`, beide READMEs installieren daraus
+  mit `--allow-remote=all` (npm 12 installiert sonst nichts von einer Adresse, laut npm-Doku). Kein Befehl holt den
+  Namen aus der Registry, wie bisher. Die erste npm-Fassung bekommt eine neue Nummer (`cli/CLAUDE.md`).
+- **`cli-release.yml`:** gestuftes Veröffentlichen (`npm stage publish`) statt direkt: npm erlaubt neuen Trusted
+  Publishern seit September 2026 ohnehin zuerst nur das, und jede Fassung braucht so Kasums Freigabe mit zweitem
+  Faktor. Dazu `check-latest` (npm ab 11.15.0 nötig), kein Cache. Test und Mutationen angepasst.
+- **`cli.yml`:** jeder Testlauf packt das Paket, installiert es in einen leeren Ordner und startet es von dort.
+- **Version:** `package.json` der Web-App auf 2.0.1 (stand auf 0.1.0, der Tag sagte 2.0.0). `docs/SETUP.md`: neue
+  Abschnitte „Releases“ und „Aktualisieren“ (die Update-Folge ist an keiner Installation durchgespielt).
+- **Geprüft:** CLI 183 Tests (180 grün, 3 auf anderen Plattformen), `npm run contract` ohne Abweichung, fünf
+  Mutationen erkannt; der CI-Schritt lokal mit gutem Paket grün, ohne `src` rot. Installation unter Windows (npm
+  11.9.0, warnt vor dem unbekannten `--allow-remote`) von einer nachgestellten Adresse mit Weiterleitung, dann
+  `--local` gegen den Modell-Stub, MCP über stdio ohne Anmeldung. Ein Programm ohne Shell findet unter Windows die
+  `.cmd` nicht, `cmd /c promptprinter` geht.
+- **Nicht geprüft:** npm 12 (nur Doku), macOS und Linux lokal (zeigt die CI), ein echtes Ollama, `claude mcp add`.
+  Nichts ist auf npm veröffentlicht.
+
 ## 2026-11-29: Abschluss-Hinweis nur noch unter einem fertigen Prompt (Branch `fix/fertig-hinweis-nur-mit-prompt`)
 
 Beim Aufnehmen des README-GIFs gefunden (Eintrag darunter): auch nach Finns gebündelter Rückfrage stand „Fertig, dein
