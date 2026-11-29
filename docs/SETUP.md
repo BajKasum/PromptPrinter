@@ -191,6 +191,24 @@ gehostetes Supabase-Projekt nehmen (eine Adresse für beide).
 Unter Linux hört Ollama nur auf `127.0.0.1`, ein Container erreicht es über `host-gateway` dann nicht. Docker Desktop
 leitet dorthin weiter, unter Linux braucht Ollama `OLLAMA_HOST=0.0.0.0` (und eine Firewall davor).
 
+### Aktualisieren
+
+Auf den gewünschten Stand wechseln (`git pull` oder ein Tag aus den Releases), dann:
+
+```bash
+npm ci
+npx --yes supabase@2.119.0 stop
+npx --yes supabase@2.119.0 start
+npx --yes supabase@2.119.0 migration up
+```
+
+`stop` und `start` lassen den lokalen Stack `config.toml` und die Mail-Vorlagen neu lesen, die Daten bleiben.
+`migration up` spielt die neuen Migrationen in die vorhandene Datenbank. Danach neu bauen und starten. An einer
+bestehenden Installation ist diese Folge nicht durchgespielt.
+
+Ein gehostetes Supabase-Projekt bekommt die Migrationen mit `supabase db push`. Seine Auth-Einstellungen und
+Mail-Vorlagen pflegt man im Dashboard: [Auth-Mails](#auth-mails-eigener-versand) und [Passwort ändern](#passwort-ändern).
+
 ### Was im Einzelbetrieb anders bleibt
 
 - **Ein Prozess.** Mehrere Instanzen hinter einem Lastverteiler bräuchten Upstash, sonst zählt jede für sich.
@@ -231,6 +249,18 @@ der Verlauf ist nach dem Neuladen da, ein Projekt lässt sich anlegen. Für den 
 
 Nicht geprüft: ein echtes Ollama und ein echtes Modell (die Qualität von Finns Prompts mit kleinen lokalen Modellen
 ist nicht gemessen), Linux als Docker-Host, LM Studio und die übrigen Server.
+
+## Releases
+
+- **Web-App:** ein Tag `vX.Y.Z` auf `main` und ein GitHub-Release dazu, Release Notes englisch. Nummer nach SemVer:
+  Fehlerbehebungen heben die letzte Stelle, neue Funktionen die mittlere, ein Bruch die erste (etwa eine Migration,
+  die eine bestehende Installation ohne eigenen Handgriff nicht übersteht). `version` in `package.json` und im
+  Lockfile trägt dieselbe Nummer (`npm version X.Y.Z --no-git-tag-version`).
+- **Release Notes** nennen, was Selbstbetreiber tun müssen (neue Migrationen, geänderte Mail-Vorlagen), und was
+  ungeprüft ist. Keine Angaben zu offenen Sicherheitslücken.
+- **Terminal-App:** eigene Nummer, eigener Weg ([cli/CLAUDE.md](../cli/CLAUDE.md), "Veröffentlichung"). Solange sie
+  nicht auf npm liegt, hängt ihr Paket (`npm pack` in `cli/` des getaggten Commits) am Release der Web-App, die
+  SHA-256 steht in den Notes.
 
 ## Scripts
 
