@@ -8,6 +8,10 @@
 [![CI](https://img.shields.io/github/actions/workflow/status/BajKasum/PromptPrinter/ci.yml?branch=main&label=CI&style=flat-square)](https://github.com/BajKasum/PromptPrinter/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-2f6a9e?style=flat-square)](LICENSE)
 
+<img src="docs/readme/demo.gif" alt="The PromptPrinter chat: someone asks for a security review of their web app, Finn asks one question with three short points, then writes the finished prompt, which gets copied" width="820" />
+
+<sub>A scripted example in the app's interface: an idea, one question, the finished prompt.</sub>
+
 </div>
 
 ## What it does
@@ -19,16 +23,6 @@ PromptPrinter adds one step before that. You tell Finn, the dolphin, what you ne
 question, only about what matters for this task (for a text: reader, tone, length; for software: screens, data,
 login), and then writes a prompt that stands on its own. Copy it into whichever AI you use. What Finn can't know
 stays in the prompt as a visible gap instead of being made up.
-
-<p align="center">
-  <img src="docs/readme/question.png" alt="The PromptPrinter landing page: Finn asks one question about a security review" width="820" />
-</p>
-
-<p align="center">
-  <img src="docs/readme/prompt.png" alt="The finished prompt for the security review, ready to copy" width="620" />
-</p>
-
-<p align="center"><sub>The demo on the landing page (in German): an idea, one question, the finished prompt.</sub></p>
 
 PromptPrinter ran as a paid service until November 2026 and is now an open-source project.
 [promptprinter.app](https://promptprinter.app) stays online as a demo.

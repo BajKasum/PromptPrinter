@@ -11,6 +11,20 @@ verschobene Datei zeigt auf ihren neuen Ort (`src/server/llm.ts` → `src/server
 
 ---
 
+## 2026-11-29: Englisches Demo-GIF im README (Branch `docs/readme-demo-gif`)
+
+Kasums Auftrag nach der Frage, wie das Repo mehr Sterne bekommt: man soll oben im README sofort sehen, was die App
+macht.
+
+- **`docs/readme/demo.gif`** (1230×990, rund 21 s, 2,0 MB) steht über „What it does“: eine Idee, eine gebündelte
+  Rückfrage, der fertige Prompt mit Platzhalter, Kopieren, die Knöpfe zum Öffnen. Die zwei deutschen Screenshots der
+  Startseite (`question.png`, `prompt.png`) sind entfernt, sonst hätte nichts mehr auf sie verwiesen.
+- **Aufnahme:** der echte `<Chat>` aus `src/`, auf Englisch, mit Vite gebündelt und headless mit Playwright
+  aufgenommen. Das Gespräch ist von Hand nach den Regeln des Systemprompts geschrieben und kommt statt eines Modells
+  im Stromformat von `/api/chat` an, darum nennt die Bildzeile es „scripted“. Das Gerüst liegt nicht im Repo.
+- **Gefunden:** die App zeigt nach jeder Antwort „Fertig, dein Prompt ist startklar.“ (`ChatFinishedMarker`), auch
+  nach der Rückfrage. In der Aufnahme ist die Zeile dort ausgeblendet, an der App ist nichts geändert.
+
 ## 2026-11-29: CI noch schneller, zweite Runde (Branch `ci/noch-schneller`)
 
 Kasums Auftrag nach dem Merge von #494: die Zeiten nachmessen und weiter beschleunigen, ohne Mehrkosten.
