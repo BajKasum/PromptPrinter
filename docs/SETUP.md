@@ -569,13 +569,14 @@ Statt Brevo (der Abschnitt darunter bleibt als Alternative) läuft der Versand �
   `465`, Benutzer `resend`, Passwort = ein Resend-API-Key nur für diese Domain
   (*Sending access*), Absender `noreply@promptprinter.app`, Name `PromptPrinter`. Das
   Limit bleibt bei 30 Mails pro Stunde (Resends Gratis-Tarif erlaubt laut Plan 100 am Tag).
-- **Vorlagen** aus `supabase/templates/` im Dashboard eingefügt, auf Kasums Angabe. **Offen (2026-11-29):** "Confirm
-  signup" und "Reset Password" haben sich mit #376 geändert und sind dort noch nicht neu eingefügt; bis dahin baut
-  das Dashboard den Link aus `.RedirectTo`.
-- **Nicht belegt:** dass je eine Mail zugestellt wurde. Es gab keinen Test mit einer
-  fremden Adresse (Kasum wollte keinen). "Confirm email" bleibt deshalb **aus**: es
-  einzuschalten, ohne dass der Versand je lief, ließe jede neue Registrierung ohne Zugang,
-  sobald er klemmt. Prüfen: Schritt 7 unten (Reset mit einer Adresse außerhalb des Teams),
+- **Vorlagen** aus `supabase/templates/` im Dashboard eingefügt, auf Kasums Angabe. "Confirm signup" und "Reset
+  Password" stehen dort seit dem 2026-11-29 in der Fassung, die den Link aus der Site URL baut (am Dashboard belegt).
+- **Geprüft (2026-11-29):** ein Passwort-Reset mit Kasums eigener Adresse, Mail, Link und neues Passwort gingen (laut
+  Kasum).
+- **Nicht belegt:** die Zustellung an eine fremde Adresse. Es gab keinen solchen Test
+  (Kasum wollte keinen). "Confirm email" bleibt deshalb **aus**: es einzuschalten, ohne
+  dass der Versand an Fremde je lief, ließe jede neue Registrierung ohne Zugang, sobald
+  er klemmt. Prüfen: Schritt 7 unten (Reset mit einer Adresse außerhalb des Teams),
   bei Fehlern die SQL aus Schritt 7 und in Resend *Logs*.
 - **Datenschutz:** Resend (Plus Five Five, Inc., USA; Versand aus Irland, Vertrag sieht
   überwiegend die USA vor, Aufbewahrung der Mailinhalte 30 Tage) steht als Empfänger in
@@ -633,7 +634,7 @@ Mails pro Tag) vor der Buchung auf brevo.com selbst prüfen. Ein anderer Anbiete
    |---|---|---|---|
    | Confirm signup | `supabase/templates/confirmation.html` | Bestätige deine E-Mail-Adresse für PromptPrinter | ja |
    | Reset Password | `supabase/templates/recovery.html` | Passwort zurücksetzen bei PromptPrinter | ja |
-   | Change Email Address | `supabase/templates/email_change.html` | Bestätige deine neue E-Mail-Adresse | nein (gibt es nicht) |
+   | Change Email Address | `supabase/templates/email_change.html` | Bestätige deine neue E-Mail-Adresse | nein (gibt es nicht, die Route löst den Link nicht ein) |
    | Invite user | `supabase/templates/invite.html` | Du wurdest zu PromptPrinter eingeladen | nein (nur über das Dashboard) |
 
    *Magic Link* und *Reauthentication* lösen weder App noch Dashboard aus, ihr
@@ -648,7 +649,8 @@ Mails pro Tag) vor der Buchung auf brevo.com selbst prüfen. Ein anderer Anbiete
    wer klickt, wäre in einem fremden Konto angemeldet (#376). Vor dem Einfügen die
    Site URL prüfen (oben, Punkt 5): zeigt sie woandershin, führen alle Mail-Links
    dorthin. Die Route löst ausserdem keinen Link mit doppeltem `token_hash` oder
-   `type` ein, nur die vier Arten der Vorlagen, und führt einen Reset-Link immer auf
+   `type` ein, nur die Arten der Vorlagen ohne den E-Mail-Wechsel (die App bietet keinen an),
+   und führt einen Reset-Link immer auf
    "Neues Passwort". Wer einen eigenen Link selbst verschickt, meldet den Klickenden
    weiter in seinem Konto an; bei einem Reset-Link steht dort die fremde Adresse.
 
@@ -822,8 +824,8 @@ Bis dahin schützen die Passwortregeln (mindestens zehn Zeichen, keine häufigen
 Die App ändert Passwörter nur über den Reset (`/reset-password`), und die Seite "Neues Passwort" lässt nur eine
 Sitzung aus einem Reset-Link durch (`features/auth/lib/recovery-session.ts`). Geschrieben wird aber direkt bei
 Supabase Auth (`updateUser`), das jede Sitzung selbst aufrufen kann. Die Schranke dort sind zwei Einstellungen im
-Dashboard unter *Authentication → Sign In / Providers → Email* (#385). **Stand 2026-11-29: noch nicht eingeschaltet**
-(Kasum):
+Dashboard unter *Authentication → Sign In / Providers → Email* (#385). **Beide sind seit dem 2026-11-29
+eingeschaltet** (Kasum, am Dashboard belegt):
 
 | Einstellung | Wirkung |
 |---|---|

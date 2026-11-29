@@ -6,8 +6,12 @@ import { NextResponse } from "next/server";
 import { createClient } from "@/server/supabase/server";
 import { safeNextPath, siteUrl } from "@/shared/lib/site-url";
 
-/** Die Arten der vier Mail-Vorlagen (supabase/templates/); andere löst hier niemand ein. */
-const MAIL_TYPES = ["recovery", "signup", "email_change", "invite"] as const;
+/**
+ * Die Arten der Mail-Vorlagen (supabase/templates/), deren Links hier eingelöst werden. Der E-Mail-Wechsel
+ * (`email_change`) fehlt bewusst: die App bietet keinen an, und was niemand anfordert, wird auch nicht eingelöst. Wer
+ * einen Wechsel einbaut, nimmt die Art hier auf.
+ */
+const MAIL_TYPES = ["recovery", "signup", "invite"] as const;
 const isMailType = (type: string): type is (typeof MAIL_TYPES)[number] =>
   (MAIL_TYPES as readonly string[]).includes(type);
 
