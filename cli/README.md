@@ -1,17 +1,17 @@
 <div align="center">
 
-<img src="assets/promptprinter-cli-logo.png" alt="PromptPrinter /cli (promptprinter-cli)" width="620" />
+<img src="https://raw.githubusercontent.com/BajKasum/PromptPrinter/main/cli/assets/promptprinter-cli-logo.png" alt="PromptPrinter /cli (promptprinter-cli)" width="620" />
 
 </div>
 
 # PromptPrinter in your terminal
 
-Tell Finn what you want, answer one short question, get one finished prompt that works in any AI. This program lives in the `cli/` folder of [PromptPrinter](https://github.com/BajKasum/PromptPrinter), next to the web app. Two ways to run it:
+Tell Finn what you want, answer one short question, get one finished prompt that works in any AI. This program lives in the `cli/` folder of [PromptPrinter](https://github.com/BajKasum/PromptPrinter), next to the web app. It is also an MCP server, and it has no dependencies. Two ways to run it:
 
 - **Without an account** (`--local`): Finn runs on a free open model on your own computer through [Ollama](https://ollama.com), or on any server with an OpenAI-compatible chat API (LM Studio, llama.cpp, vLLM, OpenRouter). Nothing goes to PromptPrinter.
 - **With your [PromptPrinter](https://promptprinter.app) account**: the same Finn as in the browser, your conversations show up there too.
 
-> **Status: version 0.2.0, ready for npm but not published yet.** Both modes, chat, `/pp --kontext` (local project context, sent only after a preview), `/an claude` / `/an codex` and the MCP server (account only) work.
+> **Status: version 0.2.0, not on npm yet: [install it from the GitHub release](#install).** Both modes, chat, `/pp --kontext` (local project context, sent only after a preview), `/an claude` / `/an codex` and the MCP server (account only) work. `--local` is tested against a stand-in for the model API, not yet against a real Ollama.
 
 ```text
 > /pp landing page for a hairdresser
@@ -24,47 +24,21 @@ Finn: Here is your prompt.
 /copy copy   /save save   /an claude or codex   /pp new prompt
 ```
 
-## Run it from source
-
-Needs Node 22 or newer. No dependencies.
-
-```bash
-git clone --depth 1 https://github.com/BajKasum/PromptPrinter.git
-cd PromptPrinter/cli
-```
-
-### Without an account, with a free model
-
-Install [Ollama](https://ollama.com), pull a model, start Finn:
-
-```bash
-ollama pull qwen3
-node bin/promptprinter.mjs --local
-```
-
-If Ollama has exactly one model, Finn takes it; with several, name one with `--model qwen3`. Any other server with an OpenAI-compatible chat API works through `--base-url`, for example LM Studio (`--base-url http://localhost:1234/v1`) or OpenRouter, whose free models end in `:free`:
-
-```bash
-PROMPTPRINTER_API_KEY=sk-or-... node bin/promptprinter.mjs --local --base-url https://openrouter.ai/api/v1 --model <name>:free
-```
-
-A key goes only into `PROMPTPRINTER_API_KEY`, never into an argument, where it would land in your shell history and the process list. Only `https` is accepted, `http` only for a server on this computer. Finn's rules are the same as on promptprinter.app ([`src/finn-prompt.mjs`](src/finn-prompt.mjs), a copy of the web app's rules that a test keeps identical). How good the prompts get depends on the model you choose.
-
-### With a PromptPrinter account
-
-```bash
-node bin/promptprinter.mjs
-```
-
-On first start the program shows a code. Open the address it shows, sign in if needed, type the code and confirm. There is no password in the terminal.
-
-A Free account chats with its own AI key, which you add once [in the browser](https://promptprinter.app/settings). The terminal never sees that key.
-
 ## Install
 
-There is no npm package yet. Until this line changes, a package called `promptprinter` on npm is not from this project.
+Needs Node 22 or newer.
 
-<!-- Ab der ersten Veröffentlichung sichtbar machen und den Satz oben ersetzen (CLAUDE.md, "Veröffentlichung"):
+The package is not on npm yet. Install the packaged build from the [GitHub release v2.0.1](https://github.com/BajKasum/PromptPrinter/releases/tag/v2.0.1):
+
+```bash
+npm install -g https://github.com/BajKasum/PromptPrinter/releases/download/v2.0.1/promptprinter-0.2.0.tgz --allow-remote=all
+```
+
+Then run `promptprinter`. npm 12 installs nothing from a web address unless you allow it, which is what `--allow-remote=all` does here; older npm versions may warn that they don't know the option and install anyway. The release page lists the SHA-256 of the file. To remove the program: `promptprinter logout` if you signed in, then `npm uninstall -g promptprinter`.
+
+Until this line changes, a package called `promptprinter` on npm is not from this project.
+
+<!-- Ab der ersten Veröffentlichung auf npm sichtbar machen, den Abschnitt "Install" darüber ersetzen (CLAUDE.md, "Veröffentlichung"):
 
 Needs Node 22 or newer.
 
@@ -75,8 +49,45 @@ promptprinter
 
 Try it without installing: `npx promptprinter`. Update with `npm install -g promptprinter@latest`. To remove it, first `promptprinter logout`, then `npm uninstall -g promptprinter`.
 
-From the second version on, each one is published from GitHub Actions with [provenance](https://docs.npmjs.com/generating-provenance-statements): the npm page names the commit and the workflow it was built from.
+From the second version on, each one is built in GitHub Actions and published with [provenance](https://docs.npmjs.com/generating-provenance-statements) after a manual approval: the npm page names the commit and the workflow it was built from.
 -->
+
+### Or run it from source
+
+```bash
+git clone --depth 1 https://github.com/BajKasum/PromptPrinter.git
+cd PromptPrinter/cli
+node bin/promptprinter.mjs
+```
+
+Wherever this page says `promptprinter`, `node bin/promptprinter.mjs` does the same.
+
+## Without an account, with a free model
+
+Install [Ollama](https://ollama.com), pull a model, start Finn:
+
+```bash
+ollama pull qwen3
+promptprinter --local
+```
+
+If Ollama has exactly one model, Finn takes it; with several, name one with `--model qwen3`. Any other server with an OpenAI-compatible chat API works through `--base-url`, for example LM Studio (`--base-url http://localhost:1234/v1`) or OpenRouter, whose free models end in `:free`:
+
+```bash
+PROMPTPRINTER_API_KEY=sk-or-... promptprinter --local --base-url https://openrouter.ai/api/v1 --model <name>:free
+```
+
+A key goes only into `PROMPTPRINTER_API_KEY`, never into an argument, where it would land in your shell history and the process list. Only `https` is accepted, `http` only for a server on this computer. Finn's rules are the same as on promptprinter.app ([`src/finn-prompt.mjs`](https://github.com/BajKasum/PromptPrinter/blob/main/cli/src/finn-prompt.mjs), a copy of the web app's rules that a test keeps identical). How good the prompts get depends on the model you choose.
+
+## With a PromptPrinter account
+
+```bash
+promptprinter
+```
+
+On first start the program shows a code. Open the address it shows, sign in if needed, type the code and confirm. There is no password in the terminal.
+
+A free account gets three prompts on the site's model (you agree to that once in the browser), after that it chats with your own AI key, which you add [in the browser](https://promptprinter.app/settings). The terminal never sees that key.
 
 ## Commands
 
@@ -98,7 +109,7 @@ Anything else you type goes to Finn. `Ctrl+C` stops a running reply; at the empt
 
 From the shell: `promptprinter --local [--model <name>] [--base-url <address>]`, `login`, `logout`, `whoami`, `mcp`, `--version`, `--help`.
 
-## MCP: PromptPrinter inside Claude Code, Claude Desktop and other MCP clients
+## MCP: PromptPrinter inside your AI client
 
 `promptprinter mcp` is an MCP server over stdio. It has three tools:
 
@@ -108,23 +119,33 @@ From the shell: `promptprinter --local [--model <name>] [--base-url <address>]`,
 | `list_saved_prompts` | your saved prompts, newest first; optional `query` and `limit` (1 to 50) |
 | `get_saved_prompt` | one saved prompt by `id` |
 
-It never signs in by itself: run `promptprinter` once in a terminal and sign in, the MCP server then uses that sign-in (and renews it). Without it, every tool answers "run `promptprinter` once and sign in". Conversations started through MCP are stored in your account like any chat.
+It needs a PromptPrinter account and never signs in by itself: run `promptprinter` once in a terminal and sign in, the MCP server then uses that sign-in (and renews it). Without it, every tool answers "run `promptprinter` once and sign in". Conversations started through MCP are stored in your account like any chat.
 
-From source, register it with the full path to this folder:
+With the program installed, register it in Claude Code:
+
+```bash
+claude mcp add promptprinter -- promptprinter mcp
+```
+
+Or in the configuration file of another client, for example `claude_desktop_config.json` of Claude Desktop:
+
+```json
+{"mcpServers":{"promptprinter":{"command":"promptprinter","args":["mcp"]}}}
+```
+
+On Windows, if your client can't start it, go through `cmd`: command `cmd`, arguments `/c`, `promptprinter`, `mcp`. From source, use `node` with the full path instead:
 
 ```bash
 claude mcp add promptprinter -- node /path/to/PromptPrinter/cli/bin/promptprinter.mjs mcp
 ```
 
-<!-- Ab der ersten Veröffentlichung sichtbar machen und den Satz "From source" samt Befehl oben ersetzen (CLAUDE.md, "Veröffentlichung"):
+<!-- Ab der ersten Veröffentlichung auf npm sichtbar machen und die Befehle für die installierte Datei ergänzen (CLAUDE.md, "Veröffentlichung"):
 
-Claude Code:
+Without installing first, through `npx` (Claude Code, then Claude Desktop):
 
 ```bash
 claude mcp add promptprinter -- npx -y promptprinter mcp
 ```
-
-Claude Desktop, in `claude_desktop_config.json`:
 
 ```json
 {"mcpServers":{"promptprinter":{"command":"npx","args":["-y","promptprinter","mcp"]}}}
@@ -163,6 +184,6 @@ npm run mutation  # breaks each safeguard, the tests must notice
 npm run contract  # compares the web app's files this program builds on with pinned checksums
 ```
 
-The real program against a local server, confirmed in the browser, needs the web app in the repository root and runs outside `npm test`: [acceptance/README.md](acceptance/README.md).
+The real program against a local server, confirmed in the browser, needs the web app in the repository root and runs outside `npm test`: [acceptance/README.md](https://github.com/BajKasum/PromptPrinter/blob/main/cli/acceptance/README.md).
 
-MIT, see [LICENSE](LICENSE). Security reports: [SECURITY.md](SECURITY.md).
+MIT, see [LICENSE](https://github.com/BajKasum/PromptPrinter/blob/main/cli/LICENSE). The name PromptPrinter, the logo and the pictures of Finn are [not covered](https://github.com/BajKasum/PromptPrinter#license). Security reports: [SECURITY.md](https://github.com/BajKasum/PromptPrinter/blob/main/cli/SECURITY.md).

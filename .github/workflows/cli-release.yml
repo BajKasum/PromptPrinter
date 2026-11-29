@@ -1,9 +1,11 @@
 name: CLI veröffentlichen
 
-# Veröffentlicht das Programm in cli/ auf npm, nie von selbst: nur ein Tag cli-vX.Y.Z startet ihn, und Tags setzt
-# Kasum von Hand. Angemeldet wird per Trusted Publishing (OIDC): kein npm-Token im Repo, npm hängt die Provenance
-# selbst an. Das setzt voraus, dass das Paket schon existiert und auf npmjs.com diesen Workflow als Trusted
-# Publisher kennt; die erste Version geht deshalb von Hand hinaus (cli/CLAUDE.md, "Veröffentlichung").
+# Legt das Programm in cli/ bei npm zur Freigabe ab, nie von selbst: nur ein Tag cli-vX.Y.Z startet ihn, und Tags
+# setzt Kasum von Hand. Angemeldet wird per Trusted Publishing (OIDC): kein npm-Token im Repo, npm hängt die
+# Provenance an. Der Workflow veröffentlicht nicht direkt, er legt die Fassung gestuft ab ("staged publishing"):
+# installierbar ist sie erst, wenn Kasum sie auf npmjs.com mit dem zweiten Faktor freigibt. Das setzt voraus, dass
+# das Paket schon existiert und auf npmjs.com diesen Workflow als Trusted Publisher kennt; die erste Version geht
+# deshalb von Hand hinaus (cli/CLAUDE.md, "Veröffentlichung").
 on:
   push:
     tags: ["cli-v*.*.*"]
@@ -21,10 +23,11 @@ defaults:
 
 jobs:
   publish:
-    name: npm publish
+    name: npm stage publish
     runs-on: ubuntu-latest
     timeout-minutes: 15
-    # Auf GitHub kann Kasum hier eine Freigabe von Hand verlangen (Settings, Environments, "npm").
+    # Der Trusted Publisher auf npmjs.com nennt diese Umgebung. Auf GitHub (Settings, Environments, "npm") lässt sich
+    # zusätzlich eine Freigabe von Hand verlangen.
     environment: npm
     permissions:
       contents: read
@@ -35,20 +38,24 @@ jobs:
         with:
           fetch-depth: 0
 
+      # check-latest: das gestufte Ablegen verlangt ein neueres npm, als ein älterer Node 24 im Runner mitbringt.
+      # Ohne Cache: ein Lauf, der veröffentlicht, übernimmt nichts aus früheren Läufen.
       - name: Node
         uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
         with:
           node-version-file: .nvmrc
+          check-latest: true
           registry-url: "https://registry.npmjs.org"
+          package-manager-cache: false
 
       - name: Nur was auf main liegt, und der Tag nennt die Version aus cli/package.json
         run: |
           git merge-base --is-ancestor "$GITHUB_SHA" origin/main
           node -e "const v = require('./package.json').version; if (process.env.GITHUB_REF_NAME !== 'cli-v' + v) { console.error('Tag ' + process.env.GITHUB_REF_NAME + ' passt nicht zu ' + v); process.exit(1); }"
 
-      - name: npm kann Trusted Publishing (ab 11.5.1)
+      - name: npm kann Trusted Publishing und gestuftes Ablegen (ab 11.15.0)
         run: |
-          node -e "const [a, b, c] = require('child_process').execSync('npm --version').toString().split('.').map(Number); process.exit(a * 1e6 + b * 1e3 + c >= 11005001 ? 0 : 1)"
+          node -e "const [a, b, c] = require('child_process').execSync('npm --version').toString().split('.').map(Number); process.exit(a * 1e6 + b * 1e3 + c >= 11015000 ? 0 : 1)"
 
       - name: Syntax
         run: npm run check
@@ -56,5 +63,5 @@ jobs:
       - name: Tests
         run: npm test
 
-      - name: Veröffentlichen
-        run: npm publish --provenance --access public
+      - name: Zur Freigabe ablegen
+        run: npm stage publish --provenance --access public

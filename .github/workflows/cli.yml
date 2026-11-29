@@ -110,3 +110,16 @@ jobs:
 
       - name: Tests
         run: npm test
+
+      # Das Paket, wie npm es ablegt, in einen leeren Ordner installieren und von dort starten: was in "files" fehlt
+      # oder der bin-Eintrag falsch nennt, fällt hier auf. Unter Windows legt npm die Befehle direkt in den Präfix.
+      - name: Aus dem Paket installieren und starten
+        shell: bash
+        run: |
+          mkdir -p "$PWD/../.pack"
+          npm pack --pack-destination "$PWD/../.pack"
+          npm install -g --prefix "$PWD/../.global" --no-audit --no-fund "$PWD"/../.pack/promptprinter-*.tgz
+          if [ "$RUNNER_OS" = "Windows" ]; then bin="$PWD/../.global"; else bin="$PWD/../.global/bin"; fi
+          PATH="$bin:$PATH"
+          test "$(promptprinter --version)" = "$(node -p "require('./package.json').version")"
+          promptprinter --help

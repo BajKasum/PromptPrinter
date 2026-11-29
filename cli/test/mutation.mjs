@@ -11,7 +11,9 @@ const filter = process.argv[2];
 const mutations = [
   ["package.json", "Tests im Paket", '"files": ["bin", "src", "LICENSE", "README.md"]', '"files": ["bin", "src", "test", "LICENSE", "README.md"]'],
   ["../.github/workflows/cli-release.yml", "Release auch ohne Tag", '    tags: ["cli-v*.*.*"]', '    branches: [main]\n    tags: ["cli-v*.*.*"]'],
-  ["../.github/workflows/cli-release.yml", "Release mit Token", "run: npm publish --provenance --access public", "run: npm publish --provenance --access public\n        env:\n          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}"],
+  ["../.github/workflows/cli-release.yml", "Release mit Token", "run: npm stage publish --provenance --access public", "run: npm stage publish --provenance --access public\n        env:\n          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}"],
+  ["../.github/workflows/cli-release.yml", "Release ohne Freigabe", "run: npm stage publish --provenance --access public", "run: npm publish --provenance --access public"],
+  ["../.github/workflows/cli-release.yml", "Release ohne Provenance", "run: npm stage publish --provenance --access public", "run: npm stage publish --access public"],
   ["src/text.mjs", "Steuerfolgen bleiben", '.replace(ESCAPE_SEQUENCE, "")', ""],
   ["src/text.mjs", "Steuerzeichen bleiben", '.replace(UNSAFE, "")', ""],
   ["src/chat.mjs", "Modelltext unbereinigt", "const clean = sanitize(parsed.data.text);", "const clean = parsed.data.text;"],
