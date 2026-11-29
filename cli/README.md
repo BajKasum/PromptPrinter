@@ -11,7 +11,7 @@ Tell Finn what you want, answer one short question, get one finished prompt that
 - **Without an account** (`--local`): Finn runs on a free open model on your own computer through [Ollama](https://ollama.com), or on any server with an OpenAI-compatible chat API (LM Studio, llama.cpp, vLLM, OpenRouter). Nothing goes to PromptPrinter.
 - **With your [PromptPrinter](https://promptprinter.app) account**: the same Finn as in the browser, your conversations show up there too.
 
-> **Status: version 0.2.0, not on npm yet: [install it from the GitHub release](#install).** Both modes, chat, `/pp --kontext` (local project context, sent only after a preview), `/an claude` / `/an codex` and the MCP server (account only) work. `--local` is tested against a stand-in for the model API, not yet against a real Ollama.
+> **Status: version 0.2.1.** Both modes, chat, `/pp --kontext` (local project context, sent only after a preview), `/an claude` / `/an codex` and the MCP server (account only) work. `--local` is tested against a stand-in for the model API, not yet against a real Ollama.
 
 ```text
 > /pp landing page for a hairdresser
@@ -28,20 +28,6 @@ Finn: Here is your prompt.
 
 Needs Node 22 or newer.
 
-The package is not on npm yet. Install the packaged build from the [GitHub release v2.0.1](https://github.com/BajKasum/PromptPrinter/releases/tag/v2.0.1):
-
-```bash
-npm install -g https://github.com/BajKasum/PromptPrinter/releases/download/v2.0.1/promptprinter-0.2.0.tgz --allow-remote=all
-```
-
-Then run `promptprinter`. npm 12 installs nothing from a web address unless you allow it, which is what `--allow-remote=all` does here; older npm versions may warn that they don't know the option and install anyway. The release page lists the SHA-256 of the file. To remove the program: `promptprinter logout` if you signed in, then `npm uninstall -g promptprinter`.
-
-Until this line changes, a package called `promptprinter` on npm is not from this project.
-
-<!-- Ab der ersten Veröffentlichung auf npm sichtbar machen, den Abschnitt "Install" darüber ersetzen (CLAUDE.md, "Veröffentlichung"):
-
-Needs Node 22 or newer.
-
 ```bash
 npm install -g promptprinter
 promptprinter
@@ -49,8 +35,7 @@ promptprinter
 
 Try it without installing: `npx promptprinter`. Update with `npm install -g promptprinter@latest`. To remove it, first `promptprinter logout`, then `npm uninstall -g promptprinter`.
 
-From the second version on, each one is built in GitHub Actions and published with [provenance](https://docs.npmjs.com/generating-provenance-statements) after a manual approval: the npm page names the commit and the workflow it was built from.
--->
+From the next version on, each one is built in GitHub Actions and published with [provenance](https://docs.npmjs.com/generating-provenance-statements) after a manual approval: the npm page names the commit and the workflow it was built from.
 
 ### Or run it from source
 
@@ -133,14 +118,6 @@ Or in the configuration file of another client, for example `claude_desktop_conf
 {"mcpServers":{"promptprinter":{"command":"promptprinter","args":["mcp"]}}}
 ```
 
-On Windows, if your client can't start it, go through `cmd`: command `cmd`, arguments `/c`, `promptprinter`, `mcp`. From source, use `node` with the full path instead:
-
-```bash
-claude mcp add promptprinter -- node /path/to/PromptPrinter/cli/bin/promptprinter.mjs mcp
-```
-
-<!-- Ab der ersten Veröffentlichung auf npm sichtbar machen und die Befehle für die installierte Datei ergänzen (CLAUDE.md, "Veröffentlichung"):
-
 Without installing first, through `npx` (Claude Code, then Claude Desktop):
 
 ```bash
@@ -150,7 +127,12 @@ claude mcp add promptprinter -- npx -y promptprinter mcp
 ```json
 {"mcpServers":{"promptprinter":{"command":"npx","args":["-y","promptprinter","mcp"]}}}
 ```
--->
+
+On Windows, if your client can't start one of these, go through `cmd`: command `cmd`, arguments `/c` followed by the command and its arguments, for example `/c`, `promptprinter`, `mcp`. From source, use `node` with the full path instead:
+
+```bash
+claude mcp add promptprinter -- node /path/to/PromptPrinter/cli/bin/promptprinter.mjs mcp
+```
 
 The server speaks MCP `2026-07-28` (per-request metadata, `server/discover`) and, for clients that still start with `initialize`, `2025-11-25`, `2025-06-18` and `2025-03-26`. stdout carries only protocol messages.
 

@@ -51,9 +51,9 @@ describe("terminal-data", () => {
     });
   });
 
-  it("steht auf dem heutigen Stand: npm ist noch nicht veröffentlicht", () => {
-    // Kasum veröffentlicht von Hand; erst danach diese Zeile und NPM_PUBLISHED zusammen ändern.
-    expect(NPM_PUBLISHED).toBe(false);
+  it("steht auf dem heutigen Stand: das Paket liegt auf npm", () => {
+    // Diese Zeile und NPM_PUBLISHED ändern sich zusammen (cli/CLAUDE.md, "Veröffentlichung").
+    expect(NPM_PUBLISHED).toBe(true);
   });
 
   // Der Weg ohne Konto, gegen README und Quellcode (local.mjs) in cli/ gelesen: `--local` steht als erstes

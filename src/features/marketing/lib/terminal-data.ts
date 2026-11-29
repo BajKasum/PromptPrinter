@@ -3,12 +3,12 @@
 // Ordner bin, Node 22 oder neuer, keine Abhängigkeiten; ohne Konto `--local` mit `--base-url`, `--model` und dem
 // Key nur in `PROMPTPRINTER_API_KEY`).
 //
-// Solange das Paket nicht auf npm liegt, zeigen alle drei die Installation aus dem Quellcode. Ein Paket
-// namens `promptprinter` auf npm, das nicht von diesem Projekt stammt, soll niemand wegen dieser Seiten
-// installieren. Nach der ersten Veröffentlichung (Kasum, von Hand) NPM_PUBLISHED auf true setzen und in
-// shared/lib/docs-nav.ts `updated` des Artikels nachziehen; die Tests daneben halten beide Zustände fest.
+// Das Paket liegt als `promptprinter` auf npm, alle drei zeigen die Installation von dort. Mit NPM_PUBLISHED =
+// false zeigen sie die Installation aus dem Quellcode, etwa wenn das Paket zurückgezogen ist: ein fremdes Paket
+// gleichen Namens soll niemand wegen dieser Seiten installieren. Wer den Schalter stellt, zieht in
+// shared/lib/docs-nav.ts `updated` des Artikels nach; die Tests daneben halten beide Zustände fest.
 
-export const NPM_PUBLISHED = false;
+export const NPM_PUBLISHED = true;
 
 export const CLI_REPO_URL = "https://github.com/BajKasum/PromptPrinter";
 /** Der Ordner des Programms im Repo, für den Link "auf GitHub". */
