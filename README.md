@@ -58,7 +58,9 @@ run `npx promptprinter --local`. For running it from source, and for everything 
 [CLI's README](cli/README.md).
 
 **Inside your AI client (MCP).** `promptprinter mcp` is an MCP server over stdio: it writes prompts and reads the
-ones you saved. It needs a PromptPrinter account, so run `promptprinter` once and sign in. In Claude Code:
+ones you saved. It is listed in the [official MCP Registry](https://registry.modelcontextprotocol.io) as
+`io.github.BajKasum/promptprinter`. It needs a PromptPrinter account, so run `promptprinter` once and sign in. In
+Claude Code:
 
 ```bash
 claude mcp add promptprinter -- promptprinter mcp
