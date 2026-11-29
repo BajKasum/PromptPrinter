@@ -14,6 +14,8 @@ import { MAX_TRANSCRIPT_MESSAGES } from "@/shared/lib/chat-limits";
 const replace = vi.fn();
 const refresh = vi.fn();
 vi.mock("next/navigation", () => ({ useRouter: () => ({ replace, refresh }) }));
+// Unter einem fertigen Prompt steht der Speichern-Knopf; sein ToastProvider sitzt im (app)-Layout, nicht im Test.
+vi.mock("@/shared/ui/toast", () => ({ useToast: () => ({ toast: vi.fn() }) }));
 
 const frame = (event: string, data: unknown) => `event: ${event}\ndata: ${JSON.stringify(data)}\n\n`;
 const encoder = new TextEncoder();
@@ -591,31 +593,37 @@ describe("Stopp, wenn der Strom schon geschlossen ist und nur noch geschrieben w
   });
 });
 
+const FINISHED = "Fertig, dein Prompt ist startklar.";
+/** Die Form, in der Finn den fertigen Prompt liefert (server/system-prompt.ts). */
+const promptBlock = (text: string) => `\`\`\`text\n${text}\n\`\`\``;
+const reply = (text: string, done: Record<string, unknown>) => ({
+  ok: true,
+  body: streamOf([frame("delta", { text }), frame("done", done)]),
+  json: async () => ({}),
+});
+/** Der Statusbereich für Bildschirmleser (chat.tsx). */
+const live = (container: HTMLElement) => container.querySelector("[aria-live='polite']");
+
+async function ask(user: ReturnType<typeof userEvent.setup>, text: string) {
+  await user.type(screen.getByRole("textbox"), text);
+  await user.click(screen.getByRole("button", { name: /Senden/ }));
+  expect(await screen.findByRole("button", { name: /Senden/ })).toBeInTheDocument();
+}
+
 // #416: die Route kam nicht dazu, den Zug mit `done` oder `error` abzuschliessen (Zeitgrenze der Plattform, ein
 // Proxy schliesst die Verbindung sauber). Der Strom ist danach einfach zu; der Zug darf so nicht hängen bleiben.
 describe("abgeschnittene Antwort (done.truncated, #403)", () => {
-  const FINISHED = "Fertig, dein Prompt ist startklar.";
   const ADVICE = "Erzeuge sie neu oder bitte mich um eine kürzere Fassung.";
-  const reply = (text: string, done: Record<string, unknown>) => ({
-    ok: true,
-    body: streamOf([frame("delta", { text }), frame("done", done)]),
-    json: async () => ({}),
-  });
-  const live = (container: HTMLElement) => container.querySelector("[aria-live='polite']");
-
-  async function ask(user: ReturnType<typeof userEvent.setup>, text: string) {
-    await user.type(screen.getByRole("textbox"), text);
-    await user.click(screen.getByRole("button", { name: /Senden/ }));
-    expect(await screen.findByRole("button", { name: /Senden/ })).toBeInTheDocument();
-  }
 
   it("zeigt den Hinweis an der Antwort, sagt ihn an und feiert nicht; nach einer weiteren Frage bleibt er ohne Rat", async () => {
     vi.stubGlobal(
       "fetch",
       vi
         .fn()
-        .mockResolvedValueOnce(reply("Ein halber Prompt", { conversationId: "c", assistantMessageId: "t-1", truncated: true }))
-        .mockResolvedValueOnce(reply("Die ganze Antwort", { conversationId: "c", assistantMessageId: "t-2" }))
+        .mockResolvedValueOnce(
+          reply(promptBlock("Ein halber Prompt"), { conversationId: "c", assistantMessageId: "t-1", truncated: true })
+        )
+        .mockResolvedValueOnce(reply(promptBlock("Die ganze Antwort"), { conversationId: "c", assistantMessageId: "t-2" }))
     );
     const { container } = render(<Chat initialConversationId="c" />);
     const user = userEvent.setup();
@@ -642,7 +650,7 @@ describe("abgeschnittene Antwort (done.truncated, #403)", () => {
       vi
         .fn()
         .mockResolvedValueOnce(reply("Halb", { conversationId: "c", assistantMessageId: "r-1", truncated: true }))
-        .mockResolvedValueOnce(reply("Ganz", { conversationId: "c", assistantMessageId: "r-2" }))
+        .mockResolvedValueOnce(reply(promptBlock("Ganz"), { conversationId: "c", assistantMessageId: "r-2" }))
     );
     render(<Chat initialConversationId="c" />);
     const user = userEvent.setup();
@@ -694,13 +702,60 @@ describe("abgeschnittene Antwort (done.truncated, #403)", () => {
   });
 
   it("ohne truncated gibt es keinen Hinweis", async () => {
-    vi.stubGlobal("fetch", vi.fn().mockResolvedValue(reply("Fertig", { conversationId: "c", assistantMessageId: "ok-1" })));
+    vi.stubGlobal(
+      "fetch",
+      vi.fn().mockResolvedValue(reply(promptBlock("Fertig"), { conversationId: "c", assistantMessageId: "ok-1" }))
+    );
     render(<Chat initialConversationId="c" />);
 
     await ask(userEvent.setup(), "Hi");
 
     await waitFor(() => expect(screen.getByText(FINISHED)).toBeInTheDocument());
     expect(screen.queryByTestId("truncated-note")).not.toBeInTheDocument();
+  });
+});
+
+describe("Abschluss-Markierung nur unter einem fertigen Prompt", () => {
+  const QUESTION = "Für wen ist die Einladung, und wann soll das Fest sein?";
+
+  it("bleibt nach Finns Rückfrage aus, die Ansage meldet die fertige Antwort trotzdem", async () => {
+    vi.stubGlobal("fetch", vi.fn().mockResolvedValue(reply(QUESTION, { conversationId: "c" })));
+    const { container } = render(<Chat initialConversationId="c" />);
+
+    await ask(userEvent.setup(), "Schreib mir eine Einladung");
+
+    // Die Ansage steht erst, wenn die Antwort übernommen ist: genau dann stünde auch die Markierung da.
+    await waitFor(() => expect(live(container)).toHaveTextContent("Antwort fertig."));
+    expect(within(screen.getByRole("log")).getByText(QUESTION)).toBeInTheDocument();
+    expect(screen.queryByText(FINISHED)).not.toBeInTheDocument();
+  });
+
+  it("erscheint nach dem fertigen Prompt", async () => {
+    const answer = `Hier ist er:\n\n${promptBlock("Schreibe eine Einladung zum Sommerfest.")}`;
+    vi.stubGlobal("fetch", vi.fn().mockResolvedValue(reply(answer, { conversationId: "c" })));
+    render(<Chat initialConversationId="c" />);
+
+    await ask(userEvent.setup(), "Schreib mir eine Einladung");
+
+    await waitFor(() => expect(screen.getByText(FINISHED)).toBeInTheDocument());
+  });
+
+  it("zählt nur die letzte Antwort: eine Rückfrage nach einem früheren Prompt zeigt sie nicht", async () => {
+    vi.stubGlobal("fetch", vi.fn().mockResolvedValue(reply(QUESTION, { conversationId: "c" })));
+    const { container } = render(
+      <Chat
+        initialConversationId="c"
+        initialMessages={[
+          { id: U1, role: "user", content: "Schreib mir eine Einladung" },
+          { id: A1, role: "assistant", content: promptBlock("Schreibe eine Einladung.") },
+        ]}
+      />
+    );
+
+    await ask(userEvent.setup(), "Mach daraus ein Sommerfest");
+
+    await waitFor(() => expect(live(container)).toHaveTextContent("Antwort fertig."));
+    expect(screen.queryByText(FINISHED)).not.toBeInTheDocument();
   });
 });
 
@@ -713,7 +768,13 @@ describe("Strom, der ohne done und ohne error endet (#416)", () => {
       vi
         .fn()
         .mockResolvedValueOnce(
-          cutOff([frame("meta", { conversationId: "c" }), frame("delta", { text: "Halb " }), frame("delta", { text: "fertig" })])
+          cutOff([
+            frame("meta", { conversationId: "c" }),
+            frame("delta", { text: "Halb " }),
+            frame("delta", { text: "fertig" }),
+            // Mit einem Prompt in der Antwort bliebe ohne den Abbruch die Abschluss-Markierung sichtbar.
+            frame("delta", { text: `\n\n${promptBlock("Ein Prompt")}` }),
+          ])
         )
         .mockResolvedValueOnce(cutOff([frame("delta", { text: "Weiter geht es" }), frame("done", { conversationId: "c" })]))
     );
@@ -726,10 +787,11 @@ describe("Strom, der ohne done und ohne error endet (#416)", () => {
     expect(await screen.findByRole("button", { name: /Senden/ })).toBeInTheDocument();
     expect(screen.queryByRole("button", { name: /stoppen/ })).not.toBeInTheDocument();
     expect(within(screen.getByRole("log")).getByText("Halb fertig")).toBeInTheDocument();
-    expect(screen.getByRole("status")).toHaveTextContent("Verbindung ist mitten in der Antwort abgebrochen");
+    // Der Prompt in der Antwort bringt eigene Statusbereiche mit, gesucht wird deshalb die Warnung selbst.
+    expect(screen.getByText(/Verbindung ist mitten in der Antwort abgebrochen/)).toHaveAttribute("role", "status");
     expect(screen.queryByRole("alert")).not.toBeInTheDocument();
     // Keine Feier für eine Antwort, die nicht fertig wurde.
-    expect(screen.queryByText("Fertig, dein Prompt ist startklar.")).not.toBeInTheDocument();
+    expect(screen.queryByText(FINISHED)).not.toBeInTheDocument();
 
     // Der nächste Zug läuft wie jeder andere. Erst auf sein Ende warten: die Antwort wandert aus der Vorschau in
     // das Ergebnis, ein früher gefundener Knoten wäre danach nicht mehr im Dokument.

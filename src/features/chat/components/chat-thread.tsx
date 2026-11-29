@@ -15,7 +15,14 @@ import {
 } from "@/features/chat/components/chat-transcript";
 import type { Msg } from "@/features/chat/lib/chat-wire";
 import { useT } from "@/shared/i18n/provider";
+import { extractPrompt } from "@/shared/lib/saved-prompts";
 import { isUuid } from "@/shared/lib/uuid";
+
+// „Fertig, dein Prompt ist startklar.“ gilt nur, wenn die letzte Antwort einen fertigen Prompt trägt: nach Finns
+// Rückfrage gibt es noch nichts zu kopieren. Maßstab ist derselbe wie beim Titel „Dein Prompt“
+// (chat-result-panel.tsx). Die Bedingung steht hier und nicht an justFinished, das auch die Ansage „Antwort fertig.“
+// trägt (chat.tsx): die gilt jeder Antwort.
+const carriesPrompt = (reply: Msg | undefined) => reply !== undefined && extractPrompt(reply.content) !== null;
 
 // Die eigene Frage samt Weg zum Bearbeiten. Der Rückruf entsteht erst hier aus der ID, so bekommt `memo` für jede
 // Zeile gleiche Werte, solange sich an ihr nichts ändert.
@@ -174,9 +181,9 @@ export function ChatThread({
                   onRevealed={onRevealed}
                 />
               )}
-              {/* Only after the last character is written: the answer to "is it
-                  done, can I copy it now?". */}
-              {justFinished && pending === null && <ChatFinishedMarker />}
+              {/* Erst wenn das letzte Zeichen eines Prompts steht: die Antwort auf „Ist er fertig, kann ich ihn
+                  jetzt kopieren?“. */}
+              {justFinished && pending === null && carriesPrompt(messages[lastAssistantIndex]) && <ChatFinishedMarker />}
 
               {/* Neu erzeugen (Planpunkt C-2). Sitzt unter der letzten Antwort,
                   weil es sich auf genau die bezieht — und nur im Ruhezustand,

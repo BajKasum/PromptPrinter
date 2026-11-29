@@ -11,6 +11,28 @@ verschobene Datei zeigt auf ihren neuen Ort (`src/server/llm.ts` → `src/server
 
 ---
 
+## 2026-11-29: Abschluss-Hinweis nur noch unter einem fertigen Prompt (Branch `fix/fertig-hinweis-nur-mit-prompt`)
+
+Beim Aufnehmen des README-GIFs gefunden (Eintrag darunter): auch nach Finns gebündelter Rückfrage stand „Fertig, dein
+Prompt ist startklar.“ unter der Antwort, obwohl es noch keinen Prompt gibt.
+
+- **`chat-thread.tsx`:** `ChatFinishedMarker` erscheint nur, wenn die letzte Antwort einen fertigen Prompt trägt
+  (`extractPrompt`, derselbe Maßstab wie beim Titel „Dein Prompt“). Ein Prompt aus einer früheren Antwort zählt nicht.
+- **Warum an der Anzeige:** `justFinished` trägt auch die Ansage „Antwort fertig.“ (`chat.tsx`). Die gilt jeder
+  Antwort, auch der Rückfrage, und nennt in keiner der fünf Sprachen einen Prompt: sie bleibt. Läge die Bedingung beim
+  Übernehmen der Antwort, verlöre ein Bildschirmleser nach der Rückfrage die Ansage.
+- **Sprachmodus geprüft, unverändert:** „den fertigen Prompt hab ich dir aufgeschrieben.“ sagt er nur dort, wo die
+  Antwort einen Codeblock hat (`voice-bar.tsx`), eine Rückfrage ohne Block liest er so vor, wie sie ist. Dass er jeden
+  Block für den Prompt hält, passt zum Systemprompt, nach dem nur der fertige Prompt in einem Block steht.
+- **Tests:** `chat.turn.test.tsx` hält Rückfrage, Prompt und „nur die letzte Antwort“ fest. Vier ältere Tests bekamen
+  einen Prompt-Block: drei verlangen den Hinweis, und die Prüfungen, dass bei gekürzter oder abgerissener Antwort nichts
+  feiert, wären ohne Block auch mit kaputter Schranke grün geblieben. Sechs Mutationen (Bedingung weg, irgendeine statt
+  der letzten Antwort, nie erfüllt, an `justFinished` statt an die Anzeige, gekürzte und abgerissene Antwort feiern),
+  jede von einem Test bemerkt.
+- **Sichtprüfung:** headless am echten `<Chat>` mit dem Gerüst der GIF-Aufnahme, ohne dessen Ausblenden: nach der
+  Rückfrage keine Zeile, nach dem Prompt eine. Das Ausblenden braucht es nicht mehr.
+- **Nicht geprüft:** mit echtem Konto gegen ein echtes Modell.
+
 ## 2026-11-29: Englisches Demo-GIF im README (Branch `docs/readme-demo-gif`)
 
 Kasums Auftrag nach der Frage, wie das Repo mehr Sterne bekommt: man soll oben im README sofort sehen, was die App
