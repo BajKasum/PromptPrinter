@@ -13,8 +13,14 @@ verschobene Datei zeigt auf ihren neuen Ort (`src/server/llm.ts` → `src/server
 
 ## 2026-11-29: Terminal-App auf npm, 0.2.1 (Branch `feat/npm-0.2.1`)
 
-Kasum hat nach dem Release 2.0.1 das npm-Konto und den zweiten Faktor eingerichtet. Veröffentlicht wird aus diesem
-Branch, gemergt erst danach, damit `main` kein Paket nennt, das es nicht gibt.
+Kasum hat nach dem Release 2.0.1 das npm-Konto und den zweiten Faktor eingerichtet und `promptprinter` 0.2.1 selbst
+veröffentlicht, aus diesem Branch (`8c162a9a`). Gemergt erst danach, damit `main` kein Paket nennt, das es nicht gibt.
+
+- **Veröffentlicht** am 29.11. um 14:17 UTC, nach npms Prüfung um 14:21 UTC installierbar. Geprüft: Prüfsumme der
+  Registry gleich dem vorbereiteten Paket, Installation unter Windows in einen leeren Ordner, `--local` gegen den
+  Modell-Stub, MCP über stdio ohne Anmeldung, `npx promptprinter --version`. Die Registry führt daneben einen
+  Platzhalter `0.0.0-stage` aus diesem Ablauf, `latest` ist 0.2.1.
+- **Nicht geprüft:** die Installation aus der Registry unter macOS und Linux, `claude mcp add`.
 
 - **Version 0.2.1:** `promptprinter-0.2.0.tgz` liegt im Release `v2.0.1`, eine Nummer nennt so nur einen Inhalt.
 - **Umgestellt:** beide READMEs (npm statt Release-Datei, dazu `npx`), `NPM_PUBLISHED` samt Test (Seiten `/terminal`,
