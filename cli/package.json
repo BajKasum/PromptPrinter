@@ -1,6 +1,7 @@
 {
   "name": "promptprinter",
-  "version": "0.2.1",
+  "version": "0.2.2",
+  "mcpName": "io.github.BajKasum/promptprinter",
   "description": "PromptPrinter in your terminal: tell Finn what you want, get one finished prompt for any AI. CLI and MCP server without dependencies.",
   "keywords": [
     "prompt",
