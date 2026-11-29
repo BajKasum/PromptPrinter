@@ -122,11 +122,11 @@ export function templateVariables(template: string): string[] {
 }
 
 /**
- * Was ebenfalls leer sein muss, aber nicht in .env.example steht: eine Variable, die der Code liest, und `VERCEL`, das
+ * Was ebenfalls leer sein muss, aber nicht in .env.example steht: `VERCEL`, das
  * `vercel env pull` in eine `.env.local` schreibt. tests/guards/e2e-env.test.ts hält fest, dass der Code sonst nichts
  * Unbekanntes liest.
  */
-export const NOT_IN_TEMPLATE = ["FREE_TRIAL_DAILY_CALLS", "VERCEL"];
+export const NOT_IN_TEMPLATE = ["VERCEL"];
 
 /**
  * Liest das OpenAI-SDK selbst aus der Umgebung, nicht der Code der App, steht also in keiner Vorlage: eine andere
