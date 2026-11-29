@@ -11,6 +11,34 @@ verschobene Datei zeigt auf ihren neuen Ort (`src/server/llm.ts` → `src/server
 
 ---
 
+## 2026-11-29: Schnellere CI ohne Mehrkosten (Branch `ci/schnellere-laeufe`)
+
+Kasums Auftrag: die CI schneller machen, nichts, das Geld kostet. Grundlage ist eine Messung der letzten 150 Läufe
+(27. bis 29.11., 256 Jobs, Mediane erfolgreicher Jobs, Wartezeit, Einrichtung und Arbeit getrennt).
+
+- **Gemessen vorher:** Wartezeit auf einen Runner höchstens 7 s, kein Thema. Die Pflichtprüfung "Typecheck · Lint ·
+  Test · Build" brauchte 188 s (p90 235): Einrichtung 20, Typprüfung 13, Lint 15, Tests 98, Build 35, alles
+  nacheinander. E2E-Smoketests 375 s (Supabase-Start 56, Tests 271), CLI-Mutationen 1057 s (117 Mutationen
+  nacheinander, jede mit der ganzen Testreihe). Vitest meldete in der CI "setup 21%, import 19%".
+- **`ci.yml`:** drei Jobs nebeneinander (Audit mit Typprüfung und Lint gleichzeitig in einem Schritt; Tests in drei
+  Teilen per `--shard`; Build mit der Stylesheet-Prüfung), dazu der Job "Typecheck · Lint · Test · Build", der auf
+  alle wartet und nur grün ist, wenn alle grün sind. Er trägt den Namen der Pflichtprüfung im Ruleset "main
+  schuetzen", das Ruleset bleibt unverändert. `if: always()`, weil ein übersprungener Pflichtjob als bestanden gälte.
+  Erwartet: rund 80 bis 90 s statt 188 s.
+- **`vitest.config.ts`:** das Node-Projekt lädt `vitest.setup.ts` nicht mehr (Testing Library und jest-dom, rund
+  0,3 s je Datei, für 253 Dateien ohne DOM). Das Zurücksetzen von `process.env` braucht es dort nicht, jede Datei
+  läuft in einem eigenen Prozess. Lokal: 253 Dateien grün, "setup" verschwindet aus der Aufteilung von Vitest.
+- **`cli.yml` und `cli/test/mutation.mjs`:** die Mutationen in vier Teilen auf vier Runnern (`MUTATION_SHARD="k/4"`,
+  jede Zeile in genau einem Teil; eine falsche Angabe bricht mit Code 2 ab). Erwartet rund 270 s statt 1057 s.
+- **`e2e.yml`:** die Smoketests in zwei Teilen, jeder mit eigenem Stack und Dev-Server, `workers: 1` gilt je Teil
+  weiter. Erwartet rund 240 s statt 375 s. Der Bericht bei einem Fehler heisst je Teil `playwright-report-<n>`.
+- **Verworfen:** die Supabase-Images cachen (das Herunterladen kostet nur rund 17 der 56 s, `docker save` und `load`
+  kosteten ähnlich viel); grössere Runner (kosten Geld); `paths-ignore` für Doku (eine übersprungene Pflichtprüfung
+  meldet sich nie, und mehrere Guards lesen `docs/`); die Messung der Abdeckung nur auf `main` (Kasum entscheidet);
+  ein pre-push-Hook (in 150 Läufen kein rotes CI).
+- **Nicht geprüft:** die Zeiten nach dem Umbau, die zeigt erst der Lauf dieses PR; die Aufteilung der Smoketests
+  lokal (`--list` braucht den Stack).
+
 ## 2026-11-29: Migrationen 0063 bis 0065 in Produktion (Branch `docs/migrationen-0063-0065-produktion`, #377 bis #379)
 
 - **Kasums Ja** ("Ja, anwenden") nach grünen Browser-Tests und dem Merge von #491. Angewendet mit dem

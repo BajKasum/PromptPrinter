@@ -63,10 +63,17 @@ permissions:
   contents: read
 
 jobs:
+  # Zwei Teile auf zwei Runnern, jeder mit eigenem Stack und eigenem Dev-Server: die Tests eines Teils teilen mit
+  # dem anderen weder Datenbank noch Ratenlimit, die Annahme von `workers: 1` (playwright.config.ts) gilt in jedem
+  # Teil weiter. Playwright teilt nach Dateien auf, jede läuft in genau einem Teil.
   smoke:
-    name: Smoketests im Browser (Chromium, lokaler Supabase-Stack)
+    name: Smoketests im Browser (Chromium, lokaler Supabase-Stack, Teil ${{ matrix.shard }}/2)
     runs-on: ubuntu-latest
     timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2]
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
@@ -122,14 +129,14 @@ jobs:
         run: npx playwright install-deps chromium
 
       - name: Tests
-        run: npx playwright test
+        run: npx playwright test --shard=${{ matrix.shard }}/2
 
       # Bei einem Fehler Bericht und Spuren zum Nachsehen (Screenshot, Trace).
       - name: Bericht sichern
         if: failure()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
-          name: playwright-report
+          name: playwright-report-${{ matrix.shard }}
           path: |
             playwright-report/
             test-results/
