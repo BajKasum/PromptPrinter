@@ -11,6 +11,23 @@ verschobene Datei zeigt auf ihren neuen Ort (`src/server/llm.ts` → `src/server
 
 ---
 
+## 2026-11-29: Migrationen 0063 bis 0065 in Produktion (Branch `docs/migrationen-0063-0065-produktion`, #377 bis #379)
+
+- **Kasums Ja** ("Ja, anwenden") nach grünen Browser-Tests und dem Merge von #491. Angewendet mit dem
+  Supabase-Werkzeug, Inhalt genau die Dateien aus `main` (`fe348e1`): `20261129085542
+  attachment_quota_counts_objects`, `20261129085547 project_file_text_limits`, `20261129085558
+  explicit_table_privileges`.
+- **Vorher, nur gelesen:** letzte Migration 0062; `project_files` leer; die Funktion war der Text aus 0045. Genauer
+  als im Eintrag darunter: die Rechte entsprachen 0065 bis auf sechs Lese-Rechte auf Abo-Spalten von `profiles`, die
+  das Lese-Recht auf der Tabelle ohnehin deckt. 0065 hat sie mit entzogen, sonst sind die Rechte gleich.
+- **Nachher, nur gelesen:** der Text der Funktion ist der aus 0063 (md5 von `prosrc` gegen die Datei), `anon` darf
+  sie nicht ausführen; die drei Constraints sind gültig; die drei Tabellen haben je Befehl eine Policy. Als
+  angemeldetes Konto mit Anhängen (Rolle `authenticated`, Transaktion abgebrochen) zählt das Kontingent genau die
+  Bytes seiner Objekte. Security-Advisors wie vorher (2), `/api/health` 200.
+- **Doku:** `CLAUDE.md` nennt 0001 bis 0065 als angewendet.
+- **Nicht geprüft:** ein Upload oder ein verbotener Schreibbefehl auf Produktion (nur lesend); das Verhalten belegen
+  die Browser-Tests gegen den lokalen Stack.
+
 ## 2026-11-29: Drei Migrationen zu den Sicherheits-Funden (Branch `fix/migrationen-0063-0065`, #377 bis #379)
 
 Zum Eintrag darunter der Teil in der Datenbank. **Auf Produktion nicht angewendet**, das braucht Kasums Ja.
