@@ -78,9 +78,6 @@ jobs:
           node-version-file: .nvmrc
           cache: npm
 
-      - name: Install dependencies
-        run: npm ci
-
       # Dieselbe Version wie in e2e.yml und docs/SETUP.md
       # (tests/guards/pinned-versions.test.ts hält alle Stellen gleich).
       - name: Supabase CLI
@@ -89,8 +86,23 @@ jobs:
           version: 2.119.0
 
       # Die App-Seite braucht ein Konto, also eine Datenbank und die Anmeldung.
-      - name: Lokalen Supabase-Stack starten
-        run: supabase start
+      # Der Stack startet im Hintergrund, während npm und Chromium installiert werden; "Auf den Supabase-Stack
+      # warten" holt das Ergebnis ab. Er wendet supabase/roles.sql (Standardrechte wie in Produktion) und alle
+      # Migrationen an, schlägt eine fehl, endet der Lauf beim Warten. Ein zweiter Versuch nur nach einem
+      # gescheiterten Start: auf dem Runner bekommt Docker gelegentlich keinen Port für einen Container.
+      - name: Supabase-Stack im Hintergrund starten
+        run: |
+          (
+            supabase start > supabase-start.log 2>&1 || {
+              echo "Erster Start gescheitert, zweiter Versuch." >> supabase-start.log
+              supabase stop --no-backup >> supabase-start.log 2>&1
+              supabase start >> supabase-start.log 2>&1
+            }
+            echo $? > supabase-start.exit
+          ) &
+
+      - name: Install dependencies
+        run: npm ci
 
       - name: Playwright-Browser (Cache)
         id: playwright-cache
@@ -107,6 +119,19 @@ jobs:
       - name: Systembibliotheken für Chromium
         if: steps.playwright-cache.outputs.cache-hit == 'true'
         run: npx playwright install-deps chromium
+
+      - name: Auf den Supabase-Stack warten
+        run: |
+          for i in $(seq 1 240); do
+            [ -f supabase-start.exit ] && break
+            sleep 1
+          done
+          cat supabase-start.log
+          if [ ! -f supabase-start.exit ]; then
+            echo "::error::supabase start war nach 240 s nicht fertig."
+            exit 1
+          fi
+          exit "$(cat supabase-start.exit)"
 
       # Baut und startet die App selbst (playwright.prod.config.ts, webServer):
       # die Umgebung des Builds und des Servers ist dieselbe, und NEXT_PUBLIC_*

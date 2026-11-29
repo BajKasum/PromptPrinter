@@ -63,17 +63,17 @@ permissions:
   contents: read
 
 jobs:
-  # Zwei Teile auf zwei Runnern, jeder mit eigenem Stack und eigenem Dev-Server: die Tests eines Teils teilen mit
+  # Vier Teile auf vier Runnern, jeder mit eigenem Stack und eigenem Dev-Server: die Tests eines Teils teilen mit
   # dem anderen weder Datenbank noch Ratenlimit, die Annahme von `workers: 1` (playwright.config.ts) gilt in jedem
   # Teil weiter. Playwright teilt nach Dateien auf, jede läuft in genau einem Teil.
   smoke:
-    name: Smoketests im Browser (Chromium, lokaler Supabase-Stack, Teil ${{ matrix.shard }}/2)
+    name: Smoketests im Browser (Chromium, lokaler Supabase-Stack, Teil ${{ matrix.shard }}/4)
     runs-on: ubuntu-latest
     timeout-minutes: 30
     strategy:
       fail-fast: false
       matrix:
-        shard: [1, 2]
+        shard: [1, 2, 3, 4]
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
@@ -86,9 +86,6 @@ jobs:
           node-version-file: .nvmrc
           cache: npm
 
-      - name: Install dependencies
-        run: npm ci
-
       # Dieselbe Version wie in docs/SETUP.md, damit lokal und in der CI derselbe
       # Stack läuft.
       - name: Supabase CLI
@@ -96,21 +93,23 @@ jobs:
         with:
           version: 2.119.0
 
-      # Wendet supabase/roles.sql (Standardrechte wie in Produktion) und danach
-      # alle Migrationen an. Schlägt eine Migration fehl, endet der Lauf hier.
-      - name: Lokalen Supabase-Stack starten
-        run: supabase start
-
-      # Adresse und Schlüssel liest e2e/support/env.ts selbst aus
-      # `supabase status -o env`. Hier nur sichtbar machen, dass der Stack steht.
-      - name: Stack prüfen
-        run: supabase status
-
-      # Migration und Typdatei dürfen nicht auseinanderlaufen: sonst prüft der Typprüfer gegen ein altes Schema.
-      - name: Datenbank-Typen sind aktuell
+      # Der Stack startet im Hintergrund, während npm und Chromium installiert werden; "Auf den Supabase-Stack
+      # warten" holt das Ergebnis ab. Er wendet supabase/roles.sql (Standardrechte wie in Produktion) und alle
+      # Migrationen an, schlägt eine fehl, endet der Lauf beim Warten. Ein zweiter Versuch nur nach einem
+      # gescheiterten Start: auf dem Runner bekommt Docker gelegentlich keinen Port für einen Container.
+      - name: Supabase-Stack im Hintergrund starten
         run: |
-          supabase gen types typescript --local --schema public > src/shared/supabase/database.types.ts
-          git diff --exit-code -- src/shared/supabase/database.types.ts
+          (
+            supabase start > supabase-start.log 2>&1 || {
+              echo "Erster Start gescheitert, zweiter Versuch." >> supabase-start.log
+              supabase stop --no-backup >> supabase-start.log 2>&1
+              supabase start >> supabase-start.log 2>&1
+            }
+            echo $? > supabase-start.exit
+          ) &
+
+      - name: Install dependencies
+        run: npm ci
 
       - name: Playwright-Browser (Cache)
         id: playwright-cache
@@ -128,8 +127,32 @@ jobs:
         if: steps.playwright-cache.outputs.cache-hit == 'true'
         run: npx playwright install-deps chromium
 
+      - name: Auf den Supabase-Stack warten
+        run: |
+          for i in $(seq 1 240); do
+            [ -f supabase-start.exit ] && break
+            sleep 1
+          done
+          cat supabase-start.log
+          if [ ! -f supabase-start.exit ]; then
+            echo "::error::supabase start war nach 240 s nicht fertig."
+            exit 1
+          fi
+          exit "$(cat supabase-start.exit)"
+
+      # Adresse und Schlüssel liest e2e/support/env.ts selbst aus
+      # `supabase status -o env`. Hier nur sichtbar machen, dass der Stack steht.
+      - name: Stack prüfen
+        run: supabase status
+
+      # Migration und Typdatei dürfen nicht auseinanderlaufen: sonst prüft der Typprüfer gegen ein altes Schema.
+      - name: Datenbank-Typen sind aktuell
+        run: |
+          supabase gen types typescript --local --schema public > src/shared/supabase/database.types.ts
+          git diff --exit-code -- src/shared/supabase/database.types.ts
+
       - name: Tests
-        run: npx playwright test --shard=${{ matrix.shard }}/2
+        run: npx playwright test --shard=${{ matrix.shard }}/4
 
       # Bei einem Fehler Bericht und Spuren zum Nachsehen (Screenshot, Trace).
       - name: Bericht sichern
