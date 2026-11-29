@@ -35,7 +35,7 @@ promptprinter
 
 Try it without installing: `npx promptprinter`. Update with `npm install -g promptprinter@latest`. To remove it, first `promptprinter logout`, then `npm uninstall -g promptprinter`.
 
-From the next version on, each one is built in GitHub Actions and published with [provenance](https://docs.npmjs.com/generating-provenance-statements) after a manual approval: the npm page names the commit and the workflow it was built from.
+Since 0.2.2, each version is built in GitHub Actions and published with [provenance](https://docs.npmjs.com/generating-provenance-statements) after a manual approval: the npm page names the commit and the workflow it was built from.
 
 ### Or run it from source
 
@@ -96,7 +96,7 @@ From the shell: `promptprinter --local [--model <name>] [--base-url <address>]`,
 
 ## MCP: PromptPrinter inside your AI client
 
-`promptprinter mcp` is an MCP server over stdio. It has three tools:
+`promptprinter mcp` is an MCP server over stdio, listed in the [official MCP Registry](https://registry.modelcontextprotocol.io) as `io.github.BajKasum/promptprinter`. It has three tools:
 
 | Tool | |
 |---|---|

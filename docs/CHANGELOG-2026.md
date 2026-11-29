@@ -11,6 +11,19 @@ verschobene Datei zeigt auf ihren neuen Ort (`src/server/llm.ts` → `src/server
 
 ---
 
+## 2026-11-29: Terminal-App 0.2.2 auf npm und im MCP-Register (Branch `docs/mcp-register-live`)
+
+Kasum hat veröffentlicht: Trusted Publisher auf npmjs.com eingetragen, Tag `cli-v0.2.2` auf `b00243e3`, die gestuft
+abgelegte Fassung freigegeben, danach `mcp-publisher` v1.8.21 (`validate`, `login github`, `publish`). Dazu auf GitHub
+ein Vorschaubild für das Repo gesetzt.
+
+- **Erster Lauf von `cli-release.yml`:** ging durch (Trusted Publishing, Provenance, gestuftes Ablegen).
+- **Geprüft:** npm führt 0.2.2 als `latest` mit `mcpName`, Prüfsumme gleich dem Lauf, mit Provenance; das MCP-Register
+  führt `io.github.BajKasum/promptprinter` 0.2.2 als aktiv, die Angaben wie in `cli/server.json`.
+- **Nicht geprüft:** die Installation von 0.2.2 aus npm auf einem Rechner, die Anzeige in Clients, die das Register
+  lesen.
+- **Umgestellt:** beide READMEs, `CLAUDE.md`, `cli/CLAUDE.md`.
+
 ## 2026-11-29: MCP-Register vorbereitet, Terminal-App 0.2.2 (Branch `feat/mcp-register`)
 
 Für die Sichtbarkeit soll der MCP-Server der Terminal-App ins offizielle MCP-Register. Vorbereitet, nichts
