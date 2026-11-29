@@ -11,6 +11,16 @@ verschobene Datei zeigt auf ihren neuen Ort (`src/server/llm.ts` → `src/server
 
 ---
 
+## 2026-11-29: Terminal-App auf npm, 0.2.1 (Branch `feat/npm-0.2.1`)
+
+Kasum hat nach dem Release 2.0.1 das npm-Konto und den zweiten Faktor eingerichtet. Veröffentlicht wird aus diesem
+Branch, gemergt erst danach, damit `main` kein Paket nennt, das es nicht gibt.
+
+- **Version 0.2.1:** `promptprinter-0.2.0.tgz` liegt im Release `v2.0.1`, eine Nummer nennt so nur einen Inhalt.
+- **Umgestellt:** beide READMEs (npm statt Release-Datei, dazu `npx`), `NPM_PUBLISHED` samt Test (Seiten `/terminal`,
+  `/mcp` und Hilfe-Artikel, dessen `updated` mitgeht), `docs/SETUP.md`, `CLAUDE.md`, `cli/CLAUDE.md`.
+- **Offen:** Trusted Publisher erst vor der nächsten Fassung (er verfällt nach 2 Tagen ohne Lauf).
+
 ## 2026-11-29: Terminal-App installierbar, npm vorbereitet, Release 2.0.1 (Branch `feat/cli-paket-und-release-2.0.1`)
 
 Kasums Auftrag: das Projekt für organisches Wachstum auf GitHub aufbereiten (Topics und Beschreibung, CLI auf npm

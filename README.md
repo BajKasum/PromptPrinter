@@ -8,6 +8,7 @@ Open-source tool for your AI workflow: a web app, a terminal CLI and an MCP serv
 
 [![Live demo](https://img.shields.io/badge/live%20demo-promptprinter.app-2f6a9e?style=flat-square)](https://promptprinter.app)
 [![Release](https://img.shields.io/github/v/release/BajKasum/PromptPrinter?style=flat-square&color=2f6a9e)](https://github.com/BajKasum/PromptPrinter/releases/latest)
+[![npm](https://img.shields.io/npm/v/promptprinter?style=flat-square&color=2f6a9e)](https://www.npmjs.com/package/promptprinter)
 [![CI](https://img.shields.io/github/actions/workflow/status/BajKasum/PromptPrinter/ci.yml?branch=main&label=CI&style=flat-square)](https://github.com/BajKasum/PromptPrinter/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-2f6a9e?style=flat-square)](LICENSE)
 
@@ -41,19 +42,19 @@ German, the app itself in English, German, French, Italian and Spanish.
 
 ### 2. In the terminal, without an account
 
-The terminal app in [`cli/`](cli/) brings Finn to your terminal (Node 22 or newer, no dependencies). It is not on
-npm yet, so install it from the [GitHub release](https://github.com/BajKasum/PromptPrinter/releases/tag/v2.0.1):
+The terminal app in [`cli/`](cli/) brings Finn to your terminal (Node 22 or newer, no dependencies). It is on npm
+as [`promptprinter`](https://www.npmjs.com/package/promptprinter):
 
 ```bash
-npm install -g https://github.com/BajKasum/PromptPrinter/releases/download/v2.0.1/promptprinter-0.2.0.tgz --allow-remote=all
+npm install -g promptprinter
 ollama pull qwen3
 promptprinter --local
 ```
 
 With `--local` it needs no account and talks straight to a model on your computer through
 [Ollama](https://ollama.com), or to any server with an OpenAI-compatible chat API (`--base-url`, `--model`). Then
-type `/pp` and your idea. Without `--local` it signs in to your PromptPrinter account. npm 12 installs from a web
-address only with `--allow-remote=all`. To run it from source instead, and for everything else, see the
+type `/pp` and your idea. Without `--local` it signs in to your PromptPrinter account. To try it without installing,
+run `npx promptprinter --local`. For running it from source, and for everything else, see the
 [CLI's README](cli/README.md).
 
 **Inside your AI client (MCP).** `promptprinter mcp` is an MCP server over stdio: it writes prompts and reads the
@@ -186,7 +187,7 @@ src/shell/       app frame: sidebar, mobile navigation, command palette
 src/server/      server only: model access, security, project memory, Supabase clients
 src/shared/      usable everywhere: UI, brand, i18n, small libraries
 tests/guards/    repo-wide rules
-cli/             the terminal app (own package without dependencies, not on npm yet)
+cli/             the terminal app (own package without dependencies, on npm as promptprinter)
 skill/           the Agent Skill /pp (skill/pp), its installer and the measurement
 e2e/             browser smoke tests
 supabase/        migrations, local stack config, mail templates

@@ -258,9 +258,8 @@ ist nicht gemessen), Linux als Docker-Host, LM Studio und die übrigen Server.
   Lockfile trägt dieselbe Nummer (`npm version X.Y.Z --no-git-tag-version`).
 - **Release Notes** nennen, was Selbstbetreiber tun müssen (neue Migrationen, geänderte Mail-Vorlagen), und was
   ungeprüft ist. Keine Angaben zu offenen Sicherheitslücken.
-- **Terminal-App:** eigene Nummer, eigener Weg ([cli/CLAUDE.md](../cli/CLAUDE.md), "Veröffentlichung"). Solange sie
-  nicht auf npm liegt, hängt ihr Paket (`npm pack` in `cli/` des getaggten Commits) am Release der Web-App, die
-  SHA-256 steht in den Notes.
+- **Terminal-App:** auf npm als `promptprinter`, eigene Nummer, eigener Weg
+  ([cli/CLAUDE.md](../cli/CLAUDE.md), "Veröffentlichung").
 
 ## Scripts
 
