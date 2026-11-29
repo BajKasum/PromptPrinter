@@ -37,7 +37,7 @@ permissions:
   contents: read
 
 jobs:
-  # Die Prüfung steht in drei Teilen nebeneinander statt nacheinander: Typprüfung und Lint, die Tests in drei
+  # Die Prüfung steht in drei Teilen nebeneinander statt nacheinander: Typprüfung und Lint, die Tests in vier
   # Stücken, der Build. Jeder Teil richtet seinen Runner selbst ein (rund 20 s), dafür wartet keiner auf den
   # anderen; der Lauf dauert so lange wie sein längster Teil. Öffentliche Repositories zahlen für die
   # Standard-Runner nichts, mehr Jobs kosten also kein Geld.
@@ -80,14 +80,14 @@ jobs:
           exit "$status"
 
   test:
-    name: Test (Teil ${{ matrix.shard }}/3)
+    name: Test (Teil ${{ matrix.shard }}/4)
     runs-on: ubuntu-latest
     timeout-minutes: 20
     strategy:
       # Alle Teile laufen zu Ende, damit ein roter Teil nicht die Funde der anderen verdeckt.
       fail-fast: false
       matrix:
-        shard: [1, 2, 3]
+        shard: [1, 2, 3, 4]
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
@@ -103,7 +103,7 @@ jobs:
 
       # Vitest teilt die Testdateien selbst auf, jede Datei läuft in genau einem Teil.
       - name: Test
-        run: npm run test -- --shard=${{ matrix.shard }}/3
+        run: npm run test -- --shard=${{ matrix.shard }}/4
 
   build:
     name: Build

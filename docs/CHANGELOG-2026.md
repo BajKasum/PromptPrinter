@@ -11,6 +11,30 @@ verschobene Datei zeigt auf ihren neuen Ort (`src/server/llm.ts` → `src/server
 
 ---
 
+## 2026-11-29: CI noch schneller, zweite Runde (Branch `ci/noch-schneller`)
+
+Kasums Auftrag nach dem Merge von #494: die Zeiten nachmessen und weiter beschleunigen, ohne Mehrkosten.
+
+- **Gemessen nach #494 (Lauf auf `main`, `0beb277`):** Pflichtprüfung nach rund 80 s grün (Build 63 s, Testteile
+  50, 49, 77 s), vorher 188 s. CLI-Mutationen in vier Teilen 254, 398, 245, 244 s: im zweiten Teil wartete
+  "src/api.mjs: folgt Umleitungen" 180 s auf die Grenze von `spawnSync` (die Tests hielten den Prozess offen), zwei
+  weitere je 30 s auf `--test-timeout`; jede andere Mutation 5,5 s. E2E-Teile 178 und 245 s: Playwright teilt nach
+  Anzahl der Tests, nicht nach Zeit (86 gegen 147 s Testzeit), dazu je rund 100 s Einrichtung. Im Lauf des PR
+  scheiterte ein E2E-Teil an `supabase start` (Docker bekam keinen Port für `supabase_inbucket`), auf `main` grün.
+- **`cli/test/mutation.mjs`:** je Mutation erst die Testdateien, die das geänderte Modul laden; bemerken sie nichts,
+  entscheidet die ganze Reihe wie bisher, das Urteil bleibt also dasselbe. `--test-force-exit` beendet einen Lauf,
+  sobald die Tests fertig sind. Lokal: die zwei Umleitungs-Mutationen 30 s statt 215 s.
+- **`e2e.yml`, `e2e-prod.yml`:** `supabase start` läuft im Hintergrund, während npm und Chromium installiert werden,
+  ein eigener Schritt wartet auf das Ergebnis (Log und Exit-Code in Dateien). Scheitert der Start, ein zweiter
+  Versuch nach `supabase stop`. Die Smoketests in vier statt zwei Teilen.
+- **`ci.yml`:** die Tests in vier statt drei Teilen.
+- **Grenze bedacht:** ein kostenloses Konto hat höchstens 20 Jobs gleichzeitig. Ein PR, der `src/` und `cli/` ändert,
+  startet rund 27 (CI 8, E2E 4, E2E Produktion 1, CodeQL 2, CLI 12): dann warten einige kurz, Geld kostet es nicht.
+- **Verworfen:** Playwright mit `fullyParallel` (teilte auch die Tests einer Datei auf; ob sie ohne die
+  Reihenfolge ihrer Datei laufen, ist nicht geprüft); den Build-Cache von Turbopack (eine Einstellung in `next.config.ts`, die auch den Build auf Vercel
+  ändert).
+- **Nicht geprüft:** die neuen Zeiten, die zeigt der Lauf dieses PR.
+
 ## 2026-11-29: Schnellere CI ohne Mehrkosten (Branch `ci/schnellere-laeufe`)
 
 Kasums Auftrag: die CI schneller machen, nichts, das Geld kostet. Grundlage ist eine Messung der letzten 150 Läufe

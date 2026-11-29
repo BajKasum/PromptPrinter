@@ -3,7 +3,7 @@
 // nach POSIX gibt es unter Windows nicht, diese Zeilen laufen nur anderswo (in der CI unter Linux); die
 // Zugriffslisten von Windows nur dort (in der CI: npm run mutation -- "unter Windows").
 import { spawnSync } from "node:child_process";
-import { readFileSync, writeFileSync } from "node:fs";
+import { readdirSync, readFileSync, writeFileSync } from "node:fs";
 
 const POSIX = "posix";
 const WINDOWS = "win32";
@@ -137,6 +137,27 @@ if (shardCount < 1 || shardIndex < 1 || shardIndex > shardCount) {
   process.exit(2);
 }
 
+const TEST_FILES = readdirSync("test")
+  .filter((name) => name.endsWith(".test.mjs"))
+  .map((name) => `test/${name}`);
+
+/** Die Testdateien, die `src/<name>.mjs` laden; für andere Dateien (package.json, Workflows) keine. */
+function relatedTests(file) {
+  if (!file.startsWith("src/")) return [];
+  return TEST_FILES.filter((test) => readFileSync(test, "utf8").includes(file));
+}
+
+// `--test-force-exit` beendet den Lauf, sobald die Tests fertig sind, auch wenn ein Server oder Timer der Mutation
+// den Prozess offen hielte; sonst wartete er bis zur Grenze von `timeout`. Ein abgebrochener Lauf zählt als
+// bemerkt, wie ein roter Test.
+function failed(files) {
+  const result = spawnSync(process.execPath, ["--test", "--test-force-exit", "--test-timeout=30000", ...files], {
+    encoding: "utf8",
+    timeout: 180_000,
+  });
+  return result.status !== 0;
+}
+
 let missed = 0;
 let ran = 0;
 for (const [index, [file, name, from, to, only]] of mutations.entries()) {
@@ -154,13 +175,16 @@ for (const [index, [file, name, from, to, only]] of mutations.entries()) {
     continue;
   }
   writeFileSync(file, original.replace(from, to));
-  let result;
+  let caught;
   try {
-    result = spawnSync(process.execPath, ["--test", "--test-timeout=30000", "test/*.test.mjs"], { encoding: "utf8", timeout: 180_000 });
+    // Erst die Testdateien, die das geänderte Modul selbst laden: schlägt eine davon an, schlüge auch die ganze
+    // Reihe an. Bemerken sie nichts, entscheidet die ganze Reihe, das Urteil ist also dasselbe wie mit ihr allein.
+    const related = relatedTests(file);
+    caught = related.length > 0 && failed(related);
+    if (!caught) caught = failed(["test/*.test.mjs"]);
   } finally {
     writeFileSync(file, original);
   }
-  const caught = result.status !== 0;
   if (!caught) missed++;
   console.log(`${caught ? "erkannt " : "ÜBERLEBT"}  ${file}: ${name}`);
 }
