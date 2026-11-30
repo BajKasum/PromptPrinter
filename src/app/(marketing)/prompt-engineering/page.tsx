@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { GuideScene } from "@/features/marketing/components/guide/guide-art";
-import { GuideShell } from "@/features/marketing/components/guide/guide-shell";
+import { GuideArticle } from "@/features/marketing/components/guide/guide-article";
 import { guideIndexMetadata } from "@/features/marketing/lib/article-metadata";
 import {
   GUIDE_CHAPTERS,
@@ -49,7 +49,7 @@ function ChapterCard({ chapter, number }: { chapter: GuideChapter; number: numbe
 
 export default function PromptingGuidePage() {
   return (
-    <GuideShell current="Start here">
+    <GuideArticle>
       <Rise>
         <header className="flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
           <div>
@@ -59,7 +59,7 @@ export default function PromptingGuidePage() {
             <h1 className="text-balance text-[38px] font-semibold leading-[1.05] tracking-[-0.04em] text-foreground md:text-[56px]">
               Learn to write the prompt <span className="gradient-text">yourself.</span>
             </h1>
-            <p className="mt-5 max-w-xl text-[17px] leading-[1.65] text-secondary">
+            <p className="mt-5 max-w-2xl text-[18px] leading-[1.65] text-secondary">
               Prompt engineering is telling a model what you want, checking what comes back and improving the
               instructions. {GUIDE_CHAPTERS.length} short chapters with pictures, templates and exercises, for any AI.
             </p>
@@ -119,6 +119,6 @@ export default function PromptingGuidePage() {
           .
         </p>
       </section>
-    </GuideShell>
+    </GuideArticle>
   );
 }

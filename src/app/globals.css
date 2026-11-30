@@ -407,18 +407,24 @@
    * Spezifität: jede Utility-Klasse an einem Baustein (Abbildung, Prompt-Block, Übung) gewinnt.
    */
   .guide-prose {
-    font-size: 15.5px;
+    font-size: 16px;
     line-height: 1.75;
     color: hsl(var(--foreground) / 0.76);
+  }
+  /* Die Spalte ist ab lg breit: grössere Schrift hält die Zeilen lesbar. */
+  @media (min-width: 64rem) {
+    .guide-prose {
+      font-size: 17px;
+    }
   }
   .guide-prose :where(p, ul, ol) {
     margin-bottom: 1rem;
   }
   .guide-prose :where(h2) {
     /* Zusätzlich zum scroll-padding der Seite: am Handy liegt unter dem Kopf noch der Balken "Contents". */
-    scroll-margin-top: 2.5rem;
+    scroll-margin-top: 3.5rem;
     margin: 3.5rem 0 1rem;
-    font-size: 24px;
+    font-size: 26px;
     font-weight: 600;
     line-height: 1.25;
     letter-spacing: -0.015em;
@@ -429,7 +435,7 @@
   }
   .guide-prose :where(h3) {
     margin: 1.75rem 0 0.5rem;
-    font-size: 16px;
+    font-size: 18px;
     font-weight: 600;
     color: hsl(var(--foreground));
   }
