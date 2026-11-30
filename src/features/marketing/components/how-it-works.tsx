@@ -42,6 +42,45 @@ const FLOATERS: FloaterSpec[] = [
   { kind: "star", top: "93%", left: "80%", size: 9, delay: 0.4, duration: 3.1 },
 ];
 
+/** Der leuchtende Knoten eines Schritts, über der Linie. */
+function StepNode({
+  Icon,
+  index,
+  reduceMotion,
+  nodeRef,
+}: {
+  Icon: (typeof steps)[number]["Icon"];
+  index: number;
+  reduceMotion: boolean | null;
+  nodeRef: (node: HTMLDivElement | null) => void;
+}) {
+  return (
+    // Reine Dekoration, deshalb nicht in der Tab-Reihenfolge. Ohne eigenes tabIndex setzt framer-motion bei
+    // `whileTap` selbst eines, unter reduced-motion also nur auf dem Server: dann liefern Server und Browser
+    // verschiedenes HTML.
+    <m.div
+      ref={nodeRef}
+      tabIndex={-1}
+      whileHover={reduceMotion ? undefined : { scale: 1.14 }}
+      whileTap={reduceMotion ? undefined : { scale: 1.05 }}
+      transition={{ type: "spring", stiffness: 320, damping: 18 }}
+      className="relative flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-accent/40 bg-surface-raised shadow-[0_0_0_1px_hsl(var(--accent)/0.12),0_0_22px_3px_hsl(var(--accent)/0.28)] md:h-12 md:w-12"
+    >
+      {/* Pulsing glow ring, a slow radar ping, staggered per step
+          so the three nodes don't pulse in lockstep. Bewegt per CSS (`.finn-pulse` in
+          app/globals.css), im Compositor statt je Bild in JavaScript. Immer gerendert und
+          unter reduced-motion per CSS versteckt: so liefern Server und Browser dasselbe
+          HTML, ein Rendern nur ohne reduzierte Bewegung ergäbe React-Fehler #418. */}
+      <span
+        aria-hidden
+        className="finn-pulse absolute inset-0 rounded-full bg-accent/25"
+        style={{ animationDelay: `${index * PULSE_STAGGER_S}s` }}
+      />
+      <Icon className="relative z-10 h-5 w-5 text-accent-text" strokeWidth={1.8} />
+    </m.div>
+  );
+}
+
 export function HowItWorks() {
   const reduceMotion = useReducedMotion();
 
@@ -97,27 +136,14 @@ export function HowItWorks() {
                 <div className={cn("flex gap-5 md:gap-6", !last && "pb-8 md:pb-10")}>
                   {/* Rail: glowing icon node, positioned above the spine. */}
                   <div className="flex flex-col items-center">
-                    <m.div
-                      ref={(el) => {
-                        nodeRefs.current[i] = el;
+                    <StepNode
+                      Icon={Icon}
+                      index={i}
+                      reduceMotion={reduceMotion}
+                      nodeRef={(node) => {
+                        nodeRefs.current[i] = node;
                       }}
-                      whileHover={reduceMotion ? undefined : { scale: 1.14 }}
-                      whileTap={reduceMotion ? undefined : { scale: 1.05 }}
-                      transition={{ type: "spring", stiffness: 320, damping: 18 }}
-                      className="relative flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-accent/40 bg-surface-raised shadow-[0_0_0_1px_hsl(var(--accent)/0.12),0_0_22px_3px_hsl(var(--accent)/0.28)] md:h-12 md:w-12"
-                    >
-                      {/* Pulsing glow ring, a slow radar ping, staggered per step
-                          so the three nodes don't pulse in lockstep. Bewegt per CSS (`.finn-pulse` in
-                          app/globals.css), im Compositor statt je Bild in JavaScript. Immer gerendert und
-                          unter reduced-motion per CSS versteckt: so liefern Server und Browser dasselbe
-                          HTML, ein Rendern nur ohne reduzierte Bewegung ergäbe React-Fehler #418. */}
-                      <span
-                        aria-hidden
-                        className="finn-pulse absolute inset-0 rounded-full bg-accent/25"
-                        style={{ animationDelay: `${i * PULSE_STAGGER_S}s` }}
-                      />
-                      <Icon className="relative z-10 h-5 w-5 text-accent-text" strokeWidth={1.8} />
-                    </m.div>
+                    />
                   </div>
 
                   {/* Content card, lifts and glows a little brighter on hover. */}
