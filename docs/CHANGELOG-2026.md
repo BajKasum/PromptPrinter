@@ -11,6 +11,21 @@ verschobene Datei zeigt auf ihren neuen Ort (`src/server/llm.ts` → `src/server
 
 ---
 
+## 2026-11-30: README-Bilder auf Englisch (Branch `docs/readme-images-english`)
+
+Der letzte offene Punkt von #479 nach der englischen Website (Eintrag darunter). Schliesst #479.
+
+- **`docs/readme/workspace.png`** (944×630, 77 KB): der Abschnitt „Not just one result. Your whole workspace.“ der
+  Startseite mit der Projektansicht und drei Projekten, jetzt englisch. Aufgenommen wie das deutsche Bild vom
+  2026-11-19: headless mit Playwright von promptprinter.app (nach dem Deploy der englischen Website), hell, 1280 px
+  breit, Pixelverhältnis 1, derselbe Ausschnitt (`#product` mit 24 px Rand links, rechts und oben, 29 px unter dem
+  Rahmen). Mit reduzierter Bewegung, damit Finn an seinem Ruheplatz steht; verlustfrei nachkomprimiert (ffmpeg).
+- **`docs/readme/demo.gif`** (1230×990, 21,5 s, 2,0 MB) war schon seit dem 2026-11-29 englisch. Neu aufgenommen mit
+  dem heutigen Stand und demselben Gerüst, aber ohne das Ausblenden der Abschlusszeile nach der Rückfrage: das macht die
+  App selbst (Eintrag „Abschluss-Hinweis nur noch unter einem fertigen Prompt“). Inhalt, Länge und Grösse wie vorher,
+  ebenso flüssig (264 von 323 Einzelbildern wechseln, vorher 270); ein erster Lauf mit 237 blieb ungenutzt.
+- **README:** Bildtexte und Bildzeile beschreiben weiter, was die Bilder zeigen, unverändert.
+
 ## 2026-11-30: Website auf Englisch (Branch `feat/website-english`)
 
 Kasums Entscheid vom selben Tag: PromptPrinter soll international Nutzer finden, dafür muss die Website englisch sein.
