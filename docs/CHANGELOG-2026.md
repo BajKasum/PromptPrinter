@@ -11,6 +11,44 @@ verschobene Datei zeigt auf ihren neuen Ort (`src/server/llm.ts` → `src/server
 
 ---
 
+## 2026-11-30: Website auf Englisch (Branch `feat/website-english`)
+
+Kasums Entscheid vom selben Tag: PromptPrinter soll international Nutzer finden, dafür muss die Website englisch sein.
+Ersetzt die Regel "Landing, Auth-Seiten und Rechtstexte bleiben deutsch" vom 2026-09-29. Bezug #479.
+
+- **Englisch statt Deutsch, keine zweisprachige Website:** Startseite samt Hero-Demo, `/open-source`, `/skill`,
+  `/terminal`, `/mcp`, die Hilfe (zwölf Artikel, alle mit `updated` 2026-11-30), `/about`, `/contact` samt Formular
+  und Mails, `/compare` (vier), `/tasks` (fünf, Beispiel-Prompts neu auf Englisch nach Finns Regeln), geteilte Prompts,
+  Anmeldung, Registrierung, zweiter Faktor, Passwort-Reset, 404 und Fehlerseiten. Dazu Metadaten (`lang="en"`,
+  `og:locale` `en_GB`, `inLanguage` im JSON-LD), die Vorschaukarten, `llms.txt` (der Abschnitt "English" entfällt) und
+  `security.txt` (`Preferred-Languages: en, de`). Britische Schreibung wie im README.
+- **Adressen:** englische Pfade; die 32 deutschen leiten dauerhaft (308) weiter, die Query kommt mit (`GERMAN_PATHS` in
+  `next.config.ts`). `redirects.test.ts` prüft jedes Ziel und dass kein deutscher Ordner bleibt, `produktion.spec.ts`
+  fünf Umleitungen im Produktionsaufbau. Anker `#funktionen` heisst `#features`, `#produkt` heisst `#product` (ein
+  alter Anker landet oben auf der Startseite). Vorschaukarten unter `/og/compare/…` und `/og/tasks/…`.
+- **App:** Englisch ist Standard für alle ohne gewählte Sprache (`DEFAULT_LOCALE`), auch in API-Antworten ohne Cookie.
+  Ein Konto von vor dem 2026-12-01, das nie eine Sprache gewählt hat, behält Deutsch (`defaultLocaleFor`, nach
+  `auth.users.created_at`): wer die App deutsch kennt, sieht nach dem Umstieg nicht plötzlich Englisch. Die Sprachwahl
+  bleibt. Der Hinweis in den Einstellungen sagt es in allen fünf Sprachen (fr/it/es nie von Muttersprachlern geprüft).
+- **Fest verdrahtetes Deutsch ausserhalb der Wörterbücher:** die Bildtexte von Finn (`mascot-states.ts`), die
+  KI-Kennzeichnung der PDF ("made with AI"), die Mensch-Prüfung, das Kopieren auf der geteilten Seite, die Absage fremder
+  Herkunft im Proxy, das Passwortfeld. Der Block "Über mich" an das Modell ist englisch wie der Systemprompt.
+- **Finn:** antwortet in der Sprache, in der jemand schreibt, ohne Anhaltspunkt (nur Code, ein Link, ein Name) auf
+  Englisch. Systemprompt und Kopie der Terminal-App gleich (`cli/src/finn-prompt.mjs`, Prüfsummen neu), Test daneben.
+  Ob das Modell es befolgt, zeigt nur ein Lauf gegen das echte Modell.
+- **Mails:** die vier Vorlagen in `supabase/templates/` und die Betreffe in `supabase/config.toml` sind englisch; im
+  Dashboard stehen die deutschen, bis Kasum sie einfügt. Das Kontaktformular schreibt englisch, die Themen heissen
+  `bug`, `question`, `idea`, `data` und `report`.
+- **Rechtstexte:** deutsch bis zu Kasums Ja; geändert sind nur Adressen und Link-Ziele. Footer und Navigation nennen sie
+  englisch. Land und Datenregion stehen für die englischen Seiten in `LEGAL_EN`.
+- **Tests:** die API-Tests und die Browser-Tests prüfen die App weiter auf Deutsch, über den Cookie `pp-locale=de`
+  (`pinAppToGerman` in `e2e/support/fixtures.ts`); die Seiten davor prüfen sie auf Englisch.
+- **Bewusst deutsch:** Kommentare, `docs/`, die Startmeldungen des Servers für Betreiber (`server/env.ts`), die
+  Demo-Antwort des Stub-Modus (nur Entwicklung). Die Terminal-App spricht schon Englisch, je nach Systemsprache.
+- **Nicht geprüft:** die Browser-Tests (kein Docker hier, die CI belegt sie), die Mails im echten Postfach, die Wirkung
+  auf die Suche (die Search Console zeigt sie erst nach Wochen).
+- **Offen:** die Bilder im README englisch neu aufnehmen (#479).
+
 ## 2026-11-29: Mail-Vorlagen und Passwort-Schalter belegt, kein E-Mail-Wechsel über Mail-Links (Branch `fix/email-wechsel-links`)
 
 Schliesst #376 und #385.

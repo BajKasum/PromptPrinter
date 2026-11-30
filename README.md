@@ -37,8 +37,8 @@ PromptPrinter ran as a paid service until November 2026 and is now an open-sourc
 
 Create an account on [promptprinter.app](https://promptprinter.app). The first three prompts run on the site's
 model (GLM by Z.ai; the app asks for your consent before anything goes there). After that, Finn keeps working with
-your own API key, added once in the settings, which also walk you to a free Gemini key. The landing page is in
-German, the app itself in English, German, French, Italian and Spanish.
+your own API key, added once in the settings, which also walk you to a free Gemini key. The website is in
+English, the app itself in English, German, French, Italian and Spanish.
 
 ### 2. In the terminal, without an account
 

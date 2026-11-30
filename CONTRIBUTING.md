@@ -100,9 +100,8 @@ the root folder, in the same pull request. The skill in `skill/` is no longer de
 | need code from another feature | move it to `src/shared/`: folders in `src/features/` don't import each other |
 | write a comment | say what holds and why, not what changed. A guard counts dates and phrases like "no longer" |
 
-The public pages (landing page, help, legal texts) are in German only for now; an English website is planned for
-later ([#479](https://github.com/BajKasum/PromptPrinter/issues/479)). Please don't change the legal texts without
-discussing it first.
+The public pages (landing page, help, sign-in) are in English, and new text there is English too. The legal texts
+are in German. Please don't change the legal texts without discussing it first.
 
 If you work with a coding agent: [CLAUDE.md](CLAUDE.md) holds the project rules (in German). Its rules for branches,
 merging and releases are written for me; for contributions, this file counts.
