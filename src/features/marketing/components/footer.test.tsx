@@ -74,11 +74,28 @@ describe("Footer", () => {
     for (const name of ["GitHub", "LinkedIn"]) {
       const link = screen.getByRole("link", { name });
       expect(within(link).getByText(name)).toHaveClass("max-sm:sr-only");
-      expect(link.className).toContain("max-sm:w-11");
+      // Quadratisch bei der Höhe des grossen Knopfs (48 px).
+      expect(link).toHaveClass("h-12", "max-sm:w-12", "max-sm:px-0");
     }
     const portfolio = screen.getByRole("link", { name: "Portfolio" });
     expect(within(portfolio).getByText("Portfolio").className).not.toContain("sr-only");
-    expect(portfolio.className).not.toContain("max-sm:w-11");
+    expect(portfolio.className).not.toContain("max-sm:w-12");
+  });
+
+  // Kasums Vorgabe: der Fuss ist grosszügig gesetzt, mit fetten Spaltentiteln und grossen Links.
+  it("setzt Spaltentitel fett und gross und die Links gross", () => {
+    render(<Footer />);
+    const nav = screen.getByRole("navigation", { name: "Pages" });
+    for (const heading of within(nav).getAllByRole("heading", { level: 2 })) {
+      expect(heading).toHaveClass("font-bold", "text-[17px]", "md:text-[19px]");
+    }
+    for (const link of within(nav).getAllByRole("link")) {
+      expect(link).toHaveClass("text-base", "md:text-[17px]");
+    }
+    for (const name of ["GitHub", "LinkedIn", "Portfolio"]) {
+      expect(screen.getByRole("link", { name })).toHaveClass("h-12", "text-base");
+    }
+    expect(screen.getByAltText("Finn")).toHaveAttribute("width", "72");
   });
 
   it("zeigt Finn und keinen Credit einer Agentur mehr", () => {
