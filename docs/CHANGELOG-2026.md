@@ -11,6 +11,35 @@ verschobene Datei zeigt auf ihren neuen Ort (`src/server/llm.ts` → `src/server
 
 ---
 
+## 2026-11-30: Prompting-Anleitung und Footer nach Kasums Blick darauf (Branch `fix/guide-layout-footer`)
+
+Kasum hat die Anleitung nach dem Merge angesehen: der Kapitelkopf sei oben abgeschnitten und klebe am Kopf der Website,
+der Footer sei zu klein, die Seitenleiste solle am Rand hängen, sich zuklappen lassen und bei jedem Kapitel zeigen,
+dass es sich öffnen lässt, der Text solle breiter sein.
+
+- **Ursache des Abschneidens:** die Hülle setzte den Abstand ab `lg` auf null. Der Kapitelkopf begann bei 32 px, Kopf
+  samt Wasserkante enden bei 82 px (gemessen bei 1440×900, 1280×650 und 1024×768, auch nach Klick in der Leiste, "Next"
+  und Skip-Link); am Handy lagen "Sources" und der Skip-Link unter dem Balken "Contents". Jetzt trägt die Seite den
+  Abstand selbst (`GuideArticle`): ab `lg` beginnt sie bei 144 px (62 px Luft unter der Wasserkante), Anker landen bei
+  152 px, am Handy nie weniger als 9 px unter dem Balken. Weil der Abstand im Artikel steckt, scrollt Next nach einem
+  Kapitelwechsel bis dahin zurück. Mit weichem Scrollen blieb am Handy nach jedem Wechsel ein Rest von 31 px (Next
+  zielt dann mit `scrollIntoView` auf das erste Element der Seite): der Artikel trägt dafür einen Scroll-Abstand.
+- **Seitenleiste:** Teil des Layouts (`guide-shell.tsx`, `guide-sidebar.tsx`), am linken Fensterrand, ab `lg` mit dem
+  Knopf "Contents" (`aria-expanded`) zu einem schmalen Streifen zuklappbar; weil das Layout stehen bleibt, behält sie
+  beim Kapitelwechsel Scrollstand und Zustand. Jedes Kapitel hat einen Pfeil zu seinen Abschnitten (natives
+  `<details>`, geht ohne JavaScript, der Titel bleibt ein eigener Link), das offene steht aufgeklappt, am Handy
+  derselbe Inhalt im Balken. **Nichts gespeichert:** ein Cookie oder `localStorage` änderte die Cookie-Seite, das
+  braucht Kasums Ja.
+- **Breiterer Text:** 896 px statt 768 px, Fliesstext ab `lg` 17 px statt 15,5 (rund 100 Zeichen je Zeile), ab 1536 px
+  mittig im Fenster, darunter mittig neben der Leiste.
+- **Footer:** Spaltentitel 19 px fett (Handy 17), Links 17 px (Handy 16) in dunklerer Schrift, Finn 72 px, sein Satz
+  18 px, Knöpfe 48 px hoch, deutlich mehr Abstand. Nebeneinander erst ab 1280 px, darunter brach "Portfolio" in eine
+  zweite Zeile.
+- **Tests:** `guide-shell.test.tsx` (Leiste, Kapitel, nichts gespeichert, ohne JavaScript), `e2e/guide.spec.ts`
+  (Abstand zum Kopf im echten Browser: Laden, Klick in der Leiste, "Next", Anker, Handy), `footer.test.tsx` um die
+  Grössen ergänzt; je Schranke eine Mutation, alle erkannt.
+- **CSS:** ein Stylesheet, 98 890 Bytes (vorher 98 124).
+
 ## 2026-11-30: Prompting-Anleitung unter `/prompt-engineering` (Branch `feat/prompting-guide`, #437)
 
 Kasum wünscht eine Dokumentation zum Durchlesen, mit der man selbst gute Prompts schreiben lernt, ohne eine KI zu

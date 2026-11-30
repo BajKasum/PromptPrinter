@@ -3,7 +3,7 @@ import Link from "next/link";
 import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
 import { Byline } from "@/features/marketing/components/byline";
 import { GuideScene } from "@/features/marketing/components/guide/guide-art";
-import { GuideShell } from "@/features/marketing/components/guide/guide-shell";
+import { GuideArticle } from "@/features/marketing/components/guide/guide-article";
 import { articleJsonLd } from "@/features/marketing/lib/article-schema";
 import {
   GUIDE_INDEX,
@@ -47,17 +47,18 @@ function chapterJsonLd(chapter: GuideChapter) {
 function Sources({ ids }: { ids: GuideSourceId[] }) {
   return (
     <section aria-labelledby="sources" className="mt-16 border-t border-border pt-8">
-      <h2 id="sources" className="mb-3 text-[15px] font-semibold text-foreground">
+      {/* scroll-mt wie bei den Überschriften im Text (globals.css, .guide-prose). */}
+      <h2 id="sources" className="mb-3 scroll-mt-14 text-[17px] font-semibold text-foreground">
         Sources
       </h2>
-      <p className="mb-4 text-[13px] text-tertiary">
+      <p className="mb-4 text-[14px] text-tertiary">
         Official guides by the model providers. They change as models change, so check them for your model.
       </p>
       <ul className="space-y-2">
         {ids.map((id) => {
           const source = GUIDE_SOURCES[id];
           return (
-            <li key={id} className="text-[14px] leading-[1.6]">
+            <li key={id} className="text-[15px] leading-[1.6]">
               <a
                 href={source.url}
                 rel="noopener"
@@ -117,7 +118,7 @@ export function GuideChapterPage({
   const [breadcrumbs, article] = chapterJsonLd(chapter);
 
   return (
-    <GuideShell slug={chapter.slug} current={chapter.title}>
+    <GuideArticle>
       <JsonLd data={breadcrumbs} />
       <JsonLd data={article} />
       <Rise>
@@ -130,7 +131,7 @@ export function GuideChapterPage({
             <h1 className="text-balance text-[34px] font-semibold leading-[1.1] tracking-[-0.03em] text-foreground md:text-[44px]">
               {chapter.title}
             </h1>
-            <p className="mt-5 max-w-2xl text-[17px] leading-[1.65] text-secondary">{intro}</p>
+            <p className="mt-5 max-w-2xl text-[18px] leading-[1.65] text-secondary">{intro}</p>
             <Byline updated={chapter.updated} className="mt-5" />
           </div>
           {!hideScene && (
@@ -143,6 +144,6 @@ export function GuideChapterPage({
       <div className="guide-prose mt-10">{children}</div>
       <Sources ids={chapter.sources} />
       <Neighbours slug={chapter.slug} />
-    </GuideShell>
+    </GuideArticle>
   );
 }

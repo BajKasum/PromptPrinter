@@ -1,3 +1,4 @@
+import { GuideShell } from "@/features/marketing/components/guide/guide-shell";
 import { messagesFor } from "@/server/i18n";
 import { I18nProvider } from "@/shared/i18n/provider";
 
@@ -8,7 +9,7 @@ const en = messagesFor("en");
 export default function PromptingGuideLayout({ children }: { children: React.ReactNode }) {
   return (
     <I18nProvider locale="en" messages={en}>
-      {children}
+      <GuideShell>{children}</GuideShell>
     </I18nProvider>
   );
 }

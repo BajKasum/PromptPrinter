@@ -1009,6 +1009,7 @@ Einmalig: `npx playwright install chromium`. Ein einzelner Test:
 | `project-brain.spec.ts` | Projekt-Gedächtnis mit eigenem Key: unbekanntes Repo, Repo und Datei analysieren, Stand nach dem Neuladen, löschen (GitHub und OpenAI als Stellvertreter) |
 | `contact.spec.ts` | Kontaktformular: Prüfung im Browser, Mail an den Betreiber, Bestätigung bei einer Meldung, Absage von Resend |
 | `command-palette.spec.ts` | Befehlspalette: Strg+K, Chats und Projekte finden und öffnen, Escape, nicht unter einem Dialog |
+| `guide.spec.ts` | Prompting-Anleitung: der Kapitelkopf liegt nie unter dem Kopf der Website samt Wasserkante (Laden, Klick in der Seitenleiste, "Next", Anker, am Handy auch nicht unter dem Balken "Contents"), die Leiste klappt zu und bleibt beim Wechsel zu |
 
 ### Was bewusst NICHT geprüft wird
 
