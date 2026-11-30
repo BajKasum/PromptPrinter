@@ -3,6 +3,7 @@ import { act, fireEvent, render, screen } from "@testing-library/react";
 import { SignInExperience } from "./sign-in-experience";
 import { SignUpExperience } from "./sign-up-experience";
 import { RequestPasswordResetExperience } from "./request-password-reset-experience";
+import { CAPTCHA_MISSING_MESSAGE } from "@/shared/ui/use-turnstile";
 
 // Mit gesetztem Site-Key und dem echten Widget: nur Cloudflares `window.turnstile` ist nachgebildet. Ein Token ist
 // einmal einlösbar, jeder Zweig, nach dem das Formular stehen bleibt, muss es also verwerfen und ein neues anfordern.
@@ -46,7 +47,7 @@ const type = (placeholder: string | RegExp, value: string) =>
   fireEvent.change(screen.getByPlaceholderText(placeholder), { target: { value } });
 const submitForm = () =>
   act(async () => {
-    fireEvent.submit(screen.getByPlaceholderText("du@example.com").closest("form")!);
+    fireEvent.submit(screen.getByPlaceholderText("you@example.com").closest("form")!);
   });
 const click = (name: RegExp) =>
   act(async () => {
@@ -54,7 +55,7 @@ const click = (name: RegExp) =>
   });
 const tokens = () => postAuthAction.mock.calls.map((call) => call[1]);
 
-const REFUSED = { ok: false, message: "Das ging schief", captchaFailed: false };
+const REFUSED = { ok: false, message: "That went wrong", captchaFailed: false };
 
 /**
  * Nach einem Aufruf, der das Token verbraucht hat: das Widget stellt ein neues aus, bis dahin sendet das Formular
@@ -65,7 +66,7 @@ async function expectFreshTokenNeeded(widgetId: string, send: () => Promise<void
   const calls = postAuthAction.mock.calls.length;
 
   await send();
-  expect(screen.getByRole("alert")).toHaveTextContent("ein Mensch bist");
+  expect(screen.getByRole("alert")).toHaveTextContent(CAPTCHA_MISSING_MESSAGE);
   expect(postAuthAction).toHaveBeenCalledTimes(calls);
 
   deliver("token-neu");
@@ -77,12 +78,12 @@ describe("Turnstile-Token nach einem Fehlschlag", () => {
   it("Anmelden: eine Absage verwirft es", async () => {
     postAuthAction.mockResolvedValue(REFUSED);
     render(<SignInExperience />);
-    type("du@example.com", "user@example.com");
-    type("Passwort", "password123");
+    type("you@example.com", "user@example.com");
+    type("Password", "password123");
     deliver("token-1");
     await submitForm();
     expect(tokens()).toEqual(["token-1"]);
-    expect(screen.getByRole("alert")).toHaveTextContent("Das ging schief");
+    expect(screen.getByRole("alert")).toHaveTextContent("That went wrong");
 
     await expectFreshTokenNeeded("widget-1", submitForm);
   });
@@ -90,8 +91,8 @@ describe("Turnstile-Token nach einem Fehlschlag", () => {
   it("Registrieren: eine Absage verwirft es", async () => {
     postAuthAction.mockResolvedValue(REFUSED);
     render(<SignUpExperience />);
-    type("du@example.com", "user@example.com");
-    type(/^Passwort/, "Fensterbank-77x");
+    type("you@example.com", "user@example.com");
+    type(/^Password/, "Fensterbank-77x");
     fireEvent.click(screen.getByRole("checkbox"));
     deliver("token-1");
     await submitForm();
@@ -103,20 +104,20 @@ describe("Turnstile-Token nach einem Fehlschlag", () => {
   async function reachSentState() {
     postAuthAction.mockResolvedValue({ ok: true, session: false });
     render(<SignUpExperience />);
-    type("du@example.com", "user@example.com");
-    type(/^Passwort/, "Fensterbank-77x");
+    type("you@example.com", "user@example.com");
+    type(/^Password/, "Fensterbank-77x");
     fireEvent.click(screen.getByRole("checkbox"));
     deliver("token-1");
     await submitForm();
-    expect(screen.getByText("Email unterwegs")).toBeInTheDocument();
+    expect(screen.getByText("Email on its way")).toBeInTheDocument();
     // Das Widget des Formulars ist weg, das der Mail-Ansicht neu.
     expect(rendered).toBe(2);
   }
 
   it("Registrieren ohne Sitzung: das verbrauchte Token geht nicht in die Mail-Ansicht mit", async () => {
     await reachSentState();
-    await click(/Email erneut senden/);
-    expect(screen.getByRole("alert")).toHaveTextContent("ein Mensch bist");
+    await click(/Resend email/);
+    expect(screen.getByRole("alert")).toHaveTextContent(CAPTCHA_MISSING_MESSAGE);
     expect(postAuthAction).toHaveBeenCalledTimes(1);
   });
 
@@ -128,16 +129,16 @@ describe("Turnstile-Token nach einem Fehlschlag", () => {
     postAuthAction.mockResolvedValue(answer);
     deliver("token-2");
     reset.mockClear();
-    await click(/Email erneut senden/);
+    await click(/Resend email/);
     expect(tokens()).toEqual(["token-1", "token-2"]);
 
-    await expectFreshTokenNeeded("widget-2", () => click(/Email erneut senden/));
+    await expectFreshTokenNeeded("widget-2", () => click(/Resend email/));
   });
 
   it("Passwort zurücksetzen: eine Absage verwirft es", async () => {
     postAuthAction.mockResolvedValue(REFUSED);
     render(<RequestPasswordResetExperience />);
-    type("du@example.com", "user@example.com");
+    type("you@example.com", "user@example.com");
     deliver("token-1");
     await submitForm();
     expect(tokens()).toEqual(["token-1"]);

@@ -28,7 +28,7 @@ import { siteUrl } from "@/shared/lib/site-url";
 
 function SidebarNav({ slug }: { slug?: string }) {
   return (
-    <nav aria-label="Dokumentation">
+    <nav aria-label="Documentation">
       <ul className="space-y-7">
         {DOCS_GROUPS.map((group) => (
           <li key={group.title}>
@@ -81,7 +81,7 @@ export function DocsShell({
   const step = slug ? docStep(slug) : 0;
 
   // BreadcrumbList für Answer Engines und Google-Rich-Snippets: dieselbe
-  // Home → Hilfe → Artikel-Hierarchie, die die Sidebar links auch zeigt,
+  // Home → Help → Artikel-Hierarchie, die die Sidebar links auch zeigt,
   // nur maschinenlesbar. Nur auf echten Artikeln (slug gesetzt), der
   // Hilfe-Index selbst braucht keinen dritten Krumen zu sich selbst.
   const base = siteUrl();
@@ -91,7 +91,7 @@ export function DocsShell({
         "@type": "BreadcrumbList",
         itemListElement: [
           { "@type": "ListItem", position: 1, name: "PromptPrinter", item: base },
-          { "@type": "ListItem", position: 2, name: "Hilfe", item: `${base}/docs` },
+          { "@type": "ListItem", position: 2, name: "Help", item: `${base}/docs` },
           { "@type": "ListItem", position: 3, name: title, item: `${base}${docHref(slug)}` },
         ],
       }
@@ -124,7 +124,7 @@ export function DocsShell({
                 href="/docs"
                 className="mb-7 inline-block text-[13px] text-tertiary transition-colors hover:text-foreground"
               >
-                ← Alle Themen
+                ← All topics
               </Link>
               <SidebarNav slug={slug} />
             </div>
@@ -134,7 +134,7 @@ export function DocsShell({
           <details className="card-surface group px-4 py-3 lg:hidden">
             <summary className="cursor-pointer list-none text-[14px] font-medium text-foreground marker:hidden">
               <span className="flex items-center justify-between">
-                Alle Themen
+                All topics
                 <span className="text-[12px] text-tertiary transition-transform group-open:rotate-180">
                   ▾
                 </span>
@@ -153,7 +153,7 @@ export function DocsShell({
             <Rise>
               {slug && (
                 <p className="mb-4 text-[11px] font-mono uppercase tracking-[0.08em] text-accent-text">
-                  Schritt {step} von {DOCS_ORDER.length}
+                  Step {step} of {DOCS_ORDER.length}
                 </p>
               )}
               <h1 className="text-balance text-[34px] md:text-[44px] leading-[1.1] tracking-[-0.03em] font-semibold text-foreground">
@@ -177,7 +177,7 @@ export function DocsShell({
 
             {(prev || next) && (
               <nav
-                aria-label="Weitere Themen"
+                aria-label="More topics"
                 className="mt-14 grid gap-3 border-t border-border pt-8 sm:grid-cols-2"
               >
                 {prev ? (
@@ -187,7 +187,7 @@ export function DocsShell({
                   >
                     <span className="flex items-center gap-1.5 text-[12px] text-tertiary">
                       <ArrowLeft className="h-3.5 w-3.5" />
-                      Vorher
+                      Previous
                     </span>
                     <span className="mt-1 block text-[14.5px] font-medium text-foreground">
                       {prev.title}
@@ -202,7 +202,7 @@ export function DocsShell({
                     className="card-surface group p-4 text-right transition-colors sm:col-start-2"
                   >
                     <span className="flex items-center justify-end gap-1.5 text-[12px] text-tertiary">
-                      Als Nächstes
+                      Next
                       <ArrowRight className="h-3.5 w-3.5" />
                     </span>
                     <span className="mt-1 block text-[14.5px] font-medium text-foreground">

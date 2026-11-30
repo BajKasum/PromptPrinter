@@ -18,7 +18,7 @@ import {
 import { UNKNOWN_AUTH_ERROR } from "@/shared/lib/auth-errors";
 import { failureText } from "@/shared/lib/read-problem";
 
-const NETWORK_ERROR = "Keine Verbindung zum Server. Bitte prüf deine Verbindung und versuch es erneut.";
+const NETWORK_ERROR = "Can't reach the server. Please check your connection and try again.";
 
 // Nur bekannte Fehler bekommen ihren eigenen Satz. Alles andere ist Wortlaut von Supabase oder des Browsers: englisch
 // und nicht für Menschen geschrieben, deshalb steht dort der allgemeine Satz.
@@ -27,14 +27,14 @@ function translatePasswordError(error: { message: string; status?: number }): st
   if (error.status === 0) return NETWORK_ERROR;
   const m = error.message.toLowerCase();
   if (m.includes("different from the old") || m.includes("should be different"))
-    return "Das neue Passwort muss sich vom alten unterscheiden.";
+    return "Your new password must be different from the old one.";
   if (m.includes("password should be"))
-    return `Passwort zu schwach (mindestens ${MIN_PASSWORD_LENGTH} Zeichen).`;
-  if (m.includes("known to be weak")) return "Dieses Passwort ist zu schwach. Bitte wähle ein anderes.";
-  if (m.includes("longer than 72")) return "Das Passwort ist zu lang, höchstens 72 Zeichen.";
-  if (m.includes("rate limit")) return "Zu viele Versuche, bitte kurz warten.";
+    return `Password too weak (at least ${MIN_PASSWORD_LENGTH} characters).`;
+  if (m.includes("known to be weak")) return "This password is too weak. Please choose a different one.";
+  if (m.includes("longer than 72")) return "That password is too long, 72 characters at most.";
+  if (m.includes("rate limit")) return "Too many attempts, please wait a moment.";
   if (m.includes("session") || m.includes("expired") || m.includes("jwt"))
-    return "Die Sitzung ist abgelaufen. Fordere den Link bitte erneut an.";
+    return "Your session has expired. Please request the link again.";
   return UNKNOWN_AUTH_ERROR;
 }
 
@@ -70,7 +70,7 @@ export function UpdatePasswordExperience({ email }: { email: string }) {
       return;
     }
     if (next !== confirm) {
-      setError("Die beiden Passwörter stimmen nicht überein.");
+      setError("The two passwords don't match.");
       return;
     }
     // Hier geht die Eingabe direkt an Supabase (updateUser), nicht durch
@@ -103,12 +103,12 @@ export function UpdatePasswordExperience({ email }: { email: string }) {
 
   return (
     <AuthExperienceShell
-      panelTitle="Kriegen wir wieder hin."
-      panelSub="Neues Passwort setzen, und du bist wieder drin."
+      panelTitle="We'll sort this out."
+      panelSub="Set a new password and you're back in."
       overlay={
         celebrate && (
           <SuccessCelebration
-            message="Passwort aktualisiert"
+            message="Password updated"
             onDone={() => {
               router.push("/chats/new");
               router.refresh();
@@ -119,17 +119,17 @@ export function UpdatePasswordExperience({ email }: { email: string }) {
     >
       <div className="space-y-1.5">
         <h1 className="text-[2rem] font-bold leading-[1.1] tracking-tight text-foreground">
-          Neues Passwort setzen
+          Set a new password
         </h1>
         <p className="text-[15px] font-light text-secondary">
-          Wähle ein neues Passwort für <span className="text-foreground">{email}</span>.
+          Choose a new password for <span className="text-foreground">{email}</span>.
         </p>
       </div>
 
       <form onSubmit={handleSubmit} className="space-y-4">
         <div className="space-y-1.5">
           <label htmlFor="new-password" className="block text-[13px] font-medium text-foreground">
-            Neues Passwort
+            New password
           </label>
           {/* One shared visibility toggle for both fields, comparing two
               masked values you can't see helps nobody. */}
@@ -138,7 +138,7 @@ export function UpdatePasswordExperience({ email }: { email: string }) {
               ref={nextRef}
               id="new-password"
               type={showPassword ? "text" : "password"}
-              placeholder={`Neues Passwort (mind. ${MIN_PASSWORD_LENGTH} Zeichen)`}
+              placeholder={`New password (at least ${MIN_PASSWORD_LENGTH} characters)`}
               value={next}
               onChange={(e) => setNext(e.target.value)}
               autoComplete="new-password"
@@ -149,7 +149,7 @@ export function UpdatePasswordExperience({ email }: { email: string }) {
             <button
               type="button"
               onClick={() => setShowPassword((v) => !v)}
-              aria-label={showPassword ? "Passwort verbergen" : "Passwort anzeigen"}
+              aria-label={showPassword ? "Hide password" : "Show password"}
               className="absolute right-0 top-0 flex h-11 w-11 items-center justify-center rounded-r-lg text-muted-foreground transition-colors hover:text-foreground"
             >
               {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
@@ -162,13 +162,13 @@ export function UpdatePasswordExperience({ email }: { email: string }) {
             htmlFor="confirm-password"
             className="block text-[13px] font-medium text-foreground"
           >
-            Passwort bestätigen
+            Confirm password
           </label>
           <input
             ref={confirmRef}
             id="confirm-password"
             type={showPassword ? "text" : "password"}
-            placeholder="Passwort wiederholen"
+            placeholder="Repeat password"
             value={confirm}
             onChange={(e) => setConfirm(e.target.value)}
             autoComplete="new-password"
@@ -189,7 +189,7 @@ export function UpdatePasswordExperience({ email }: { email: string }) {
             <Loader2 className="h-4 w-4 animate-spin" />
           ) : (
             <>
-              Passwort speichern
+              Save password
               <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
             </>
           )}

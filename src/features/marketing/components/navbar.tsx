@@ -13,17 +13,17 @@ import { cn } from "@/shared/lib/utils";
 
 // Alle Punkte stehen direkt im Kopf, ohne Untermenü und ohne Gruppe "Für
 // Entwickler" (Kasums Vorgabe): wer CLI oder MCP sucht, soll es mit einem Blick
-// finden. "Funktionen" ist ein Anker auf der Landing Page (HowItWorks trägt
-// id="funktionen"), die übrigen sind echte Seiten.
+// finden. "Features" ist ein Anker auf der Landing Page (HowItWorks trägt
+// id="features"), die übrigen sind echte Seiten.
 //
-// `route` ist der Pfad, auf dem ein Punkt als aktuelle Seite gilt. Funktionen
+// `route` ist der Pfad, auf dem ein Punkt als aktuelle Seite gilt. Features
 // hat keinen: oben auf der Landing Page wäre er sonst markiert, obwohl man den
 // Abschnitt noch nicht erreicht hat.
 //
 // CLI zeigt auf /terminal, weil /cli die Bestätigungsseite der Geräte-Anmeldung
 // ist (app/(app)/cli/).
 export const MARKETING_NAV = [
-  { label: "Funktionen", href: "/#funktionen", route: null },
+  { label: "Features", href: "/#features", route: null },
   { label: "Open Source", href: "/open-source", route: "/open-source" },
   { label: "Skill", href: "/skill", route: "/skill" },
   { label: "CLI", href: "/terminal", route: "/terminal" },
@@ -68,7 +68,7 @@ export function Navbar() {
         href="#main-content"
         className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-200 focus:rounded-lg focus:border focus:border-ring focus:bg-surface-raised focus:px-4 focus:py-2 focus:text-[13px] focus:text-foreground"
       >
-        Zum Inhalt springen
+        Skip to content
       </a>
 
       <div
@@ -78,7 +78,7 @@ export function Navbar() {
       <HeaderWater />
 
       <nav
-        aria-label="Hauptnavigation"
+        aria-label="Main navigation"
         className="relative mx-auto flex h-16 w-full max-w-container items-center justify-between gap-4 px-6 md:px-8 lg:grid lg:grid-cols-[1fr_auto_1fr]"
       >
         {/* Drei Spalten ab lg: Logo links, die fünf Punkte wirklich mittig,
@@ -131,7 +131,7 @@ export function Navbar() {
             size="sm"
             className="hidden lg:inline-flex"
           >
-            <Link href="/login">Einloggen</Link>
+            <Link href="/login">Sign in</Link>
           </Button>
           <Button
             asChild
@@ -139,14 +139,14 @@ export function Navbar() {
             variant="primary"
             className="hidden lg:inline-flex"
           >
-            <Link href="/signup">Jetzt starten</Link>
+            <Link href="/signup">Get started</Link>
           </Button>
           <Button
             type="button"
             variant="ghost"
             size="icon"
             onClick={() => setOpen((v) => !v)}
-            aria-label={open ? "Menü schließen" : "Menü öffnen"}
+            aria-label={open ? "Close menu" : "Open menu"}
             aria-expanded={open}
             aria-controls="mobile-menu"
             className="h-9 w-9 lg:hidden"
@@ -169,7 +169,7 @@ export function Navbar() {
           {/* Wie die Desktop-Links, auf eine volle Zeile übertragen: die Tönung
               liegt auf der ganzen Zeile, ein Pfeil erscheint statt der Welle.
               Nur Deckkraft, also nichts, was reduced-motion abfangen muss. */}
-          <nav aria-label="Mobile Navigation" className="grid gap-y-1">
+          <nav aria-label="Mobile navigation" className="grid gap-y-1">
             {MARKETING_NAV.map((item) => {
               const active = item.route !== null && pathname === item.route;
               const Tag = item.route === null ? "a" : Link;
@@ -204,12 +204,12 @@ export function Navbar() {
           <div className="flex flex-col gap-2">
             <Button asChild variant="ghost" className="w-full">
               <Link href="/login" onClick={() => setOpen(false)}>
-                Einloggen
+                Sign in
               </Link>
             </Button>
             <Button asChild variant="primary" className="w-full">
               <Link href="/signup" onClick={() => setOpen(false)}>
-                Jetzt starten
+                Get started
               </Link>
             </Button>
           </div>

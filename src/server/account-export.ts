@@ -188,7 +188,7 @@ export const EXPORT_SECTIONS: readonly Section[] = [
     }),
   },
   {
-    // Welche gespeicherten Prompts unter /geteilt/<token> öffentlich stehen, und seit wann. Ohne das Token: es ist der
+    // Welche gespeicherten Prompts unter /shared/<token> öffentlich stehen, und seit wann. Ohne das Token: es ist der
     // Schlüssel zum Link, eine weitergeleitete Datei gäbe sonst den Prompt frei. Den Link zeigt die App am Prompt.
     key: "promptShares",
     table: "prompt_shares",

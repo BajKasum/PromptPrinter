@@ -18,29 +18,29 @@ import { PillButton, PillSwitch } from "@/shared/ui/pill-switch";
 
 type ViewKey = "chats" | "projects";
 
-// Wie der Umschalter der Sidebar: immer eine Liste sichtbar, die Beschriftungen in der Einzahl ("Chat"/"Projekt").
+// Wie der Umschalter der Sidebar: immer eine Liste sichtbar, die Beschriftungen in der Einzahl ("Chat"/"Project").
 const NAV: { label: string; Icon: typeof FolderKanban; view: ViewKey }[] = [
   { label: "Chat", Icon: MessageSquare, view: "chats" },
-  { label: "Projekt", Icon: FolderKanban, view: "projects" },
+  { label: "Project", Icon: FolderKanban, view: "projects" },
 ];
 
 export function ProductShowcase() {
   const [view, setView] = useState<ViewKey>("projects");
 
   return (
-    <section id="produkt" className="scroll-mt-24 container-x pt-12 md:pt-16 pb-24 md:pb-32">
+    <section id="product" className="scroll-mt-24 container-x pt-12 md:pt-16 pb-24 md:pb-32">
       <FadeIn>
         {/* Ein leichter Kopf: der Abschnitt ergänzt die Demo im Hero und steht nicht gleichrangig daneben. */}
         <div className="mx-auto mb-7 max-w-4xl">
           <div className="flex items-start justify-between gap-6">
             <div className="max-w-xl">
               <h2 className="text-balance text-[26px] md:text-[32px] leading-[1.15] tracking-[-0.03em] font-semibold text-foreground">
-                Nicht nur ein Ergebnis. Dein ganzer Arbeitsplatz.
+                Not just one result. Your whole workspace.
               </h2>
               <p className="mt-3 text-[15px] md:text-[16px] leading-[1.6] text-secondary">
-                Jedes Gespräch bleibt gespeichert und jederzeit fortsetzbar. Für
-                alles, was zusammengehört, legst du dir ein Projekt an, mehrere
-                Chats, eigene Dateien, durchsuchbar und griffbereit.
+                Every conversation is saved, and you can pick it up again any time.
+                For everything that belongs together, you create a project: several
+                chats, your own files, searchable and close at hand.
               </p>
             </div>
             {/* Das ist Finns Arbeitsplatz. Ein ruhiges "organizing" statt einer Pose passt zum eingebetteten
@@ -49,7 +49,7 @@ export function ProductShowcase() {
               state="organizing"
               size={104}
               className="hidden shrink-0 lg:block"
-              alt="Finn ordnet deinen Arbeitsplatz"
+              alt="Finn organising your workspace"
             />
           </div>
         </div>
@@ -133,15 +133,15 @@ function ViewHeader({ title, sub }: { title: string; sub: string }) {
 // Ergebnis-Abzeichen, der fertige Prompt steht im Gespräch selbst. ─────────
 
 const CHATS: { title: string; when: string; messages: number }[] = [
-  { title: "Sicherheitsprüfung für meine Web-App", when: "vor 2 Std.", messages: 8 },
-  { title: "Bewerbungsschreiben für UX-Rolle", when: "vor 5 Std.", messages: 4 },
-  { title: "Datenbank für den Sportverein", when: "vor 1 Std.", messages: 3 },
+  { title: "Security review for my web app", when: "2 hours ago", messages: 8 },
+  { title: "Cover letter for a UX role", when: "5 hours ago", messages: 4 },
+  { title: "Database for the sports club", when: "1 hour ago", messages: 3 },
 ];
 
 function ChatsView() {
   return (
     <div>
-      <ViewHeader title="Deine Chats" sub="Lebendige Gespräche, jederzeit weiterführen." />
+      <ViewHeader title="Your chats" sub="Conversations that stay open, continue any time." />
       <div className="space-y-2.5">
         {CHATS.map((c) => (
           <div key={c.title} className="card-surface flex items-center gap-3 p-4 transition-colors">
@@ -155,12 +155,12 @@ function ChatsView() {
               <div className="mt-0.5 flex items-center gap-1.5 text-[12.5px] text-tertiary">
                 <Clock className="h-3 w-3 shrink-0" />
                 <span className="truncate">
-                  {c.when} · {c.messages} Nachrichten
+                  {c.when} · {c.messages} messages
                 </span>
               </div>
             </div>
             <span className="hidden shrink-0 items-center gap-1 text-[12.5px] font-medium text-tertiary sm:flex">
-              Weiterführen
+              Continue
               <ArrowRight className="h-3.5 w-3.5" />
             </span>
           </div>
@@ -174,22 +174,22 @@ function ChatsView() {
 // Dokumente, Projekte erzeugen nichts von selbst (workspaceMeta in library-card.tsx zählt Chats und
 // gespeicherte Prompts). ────────────────────────────────────────────────────
 
-const PROJECT_FILTERS = ["Alle", "Favoriten", "Kürzlich verwendet"];
+const PROJECT_FILTERS = ["All", "Favorites", "Recently used"];
 
 const PROJECTS = [
-  { name: "Bewerbungen 2027", chats: 3, fav: true, when: "vor 2 Std." },
-  { name: "Vereinsportal", chats: 2, fav: false, when: "vor 1 Tag" },
-  { name: "Sicherheitscheck", chats: 1, fav: false, when: "vor 3 Tagen" },
+  { name: "Job applications 2027", chats: 3, fav: true, when: "2 hours ago" },
+  { name: "Club portal", chats: 2, fav: false, when: "1 day ago" },
+  { name: "Security check", chats: 1, fav: false, when: "3 days ago" },
 ];
 
 function ProjectsView() {
   return (
     <div>
-      <ViewHeader title="Deine Projekte" sub="3 Projekte, jederzeit weiter dran." />
+      <ViewHeader title="Your projects" sub="3 projects, ready when you are." />
       <div className="relative max-w-xs mb-4">
         <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-tertiary" />
         <div className="h-9 pl-9 pr-3 rounded-lg border border-border bg-surface text-[13px] text-tertiary flex items-center">
-          Projekte durchsuchen…
+          Search projects…
         </div>
       </div>
       <div className="flex flex-wrap gap-2 mb-5">

@@ -31,50 +31,50 @@
   "src/app/(app)/usage/page.tsx": {
     "OperationsSection": {"lines":[103]}
   },
-  "src/app/(marketing)/docs/chat-mit-finn/page.tsx": {
+  "src/app/(marketing)/about/page.tsx": {
+    "UeberPage": {"lines":[157]}
+  },
+  "src/app/(marketing)/contact/page.tsx": {
+    "KontaktPage": {"lines":[133]}
+  },
+  "src/app/(marketing)/docs/account-and-data/page.tsx": {
     "Page": {"lines":[161]}
   },
-  "src/app/(marketing)/docs/dateien/page.tsx": {
-    "Page": {"lines":[152]}
+  "src/app/(marketing)/docs/api-keys/page.tsx": {
+    "Page": {"lines":[119]}
   },
-  "src/app/(marketing)/docs/eigene-api-keys/page.tsx": {
-    "Page": {"lines":[122]}
+  "src/app/(marketing)/docs/chat-with-finn/page.tsx": {
+    "Page": {"lines":[157]}
   },
-  "src/app/(marketing)/docs/ergebnisse/page.tsx": {
-    "Page": {"lines":[128]}
-  },
-  "src/app/(marketing)/docs/konto-und-daten/page.tsx": {
-    "Page": {"lines":[162]}
+  "src/app/(marketing)/docs/files/page.tsx": {
+    "Page": {"lines":[149]}
   },
   "src/app/(marketing)/docs/page.tsx": {
     "DocsIndexPage": {"lines":[107]}
   },
-  "src/app/(marketing)/docs/projekte/page.tsx": {
-    "Page": {"lines":[188]}
+  "src/app/(marketing)/docs/projects/page.tsx": {
+    "Page": {"lines":[181]}
   },
-  "src/app/(marketing)/docs/selbst-betreiben/page.tsx": {
+  "src/app/(marketing)/docs/saved-prompts/page.tsx": {
+    "Page": {"lines":[128]}
+  },
+  "src/app/(marketing)/docs/self-hosting/page.tsx": {
     "Page": {"lines":[112]}
   },
-  "src/app/(marketing)/docs/terminal-anmeldung/page.tsx": {
-    "Page": {"lines":[177]}
-  },
-  "src/app/(marketing)/kontakt/page.tsx": {
-    "KontaktPage": {"lines":[133]}
+  "src/app/(marketing)/docs/terminal-and-mcp/page.tsx": {
+    "Page": {"lines":[175]}
   },
   "src/app/(marketing)/mcp/page.tsx": {
     "McpPage": {"lines":[140]}
   },
   "src/app/(marketing)/open-source/page.tsx": {
-    "OpenSourcePage": {"lines":[125]}
+    "OpenSourcePage": {"lines":[124]}
   },
   "src/app/(marketing)/skill/page.tsx": {
     "SkillPage": {"lines":[114]}
   },
   "src/app/(marketing)/terminal/page.tsx": {
     "TerminalPage": {"lines":[150]}
-  },
-  "src/app/(marketing)/ueber/page.tsx": {
-    "UeberPage": {"lines":[157]}
   },
   "src/app/api/cli/me/route.ts": {
     "GET": {"complexity":[21]}

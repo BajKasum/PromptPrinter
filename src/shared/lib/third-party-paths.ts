@@ -20,7 +20,7 @@ export type ThirdParties = { turnstile: boolean };
 
 // Exakte Pfade, keine Präfixe: /reset-password/update bindet Turnstile NICHT
 // ein (update-password-experience.tsx), /reset-password schon.
-const TURNSTILE_PATHS: readonly string[] = ["/login", "/signup", "/reset-password", "/kontakt"];
+const TURNSTILE_PATHS: readonly string[] = ["/login", "/signup", "/reset-password", "/contact"];
 
 /** Welche Drittanbieter die Seite unter diesem Pfad einbindet. */
 export function thirdPartiesFor(pathname: string): ThirdParties {

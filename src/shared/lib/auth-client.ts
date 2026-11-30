@@ -36,7 +36,7 @@ export async function postAuthAction(
     // its own wording rather than being folded into the server's messages.
     return {
       ok: false,
-      message: "Keine Verbindung zum Server. Bitte prüf deine Verbindung und versuch es erneut.",
+      message: "Can't reach the server. Please check your connection and try again.",
       captchaFailed: false,
     };
   }
@@ -51,7 +51,7 @@ export async function postAuthAction(
   if (!res.ok) {
     return {
       ok: false,
-      message: payload?.detail ?? "Unbekannter Fehler. Bitte versuch es erneut.",
+      message: payload?.detail ?? "Unknown error. Please try again.",
       captchaFailed: payload?.kind === "captcha",
     };
   }

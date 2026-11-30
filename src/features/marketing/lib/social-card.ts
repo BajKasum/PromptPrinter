@@ -6,7 +6,7 @@ import { docBySlug } from "@/shared/lib/docs-nav";
 // dem Titel der Seite. Diese Datei sagt, welche Karten es gibt und was darauf steht; gezeichnet wird sie in
 // social-card-image.tsx, ausgeliefert von app/og/[kind]/[slug]/route.tsx.
 
-export type SocialCardKind = "docs" | "vergleich" | "aufgaben";
+export type SocialCardKind = "docs" | "compare" | "tasks";
 
 export type SocialCard = {
   /** Die kleine Zeile über dem Titel. */
@@ -31,15 +31,15 @@ export function slugFromSegment(segment: string): string {
 export function socialCardFor(kind: string, slug: string): SocialCard | null {
   if (kind === "docs") {
     const doc = docBySlug(slug);
-    return doc ? { label: "Hilfe", title: doc.title } : null;
+    return doc ? { label: "Help", title: doc.title } : null;
   }
-  if (kind === "vergleich") {
+  if (kind === "compare") {
     const comparison = comparisonBySlug(slug);
-    return comparison ? { label: "Vergleich", title: comparison.question } : null;
+    return comparison ? { label: "Comparison", title: comparison.question } : null;
   }
-  if (kind === "aufgaben") {
+  if (kind === "tasks") {
     const guide = taskGuideBySlug(slug);
-    return guide ? { label: "Aufgabe", title: guide.question } : null;
+    return guide ? { label: "Task", title: guide.question } : null;
   }
   return null;
 }

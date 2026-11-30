@@ -349,7 +349,7 @@ export function VoiceBar({
         <p className="mt-2 px-3 text-center text-[12px] leading-snug text-tertiary">
           {t.voice.privacyNotice}{" "}
           <a
-            href="/datenschutz"
+            href="/privacy"
             target="_blank"
             rel="noopener noreferrer"
             className="text-accent-text underline underline-offset-2"

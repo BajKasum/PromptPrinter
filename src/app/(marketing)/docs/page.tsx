@@ -7,15 +7,15 @@ import { DOCS_GROUPS, DOCS_ORDER, docHref } from "@/shared/lib/docs-nav";
 import { pageMetadata } from "@/shared/lib/page-metadata";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Hilfe und Anleitungen",
+  title: "Help and guides",
   description:
-    "Alles, was PromptPrinter kann: Chat mit Finn, Projekte, Dateien, eigene API-Keys, Pläne und Limits. Von vorne lesbar oder gezielt nachschlagen.",
+    "Everything PromptPrinter can do: chat with Finn, projects, files, your own API keys, plans and limits. Read it front to back or look up what you need.",
   path: "/docs",
 });
 
 export default function DocsIndexPage() {
   // Continuous step numbers across groups: the list is one reading path, the
-  // group headings only chapter it. Matches the "Schritt n von m" label the
+  // group headings only chapter it. Matches the "Step n of m" label the
   // articles themselves show.
   let step = 0;
 
@@ -31,15 +31,15 @@ export default function DocsIndexPage() {
           <div className="flex flex-col gap-8 md:flex-row md:items-center md:justify-between">
             <div className="max-w-2xl">
               <p className="mb-5 text-[11px] font-mono uppercase tracking-[0.08em] text-accent-text">
-                Hilfe
+                Help
               </p>
               <h1 className="text-balance text-[40px] md:text-[56px] leading-[1.05] tracking-[-0.04em] font-semibold text-foreground">
-                Wie du das hier <span className="gradient-text">wirklich nutzt.</span>
+                How to <span className="gradient-text">actually use this.</span>
               </h1>
               <p className="mt-6 text-[17px] leading-[1.6] text-secondary">
-                {DOCS_ORDER.length} kurze Kapitel, von der ersten Anmeldung bis zu
-                eigenen API-Keys. Lies sie der Reihe nach durch, oder spring direkt
-                zu dem, was gerade klemmt.
+                {DOCS_ORDER.length} short chapters, from signing up to your own API
+                keys. Read them in order, or jump straight to whatever you&apos;re
+                stuck on.
               </p>
             </div>
             <AnimatedMascot
@@ -47,7 +47,7 @@ export default function DocsIndexPage() {
               motion="float"
               size={150}
               className="hidden shrink-0 lg:block"
-              alt="Der Delfin erklärt dir die Grundlagen"
+              alt="The dolphin explains the basics"
             />
           </div>
         </Rise>
@@ -93,33 +93,33 @@ export default function DocsIndexPage() {
 
           <FadeIn>
             <p className="mb-3 text-[14px] text-secondary">
-              Noch am Überlegen, ob du das brauchst? Im{" "}
+              Not sure yet whether you need this? The{" "}
               <Link
-                href="/vergleich"
+                href="/compare"
                 className="text-accent-text underline underline-offset-2"
               >
-                Vergleich
+                comparisons
               </Link>{" "}
-              steht, wann sich PromptPrinter lohnt und wann nicht. Welche Angaben eine KI für
-              einen Brief, eine Webseite, eine Datenbank, eine Sicherheitsprüfung oder einen
-              Lernplan braucht, steht unter{" "}
+              show when PromptPrinter is worth it and when it isn&apos;t. What an AI needs from
+              you for a letter, a website, a database, a security review or a study plan is
+              covered under{" "}
               <Link
-                href="/aufgaben"
+                href="/tasks"
                 className="text-accent-text underline underline-offset-2"
               >
-                Aufgaben
+                Tasks
               </Link>
               .
             </p>
             <p className="text-[14px] text-secondary">
-              Etwas nicht gefunden oder etwas stimmt nicht?{" "}
+              Can&apos;t find something, or spotted a mistake?{" "}
               <Link
-                href="/kontakt"
+                href="/contact"
                 className="text-accent-text underline underline-offset-2"
               >
-                Schreib mir
+                Write to me
               </Link>
-              , ich nehme es auf.
+              , and I&apos;ll look into it.
             </p>
           </FadeIn>
         </div>

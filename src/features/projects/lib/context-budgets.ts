@@ -1,5 +1,5 @@
 // Wie viel von den Dateien und dem Repository eines Projekts an das Modell geht. Eine Stelle für den Code, der die
-// Grenzen durchsetzt (project-context.ts, brain-sources.ts), und für die Hilfe (/docs/dateien), die sie nennt. Ohne
+// Grenzen durchsetzt (project-context.ts, brain-sources.ts), und für die Hilfe (/docs/files), die sie nennt. Ohne
 // Abhängigkeiten, damit die Seite die Zahlen liest, ohne den Server-Code mitzuziehen.
 
 // Die Dateien teilen sich ein Budget im Kontext jedes Chat-Zugs (REDESIGN.md §7): .md zuerst, danach in der

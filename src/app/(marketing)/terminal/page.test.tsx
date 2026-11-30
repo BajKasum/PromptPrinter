@@ -25,8 +25,8 @@ describe("Seite /terminal", () => {
   const stepsIn = (name: string) => within(screen.getByRole("region", { name })).getAllByRole("listitem");
 
   it.each([
-    ["So bekommst du es", cliInstallSteps()],
-    ["Ohne Konto, mit einem freien Modell", cliLocalSteps()],
+    ["How to get it", cliInstallSteps()],
+    ["Without an account, with a free model", cliLocalSteps()],
   ])("zeigt unter %s jeden Schritt mit Nummer und Befehl", (name, steps) => {
     render(<TerminalPage />);
     const items = stepsIn(name);
@@ -39,11 +39,11 @@ describe("Seite /terminal", () => {
 
   it("zeichnet im Weg ohne Konto Flags als Code, im Hauptweg steht der Text so", () => {
     render(<TerminalPage />);
-    const flagged = stepsIn("Ohne Konto, mit einem freien Modell").flatMap((li) => [
+    const flagged = stepsIn("Without an account, with a free model").flatMap((li) => [
       ...li.querySelectorAll("p code"),
     ]);
     expect(flagged.length).toBeGreaterThan(0);
     for (const code of flagged) expect(code).toHaveClass("whitespace-nowrap");
-    expect(stepsIn("So bekommst du es").flatMap((li) => [...li.querySelectorAll("p code")])).toEqual([]);
+    expect(stepsIn("How to get it").flatMap((li) => [...li.querySelectorAll("p code")])).toEqual([]);
   });
 });

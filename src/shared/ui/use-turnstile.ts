@@ -6,7 +6,7 @@ import { useCallback, useState } from "react";
 import { TURNSTILE_SITE_KEY } from "@/shared/ui/turnstile-widget";
 
 /** Die Absage, wenn jemand absendet, bevor die Mensch-Prüfung ein Token geliefert hat. */
-export const CAPTCHA_MISSING_MESSAGE = "Bitte bestätige kurz, dass du ein Mensch bist.";
+export const CAPTCHA_MISSING_MESSAGE = "Please confirm quickly that you're a human.";
 
 /**
  * Der Zustand der Mensch-Prüfung eines Formulars, neben `<TurnstileWidget>`.

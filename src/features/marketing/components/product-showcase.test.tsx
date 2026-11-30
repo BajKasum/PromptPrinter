@@ -28,7 +28,7 @@ describe("Vorschau des Arbeitsplatzes", () => {
   it("beginnt bei den Projekten und sagt Hilfstechnik, welche Ansicht gewählt ist", () => {
     render(<ProductShowcase />);
     expect(pills("Chat")).toHaveLength(2);
-    expect(pressed("Projekt")).toEqual(["true", "true"]);
+    expect(pressed("Project")).toEqual(["true", "true"]);
     expect(pressed("Chat")).toEqual(["false", "false"]);
   });
 
@@ -36,6 +36,6 @@ describe("Vorschau des Arbeitsplatzes", () => {
     render(<ProductShowcase />);
     fireEvent.click(pills("Chat")[0]);
     expect(pressed("Chat")).toEqual(["true", "true"]);
-    expect(pressed("Projekt")).toEqual(["false", "false"]);
+    expect(pressed("Project")).toEqual(["false", "false"]);
   });
 });

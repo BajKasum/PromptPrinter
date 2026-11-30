@@ -138,7 +138,7 @@ async function removeAccountObjects(admin: AdminClient, userId: string, collecte
 
 // Löscht das Konto der angemeldeten Person endgültig. Mit der Zeile in auth.users verschwinden per ON DELETE CASCADE
 // das Profil und die Zeilen der Tabellen mit Nutzerdaten. Diese Vollständigkeit sagt die Datenschutzerklärung zu
-// (Ziffer 8 von /datenschutz), eine Zusage nach DSGVO und revDSG: tests/guards/account-delete-cascade.test.ts liest
+// (Ziffer 8 von /privacy), eine Zusage nach DSGVO und revDSG: tests/guards/account-delete-cascade.test.ts liest
 // aus den Migrationen, dass jede Tabelle mit user_id kaskadiert, und führt die Ausnahmen mit ihrem Grund.
 //
 // Storage-Objekte kaskadieren nicht mit einer Zeile (wie beim Löschen eines Projekts, delete-project.tsx), die Route

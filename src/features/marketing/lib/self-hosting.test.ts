@@ -11,12 +11,21 @@ import {
   SELF_HOSTING_START_COMMAND,
 } from "./self-hosting";
 
-// Der Hilfe-Artikel "Selbst betreiben" ist die Kurzfassung von docs/SETUP.md. Jeder Befehl, den er zeigt, muss dort
+// Der Hilfe-Artikel "Self-hosting" ist die Kurzfassung von docs/SETUP.md. Jeder Befehl, den er zeigt, muss dort
 // in einem Codeblock des Abschnitts "Selbst betreiben" stehen, jeder Schlüssel auch in der Vorlage .env.example.
 
 const ROOT = join(__dirname, "..", "..", "..", "..");
 const setup = readFileSync(join(ROOT, "docs/SETUP.md"), "utf8");
 const envExample = readFileSync(join(ROOT, ".env.example"), "utf8");
+
+// Die Platzhalter in spitzen Klammern stehen im Artikel englisch, in docs/SETUP.md deutsch. Übersetzt werden nur diese
+// Wörter, Schlüssel und Befehl darin bleiben wörtlich: ändert die Anleitung eines davon, schlägt der Vergleich an.
+const PLACEHOLDER_WORDS: [german: string, english: string][] = [
+  [" aus supabase status>", " from supabase status>"],
+  ["=<Ausgabe von: ", "=<output of: "],
+];
+const withEnglishPlaceholders = (line: string) =>
+  PLACEHOLDER_WORDS.reduce((text, [german, english]) => text.replace(german, english), line);
 
 /** Der Abschnitt "Selbst betreiben" bis zur nächsten Überschrift zweiter Ebene. */
 function selfHostingSection(): string {
@@ -49,8 +58,13 @@ describe("Selbst betreiben: Artikel gegen docs/SETUP.md", () => {
     }
   });
 
-  it("jede Zeile für .env.local steht wörtlich in der Anleitung", () => {
-    for (const line of SELF_HOSTING_ENV_LINES) expect(lines, line).toContain(line);
+  it("jede Zeile für .env.local steht wörtlich in der Anleitung, die Platzhalter übersetzt", () => {
+    const translated = lines.map(withEnglishPlaceholders);
+    for (const line of SELF_HOSTING_ENV_LINES) expect(translated, line).toContain(line);
+  });
+
+  it("übersetzt nur Platzhalter-Wörter, die in der Anleitung stehen (sonst prüfte der Vergleich nichts)", () => {
+    for (const [german] of PLACEHOLDER_WORDS) expect(lines.some((l) => l.includes(german)), german).toBe(true);
   });
 
   it("jeder Schlüssel steht auch in .env.example", () => {

@@ -12,7 +12,7 @@ export default function GlobalError({
   reset: () => void;
 }) {
   return (
-    <html lang="de">
+    <html lang="en">
       <body
         style={{
           margin: 0,
@@ -46,7 +46,7 @@ export default function GlobalError({
               color: "#fca5a5",
             }}
           >
-            Kritischer Fehler
+            Critical error
           </div>
           <h1
             style={{
@@ -57,7 +57,7 @@ export default function GlobalError({
               fontWeight: 600,
             }}
           >
-            Die App konnte nicht geladen werden
+            The app couldn&apos;t load
           </h1>
           <p
             style={{
@@ -67,8 +67,8 @@ export default function GlobalError({
               color: "rgba(255,255,255,0.55)",
             }}
           >
-            Ein unerwarteter Fehler hat die Anwendung gestoppt. Versuch es erneut. Wenn das Problem bleibt, lade die
-            Seite später neu.
+            An unexpected error stopped the app. Try again. If the problem stays, reload the page a little
+            later.
           </p>
           {error.digest && (
             <p
@@ -79,7 +79,7 @@ export default function GlobalError({
                 color: "rgba(255,255,255,0.3)",
               }}
             >
-              Fehler-ID: {error.digest}
+              Error ID: {error.digest}
             </p>
           )}
           <button
@@ -100,7 +100,7 @@ export default function GlobalError({
               cursor: "pointer",
             }}
           >
-            Erneut versuchen
+            Try again
           </button>
         </div>
       </body>

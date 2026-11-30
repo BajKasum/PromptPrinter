@@ -14,7 +14,7 @@ function paragraphs(): string[] {
 describe("GlobalError", () => {
   it("sagt in zwei ganzen Sätzen, wie es weitergeht", () => {
     expect(paragraphs()).toEqual([
-      "Ein unerwarteter Fehler hat die Anwendung gestoppt. Versuch es erneut. Wenn das Problem bleibt, lade die Seite später neu.",
+      "An unexpected error stopped the app. Try again. If the problem stays, reload the page a little later.",
     ]);
   });
 });

@@ -1,13 +1,13 @@
 import { describe, expect, it } from "vitest";
 import { CONTACT_LIMITS, CONTACT_TOPICS, CONTACT_TOPIC_LABELS, contactSchema } from "./contact";
 
-const valid = { email: "mira@example.com", topic: "frage", message: "Wie viele Antworten sind im Gratis-Plan drin?" };
+const valid = { email: "mira@example.com", topic: "question", message: "How many free prompts do I get?" };
 
 describe("contactSchema", () => {
   it("nimmt eine gültige Nachricht an und trimmt die Felder", () => {
-    const parsed = contactSchema.parse({ ...valid, name: "  Mira ", message: "  Ein Satz, der lang genug ist.  " });
+    const parsed = contactSchema.parse({ ...valid, name: "  Mira ", message: "  A sentence that is long enough.  " });
     expect(parsed.name).toBe("Mira");
-    expect(parsed.message).toBe("Ein Satz, der lang genug ist.");
+    expect(parsed.message).toBe("A sentence that is long enough.");
   });
 
   it("verlangt keinen Namen", () => {
@@ -20,7 +20,7 @@ describe("contactSchema", () => {
     ["Nachricht über der Höchstlänge", { ...valid, message: "x".repeat(CONTACT_LIMITS.messageMax + 1) }],
     ["nur Leerzeichen als Nachricht", { ...valid, message: " ".repeat(50) }],
     ["Name über der Höchstlänge", { ...valid, name: "x".repeat(CONTACT_LIMITS.name + 1) }],
-    ["unbekanntes Thema", { ...valid, topic: "werbung" }],
+    ["unbekanntes Thema", { ...valid, topic: "advertising" }],
   ])("lehnt ab: %s", (_label, input) => {
     expect(contactSchema.safeParse(input).success).toBe(false);
   });

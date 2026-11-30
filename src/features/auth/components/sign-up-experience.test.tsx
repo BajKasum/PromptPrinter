@@ -3,7 +3,7 @@ import { fireEvent, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { SignUpExperience } from "./sign-up-experience";
 import { fillBeforeHydration, renderStaticPage, serverHtml } from "@tests/support/static-page";
-import { PASSWORD_RULE_HINT } from "@/shared/lib/password";
+import { PASSWORD_COMMON_MESSAGE, PASSWORD_PERSONAL_MESSAGE, PASSWORD_RULE_HINT } from "@/shared/lib/password";
 
 const push = vi.fn();
 const refresh = vi.fn();
@@ -77,8 +77,8 @@ vi.mock("@/shared/brand/success-celebration", () => ({
 // terms guard passes acceptTerms: false explicitly.
 async function fillAndSubmit(email: string, password: string, acceptTerms = true) {
   const user = userEvent.setup();
-  const emailInput = screen.getByPlaceholderText("du@example.com");
-  const passwordInput = screen.getByPlaceholderText(/^Passwort/);
+  const emailInput = screen.getByPlaceholderText("you@example.com");
+  const passwordInput = screen.getByPlaceholderText(/^Password/);
   if (email) await user.type(emailInput, email);
   if (password) await user.type(passwordInput, password);
   if (acceptTerms) await user.click(screen.getByRole("checkbox"));
@@ -98,7 +98,7 @@ describe("SignUpExperience", () => {
   it("rejects an invalid email without calling the auth endpoint", async () => {
     render(<SignUpExperience />);
     await fillAndSubmit("not-an-email", "Fensterbank-77x");
-    expect(screen.getByRole("alert")).toHaveTextContent("gültige Email");
+    expect(screen.getByRole("alert")).toHaveTextContent("valid email");
     expect(postAuthAction).not.toHaveBeenCalled();
   });
 
@@ -117,7 +117,7 @@ describe("SignUpExperience", () => {
     async (password) => {
       render(<SignUpExperience />);
       await fillAndSubmit("user@example.com", password);
-      expect(screen.getByRole("alert")).toHaveTextContent(/bekannt/);
+      expect(screen.getByRole("alert")).toHaveTextContent(PASSWORD_COMMON_MESSAGE);
       expect(postAuthAction).not.toHaveBeenCalled();
     }
   );
@@ -125,14 +125,14 @@ describe("SignUpExperience", () => {
   it("weist ein Passwort mit der eigenen Adresse ab", async () => {
     render(<SignUpExperience />);
     await fillAndSubmit("kasumbajrami7@example.com", "xx-kasumbajrami-xx-9");
-    expect(screen.getByRole("alert")).toHaveTextContent(/E-Mail/);
+    expect(screen.getByRole("alert")).toHaveTextContent(PASSWORD_PERSONAL_MESSAGE);
     expect(postAuthAction).not.toHaveBeenCalled();
   });
 
   it("blocks submission until the terms checkbox is accepted", async () => {
     render(<SignUpExperience />);
     await fillAndSubmit("user@example.com", "Fensterbank-77x", false);
-    expect(screen.getByRole("alert")).toHaveTextContent("AGB");
+    expect(screen.getByRole("alert")).toHaveTextContent("terms of service");
     expect(postAuthAction).not.toHaveBeenCalled();
   });
 
@@ -142,34 +142,34 @@ describe("SignUpExperience", () => {
     render(<SignUpExperience />);
     const checkbox = screen.getByRole("checkbox");
     const label = checkbox.closest("label");
-    expect(label).toHaveTextContent("Ich akzeptiere die AGB.");
-    expect(label).toHaveTextContent("Datenschutzerklärung habe ich zur Kenntnis genommen.");
-    expect(label).not.toHaveTextContent(/akzeptiere sie/);
+    expect(label).toHaveTextContent("I accept the terms of service.");
+    expect(label).toHaveTextContent("I have read the privacy policy.");
+    expect(label).not.toHaveTextContent(/accept the privacy policy/i);
   });
 
-  // The German wording itself is the route's job now (translateAuthError runs
-  // there); what this asserts is that the form renders whatever came back.
+  // The wording itself is the route's job (translateAuthError runs there);
+  // what this asserts is that the form renders whatever came back.
   it("shows the failure the endpoint reported", async () => {
     postAuthAction.mockResolvedValue({
       ok: false,
-      message: "Diese Email ist bereits registriert, bitte einloggen",
+      message: "This email is already registered, please sign in",
       captchaFailed: false,
     });
     render(<SignUpExperience />);
     await fillAndSubmit("user@example.com", "Fensterbank-77x");
-    expect(await screen.findByRole("alert")).toHaveTextContent("bereits registriert");
+    expect(await screen.findByRole("alert")).toHaveTextContent("already registered");
   });
 
   it("surfaces a failed human check instead of creating an account", async () => {
     postAuthAction.mockResolvedValue({
       ok: false,
-      message: "Die Mensch-Prüfung ist fehlgeschlagen. Bitte lade die Seite neu und versuch es erneut.",
+      message: "The human check failed. Please reload the page and try again.",
       captchaFailed: true,
     });
     render(<SignUpExperience />);
     await fillAndSubmit("user@example.com", "Fensterbank-77x");
-    expect(await screen.findByRole("alert")).toHaveTextContent("Mensch-Prüfung");
-    expect(screen.queryByText("Email unterwegs")).not.toBeInTheDocument();
+    expect(await screen.findByRole("alert")).toHaveTextContent("human check");
+    expect(screen.queryByText("Email on its way")).not.toBeInTheDocument();
   });
 
   it("shows the confirmation-email state when signup returns no session", async () => {
@@ -177,7 +177,7 @@ describe("SignUpExperience", () => {
     render(<SignUpExperience />);
     await fillAndSubmit("user@example.com", "Fensterbank-77x");
 
-    expect(await screen.findByText("Email unterwegs")).toBeInTheDocument();
+    expect(await screen.findByText("Email on its way")).toBeInTheDocument();
     // The confirmation link's absolute URL is built server-side now, so what
     // travels from here is the in-app path the route re-validates.
     expect(postAuthAction).toHaveBeenCalledWith(
@@ -195,23 +195,23 @@ describe("SignUpExperience", () => {
     postAuthAction.mockResolvedValue({ ok: true, session: false });
     render(<SignUpExperience />);
     await fillAndSubmit("user@example.com", "Fensterbank-77x");
-    await screen.findByText("Email unterwegs");
+    await screen.findByText("Email on its way");
 
     const user = userEvent.setup();
-    await user.click(screen.getByRole("button", { name: /Email erneut senden/ }));
+    await user.click(screen.getByRole("button", { name: /Resend email/ }));
 
     expect(postAuthAction).toHaveBeenLastCalledWith(
       expect.objectContaining({ action: "resend", email: "user@example.com" }),
       null
     );
-    expect(await screen.findByText(/erneut gesendet/)).toBeInTheDocument();
+    expect(await screen.findByText(/sent again/)).toBeInTheDocument();
   });
 
   it("celebrates and redirects immediately when a session comes back", async () => {
     render(<SignUpExperience />);
     await fillAndSubmit("user@example.com", "Fensterbank-77x");
 
-    expect(await screen.findByRole("status")).toHaveTextContent("Konto erstellt");
+    expect(await screen.findByRole("status")).toHaveTextContent("Account created");
     await userEvent.setup().click(screen.getByRole("button", { name: "weiter" }));
     expect(push).toHaveBeenCalledWith("/chats/new");
     expect(refresh).toHaveBeenCalled();
@@ -272,10 +272,10 @@ describe("SignUpExperience", () => {
     visit("/signup?next=/projects/42");
     render(<SignUpExperience />);
     await fillAndSubmit("user@example.com", "Fensterbank-77x");
-    await screen.findByText("Email unterwegs");
+    await screen.findByText("Email on its way");
     expect(postAuthAction).toHaveBeenCalledWith(expect.objectContaining({ action: "sign-up", next: "/projects/42" }), null);
 
-    await userEvent.setup().click(screen.getByRole("button", { name: /Email erneut senden/ }));
+    await userEvent.setup().click(screen.getByRole("button", { name: /Resend email/ }));
     expect(postAuthAction).toHaveBeenLastCalledWith(expect.objectContaining({ action: "resend", next: "/projects/42" }), null);
   });
 
@@ -284,7 +284,7 @@ describe("SignUpExperience", () => {
   describe("statisch vorgerendert", () => {
     it("liefert das Formular im Server-HTML, ohne die Adresse zu kennen", () => {
       const html = serverHtml(<SignUpExperience />, "/signup");
-      expect(html).toContain("Konto erstellen");
+      expect(html).toContain("Create your account");
       expect(html).toContain('id="signup-email"');
       expect(html).toContain('id="signup-password"');
       expect(html).toContain('type="checkbox"');
@@ -300,7 +300,7 @@ describe("SignUpExperience", () => {
         },
       });
       expect(hydrationErrors).toEqual([]);
-      fireEvent.submit(screen.getByPlaceholderText("du@example.com").closest("form")!);
+      fireEvent.submit(screen.getByPlaceholderText("you@example.com").closest("form")!);
 
       expect(postAuthAction).toHaveBeenCalledWith(
         { action: "sign-up", email: "user@example.com", password: "Fensterbank-77x", next: "/projects/42" },

@@ -33,7 +33,7 @@ beforeEach(() => {
 });
 
 describe("proxy", () => {
-  it.each(["/", "/open-source", "/login", "/signup", "/agb", "/docs", "/docs/erste-schritte"])(
+  it.each(["/", "/open-source", "/login", "/signup", "/terms", "/docs", "/docs/getting-started"])(
     "gibt %s eine Policy ohne Nonce, aber mit 'unsafe-inline' — hier threadet niemand mehr einen Nonce durch",
     async (path) => {
       const csp = cspOf(await proxy(request(path)));
@@ -129,7 +129,7 @@ describe("proxy: für welche Pfade Next ihn aufruft", () => {
     "/_next/image?url=%2Fa.png&w=64&q=75",
     "/favicon.ico",
     "/mascot/dolphin-idle.png",
-    "/og/docs/erste-schritte.png",
+    "/og/docs/getting-started.png",
     "/a.svg",
     "/a.webp",
   ])("läuft nicht für %s", (url) => {

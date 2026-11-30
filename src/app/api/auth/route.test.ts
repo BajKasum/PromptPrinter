@@ -1,5 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { POST } from "./route";
+import { translateAuthError } from "@/shared/lib/auth-errors";
+import { PASSWORD_COMMON_MESSAGE } from "@/shared/lib/password";
 
 // The property worth defending here is ordering: no auth action may run before
 // the Turnstile token has been redeemed. Everything else in this file exists to
@@ -215,7 +217,9 @@ describe("POST /api/auth", () => {
       signInWithPassword.mockResolvedValue({ error: { message: "Invalid login credentials" } });
       const res = await POST(req(signIn));
       expect(res.status).toBe(400);
-      expect((await res.json()).detail).toBe("Email oder Passwort falsch");
+      const { detail } = await res.json();
+      expect(detail).toBe(translateAuthError("Invalid login credentials"));
+      expect(detail).not.toContain("Invalid login credentials");
     });
   });
 
@@ -257,7 +261,7 @@ describe("POST /api/auth", () => {
         const json = await res.json();
         expect(json.kind).toBe("weak-password");
         expect(json.reason).toBe("common");
-        expect(json.detail).toMatch(/bekannt/);
+        expect(json.detail).toBe(PASSWORD_COMMON_MESSAGE);
         expect(signUp).not.toHaveBeenCalled();
       }
     );
@@ -291,7 +295,7 @@ describe("POST /api/auth", () => {
       const res = await POST(req(signIn));
       expect(res.status).toBe(429);
       expect(signInWithPassword).not.toHaveBeenCalled();
-      expect((await res.json()).detail).not.toMatch(/passwort|konto|email/i);
+      expect((await res.json()).detail).not.toMatch(/password|account|email/i);
     });
 
     it("prüft die Sperre erst hinter dem Captcha", async () => {

@@ -100,7 +100,7 @@ export function TurnstileWidget({
         action: TURNSTILE_ACTION,
         // The public site is forced to the light theme (Theme-Entscheidung).
         theme: "light",
-        language: "de",
+        language: "en",
         callback: (token: string) => onToken(token),
         "expired-callback": () => onToken(null),
         "error-callback": () => onToken(null),
@@ -155,9 +155,9 @@ export function TurnstileWidget({
   if (loadFailed) {
     return (
       <p role="alert" className="min-h-[65px] text-[13px] leading-relaxed text-destructive">
-        Die Mensch-Prüfung von Cloudflare konnte nicht geladen werden (Werbe-
-        oder Skriptblocker? Firmennetzwerk?). Bitte deaktiviere ihn für diese
-        Seite und lade sie neu.
+        Cloudflare&apos;s human check couldn&apos;t load (an ad or script blocker?
+        A company network?). Please turn the blocker off for this page and
+        reload it.
       </p>
     );
   }

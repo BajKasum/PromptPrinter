@@ -16,10 +16,10 @@ import {
 } from "@/shared/lib/contact";
 import { LEGAL } from "@/shared/lib/legal";
 
-const FALLBACK = `Keine Verbindung zum Server. Schreib mir bitte direkt an ${LEGAL.email}.`;
+const FALLBACK = `No connection to the server. Please write to me directly at ${LEGAL.email}.`;
 
 /**
- * Das Kontaktformular auf /kontakt, der zweite Weg neben der Mailadresse.
+ * Das Kontaktformular auf /contact, der zweite Weg neben der Mailadresse.
  *
  * Sendet an POST /api/contact (Mensch-Prüfung und Ratenlimit sitzen dort). Wer
  * das Formular nicht nutzen kann oder will, findet die Adresse direkt darüber
@@ -28,7 +28,7 @@ const FALLBACK = `Keine Verbindung zum Server. Schreib mir bitte direkt an ${LEG
 export function ContactForm() {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
-  const [topic, setTopic] = useState<ContactTopic>("frage");
+  const [topic, setTopic] = useState<ContactTopic>("question");
   const [message, setMessage] = useState("");
   const [trap, setTrap] = useState("");
   const [loading, setLoading] = useState(false);
@@ -46,8 +46,8 @@ export function ContactForm() {
       const fields = new Set(parsed.error.issues.map((i) => String(i.path[0])));
       setError(
         fields.has("email")
-          ? "Bitte gib eine gültige E-Mail-Adresse an, damit ich antworten kann."
-          : `Die Nachricht braucht mindestens ${CONTACT_LIMITS.messageMin} und höchstens ${CONTACT_LIMITS.messageMax} Zeichen.`
+          ? "Please enter a valid email address so I can reply."
+          : `Your message needs at least ${CONTACT_LIMITS.messageMin} and at most ${CONTACT_LIMITS.messageMax} characters.`
       );
       return;
     }
@@ -73,7 +73,7 @@ export function ContactForm() {
       }
       if (!res.ok) {
         const payload = (await res.json().catch(() => null)) as { detail?: string } | null;
-        setError(payload?.detail ?? `Das hat nicht geklappt. Schreib mir bitte direkt an ${LEGAL.email}.`);
+        setError(payload?.detail ?? `That didn't work. Please write to me directly at ${LEGAL.email}.`);
         captcha.refresh();
         return;
       }
@@ -90,11 +90,11 @@ export function ContactForm() {
           <MailCheck className="h-5 w-5 text-success" strokeWidth={1.8} aria-hidden />
         </div>
         <h2 className="text-[20px] font-semibold tracking-[-0.01em] text-foreground">
-          Angekommen, danke.
+          Received, thank you.
         </h2>
         <p className="text-[15px] leading-[1.6] text-secondary">
-          Ich melde mich unter <span className="text-foreground">{email}</span>, meist innerhalb
-          weniger Tage, bei einem echten Fehler schneller.
+          I&apos;ll get back to you at <span className="text-foreground">{email}</span>, usually
+          within a few days, sooner for a real bug.
         </p>
         <button
           type="button"
@@ -105,7 +105,7 @@ export function ContactForm() {
           }}
           className="text-[14px] text-accent-text underline underline-offset-2"
         >
-          Noch eine Nachricht schreiben
+          Write another message
         </button>
       </div>
     );
@@ -116,7 +116,7 @@ export function ContactForm() {
       <div className="grid gap-4 sm:grid-cols-2">
         <div className="space-y-1.5">
           <label htmlFor="contact-name" className="block text-[13px] font-medium text-foreground">
-            Name <span className="font-normal text-tertiary">(freiwillig)</span>
+            Name <span className="font-normal text-tertiary">(optional)</span>
           </label>
           <Input
             id="contact-name"
@@ -128,12 +128,12 @@ export function ContactForm() {
         </div>
         <div className="space-y-1.5">
           <label htmlFor="contact-email" className="block text-[13px] font-medium text-foreground">
-            E-Mail
+            Email
           </label>
           <Input
             id="contact-email"
             type="email"
-            placeholder="du@example.com"
+            placeholder="you@example.com"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             autoComplete="email"
@@ -145,7 +145,7 @@ export function ContactForm() {
 
       <div className="space-y-1.5">
         <label htmlFor="contact-topic" className="block text-[13px] font-medium text-foreground">
-          Worum geht es?
+          What is it about?
         </label>
         <select
           id="contact-topic"
@@ -161,23 +161,23 @@ export function ContactForm() {
         </select>
       </div>
 
-      {topic === "melden" && (
+      {topic === "report" && (
         <div
           role="note"
           className="rounded-xl border border-accent/30 bg-accent-subtle px-4 py-3 text-[13px] leading-relaxed text-secondary"
         >
-          <p className="font-medium text-foreground">Was in einer Meldung stehen sollte</p>
+          <p className="font-medium text-foreground">What a report should include</p>
           <ul className="mt-1.5 list-disc space-y-1 pl-5">
-            <li>wo du den Inhalt gefunden hast (Adresse oder genaue Stelle),</li>
-            <li>warum er deiner Meinung nach rechtswidrig ist,</li>
-            <li>deinen Namen, falls du ihn angeben willst (die E-Mail-Adresse brauche ich).</li>
+            <li>where you found the content (web address or exact location),</li>
+            <li>why you think it is illegal,</li>
+            <li>your name, if you want to give it (I do need the email address).</li>
           </ul>
           <p className="mt-1.5">
-            Mit dem Absenden bestätigst du, dass deine Angaben nach bestem Wissen und Gewissen richtig
-            und vollständig sind. Ich bestätige dir den Eingang per Mail und teile dir meine
-            Entscheidung mit. Mehr dazu in der{" "}
-            <Link href="/nutzungsrichtlinie" className="text-accent-text underline underline-offset-2">
-              Nutzungsrichtlinie
+            By sending this, you confirm in good faith that the information you give is accurate and
+            complete. I&apos;ll confirm by email that your report has arrived and let you know my
+            decision. More on this in the{" "}
+            <Link href="/acceptable-use" className="text-accent-text underline underline-offset-2">
+              acceptable use policy
             </Link>
             .
           </p>
@@ -186,7 +186,7 @@ export function ContactForm() {
 
       <div className="space-y-1.5">
         <label htmlFor="contact-message" className="block text-[13px] font-medium text-foreground">
-          Deine Nachricht
+          Your message
         </label>
         <Textarea
           id="contact-message"
@@ -197,7 +197,7 @@ export function ContactForm() {
           required
         />
         <p className="text-[12px] text-tertiary">
-          Schick mir bitte nie dein Passwort oder einen API-Key.
+          Please never send me your password or an API key.
         </p>
       </div>
 
@@ -223,19 +223,19 @@ export function ContactForm() {
         className="group flex h-11 w-full items-center justify-center gap-2 rounded-xl bg-primary font-medium text-primary-foreground transition-colors hover:bg-primary/90 disabled:opacity-60 sm:w-auto sm:px-6"
       >
         {loading ? (
-          <Loader2 className="h-4 w-4 animate-spin" aria-label="Wird gesendet" />
+          <Loader2 className="h-4 w-4 animate-spin" aria-label="Sending" />
         ) : (
           <>
-            Nachricht senden
+            Send message
             <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
           </>
         )}
       </button>
 
       <p className="text-[12px] leading-normal text-tertiary">
-        Ich nutze deine Angaben nur, um dir zu antworten. Mehr steht in der{" "}
-        <Link href="/datenschutz" className="text-accent-text underline underline-offset-2">
-          Datenschutzerklärung
+        I only use your details to reply to you. More in the{" "}
+        <Link href="/privacy" className="text-accent-text underline underline-offset-2">
+          privacy policy
         </Link>
         .
       </p>

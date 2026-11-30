@@ -1,24 +1,24 @@
 import * as z from "@/shared/lib/zod";
 
 /**
- * Das Kontaktformular auf /kontakt: Themen, Grenzen und das Schema, das der
+ * Das Kontaktformular auf /contact: Themen, Grenzen und das Schema, das der
  * Browser vor dem Senden und die Route (`/api/contact`) beim Empfangen prüft.
  * Eine Quelle, damit beide dieselben Grenzen meinen.
  *
  * Die ersten vier Themen sind die Kacheln der Seite, in derselben Reihenfolge.
- * "melden" ist der Meldeweg für rechtswidrige Inhalte (Digital Services Act,
+ * "report" ist der Meldeweg für rechtswidrige Inhalte (Digital Services Act,
  * Art. 16): er hat keine Kachel, nur den Eintrag im Formular, und die Route
  * bestätigt den Eingang per Mail an den Absender (Art. 16 Abs. 4).
  */
-export const CONTACT_TOPICS = ["fehler", "frage", "idee", "daten", "melden"] as const;
+export const CONTACT_TOPICS = ["bug", "question", "idea", "data", "report"] as const;
 export type ContactTopic = (typeof CONTACT_TOPICS)[number];
 
 export const CONTACT_TOPIC_LABELS: Record<ContactTopic, string> = {
-  fehler: "Etwas ist kaputt",
-  frage: "Ich komme nicht weiter",
-  idee: "Mir fehlt etwas",
-  daten: "Daten und Rechtliches",
-  melden: "Rechtswidrigen Inhalt melden",
+  bug: "Something is broken",
+  question: "I'm stuck",
+  idea: "Something's missing",
+  data: "Data and legal",
+  report: "Report illegal content",
 };
 
 export const CONTACT_LIMITS = {

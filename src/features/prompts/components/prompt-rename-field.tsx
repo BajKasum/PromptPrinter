@@ -10,7 +10,7 @@ import { PublicRiskAlert } from "@/features/prompts/components/public-risk-alert
 const TITLE_MAX = 80;
 
 /**
- * Das Feld zum Umbenennen eines gespeicherten Prompts an der Karte. Die Seite unter dem Link (/geteilt/<token>) zeigt
+ * Das Feld zum Umbenennen eines gespeicherten Prompts an der Karte. Die Seite unter dem Link (/shared/<token>) zeigt
  * den Titel als Überschrift: kann der Prompt geteilt sein (geteilt, Stand unbekannt oder noch unterwegs), fragt ein
  * neuer Titel mit Schlüssel oder persönlichen Angaben vorher nach, wie beim Bearbeiten. Enter und der Haken fragen nur,
  * erst der Knopf "Trotzdem umbenennen" übernimmt einen solchen Titel; wer weitertippt, wird wieder gefragt. Ein sicher

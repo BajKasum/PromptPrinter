@@ -32,7 +32,7 @@ describe("pageMetadata", () => {
     const own = pageMetadata({
       title: "PromptPrinter oder Prompt-Vorlagen?",
       description: "Wo eine Vorlage reicht und wo eine Rückfrage mehr bringt.",
-      path: "/vergleich/prompt-vorlagen",
+      path: "/compare/prompt-templates",
       titleStandsAlone: true,
     });
 
@@ -59,18 +59,18 @@ describe("pageMetadata", () => {
     const article = pageMetadata({
       title: "Erste Schritte",
       description: "Vom Konto zum ersten Prompt.",
-      path: "/docs/erste-schritte",
-      image: { url: "/og/docs/erste-schritte.png", alt: "Erste Schritte, Hilfe von PromptPrinter" },
+      path: "/docs/getting-started",
+      image: { url: "/og/docs/getting-started.png", alt: "Erste Schritte, Hilfe von PromptPrinter" },
       article: {
         publishedTime: "2026-07-25",
         modifiedTime: "2026-10-11",
-        authors: ["https://staging.example.com/ueber"],
+        authors: ["https://staging.example.com/about"],
       },
     });
 
     it("nennt statt der Karte der Startseite das eigene Bild, mit Grösse und Beschreibung", () => {
       const image = {
-        url: "/og/docs/erste-schritte.png",
+        url: "/og/docs/getting-started.png",
         width: 1200,
         height: 630,
         alt: "Erste Schritte, Hilfe von PromptPrinter",
@@ -84,7 +84,7 @@ describe("pageMetadata", () => {
         type: "article",
         publishedTime: "2026-07-25",
         modifiedTime: "2026-10-11",
-        authors: ["https://staging.example.com/ueber"],
+        authors: ["https://staging.example.com/about"],
       });
     });
   });

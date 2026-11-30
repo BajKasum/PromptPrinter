@@ -29,14 +29,14 @@ describe("Seite /open-source", () => {
     const { container } = render(<OpenSourcePage />);
 
     expect(screen.getAllByRole("heading", { level: 1 })).toHaveLength(1);
-    expect(container.textContent).toContain("kostenlos und Open Source");
-    expect(container.textContent).toContain("drei Prompts");
-    expect(container.textContent).not.toMatch(/€|\bPro\b|Abo/);
+    expect(container.textContent).toContain("free and open source");
+    expect(container.textContent).toContain("three prompts");
+    expect(container.textContent).not.toMatch(/€|\bPro\b|Abo|subscription/);
   });
 
   it("zeigt den ersten Abschnitt ohne Einblenden per JavaScript, er ist mobil das grösste Element", () => {
     render(<OpenSourcePage />);
-    const section = screen.getByRole("region", { name: "Im Browser, gleich hier" });
+    const section = screen.getByRole("region", { name: "In the browser, right here" });
     expect(section.closest(".enter-rise")).not.toBeNull();
     for (let el: HTMLElement | null = section; el; el = el.parentElement) {
       expect(el.style.opacity, "ein Vorfahr liefert opacity 0 aus").not.toBe("0");
@@ -51,7 +51,7 @@ describe("Seite /open-source", () => {
       expect.arrayContaining(["/signup", "/terminal", SELF_HOSTING_DOC_PATH, LICENSE_URL, REPO_URL])
     );
     expect(screen.getByText(/--local/)).toBeInTheDocument();
-    expect(screen.getByText(/Ausgenommen sind der Name/)).toBeInTheDocument();
+    expect(screen.getByText(/The name PromptPrinter, the logo/)).toBeInTheDocument();
   });
 
   it("öffnet die Adressen auf GitHub in einem neuen Tab", () => {

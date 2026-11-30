@@ -16,7 +16,7 @@ export function docMetadata(doc: DocArticle): Metadata {
     title: doc.title,
     description: doc.summary,
     path: docHref(doc.slug),
-    image: { url: socialImageUrl("docs", doc.slug), alt: `${doc.title}, Hilfe von PromptPrinter` },
+    image: { url: socialImageUrl("docs", doc.slug), alt: `${doc.title}, PromptPrinter help` },
     article: {
       publishedTime: docPublished(doc),
       modifiedTime: doc.updated,
@@ -32,7 +32,7 @@ export function comparisonMetadata(comparison: Comparison): Metadata {
     description: comparison.summary,
     path: comparisonHref(comparison.slug),
     titleStandsAlone: true,
-    image: { url: socialImageUrl("vergleich", comparison.slug), alt: `${comparison.question}, Vergleich von PromptPrinter` },
+    image: { url: socialImageUrl("compare", comparison.slug), alt: `${comparison.question}, a PromptPrinter comparison` },
     article: {
       publishedTime: comparison.published,
       modifiedTime: COMPARISONS_UPDATED,
@@ -48,7 +48,7 @@ export function taskGuideMetadata(guide: TaskGuide): Metadata {
     description: guide.summary,
     path: taskGuideHref(guide.slug),
     titleStandsAlone: true,
-    image: { url: socialImageUrl("aufgaben", guide.slug), alt: `${guide.question}, Aufgabe auf PromptPrinter` },
+    image: { url: socialImageUrl("tasks", guide.slug), alt: `${guide.question}, a PromptPrinter task guide` },
     article: {
       publishedTime: guide.published,
       modifiedTime: TASK_GUIDES_UPDATED,

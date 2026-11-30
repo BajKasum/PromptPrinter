@@ -180,11 +180,11 @@ export function SettingsWorkspace({
                 </div>
                 {/* Die Adresse lässt sich nicht selbst ändern (#155): eine neue braucht eine Bestätigung an
                     die alte und die neue Adresse, die dieser Dienst nicht verschickt. Bis dahin der Weg ueber
-                    das Kontaktformular, auch in /docs/konto-und-daten. */}
+                    das Kontaktformular, auch in /docs/account-and-data. */}
                 <p className="text-[12px] text-tertiary">
                   {t.settings.emailHint} {t.settings.emailChange}{" "}
                   <Link
-                    href="/kontakt"
+                    href="/contact"
                     className="text-accent-text underline underline-offset-2 transition-colors hover:text-accent-text/80"
                   >
                     {t.settings.emailChangeLink}

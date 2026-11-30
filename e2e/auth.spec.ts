@@ -1,5 +1,6 @@
 import { test, expect } from "@playwright/test";
-import { TEST_PASSWORD, adminClient, removeAccountByEmail, uniqueEmail } from "./support/fixtures";
+import { translateAuthError } from "../src/shared/lib/auth-errors";
+import { TEST_PASSWORD, adminClient, pinAppToGerman, removeAccountByEmail, uniqueEmail } from "./support/fixtures";
 
 // Registrieren, abmelden, anmelden: der Weg, den jeder neue Nutzer als Erstes
 // geht, und der einzige Test, der die Formulare selbst bedient. Alle anderen
@@ -8,12 +9,14 @@ import { TEST_PASSWORD, adminClient, removeAccountByEmail, uniqueEmail } from ".
 
 test("Registrieren, Abmelden und wieder Anmelden über die Formulare", async ({ page }) => {
   const email = uniqueEmail("signup");
+  // Die Formulare sind englisch, der Chat danach wird auf Deutsch geprüft (support/fixtures.ts).
+  await pinAppToGerman(page.context());
   try {
     await page.goto("/signup");
     await page.locator("#signup-email").fill(email);
     await page.locator("#signup-password").fill(TEST_PASSWORD);
     await page.getByRole("checkbox").check();
-    await page.getByRole("button", { name: "Konto erstellen" }).click();
+    await page.getByRole("button", { name: "Create account" }).click();
 
     // Lokal ohne Bestätigungsmail (supabase/config.toml): die Sitzung steht sofort,
     // und nach der kurzen Begrüssung landet das neue Konto im ersten Chat.
@@ -40,7 +43,7 @@ test("Registrieren, Abmelden und wieder Anmelden über die Formulare", async ({ 
     // Anmelden mit denselben Zugangsdaten.
     await page.locator("#login-email").fill(email);
     await page.locator("#login-password").fill(TEST_PASSWORD);
-    await page.getByRole("button", { name: "Einloggen" }).click();
+    await page.getByRole("button", { name: "Sign in" }).click();
     await expect(page).toHaveURL(/\/chats\/new/, { timeout: 30_000 });
   } finally {
     await removeAccountByEmail(email);
@@ -56,7 +59,7 @@ test("ein präparierter next-Wert führt nach dem Anmelden nicht von der Seite w
     await page.goto("/login?next=/%09/example.invalid");
     await page.locator("#login-email").fill(email);
     await page.locator("#login-password").fill(TEST_PASSWORD);
-    await page.getByRole("button", { name: "Einloggen" }).click();
+    await page.getByRole("button", { name: "Sign in" }).click();
     await expect(page).toHaveURL(/\/chats\/new/, { timeout: 30_000 });
     expect(new URL(page.url()).origin).toBe(new URL(baseURL!).origin);
   } finally {
@@ -68,11 +71,12 @@ test("ein falsches Passwort wird abgewiesen, ohne zu verraten, was genau falsch 
   await page.goto("/login");
   await page.locator("#login-email").fill(uniqueEmail("nobody"));
   await page.locator("#login-password").fill("Falsches-Passwort-123!");
-  await page.getByRole("button", { name: "Einloggen" }).click();
+  await page.getByRole("button", { name: "Sign in" }).click();
   // Nur im Formular: Next hängt selbst ein unsichtbares role="alert" für Routenwechsel an.
   const alert = page.locator("form").getByRole("alert");
   await expect(alert).toBeVisible();
-  await expect(alert).toContainText(/falsch/i);
+  // Derselbe Satz für jede falsche Kombination, aus derselben Übersetzung wie die Route.
+  await expect(alert).toContainText(translateAuthError("Invalid login credentials"));
   await expect(page).toHaveURL(/\/login/);
 });
 

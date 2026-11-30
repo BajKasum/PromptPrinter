@@ -8,13 +8,13 @@ describe("Byline", () => {
     render(<Byline updated="2026-10-01" />);
     const author = screen.getByRole("link", { name: LEGAL.operator });
 
-    expect(author).toHaveAttribute("href", "/ueber");
+    expect(author).toHaveAttribute("href", "/about");
     expect(author).toHaveAttribute("rel", "author");
   });
 
   it("zeigt das Datum ausgeschrieben und maschinenlesbar", () => {
     render(<Byline updated="2026-10-01" />);
-    const date = screen.getByText("1. Oktober 2026");
+    const date = screen.getByText("1 October 2026");
 
     expect(date.tagName).toBe("TIME");
     expect(date).toHaveAttribute("datetime", "2026-10-01");

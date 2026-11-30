@@ -1,4 +1,4 @@
-// Die Vergleichsseiten unter /vergleich, an EINER Stelle: die Übersicht, jede
+// Die Vergleichsseiten unter /compare, an EINER Stelle: die Übersicht, jede
 // einzelne Seite, die Sitemap und llms.txt lesen dieses Array.
 //
 // ─── Regeln für den Inhalt ─────────────────────────────────────────────────
@@ -9,7 +9,7 @@
 //    sie veralten, und eine falsche Angabe über einen Mitbewerber ist
 //    unlautere vergleichende Werbung (Schweiz: Art. 3 Abs. 1 lit. e UWG).
 // 2. Jede Seite sagt, wann der ANDERE Weg der bessere ist. Das ist dasselbe
-//    Versprechen wie auf /ueber ("Ich sage, was es nicht kann").
+//    Versprechen wie auf /about ("I tell you what it can't do").
 // 3. Über PromptPrinter steht nur, was der Code hält. PromptPrinter kostet
 //    nichts, deshalb steht hier kein Preis und kein Plan (PRICE_ROW unten).
 //
@@ -49,313 +49,312 @@ export type Comparison = {
 };
 
 /** Wann die Vergleiche zuletzt inhaltlich geprüft wurden. */
-export const COMPARISONS_UPDATED = "2026-11-19";
+export const COMPARISONS_UPDATED = "2026-11-30";
 
-/** Die Zeile "Kosten" in jeder Tabelle, an einer Stelle, damit die Vergleiche dasselbe sagen wie /open-source. */
-const PRICE_ROW = "Kostenlos und Open Source: drei Prompts gratis, danach mit eigenem API-Key";
+/** Die Zeile "Cost" in jeder Tabelle, an einer Stelle, damit die Vergleiche dasselbe sagen wie /open-source. */
+const PRICE_ROW = "Free and open source: three prompts free, then with your own API key";
 
 export const COMPARISONS: Comparison[] = [
   {
-    slug: "chatgpt-oder-claude-direkt-fragen",
+    slug: "ask-chatgpt-or-claude-directly",
     published: "2026-10-01",
-    question: "PromptPrinter oder ChatGPT direkt fragen?",
-    label: "ChatGPT oder Claude direkt fragen",
+    question: "PromptPrinter or ask ChatGPT directly?",
+    label: "Ask ChatGPT or Claude directly",
     summary:
-      "Wann ein allgemeiner KI-Chat für deinen Prompt reicht und wann sich die gebündelte Rückfrage von PromptPrinter lohnt.",
+      "When a general AI chat is enough for your prompt, and when PromptPrinter's one bundled question is worth it.",
     answer:
-      "Ein allgemeiner KI-Chat wie ChatGPT oder Claude schreibt dir einen Prompt, wenn du ihn darum bittest. Ob er vorher nachfragt, hängt davon ab, wie du fragst. PromptPrinter ist auf genau diese eine Aufgabe eingestellt: Finn fragt zuerst gebündelt nach dem, was deiner Aufgabe sonst fehlen würde, und liefert dann einen Prompt, der für sich steht.",
-    other: "Allgemeiner KI-Chat",
+      "A general AI chat like ChatGPT or Claude writes you a prompt if you ask it to. Whether it asks you anything first depends on how you ask. PromptPrinter is set up for exactly this one job: Finn first asks one bundled question about whatever your task would otherwise be missing, then delivers a prompt that stands on its own.",
+    other: "General AI chat",
     rows: [
       {
-        topic: "Rückfrage vor dem Prompt",
+        topic: "Question before the prompt",
+        promptprinter: "On its own, in one bundled message, only about what matters for your task",
+        other: "If you ask for it, or if the model asks on its own",
+      },
+      {
+        topic: "Missing details",
+        promptprinter: "A visible gap like [your value] instead of a made-up assumption",
+        other: "Depends on the model and on your instructions",
+      },
+      {
+        topic: "Shape of the result",
+        promptprinter: "One prompt in a code block, written out in full again after every change",
+        other: "Whatever you ask for",
+      },
+      {
+        topic: "Knowledge of your project",
         promptprinter:
-          "Von sich aus, in einer gebündelten Nachricht, nur zu dem, was für deine Aufgabe zählt",
-        other: "Wenn du es verlangst oder das Modell von sich aus nachfragt",
+          "Projects with instructions, files and memory that every chat in the project knows",
+        other: "Depending on the product, its own project and memory features",
       },
       {
-        topic: "Fehlende Angaben",
-        promptprinter: "Sichtbare Lücke wie [dein Wert] statt einer erfundenen Annahme",
-        other: "Hängt vom Modell und von deiner Anweisung ab",
+        topic: "Built for",
+        promptprinter: "Prompts for any task and any AI: texts, websites, databases, security reviews and more",
+        other: "Everything: writing, research, code, prompts",
       },
       {
-        topic: "Form des Ergebnisses",
-        promptprinter: "Ein Prompt in einem Codeblock, nach jeder Änderung vollständig neu",
-        other: "So, wie du es bestellst",
-      },
-      {
-        topic: "Wissen über dein Projekt",
-        promptprinter:
-          "Projekte mit Anweisungen, Dateien und Gedächtnis, die jeder Chat des Projekts kennt",
-        other: "Je nach Produkt eigene Projekt- und Gedächtnisfunktionen",
-      },
-      {
-        topic: "Wofür gebaut",
-        promptprinter: "Prompts für jede Aufgabe und jede KI: Texte, Webseiten, Datenbanken, Sicherheitsprüfungen und mehr",
-        other: "Alles: Schreiben, Recherche, Code, Prompts",
-      },
-      {
-        topic: "Kosten",
+        topic: "Cost",
         promptprinter: PRICE_ROW,
-        other: "Je nach Anbieter gratis oder im Abo",
+        other: "Free or by subscription, depending on the provider",
       },
     ],
     sections: [
       {
-        question: "Wann reicht ChatGPT oder Claude?",
+        question: "When is ChatGPT or Claude enough?",
         paragraphs: [
-          "Wenn du schon weisst, welche Angaben ein guter Prompt für deine Aufgabe braucht, kommst du mit einem allgemeinen KI-Chat ans selbe Ziel. Bitte ihn ausdrücklich, vor dem Schreiben nachzufragen, und nenn ihm, wofür der Prompt gedacht ist.",
-          "Für einen einzelnen kleinen Prompt ist das der kürzeste Weg, vor allem, wenn du dort ohnehin ein Abo hast.",
+          "If you already know which details a good prompt for your task needs, a general AI chat gets you to the same place. Ask it explicitly to check with you before it writes, and tell it what the prompt is for.",
+          "For a single small prompt, that's the shortest route, especially if you already have a subscription there.",
         ],
       },
       {
-        question: "Wann lohnt sich PromptPrinter?",
+        question: "When is PromptPrinter worth it?",
         paragraphs: [
-          "Wenn du nicht jedes Mal selbst daran denken willst, was fehlt. Finn stellt die Fragen, die für deine Aufgabe zählen, von sich aus, bevor du Zeit mit Nachbesserungen verbrauchst.",
-          "Arbeitest du länger an derselben Sache, merkt sich ein Projekt deinen Kontext und deine Regeln. Du erklärst sie nicht in jedem Chat neu.",
+          "When you don't want to think about what's missing yourself every time. Finn asks the questions that matter for your task on his own, before you spend time on fixes.",
+          "If you work on the same thing for longer, a project remembers your context and your rules. You don't explain them again in every chat.",
         ],
       },
       {
-        question: "Kann ich beides zusammen nutzen?",
+        question: "Can I use both together?",
         paragraphs: [
-          "Ja. Mit einem eigenen API-Key von Anthropic, OpenAI oder Google läuft PromptPrinter über das Modell dieses Anbieters, und PromptPrinter selbst kostet dich nichts.",
-          "Ein Abo für ChatGPT oder Claude ist allerdings kein API-Key. Den Key bekommst du beim Anbieter separat und zahlst dort nach Verbrauch.",
+          "Yes. With your own API key from Anthropic, OpenAI or Google, PromptPrinter runs on that provider's model, and PromptPrinter itself costs you nothing.",
+          "A ChatGPT or Claude subscription isn't an API key, though. You get the key from the provider separately and pay there for what you use.",
         ],
       },
       {
-        question: "Was kann PromptPrinter nicht?",
+        question: "What can't PromptPrinter do?",
         paragraphs: [
-          "Es ist kein allgemeiner Assistent. Es erledigt die Aufgabe nicht selbst: Es schreibt keinen fertigen Text, baut keine App und führt keinen Code aus. Es liefert den Prompt, mit dem du die Aufgabe in der KI deiner Wahl startest.",
+          "It isn't a general assistant. It doesn't do the task itself: it doesn't write the finished text, build an app or run code. It gives you the prompt you use to start the task in the AI of your choice.",
         ],
       },
     ],
     related: [
-      { href: "/docs/chat-mit-finn", label: "Chat mit Finn" },
-      { href: "/docs/eigene-api-keys", label: "Eigene API-Keys" },
-      { href: "/open-source", label: "Kostenlos und Open Source" },
+      { href: "/docs/chat-with-finn", label: "Chat with Finn" },
+      { href: "/docs/api-keys", label: "Your own API keys" },
+      { href: "/open-source", label: "Free and open source" },
     ],
   },
   {
-    slug: "prompt-vorlagen",
+    slug: "prompt-templates",
     published: "2026-10-01",
-    question: "PromptPrinter oder Prompt-Vorlagen?",
-    label: "Prompt-Vorlagen",
+    question: "PromptPrinter or prompt templates?",
+    label: "Prompt templates",
     summary:
-      "Vorlagen sind schnell und meist gratis, passen aber auf keine Idee genau. Wo eine Vorlage reicht und wo eine Rückfrage mehr bringt.",
+      "Templates are quick and usually free, but they don't fit any idea exactly. When a template is enough and when a question first gets you further.",
     answer:
-      "Eine Prompt-Vorlage ist ein Lückentext: Du setzt deine Angaben ein und kopierst das Ergebnis. Das ist schnell und kostet meist nichts. PromptPrinter geht umgekehrt vor: Finn fragt, was bei deiner Idee fehlt, und schreibt den Prompt danach.",
-    other: "Prompt-Vorlage",
+      "A prompt template is a fill-in-the-blanks text: you put in your details and copy the result. That's quick and usually costs nothing. PromptPrinter works the other way round: Finn asks what your idea is missing and then writes the prompt.",
+    other: "Prompt template",
     rows: [
       {
-        topic: "Ausgangspunkt",
-        promptprinter: "Deine Idee in eigenen Worten",
-        other: "Ein fertiger Text mit Platzhaltern",
+        topic: "Starting point",
+        promptprinter: "Your idea in your own words",
+        other: "A ready-made text with placeholders",
       },
       {
-        topic: "Wer merkt, was fehlt",
-        promptprinter: "Finn, er fragt gebündelt nach",
-        other: "Du selbst, die Vorlage fragt nicht zurück",
+        topic: "Who notices what's missing",
+        promptprinter: "Finn, he asks in one bundled question",
+        other: "You do, the template doesn't ask back",
       },
       {
-        topic: "Zuschnitt auf deine KI",
-        promptprinter: "Auf die KI, die du im Gespräch nennst, sonst so, dass er überall funktioniert",
-        other: "Nur, wenn die Vorlage für diese KI geschrieben wurde",
+        topic: "Tailored to your AI",
+        promptprinter: "To the AI you name in the chat, otherwise written so it works anywhere",
+        other: "Only if the template was written for that AI",
       },
       {
-        topic: "Änderungen",
-        promptprinter: "Im Gespräch, du bekommst jedes Mal den ganzen Prompt neu",
-        other: "Von Hand im Text",
+        topic: "Changes",
+        promptprinter: "In the chat, you get the whole prompt again each time",
+        other: "By hand in the text",
       },
       {
-        topic: "Tempo",
-        promptprinter: "Eine Rückfrage, dann der Prompt",
-        other: "Sofort",
+        topic: "Speed",
+        promptprinter: "One question, then the prompt",
+        other: "Instant",
       },
       {
-        topic: "Kosten",
+        topic: "Cost",
         promptprinter: PRICE_ROW,
-        other: "Meist gratis",
+        other: "Usually free",
       },
     ],
     sections: [
       {
-        question: "Wann reicht eine Vorlage?",
+        question: "When is a template enough?",
         paragraphs: [
-          "Für Aufgaben, die immer gleich aussehen: ein Standardbrief, eine Zusammenfassung nach festem Muster, ein Prompt zur Fehlersuche.",
-          "Wenn du die Lücken sicher füllen kannst und weisst, was die Vorlage weglässt, bist du mit ihr am schnellsten.",
+          "For tasks that always look the same: a standard letter, a summary in a fixed pattern, a prompt for tracking down a bug.",
+          "If you can fill in the blanks confidently and know what the template leaves out, it's the fastest way.",
         ],
       },
       {
-        question: "Wann bringt die Rückfrage mehr?",
+        question: "When does asking first get you further?",
         paragraphs: [
-          "Sobald deine Aufgabe nicht dem Muster der Vorlage entspricht. Eine Vorlage kennt deinen Fall nicht und fragt nicht, was bei dir anders ist.",
-          "Was sie nicht abfragt, entscheidet später die KI für dich. Eine falsche Annahme kostet eine Korrekturrunde.",
+          "As soon as your task doesn't fit the template's pattern. A template doesn't know your case and doesn't ask what's different for you.",
+          "Whatever it doesn't ask about, the AI decides for you later. A wrong assumption costs you a round of corrections.",
         ],
       },
       {
-        question: "Kann ich meine eigene Vorlage in PromptPrinter verwenden?",
+        question: "Can I use my own template in PromptPrinter?",
         paragraphs: [
-          "Ja. Leg ein Projekt an und schreib deine festen Regeln in die Anweisungen, zum Beispiel Sprache, Ton und feste Vorgaben. Jeder Chat des Projekts hält sich daran.",
-          "Prompts, die funktioniert haben, speicherst du im Projekt und holst sie später wieder hervor.",
+          "Yes. Create a project and write your fixed rules into its instructions, for example language, tone and set requirements. Every chat in the project sticks to them.",
+          "Save the prompts that worked in the project and bring them back later.",
         ],
       },
     ],
     related: [
-      { href: "/docs/projekte", label: "Projekte als Arbeitsplatz" },
-      { href: "/docs/ergebnisse", label: "Prompts speichern" },
-      { href: "/docs/der-fertige-prompt", label: "Der fertige Prompt" },
+      { href: "/docs/projects", label: "Projects as a workspace" },
+      { href: "/docs/saved-prompts", label: "Saving prompts" },
+      { href: "/docs/the-finished-prompt", label: "The finished prompt" },
     ],
   },
   {
-    slug: "direkt-in-die-ki-tippen",
+    slug: "type-straight-into-the-ai",
     published: "2026-10-11",
-    question: "Direkt in die KI tippen, oder erst PromptPrinter?",
-    label: "Direkt in die KI tippen",
+    question: "Type straight into the AI, or PromptPrinter first?",
+    label: "Type straight into the AI",
     summary:
-      "Was passiert, wenn du deine Aufgabe ohne Vorbereitung in eine KI tippst, und wann sich der Schritt davor lohnt.",
+      "What happens when you type your task into an AI without preparing it, and when the step before is worth it.",
     answer:
-      "Du kannst deine Aufgabe direkt in eine KI tippen, und für kleine, klare Anfragen ist das der richtige Weg. Bei einer grösseren Aufgabe arbeitet die KI aber mit dem, was im Prompt steht, und füllt Lücken mit eigenen Annahmen. PromptPrinter setzt einen Schritt davor: erst klären, dann die KI arbeiten lassen.",
-    other: "Direkt in die KI",
+      "You can type your task straight into an AI, and for small, clear requests that's the right way. With a bigger task, though, the AI works with what's in the prompt and fills the gaps with its own assumptions. PromptPrinter adds a step before that: clarify first, then let the AI work.",
+    other: "Straight into the AI",
     rows: [
       {
-        topic: "Erster Schritt",
-        promptprinter: "Eine gebündelte Rückfrage zu dem, was fehlt",
-        other: "Die KI beginnt mit dem, was im Prompt steht",
+        topic: "First step",
+        promptprinter: "One bundled question about what's missing",
+        other: "The AI starts with what's in the prompt",
       },
       {
-        topic: "Fehlende Angaben",
-        promptprinter: "Werden vorher erfragt oder als Lücke markiert",
-        other: "Werden mit Annahmen gefüllt",
+        topic: "Missing details",
+        promptprinter: "Asked for first or marked as a gap",
+        other: "Filled with assumptions",
       },
       {
-        topic: "Was eine Korrektur kostet",
-        promptprinter: "Eine weitere Chat-Antwort",
-        other: "Eine weitere Runde in der KI, je nach Tool und Tarif mit Credits oder Anfragen",
+        topic: "What a correction costs",
+        promptprinter: "One more chat reply",
+        other: "Another round in the AI, using credits or requests depending on the tool and plan",
       },
       {
-        topic: "Ergebnis",
-        promptprinter: "Ein Prompt als Text, noch nicht die Aufgabe selbst",
-        other: "Das Ergebnis selbst: ein Text, eine Seite, Code",
+        topic: "Result",
+        promptprinter: "A prompt as text, not yet the task itself",
+        other: "The result itself: a text, a page, code",
       },
       {
-        topic: "Kleine, klare Anfrage",
-        promptprinter: "Kein Vorteil",
-        other: "Am schnellsten direkt in der KI",
+        topic: "Small, clear request",
+        promptprinter: "No advantage",
+        other: "Fastest straight in the AI",
       },
     ],
     sections: [
       {
-        question: "Wann tippe ich besser direkt in die KI?",
+        question: "When am I better off typing straight into the AI?",
         paragraphs: [
-          "Bei kleinen, klaren Anfragen: eine Frage, eine Umformulierung, ein Fehler in einer Zeile. Dort kostet ein Umweg mehr, als er bringt.",
-          "Hat deine KI einen eigenen Plan- oder Rückfrage-Modus, deckt er einen Teil der Vorarbeit ebenfalls ab.",
+          "For small, clear requests: a question, a rewording, a bug in one line. There, a detour costs more than it brings.",
+          "If your AI has its own planning or clarifying mode, that covers part of the groundwork too.",
         ],
       },
       {
-        question: "Wann lohnt sich der Schritt davor?",
+        question: "When is the step before worth it?",
         paragraphs: [
-          "Bei grösseren Aufgaben, die du nicht in einem Satz erklären kannst: ein längerer Text, eine Datenbank, eine Sicherheitsprüfung, ein neues Projekt. Dort entscheiden die Angaben im Prompt über das Ergebnis, und was fehlt, füllt die KI mit eigenen Annahmen.",
-          "Finn fragt diese Angaben ab, bevor die KI sie für dich trifft.",
+          "For bigger tasks you can't explain in one sentence: a longer text, a database, a security review, a new project. There, the details in the prompt decide the result, and the AI fills whatever is missing with its own assumptions.",
+          "Finn asks for these details before the AI decides them for you.",
         ],
       },
       {
-        question: "Spart das wirklich Zeit?",
+        question: "Does it really save time?",
         paragraphs: [
-          "Das hängt von deiner Aufgabe ab, eine Garantie gibt es nicht. Die Rechnung dahinter ist einfach: Eine Rückfrage in PromptPrinter kostet eine Chat-Antwort, eine Korrekturrunde in der KI kostet Zeit und je nach Tool Credits oder Anfragen.",
-          "Je mehr dein erster Prompt offen lässt, desto mehr solcher Runden brauchst du.",
+          "That depends on your task, there's no guarantee. The maths behind it is simple: a question in PromptPrinter costs one chat reply, a round of corrections in the AI costs time and, depending on the tool, credits or requests.",
+          "The more your first prompt leaves open, the more of those rounds you need.",
         ],
       },
       {
-        question: "Für welche KI funktioniert das?",
+        question: "Which AI does this work with?",
         paragraphs: [
-          "Für jede, die einen Text-Prompt annimmt, ob Chat, Bild- oder Code-Werkzeug. Sagst du Finn im Gespräch, für welche KI der Prompt gedacht ist, schreibt er ihn darauf zu. Sagst du nichts, schreibt er ihn so, dass er überall funktioniert.",
+          "Any that takes a text prompt, whether it's a chat, an image tool or a coding tool. If you tell Finn in the chat which AI the prompt is for, he tailors it to that AI. If you don't say, he writes it so it works anywhere.",
         ],
       },
     ],
     related: [
-      { href: "/docs/erste-schritte", label: "Erste Schritte" },
-      { href: "/docs/chat-mit-finn", label: "Chat mit Finn" },
-      { href: "/docs/plaene-und-limits", label: "Pläne und Limits" },
+      { href: "/docs/getting-started", label: "Getting started" },
+      { href: "/docs/chat-with-finn", label: "Chat with Finn" },
+      { href: "/docs/plans-and-limits", label: "Plans and limits" },
     ],
   },
   {
-    slug: "prompt-verbessern-lassen",
+    slug: "prompt-improver",
     published: "2026-11-01",
-    question: "Prompt verbessern lassen oder mit PromptPrinter erst klären?",
-    label: "Prompt verbessern lassen",
+    question: "Use a prompt improver, or clarify with PromptPrinter first?",
+    label: "Use a prompt improver",
     summary:
-      "Ein Prompt-Verbesserer formuliert um, was du schon geschrieben hast. Angaben, die im Prompt fehlen, kann er nicht ergänzen. Wann welcher Weg passt.",
+      "A prompt improver rewords what you've already written. It can't add details that are missing from the prompt. When each way fits.",
     answer:
-      "Ein Prompt-Verbesserer nimmt den Prompt, den du schon geschrieben hast, und formuliert ihn besser. Das geht schnell und reicht, wenn inhaltlich nichts fehlt. PromptPrinter setzt einen Schritt davor: Finn fragt, was deiner Aufgabe fehlt, und schreibt den Prompt erst danach.",
-    other: "Prompt-Verbesserer",
+      "A prompt improver takes the prompt you've already written and rewords it better. That's quick, and enough if nothing is missing from the content. PromptPrinter adds a step before that: Finn asks what your task is missing and only then writes the prompt.",
+    other: "Prompt improver",
     rows: [
       {
-        topic: "Ausgangspunkt",
-        promptprinter: "Deine Idee in eigenen Worten, auch grob",
-        other: "Ein Prompt, den du schon geschrieben hast",
+        topic: "Starting point",
+        promptprinter: "Your idea in your own words, even a rough one",
+        other: "A prompt you've already written",
       },
       {
-        topic: "Was dazukommt",
-        promptprinter: "Angaben, die deiner Aufgabe fehlen und die Finn bei dir erfragt",
-        other: "Bessere Wortwahl und Struktur dessen, was schon dasteht",
+        topic: "What gets added",
+        promptprinter: "Details your task is missing, which Finn asks you for",
+        other: "Better wording and structure for what's already there",
       },
       {
-        topic: "Fehlende Angaben",
-        promptprinter: "Sichtbare Lücke wie [dein Wert] statt einer erfundenen Annahme",
-        other: "Hängt vom Werkzeug ab: oft mit Annahmen gefüllt, oder sie bleiben offen",
+        topic: "Missing details",
+        promptprinter: "A visible gap like [your value] instead of a made-up assumption",
+        other: "Depends on the tool: often filled with assumptions, or left open",
       },
       {
-        topic: "Aufwand",
-        promptprinter: "Eine gebündelte Rückfrage, dann der Prompt",
-        other: "Einmal einfügen und das Ergebnis lesen",
+        topic: "Effort",
+        promptprinter: "One bundled question, then the prompt",
+        other: "Paste it in once and read the result",
       },
       {
-        topic: "Änderungen danach",
-        promptprinter: "Im Gespräch, du bekommst jedes Mal den ganzen Prompt neu",
-        other: "Erneut einfügen oder von Hand ändern",
+        topic: "Changes afterwards",
+        promptprinter: "In the chat, you get the whole prompt again each time",
+        other: "Paste it in again or edit by hand",
       },
       {
-        topic: "Prompt, der inhaltlich schon vollständig ist",
-        promptprinter: "Kein Vorteil, du hast die Angaben schon",
-        other: "Am schnellsten, es fehlt nur noch die Formulierung",
+        topic: "A prompt whose content is already complete",
+        promptprinter: "No advantage, you already have the details",
+        other: "Fastest, only the wording is left",
       },
       {
-        topic: "Kosten",
+        topic: "Cost",
         promptprinter: PRICE_ROW,
-        other: "Je nach Werkzeug gratis oder im Abo",
+        other: "Free or by subscription, depending on the tool",
       },
     ],
     sections: [
       {
-        question: "Wann reicht ein Prompt-Verbesserer?",
+        question: "When is a prompt improver enough?",
         paragraphs: [
-          "Wenn dein Prompt inhaltlich schon vollständig ist. Du weisst, wer das Ergebnis liest, welchen Ton und welche Länge du brauchst, und es fehlt nur noch an der Formulierung. Dann ist eine Umformulierung der kürzeste Weg.",
-          "Auch für einen kurzen, einmaligen Prompt lohnt sich der Umweg über eine Rückfrage nicht.",
+          "When your prompt's content is already complete. You know who will read the result and what tone and length you need, and only the wording is missing. Then a rewording is the shortest route.",
+          "For a short, one-off prompt, the detour through a question isn't worth it either.",
         ],
       },
       {
-        question: "Was kann eine Umformulierung nicht ergänzen?",
+        question: "What can't a rewording add?",
         paragraphs: [
-          "Angaben, die nicht im Prompt stehen. Ein Verbesserer arbeitet mit dem, was du einfügst: Wer den Brief lesen soll, bis wann du eine Antwort willst oder in welchem System die Datenbank laufen soll, weiss er nicht. Er kann Wortwahl und Aufbau verbessern, was fehlt, ergänzt er in der Regel nur mit einer Annahme.",
-          "Genau dort setzt die Rückfrage an. Finn fragt zuerst, was deiner Aufgabe fehlen würde, und lässt eine sichtbare Lücke wie [dein Wert] stehen, wenn du etwas nicht weisst.",
+          "Details that aren't in the prompt. An improver works with what you paste in: it doesn't know who is meant to read the letter, by when you want a reply or which system the database should run on. It can improve the wording and structure, but whatever is missing it usually fills in with an assumption.",
+          "That's exactly where the question comes in. Finn first asks what your task would be missing, and leaves a visible gap like [your value] if you don't know something.",
         ],
       },
       {
-        question: "Kann ich einen fertigen Prompt in PromptPrinter nachschärfen lassen?",
+        question: "Can PromptPrinter sharpen a prompt I already have?",
         paragraphs: [
-          "Ja. Du kannst einen Prompt, den du schon hast, in den Chat einfügen und sagen, was besser werden soll. Wie bei jeder Änderung bekommst du den ganzen überarbeiteten Prompt zurück, nicht nur die geänderten Stellen.",
-          "Ob Finn davor noch einmal nachfragt, hängt davon ab, was in deinem Prompt fehlt.",
+          "Yes. You can paste a prompt you already have into the chat and say what should be better. As with every change, you get the whole revised prompt back, not just the parts that changed.",
+          "Whether Finn asks you something first depends on what your prompt is missing.",
         ],
       },
     ],
     related: [
-      { href: "/docs/chat-mit-finn", label: "Chat mit Finn" },
-      { href: "/docs/der-fertige-prompt", label: "Der fertige Prompt" },
+      { href: "/docs/chat-with-finn", label: "Chat with Finn" },
+      { href: "/docs/the-finished-prompt", label: "The finished prompt" },
     ],
   },
 ];
 
 export function comparisonHref(slug: string): string {
-  return `/vergleich/${slug}`;
+  return `/compare/${slug}`;
 }
 
 export function comparisonBySlug(slug: string): Comparison | undefined {

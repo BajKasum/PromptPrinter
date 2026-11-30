@@ -16,7 +16,7 @@ function Harness({ busy = false, onCancel }: { busy?: boolean; onCancel?: () => 
         open={open}
         title="Löschen?"
         // Ein Link vor den Knöpfen, wie bei der Einwilligung zum Sprachmodus.
-        description={<a href="/datenschutz">Unumkehrbar.</a>}
+        description={<a href="/privacy">Unumkehrbar.</a>}
         confirmLabel="Weg damit"
         busyLabel="Läuft"
         busy={busy}

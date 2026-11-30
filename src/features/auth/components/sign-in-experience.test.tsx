@@ -19,7 +19,7 @@ vi.mock("next/navigation", () => ({
 // so that the Turnstile token is redeemed in the same request that signs in
 // (app/api/auth/route.ts). These tests therefore assert what the form SENDS
 // and how it renders what comes back; the credential handling itself, and the
-// German wording of a failure, belong to the route and are tested there.
+// wording of a failure, belong to the route and are tested there.
 vi.mock("@/shared/lib/auth-client", () => ({
   postAuthAction: (...args: unknown[]) => postAuthAction(...args),
 }));
@@ -58,8 +58,8 @@ vi.mock("@/shared/brand/success-celebration", () => ({
 // check ever runs, which is exactly the branch these tests exercise.
 async function fillAndSubmit(email: string, password: string) {
   const user = userEvent.setup();
-  const emailInput = screen.getByPlaceholderText("du@example.com");
-  const passwordInput = screen.getByPlaceholderText("Passwort");
+  const emailInput = screen.getByPlaceholderText("you@example.com");
+  const passwordInput = screen.getByPlaceholderText("Password");
   if (email) await user.type(emailInput, email);
   if (password) await user.type(passwordInput, password);
   fireEvent.submit(emailInput.closest("form")!);
@@ -78,14 +78,14 @@ describe("SignInExperience", () => {
   it("rejects an invalid email without calling the auth endpoint", async () => {
     render(<SignInExperience />);
     await fillAndSubmit("not-an-email", "password123");
-    expect(screen.getByRole("alert")).toHaveTextContent("gültige Email");
+    expect(screen.getByRole("alert")).toHaveTextContent("valid email");
     expect(postAuthAction).not.toHaveBeenCalled();
   });
 
   it("rejects an empty password without calling the auth endpoint", async () => {
     render(<SignInExperience />);
     await fillAndSubmit("user@example.com", "");
-    expect(screen.getByRole("alert")).toHaveTextContent("Bitte Passwort eingeben");
+    expect(screen.getByRole("alert")).toHaveTextContent("Please enter your password");
     expect(postAuthAction).not.toHaveBeenCalled();
   });
 
@@ -106,23 +106,23 @@ describe("SignInExperience", () => {
   it("shows the failure the endpoint reported", async () => {
     postAuthAction.mockResolvedValue({
       ok: false,
-      message: "Email oder Passwort falsch",
+      message: "Wrong email or password",
       captchaFailed: false,
     });
     render(<SignInExperience />);
     await fillAndSubmit("user@example.com", "password123");
-    expect(await screen.findByRole("alert")).toHaveTextContent("Email oder Passwort falsch");
+    expect(await screen.findByRole("alert")).toHaveTextContent("Wrong email or password");
   });
 
   it("surfaces a failed human check the same way, so the retry is obvious", async () => {
     postAuthAction.mockResolvedValue({
       ok: false,
-      message: "Die Mensch-Prüfung ist fehlgeschlagen. Bitte lade die Seite neu und versuch es erneut.",
+      message: "The human check failed. Please reload the page and try again.",
       captchaFailed: true,
     });
     render(<SignInExperience />);
     await fillAndSubmit("user@example.com", "password123");
-    expect(await screen.findByRole("alert")).toHaveTextContent("Mensch-Prüfung");
+    expect(await screen.findByRole("alert")).toHaveTextContent("human check");
   });
 
   it("celebrates and redirects to the next param on success", async () => {
@@ -135,7 +135,7 @@ describe("SignInExperience", () => {
       null
     );
     const celebration = await screen.findByRole("status");
-    expect(celebration).toHaveTextContent("Erfolgreich eingeloggt");
+    expect(celebration).toHaveTextContent("Signed in successfully");
 
     await userEvent.setup().click(screen.getByRole("button", { name: "weiter" }));
     expect(push).toHaveBeenCalledWith("/projects/42");
@@ -152,27 +152,27 @@ describe("SignInExperience", () => {
   it("prefills an error when arriving with error=auth_callback_failed", () => {
     visit("/login?error=auth_callback_failed");
     render(<SignInExperience />);
-    expect(screen.getByRole("alert")).toHaveTextContent("Bestätigungs- oder Reset-Link");
+    expect(screen.getByRole("alert")).toHaveTextContent("confirmation or reset link");
   });
 
   // M-8 (Audit 06.09.2026): ein abgebrochener oder gescheiterter OAuth-Login
   // zeigte bisher denselben Satz ueber Bestaetigungs-/Reset-Links, der damit
-  // nichts zu tun hat, und eine Handlungsaufforderung ("neuen Link
-  // anfordern"), die es fuer OAuth gar nicht gibt.
+  // nichts zu tun hat, und eine Handlungsaufforderung ("request a new
+  // one"), die es fuer OAuth gar nicht gibt.
   it("prefills a distinct message for a self-cancelled OAuth login", () => {
     visit("/login?error=oauth_cancelled");
     render(<SignInExperience />);
     const alert = screen.getByRole("alert");
-    expect(alert).toHaveTextContent("abgebrochen");
-    expect(alert).not.toHaveTextContent("Bestätigungs- oder Reset-Link");
+    expect(alert).toHaveTextContent("cancelled");
+    expect(alert).not.toHaveTextContent("confirmation or reset link");
   });
 
   it("prefills a distinct message for a genuine OAuth failure", () => {
     visit("/login?error=oauth_failed");
     render(<SignInExperience />);
     const alert = screen.getByRole("alert");
-    expect(alert).toHaveTextContent("nicht geklappt");
-    expect(alert).not.toHaveTextContent("Bestätigungs- oder Reset-Link");
+    expect(alert).toHaveTextContent("didn't work");
+    expect(alert).not.toHaveTextContent("confirmation or reset link");
   });
 
   it("never redirects to an attacker-supplied next target", async () => {
@@ -196,7 +196,7 @@ describe("SignInExperience", () => {
     visit("/login?next=/projects/42");
     render(<SignInExperience />);
     await fillAndSubmit("user@example.com", "password123");
-    await vi.waitFor(() => expect(push).toHaveBeenCalledWith("/login/zweiter-faktor?next=%2Fprojects%2F42"));
+    await vi.waitFor(() => expect(push).toHaveBeenCalledWith("/login/second-factor?next=%2Fprojects%2F42"));
   });
 
   // /login ist statisch vorgerendert: das HTML entsteht ohne Query und kommt vom CDN. Die Seite liest `next` und
@@ -205,7 +205,7 @@ describe("SignInExperience", () => {
   describe("statisch vorgerendert", () => {
     it("liefert das Formular im Server-HTML, ohne die Adresse zu kennen", () => {
       const html = serverHtml(<SignInExperience />, "/login");
-      expect(html).toContain("Willkommen zurück");
+      expect(html).toContain("Welcome back");
       expect(html).toContain('id="login-email"');
       expect(html).toContain('id="login-password"');
       expect(html).not.toContain('role="alert"');
@@ -214,7 +214,7 @@ describe("SignInExperience", () => {
     it("hydriert mit ?error= ohne Unterschied zum Server und zeigt die Meldung danach", async () => {
       const { hydrationErrors } = await renderStaticPage(<SignInExperience />, { url: "/login?error=oauth_cancelled" });
       expect(hydrationErrors).toEqual([]);
-      expect(screen.getByRole("alert")).toHaveTextContent("abgebrochen");
+      expect(screen.getByRole("alert")).toHaveTextContent("cancelled");
     });
 
     it("übernimmt, was vor dem Hydrieren in den Feldern stand", async () => {
@@ -225,7 +225,7 @@ describe("SignInExperience", () => {
           fillBeforeHydration(container, "#login-password", "password123");
         },
       });
-      fireEvent.submit(screen.getByPlaceholderText("du@example.com").closest("form")!);
+      fireEvent.submit(screen.getByPlaceholderText("you@example.com").closest("form")!);
 
       expect(postAuthAction).toHaveBeenCalledWith(
         { action: "sign-in", email: "user@example.com", password: "password123" },
@@ -233,7 +233,7 @@ describe("SignInExperience", () => {
       );
       await screen.findByRole("status");
       // Nach dem Rendern stehen die Werte noch im Feld: React setzt es nicht auf einen leeren State zurück.
-      expect(screen.getByPlaceholderText("du@example.com")).toHaveValue("user@example.com");
+      expect(screen.getByPlaceholderText("you@example.com")).toHaveValue("user@example.com");
       await userEvent.setup().click(screen.getByRole("button", { name: "weiter" }));
       expect(push).toHaveBeenCalledWith("/projects/42");
     });

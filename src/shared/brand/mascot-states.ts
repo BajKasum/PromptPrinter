@@ -49,72 +49,72 @@ export interface MascotStateDef {
 export const MASCOT_STATES: Record<MascotState, MascotStateDef> = {
   idle: {
     src: "/mascot/dolphin.png",
-    alt: "Finn, der PromptPrinter-Delfin",
+    alt: "Finn, the PromptPrinter dolphin",
     motion: "float",
   },
   welcoming: {
     src: "/mascot/dolphin-welcoming.png",
-    alt: "Finn winkt dir zur Begrüßung zu",
+    alt: "Finn waving hello",
     motion: "float",
   },
   curious: {
     src: "/mascot/dolphin-curious.png",
-    alt: "Finn ist neugierig auf deine Idee",
+    alt: "Finn, curious about your idea",
     motion: "lean",
   },
   listening: {
     src: "/mascot/dolphin-listening.png",
-    alt: "Finn hört dir aufmerksam zu",
+    alt: "Finn listening closely",
     motion: "nod",
   },
   thinking: {
     src: "/mascot/dolphin-thinking.png",
-    alt: "Finn denkt über deine Idee nach",
+    alt: "Finn thinking about your idea",
     motion: "think",
   },
   researching: {
     src: "/mascot/dolphin-researching.png",
-    alt: "Finn recherchiert die passenden Tools",
+    alt: "Finn looking things up",
     motion: "lean",
   },
   building: {
     src: "/mascot/dolphin-building.png",
-    alt: "Finn baut dein Projekt",
+    alt: "Finn building",
     motion: "float",
   },
   organizing: {
     src: "/mascot/dolphin-organizing.png",
-    alt: "Finn sortiert alles zu einem Paket",
+    alt: "Finn putting everything in order",
     motion: "float",
   },
   explaining: {
     src: "/mascot/dolphin-explaining.png",
-    alt: "Finn erklärt dir das Ergebnis",
+    alt: "Finn explaining the result",
     motion: "lean",
   },
   delivering: {
     src: "/mascot/dolphin-delivering.png",
-    alt: "Finn übergibt dir dein fertiges Bau-Paket",
+    alt: "Finn handing you the finished prompt",
     motion: "float",
   },
   celebrating: {
     src: "/mascot/dolphin-celebrating.png",
-    alt: "Finn feiert mit dir",
+    alt: "Finn celebrating with you",
     motion: "cheer",
   },
   helping: {
     src: "/mascot/dolphin-helping.png",
-    alt: "Finn streckt dir helfend die Flosse hin",
+    alt: "Finn holding out a helping fin",
     motion: "peek",
   },
   waiting: {
     src: "/mascot/dolphin-waiting.png",
-    alt: "Finn wartet geduldig",
+    alt: "Finn waiting patiently",
     motion: "bob",
   },
   sad: {
     src: "/mascot/dolphin-sad.png",
-    alt: "Finn ist betrübt",
+    alt: "Finn looking sad",
     motion: "sigh",
   },
 };

@@ -27,7 +27,7 @@ export function VoiceConsentDialog({
         <>
           {t.voice.consentBody}{" "}
           <a
-            href="/datenschutz"
+            href="/privacy"
             target="_blank"
             rel="noopener noreferrer"
             className="text-accent-text underline underline-offset-2"

@@ -24,7 +24,7 @@ import {
 } from "@/shared/lib/password";
 
 const schema = z.object({
-  email: z.string().email("Bitte eine gültige Email eingeben"),
+  email: z.string().email("Please enter a valid email address"),
   password: z.string().min(MIN_PASSWORD_LENGTH, PASSWORD_RULE_HINT),
 });
 
@@ -65,7 +65,7 @@ export function SignUpExperience() {
 
     const parsed = schema.safeParse({ email, password });
     if (!parsed.success) {
-      setError(parsed.error.issues[0]?.message ?? "Ungültige Eingabe");
+      setError(parsed.error.issues[0]?.message ?? "Invalid input");
       return;
     }
     // Vor dem Captcha und vor dem Netz: der Token ist einmalig gültig, ein
@@ -77,7 +77,7 @@ export function SignUpExperience() {
       return;
     }
     if (!termsAccepted) {
-      setError("Bitte akzeptiere zuerst die AGB.");
+      setError("Please accept the terms of service first.");
       return;
     }
     if (captcha.missing) {
@@ -101,7 +101,7 @@ export function SignUpExperience() {
         setSignupSent(true);
         return;
       }
-      setCelebrateMsg("Konto erstellt");
+      setCelebrateMsg("Account created");
     } finally {
       setLoading(false);
     }
@@ -118,7 +118,7 @@ export function SignUpExperience() {
     try {
       const result = await postAuthAction({ action: "resend", email, next: nextPathFromLocation() }, captcha.token);
       if (!result.ok) setError(result.message);
-      else setInfo("Bestätigungs-Email wurde erneut gesendet.");
+      else setInfo("Confirmation email sent again.");
       captcha.refresh();
     } finally {
       setLoading(false);
@@ -128,8 +128,8 @@ export function SignUpExperience() {
   if (signupSent) {
     return (
       <AuthExperienceShell
-        panelTitle="Fast geschafft."
-        panelSub="Ein Klick auf den Link in deiner Mail, und wir legen los."
+        panelTitle="Almost there."
+        panelSub="One click on the link in your email and we'll get started."
       >
         <div className="space-y-6 text-center">
           <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full border border-success/30 bg-success/10">
@@ -137,11 +137,11 @@ export function SignUpExperience() {
           </div>
           <div className="space-y-1.5">
             <h1 className="text-[2rem] font-bold leading-[1.1] tracking-tight text-foreground">
-              Email unterwegs
+              Email on its way
             </h1>
             <p className="text-[15px] font-light text-secondary">
-              Wir haben einen Bestätigungs-Link an <span className="text-foreground">{email}</span>{" "}
-              geschickt. Klick darauf, um dein Konto zu aktivieren.
+              We sent a confirmation link to <span className="text-foreground">{email}</span>. Click it
+              to activate your account.
             </p>
           </div>
 
@@ -163,13 +163,13 @@ export function SignUpExperience() {
             className="flex h-11 w-full items-center justify-center gap-2 rounded-xl border border-border bg-surface font-medium text-foreground transition-colors hover:bg-surface-hover disabled:opacity-60"
           >
             {loading && <Loader2 className="h-4 w-4 animate-spin" />}
-            Email erneut senden
+            Resend email
           </button>
 
           <p className="text-[13px] text-secondary">
-            Schon bestätigt?{" "}
+            Already confirmed?{" "}
             <Link href="/login" className="text-accent-text underline underline-offset-2">
-              Einloggen
+              Sign in
             </Link>
           </p>
         </div>
@@ -179,13 +179,13 @@ export function SignUpExperience() {
 
   return (
     <AuthExperienceShell
-      panelTitle="Schön, dass du da bist."
-      panelSub="Ich bin Finn. Erzähl mir deine Idee, ich mach einen fertigen Prompt draus."
+      panelTitle="Glad you're here."
+      panelSub="I'm Finn. Tell me your idea and I'll turn it into a finished prompt."
       overlay={
         celebrateMsg && (
           <SuccessCelebration
             message={celebrateMsg}
-            description="Schön, dass du da bist."
+            description="Glad you're here."
             onDone={() => {
               router.push(nextPathFromLocation());
               router.refresh();
@@ -196,11 +196,11 @@ export function SignUpExperience() {
     >
       <div className="space-y-1.5">
         <h1 className="text-[2rem] font-bold leading-[1.1] tracking-tight text-foreground">
-          Konto erstellen
+          Create your account
         </h1>
         <p className="text-[15px] font-light text-secondary">
-          Kostenlos und Open Source. Drei Prompts gehen auf mich, danach chattest du mit einem eigenen KI-Key, am
-          einfachsten einem kostenlosen von Google. Den holst du dir im Chat.
+          Free and open source. Three prompts are on me, after that you chat with your own AI key. The easiest is a
+          free one from Google, which you can get right in the chat.
         </p>
       </div>
 
@@ -215,7 +215,7 @@ export function SignUpExperience() {
             ref={emailRef}
             id="signup-email"
             type="email"
-            placeholder="du@example.com"
+            placeholder="you@example.com"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             autoComplete="email"
@@ -228,12 +228,12 @@ export function SignUpExperience() {
             htmlFor="signup-password"
             className="block text-[13px] font-medium text-foreground"
           >
-            Passwort
+            Password
           </label>
           <PasswordInput
             ref={passwordRef}
             id="signup-password"
-            placeholder={`Passwort (mind. ${MIN_PASSWORD_LENGTH} Zeichen)`}
+            placeholder={`Password (at least ${MIN_PASSWORD_LENGTH} characters)`}
             value={password}
             onChange={(e) => setPassword(e.target.value)}
             autoComplete="new-password"
@@ -255,15 +255,15 @@ export function SignUpExperience() {
               den Eindruck einer Einwilligung, obwohl die Bearbeitung auf dem
               Nutzungsvertrag beruht (Rechts-Audit 28.09.2026). */}
           <span>
-            Ich akzeptiere die{" "}
-            <Link href="/agb" className="text-accent-text underline underline-offset-2">
-              AGB
+            I accept the{" "}
+            <Link href="/terms" className="text-accent-text underline underline-offset-2">
+              terms of service
             </Link>
-            . Die{" "}
-            <Link href="/datenschutz" className="text-accent-text underline underline-offset-2">
-              Datenschutzerklärung
-            </Link>{" "}
-            habe ich zur Kenntnis genommen.
+            . I have read the{" "}
+            <Link href="/privacy" className="text-accent-text underline underline-offset-2">
+              privacy policy
+            </Link>
+            .
           </span>
         </label>
 
@@ -280,7 +280,7 @@ export function SignUpExperience() {
             <Loader2 className="h-4 w-4 animate-spin" />
           ) : (
             <>
-              Konto erstellen
+              Create account
               <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
             </>
           )}
@@ -288,9 +288,9 @@ export function SignUpExperience() {
       </form>
 
       <p className="text-center text-[13px] text-secondary">
-        Schon ein Konto?{" "}
+        Already have an account?{" "}
         <Link href="/login" className="text-accent-text underline underline-offset-2">
-          Einloggen
+          Sign in
         </Link>
       </p>
     </AuthExperienceShell>

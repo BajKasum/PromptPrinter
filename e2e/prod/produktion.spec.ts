@@ -126,6 +126,24 @@ async function sessionCookies(account: Account): Promise<{ name: string; value: 
   return [...written].map(([name, value]) => ({ name, value }));
 }
 
+// Die deutschen Adressen von vor der Umstellung auf Englisch leiten dauerhaft weiter, auch im Produktionsaufbau (die
+// Umleitungen stehen in next.config.ts und laufen vor dem Proxy). Die Query kommt mit.
+test.describe("Alte deutsche Adressen", () => {
+  for (const [from, to] of [
+    ["/kontakt", "/contact"],
+    ["/datenschutz", "/privacy"],
+    ["/docs/erste-schritte", "/docs/getting-started"],
+    ["/geteilt/abc", "/shared/abc"],
+    ["/login/zweiter-faktor?next=%2Fcli", "/login/second-factor?next=%2Fcli"],
+  ]) {
+    test(`${from} leitet dauerhaft auf ${to}`, async ({ request }) => {
+      const response = await request.get(from, { maxRedirects: 0 });
+      expect(response.status()).toBe(308);
+      expect(response.headers()["location"]).toBe(to);
+    });
+  }
+});
+
 // Seiten ohne Anmeldung. Die 404-Seite gehört dazu: sie ist statisch und bekam am 2026-10-01 die falsche Policy.
 const PUBLIC_PAGES: { path: string; status: number }[] = [
   { path: "/", status: 200 },
@@ -135,8 +153,8 @@ const PUBLIC_PAGES: { path: string; status: number }[] = [
   { path: "/open-source", status: 200 },
   { path: "/docs", status: 200 },
   { path: "/skill", status: 200 },
-  { path: "/vergleich", status: 200 },
-  { path: "/ueber", status: 200 },
+  { path: "/compare", status: 200 },
+  { path: "/about", status: 200 },
   { path: "/gibt-es-nicht", status: 404 },
 ];
 
@@ -173,10 +191,10 @@ test.describe("Öffentliche Seiten im Produktionsaufbau", () => {
       await page.setViewportSize({ width: 390, height: 844 });
       await page.goto(path);
 
-      const menu = page.getByRole("button", { name: "Menü öffnen" });
+      const menu = page.getByRole("button", { name: "Open menu" });
       await expect(menu).toHaveAttribute("aria-expanded", "false");
       await menu.click();
-      await expect(page.getByRole("button", { name: "Menü schließen" })).toHaveAttribute("aria-expanded", "true");
+      await expect(page.getByRole("button", { name: "Close menu" })).toHaveAttribute("aria-expanded", "true");
       await expectClean(seen);
     });
   }
@@ -188,8 +206,8 @@ test.describe("Öffentliche Seiten im Produktionsaufbau", () => {
       const seen = await watch(page);
       await page.goto(path);
 
-      await page.getByRole("button", { name: "Passwort anzeigen" }).click();
-      await expect(page.getByRole("button", { name: "Passwort verbergen" })).toHaveAttribute("aria-pressed", "true");
+      await page.getByRole("button", { name: "Show password" }).click();
+      await expect(page.getByRole("button", { name: "Hide password" })).toHaveAttribute("aria-pressed", "true");
       await expectClean(seen);
     });
   }
@@ -199,7 +217,7 @@ test.describe("Öffentliche Seiten im Produktionsaufbau", () => {
   for (const { path, field } of [
     { path: "/login", field: 'id="login-email"' },
     { path: "/signup", field: 'id="signup-email"' },
-    { path: "/login/zweiter-faktor", field: 'id="mfa-code"' },
+    { path: "/login/second-factor", field: 'id="mfa-code"' },
   ]) {
     test(`${path}: das Formular steht schon im statischen HTML`, async ({ request }) => {
       const response = await request.get(`${path}?next=/settings`, { maxRedirects: 0 });
@@ -215,8 +233,8 @@ test.describe("Öffentliche Seiten im Produktionsaufbau", () => {
 
     // `a@b` besteht die Prüfung des Browsers, aber nicht die des Formulars: die Meldung kommt nur aus dem Client-Code.
     await page.getByLabel("Email").fill("a@b");
-    await page.getByRole("button", { name: "Link senden" }).click();
-    await expect(page.getByText("Bitte eine gültige Email eingeben")).toBeVisible();
+    await page.getByRole("button", { name: "Send link" }).click();
+    await expect(page.getByText("Please enter a valid email address")).toBeVisible();
     await expectClean(seen);
   });
 
@@ -242,9 +260,12 @@ test.describe("App-Seite im Produktionsaufbau", () => {
     page,
     context,
   }) => {
-    await context.addCookies(
-      (await sessionCookies(account)).map((cookie) => ({ ...cookie, url: E2E_PROD_ORIGIN }))
-    );
+    // Die Texte unten sind die deutschen der App: der Cookie pp-locale wählt sie, ohne ihn hinge die Sprache am Alter
+    // des Testkontos (server/i18n.ts, defaultLocaleFor).
+    await context.addCookies([
+      ...(await sessionCookies(account)).map((cookie) => ({ ...cookie, url: E2E_PROD_ORIGIN })),
+      { name: "pp-locale", value: "de", url: E2E_PROD_ORIGIN },
+    ]);
     const seen = await watch(page);
     const response = await page.goto("/chats/new");
     expect(page.url(), "Die Sitzung wurde nicht angenommen: Weiterleitung zur Anmeldung").toContain("/chats/new");

@@ -35,30 +35,30 @@ export const metadata: Metadata = {
   // gesetzt sind (shared/lib/site-verification.ts).
   verification: siteVerification(),
   title: {
-    default: "PromptPrinter, Aus deiner Idee der fertige Prompt",
+    default: "PromptPrinter, from your idea to the finished prompt",
     template: "%s · PromptPrinter",
   },
   description: SITE_DESCRIPTION,
   keywords: [
-    "KI-Prompts",
-    "Prompt-Generator",
-    "Prompt-Engineering",
+    "AI prompts",
+    "prompt generator",
+    "prompt engineering",
     "ChatGPT",
     "Claude",
     "Gemini",
   ],
   openGraph: {
     title: "PromptPrinter",
-    description: "Aus deiner Idee der fertige Prompt.",
+    description: "From your idea to the finished prompt.",
     url: BASE_URL,
     siteName: "PromptPrinter",
     type: "website",
-    locale: "de_CH",
+    locale: "en_GB",
   },
   twitter: {
     card: "summary_large_image",
     title: "PromptPrinter",
-    description: "Aus deiner Idee der fertige Prompt.",
+    description: "From your idea to the finished prompt.",
   },
 };
 
@@ -85,7 +85,7 @@ export const viewport: Viewport = {
  * next-themes' Anti-Flash-Inline-Script durch die CSP zu bringen. Ein
  * `headers()`-Aufruf im Root-Layout macht aber **den gesamten Routenbaum**
  * dynamisch: alle 38 Routen wurden pro Aufruf serverseitig gerendert und mit
- * `Cache-Control: no-store` ausgeliefert — auch `/agb`, `/impressum` und die
+ * `Cache-Control: no-store` ausgeliefert — auch `/terms`, `/legal-notice` und die
  * zehn `/docs`-Seiten, also unveraenderlicher Text. Live gemessen kostete das
  * 360–510 ms TTFB bei durchgehend `X-Vercel-Cache: MISS`.
  *
@@ -109,14 +109,14 @@ export const viewport: Viewport = {
  * SiteSpeedInsights (Vercel Speed Insights) steht aus demselben Grund hier:
  * es soll die oeffentlichen Seiten messen, auf denen Besucher ankommen, nicht
  * nur die App. Ob und was es sendet, steht in der Komponente und in
- * datenschutz/page.tsx.
+ * app/(marketing)/(legal)/privacy/page.tsx.
  */
 export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html
-      lang="de"
+      lang="en"
       suppressHydrationWarning
       className={`${geistSans.variable} ${geistMono.variable}`}
     >

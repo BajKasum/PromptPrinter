@@ -184,9 +184,10 @@ test.describe("Gespeicherten Prompt wiederverwenden", () => {
     const { token } = (await shared.json()) as { token: string };
 
     const visitor = await (await browser.newContext()).newPage();
-    await visitor.goto(`/geteilt/${token}`);
-    await visitor.getByRole("button", { name: "Platzhalter ausfüllen (2)" }).click();
-    await expect(visitor.getByText("Was du einträgst, bleibt in diesem Browser und geht an niemanden.")).toBeVisible();
+    await visitor.goto(`/shared/${token}`);
+    // Der Besucher ist abgemeldet und sieht die englische Seite.
+    await visitor.getByRole("button", { name: "Fill in placeholders (2)" }).click();
+    await expect(visitor.getByText("What you enter stays in this browser and goes to no one.")).toBeVisible();
     await visitor.getByRole("textbox", { name: "Thema" }).fill("Heizung");
     await expect(visitor.locator("pre", { hasText: "Schreib an [Name des Vermieters] wegen Heizung." })).toBeVisible();
   });

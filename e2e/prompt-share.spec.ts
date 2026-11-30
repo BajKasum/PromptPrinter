@@ -32,7 +32,7 @@ test.describe("Gespeicherten Prompt per Link teilen", () => {
 
       // Ohne Anmeldung, in einem frischen Kontext.
       const visitor = await (await browser.newContext()).newPage();
-      const res = await visitor.goto(`/geteilt/${token}`);
+      const res = await visitor.goto(`/shared/${token}`);
       expect(res?.status()).toBe(200);
       await expect(visitor.getByRole("heading", { level: 1, name: "Sommerfest" })).toBeVisible();
       await expect(visitor.getByText("Schreibe eine Einladung zum Sommerfest")).toBeVisible();
@@ -49,7 +49,7 @@ test.describe("Gespeicherten Prompt per Link teilen", () => {
 
       const revoked = await page.request.delete(`/api/prompts/${promptId}/share`, { headers });
       expect(revoked.status()).toBe(200);
-      expect((await visitor.goto(`/geteilt/${token}`))?.status()).toBe(404);
+      expect((await visitor.goto(`/shared/${token}`))?.status()).toBe(404);
     } finally {
       await removeAccount(other.id);
     }

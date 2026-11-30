@@ -129,8 +129,8 @@ test("Programm mit zweitem Faktor: /cli verlangt erst den Code aus der App, dana
 
     // Ohne den Code aus der App gibt es weder die Seite noch die Freigabe über die Route.
     await second.goto("/cli");
-    await expect(second).toHaveURL(/\/login\/zweiter-faktor\?next=%2Fcli/);
-    await expect(second.getByRole("heading", { name: "Noch ein Schritt", level: 1 })).toBeVisible();
+    await expect(second).toHaveURL(/\/login\/second-factor\?next=%2Fcli/);
+    await expect(second.getByRole("heading", { name: "One more step", level: 1 })).toBeVisible();
     const early = await second.request.post("/api/cli/approve", {
       headers: { origin: E2E_ORIGIN },
       data: { userCode: code, action: "approve" },
@@ -138,8 +138,8 @@ test("Programm mit zweitem Faktor: /cli verlangt erst den Code aus der App, dana
     expect(early.status()).toBe(403);
     expect((await early.json()).code).toBe("aal2_required");
 
-    await second.getByLabel("Code aus der App").fill(totpCode(secret));
-    await second.getByRole("button", { name: "Bestätigen" }).click();
+    await second.getByLabel("Code from the app").fill(totpCode(secret));
+    await second.getByRole("button", { name: "Confirm" }).click();
     await expect(second).toHaveURL(/\/cli$/);
     await approveInBrowser(second, code);
 

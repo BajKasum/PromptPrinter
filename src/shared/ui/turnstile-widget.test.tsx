@@ -64,7 +64,7 @@ describe("TurnstileWidget", () => {
     script!.dispatchEvent(new Event("error"));
 
     expect(await screen.findByRole("alert")).toHaveTextContent(
-      "Mensch-Prüfung von Cloudflare konnte nicht geladen werden"
+      "human check couldn"
     );
   });
 
@@ -78,7 +78,7 @@ describe("TurnstileWidget", () => {
     act(() => void vi.advanceTimersByTime(8000));
 
     expect(screen.getByRole("alert")).toHaveTextContent(
-      "Mensch-Prüfung von Cloudflare konnte nicht geladen werden"
+      "human check couldn"
     );
   });
 

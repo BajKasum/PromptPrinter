@@ -12,11 +12,11 @@ import { FormError } from "@/shared/ui/form-error";
 import { Input } from "@/shared/ui/input";
 import { adoptPrefilledValue } from "@/features/auth/lib/prefilled-input";
 
-const emailSchema = z.string().email("Bitte eine gültige Email eingeben");
+const emailSchema = z.string().email("Please enter a valid email address");
 
 /**
- * "Passwort vergessen", rechte Spalte der Auth-Hülle. Der Link zum Zurücksetzen läuft über /auth/callback, das auf die
- * Seite "Neues Passwort" weiterleitet. Mit Site-Key geht das Turnstile-Token mit.
+ * "Forgot your password?", rechte Spalte der Auth-Hülle. Der Link zum Zurücksetzen läuft über /auth/callback, das auf die
+ * Seite "Set a new password" weiterleitet. Mit Site-Key geht das Turnstile-Token mit.
  */
 export function RequestPasswordResetExperience() {
   const [email, setEmail] = useState("");
@@ -39,7 +39,7 @@ export function RequestPasswordResetExperience() {
 
     const parsed = emailSchema.safeParse(email);
     if (!parsed.success) {
-      setError(parsed.error.issues[0]?.message ?? "Ungültige Email");
+      setError(parsed.error.issues[0]?.message ?? "Invalid email");
       return;
     }
     if (captcha.missing) {
@@ -67,8 +67,8 @@ export function RequestPasswordResetExperience() {
   if (sent) {
     return (
       <AuthExperienceShell
-        panelTitle="Kriegen wir wieder hin."
-        panelSub="Ein neuer Link, ein neues Passwort, und du bist wieder drin."
+        panelTitle="We'll sort this out."
+        panelSub="A new link, a new password, and you're back in."
       >
         <div className="space-y-6 text-center">
           <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full border border-success/30 bg-success/10">
@@ -76,17 +76,17 @@ export function RequestPasswordResetExperience() {
           </div>
           <div className="space-y-1.5">
             <h1 className="text-[2rem] font-bold leading-[1.1] tracking-tight text-foreground">
-              Email unterwegs
+              Email on its way
             </h1>
             <p className="text-[15px] font-light text-secondary">
-              Falls ein Konto mit <span className="text-foreground">{email}</span> existiert, haben
-              wir einen Link zum Zurücksetzen gesendet. Prüfe auch deinen Spam-Ordner. Kommt nichts an,
-              warte eine Minute und fordere den Link neu an.
+              If an account with <span className="text-foreground">{email}</span> exists, we&apos;ve
+              sent a reset link. Check your spam folder too. If nothing arrives, wait a minute and
+              request the link again.
             </p>
           </div>
           <p className="text-[13px] text-secondary">
             <Link href="/login" className="text-accent-text underline underline-offset-2">
-              Zurück zum Login
+              Back to sign in
             </Link>
           </p>
         </div>
@@ -96,15 +96,15 @@ export function RequestPasswordResetExperience() {
 
   return (
     <AuthExperienceShell
-      panelTitle="Kriegen wir wieder hin."
-      panelSub="Ein neuer Link, ein neues Passwort, und du bist wieder drin."
+      panelTitle="We'll sort this out."
+      panelSub="A new link, a new password, and you're back in."
     >
       <div className="space-y-1.5">
         <h1 className="text-[2rem] font-bold leading-[1.1] tracking-tight text-foreground">
-          Passwort vergessen?
+          Forgot your password?
         </h1>
         <p className="text-[15px] font-light text-secondary">
-          Gib deine Email ein, wir senden dir einen Link zum Zurücksetzen.
+          Enter your email and we&apos;ll send you a reset link.
         </p>
       </div>
 
@@ -117,7 +117,7 @@ export function RequestPasswordResetExperience() {
             ref={emailRef}
             id="reset-email"
             type="email"
-            placeholder="du@example.com"
+            placeholder="you@example.com"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             autoComplete="email"
@@ -138,7 +138,7 @@ export function RequestPasswordResetExperience() {
             <Loader2 className="h-4 w-4 animate-spin" />
           ) : (
             <>
-              Link senden
+              Send link
               <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
             </>
           )}
@@ -146,9 +146,9 @@ export function RequestPasswordResetExperience() {
       </form>
 
       <p className="text-center text-[13px] text-secondary">
-        Doch erinnert?{" "}
+        Remembered it?{" "}
         <Link href="/login" className="text-accent-text underline underline-offset-2">
-          Einloggen
+          Sign in
         </Link>
       </p>
     </AuthExperienceShell>

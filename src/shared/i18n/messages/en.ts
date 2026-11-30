@@ -411,7 +411,7 @@ export const en: Messages = {
     themeDark: "Dark",
     themeSystem: "System",
     language: "Language",
-    languageHint: "The app's language. The landing page and the legal texts stay in German.",
+    languageHint: "The app's language. The website is in English, the legal texts are in German.",
     apiKeys: "Your own API keys",
     apiKeysHint: "After the free prompts, you chat with your own key.",
     apiKeysNote: "With your own key, free prompts no longer count and your provider's limits apply. Your project limit stays.",

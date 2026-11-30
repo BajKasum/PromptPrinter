@@ -20,17 +20,18 @@ vi.mock("@/shared/ui/turnstile-widget", async () => {
   };
 });
 
+import { CAPTCHA_MISSING_MESSAGE } from "@/shared/ui/use-turnstile";
 import { ContactForm } from "./contact-form";
 
 const fetchMock = vi.fn();
 
-function fill({ email = "mira@example.com", message = "Wie viele Antworten sind im Gratis-Plan drin?" } = {}) {
-  fireEvent.change(screen.getByLabelText("E-Mail"), { target: { value: email } });
-  fireEvent.change(screen.getByLabelText("Deine Nachricht"), { target: { value: message } });
+function fill({ email = "mira@example.com", message = "How many free prompts do I get?" } = {}) {
+  fireEvent.change(screen.getByLabelText("Email"), { target: { value: email } });
+  fireEvent.change(screen.getByLabelText("Your message"), { target: { value: message } });
 }
 
 function submit() {
-  fireEvent.click(screen.getByRole("button", { name: /Nachricht senden/ }));
+  fireEvent.click(screen.getByRole("button", { name: /Send message/ }));
 }
 
 describe("ContactForm", () => {
@@ -45,19 +46,19 @@ describe("ContactForm", () => {
   it("schickt Angaben, Thema und Token an /api/contact und zeigt danach die Bestätigung", async () => {
     widget.siteKey = "site-key";
     render(<ContactForm />);
-    fireEvent.change(screen.getByLabelText("Name (freiwillig)"), { target: { value: "Mira" } });
-    fireEvent.change(screen.getByLabelText("Worum geht es?"), { target: { value: "fehler" } });
+    fireEvent.change(screen.getByLabelText("Name (optional)"), { target: { value: "Mira" } });
+    fireEvent.change(screen.getByLabelText("What is it about?"), { target: { value: "bug" } });
     fill();
     submit();
 
-    await waitFor(() => expect(screen.getByText("Angekommen, danke.")).toBeTruthy());
+    await waitFor(() => expect(screen.getByText("Received, thank you.")).toBeTruthy());
     const [url, init] = fetchMock.mock.calls[0] as [string, RequestInit];
     expect(url).toBe("/api/contact");
     expect(JSON.parse(init.body as string)).toMatchObject({
       name: "Mira",
       email: "mira@example.com",
-      topic: "fehler",
-      message: "Wie viele Antworten sind im Gratis-Plan drin?",
+      topic: "bug",
+      message: "How many free prompts do I get?",
       turnstileToken: "token-xyz",
     });
   });
@@ -74,7 +75,7 @@ describe("ContactForm", () => {
     render(<ContactForm />);
     fill({ email: "keine-adresse" });
     submit();
-    expect(screen.getByRole("alert").textContent).toContain("gültige E-Mail-Adresse");
+    expect(screen.getByRole("alert").textContent).toContain("valid email address");
     expect(fetchMock).not.toHaveBeenCalled();
   });
 
@@ -82,7 +83,7 @@ describe("ContactForm", () => {
     render(<ContactForm />);
     fill({ message: "Hi" });
     submit();
-    expect(screen.getByRole("alert").textContent).toContain("mindestens 10");
+    expect(screen.getByRole("alert").textContent).toContain("at least 10");
     expect(fetchMock).not.toHaveBeenCalled();
   });
 
@@ -92,14 +93,14 @@ describe("ContactForm", () => {
     render(<ContactForm />);
     fill();
     submit();
-    expect(screen.getByRole("alert").textContent).toContain("ein Mensch bist");
+    expect(screen.getByRole("alert").textContent).toBe(CAPTCHA_MISSING_MESSAGE);
     expect(fetchMock).not.toHaveBeenCalled();
   });
 
   it("zeigt die Meldung des Servers samt Adresse und bleibt im Formular", async () => {
     widget.siteKey = "site-key";
     fetchMock.mockResolvedValue(
-      new Response(JSON.stringify({ detail: "Das Formular ist gerade nicht verfügbar. Schreib mir bitte direkt an kasumbajrami7@gmail.com." }), {
+      new Response(JSON.stringify({ detail: "The form isn't available right now. Please write to me directly at kasumbajrami7@gmail.com." }), {
         status: 503,
       })
     );
@@ -107,7 +108,7 @@ describe("ContactForm", () => {
     fill();
     submit();
     await waitFor(() => expect(screen.getByRole("alert").textContent).toContain("kasumbajrami7@gmail.com"));
-    expect(screen.queryByText("Angekommen, danke.")).toBeNull();
+    expect(screen.queryByText("Received, thank you.")).toBeNull();
   });
 
   it("nennt bei fehlender Verbindung die Adresse als Ausweg", async () => {
@@ -132,29 +133,29 @@ describe("ContactForm", () => {
 
   it("zeigt den Hinweis für eine Meldung rechtswidriger Inhalte nur bei diesem Thema", () => {
     render(<ContactForm />);
-    expect(screen.queryByText("Was in einer Meldung stehen sollte")).toBeNull();
+    expect(screen.queryByText("What a report should include")).toBeNull();
 
-    fireEvent.change(screen.getByLabelText("Worum geht es?"), { target: { value: "melden" } });
+    fireEvent.change(screen.getByLabelText("What is it about?"), { target: { value: "report" } });
 
-    expect(screen.getByText("Was in einer Meldung stehen sollte")).toBeTruthy();
-    expect(screen.getByText(/nach bestem Wissen und Gewissen/)).toBeTruthy();
-    expect(screen.getByRole("link", { name: "Nutzungsrichtlinie" }).getAttribute("href")).toBe("/nutzungsrichtlinie");
+    expect(screen.getByText("What a report should include")).toBeTruthy();
+    expect(screen.getByText(/in good faith/)).toBeTruthy();
+    expect(screen.getByRole("link", { name: "acceptable use policy" }).getAttribute("href")).toBe("/acceptable-use");
 
-    fireEvent.change(screen.getByLabelText("Worum geht es?"), { target: { value: "frage" } });
-    expect(screen.queryByText("Was in einer Meldung stehen sollte")).toBeNull();
+    fireEvent.change(screen.getByLabelText("What is it about?"), { target: { value: "question" } });
+    expect(screen.queryByText("What a report should include")).toBeNull();
   });
 
-  it("schickt das Thema melden an die Route", async () => {
+  it("schickt das Thema report an die Route", async () => {
     render(<ContactForm />);
-    fireEvent.change(screen.getByLabelText("Worum geht es?"), { target: { value: "melden" } });
+    fireEvent.change(screen.getByLabelText("What is it about?"), { target: { value: "report" } });
     fill();
     submit();
     await waitFor(() => expect(fetchMock).toHaveBeenCalledTimes(1));
-    expect(JSON.parse((fetchMock.mock.calls[0][1] as RequestInit).body as string).topic).toBe("melden");
+    expect(JSON.parse((fetchMock.mock.calls[0][1] as RequestInit).body as string).topic).toBe("report");
   });
 
   it("verlinkt die Datenschutzerklärung", () => {
     render(<ContactForm />);
-    expect(screen.getByRole("link", { name: "Datenschutzerklärung" }).getAttribute("href")).toBe("/datenschutz");
+    expect(screen.getByRole("link", { name: "privacy policy" }).getAttribute("href")).toBe("/privacy");
   });
 });

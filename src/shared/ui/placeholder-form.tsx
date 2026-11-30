@@ -10,7 +10,7 @@ import { useCopyToClipboard } from "@/shared/lib/use-copy-to-clipboard";
 import { fmt } from "@/shared/i18n/format";
 import { useT } from "@/shared/i18n/provider";
 
-// Platzhalter im fertigen Prompt direkt ausfüllen (#224), im Chat, an gespeicherten Prompts und auf /geteilt/<token>.
+// Platzhalter im fertigen Prompt direkt ausfüllen (#224), im Chat, an gespeicherten Prompts und auf /shared/<token>.
 // Die Eingaben bleiben im Browser: kein Aufruf, kein Speichern, kein <form>, das ein Browser zum Merken anbieten
 // könnte. Im Chat schickt erst der Probelauf (features/chat/components/prompt-actions.tsx) die ausgefüllte Fassung
 // ab, und der Standard-Hinweis sagt das; wo es keinen Probelauf gibt, übergibt der Aufrufer einen eigenen Hinweis.
@@ -122,7 +122,7 @@ export function PlaceholderForm({
             </Button>
             <span className="text-[12px] text-secondary">{t.chat.fill.leftEmpty}</span>
           </div>
-          {/* Hier statt im Toast: das Formular steht auch auf /geteilt/<token>, ohne ToastProvider. */}
+          {/* Hier statt im Toast: das Formular steht auch auf /shared/<token>, ohne ToastProvider. */}
           <p role="status" className={failed ? "mt-2 text-[12px] text-destructive" : "sr-only"}>
             {failed ? `${t.common.copyFailed}. ${t.common.copyFailedHint}` : ""}
           </p>

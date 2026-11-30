@@ -6,7 +6,7 @@ import { cn } from "@/shared/lib/utils";
 import { Mascot } from "./mascot";
 
 interface SuccessCelebrationProps {
-  /** Headline, e.g. "Erfolgreich eingeloggt". */
+  /** Headline, e.g. "Signed in". */
   message: string;
   /** Optional second line. */
   description?: string;

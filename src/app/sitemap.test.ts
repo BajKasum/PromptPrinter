@@ -37,11 +37,11 @@ describe("sitemap", () => {
     const paths = sitemap().map((e) => e.url.replace("https://staging.example.com", ""));
 
     expect(paths).toEqual(
-      expect.arrayContaining(["/", "/open-source", "/skill", "/terminal", "/mcp", "/docs", "/datenschutz", "/impressum"])
+      expect.arrayContaining(["/", "/open-source", "/skill", "/terminal", "/mcp", "/docs", "/privacy", "/legal-notice"])
     );
   });
 
-  // /features redirects to /#funktionen (next.config.ts) since its content
+  // /features redirects to /#features (next.config.ts) since its content
   // moved back onto the landing page. arrayContaining above can't catch a
   // stale entry, so this asserts the absence directly.
   it("does not list the retired /features redirect", () => {
@@ -70,7 +70,7 @@ describe("sitemap", () => {
 
     it("nimmt für Vergleiche und die Übersicht COMPARISONS_UPDATED", () => {
       const entries = byPath();
-      expect(entries.get("/vergleich")).toBe(COMPARISONS_UPDATED);
+      expect(entries.get("/compare")).toBe(COMPARISONS_UPDATED);
       for (const comparison of COMPARISONS) {
         expect(entries.get(comparisonHref(comparison.slug)), comparison.slug).toBe(COMPARISONS_UPDATED);
       }
@@ -78,7 +78,7 @@ describe("sitemap", () => {
 
     it("nimmt für Aufgabenseiten und die Übersicht TASK_GUIDES_UPDATED", () => {
       const entries = byPath();
-      expect(entries.get("/aufgaben")).toBe(TASK_GUIDES_UPDATED);
+      expect(entries.get("/tasks")).toBe(TASK_GUIDES_UPDATED);
       for (const guide of TASK_GUIDES) {
         expect(entries.get(taskGuideHref(guide.slug)), guide.slug).toBe(TASK_GUIDES_UPDATED);
       }
@@ -88,14 +88,14 @@ describe("sitemap", () => {
       const entries = byPath();
       const legalUpdated = isoFromGermanDate(LEGAL.lastUpdated);
       expect(legalUpdated).toMatch(/^\d{4}-\d{2}-\d{2}$/);
-      for (const path of ["/datenschutz", "/cookies", "/agb", "/nutzungsrichtlinie", "/impressum"]) {
+      for (const path of ["/privacy", "/cookies", "/terms", "/acceptable-use", "/legal-notice"]) {
         expect(entries.get(path), path).toBe(legalUpdated);
       }
     });
 
     it("lässt lastModified weg, wo es kein gepflegtes Datum gibt", () => {
       const entries = byPath();
-      for (const path of ["/", "/open-source", "/skill", "/ueber", "/kontakt"]) {
+      for (const path of ["/", "/open-source", "/skill", "/about", "/contact"]) {
         expect(entries.get(path), path).toBeUndefined();
       }
     });

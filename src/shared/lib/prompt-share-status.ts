@@ -1,7 +1,7 @@
 import { checkPrompt, type PromptRisk, type PromptRiskKind } from "@/shared/lib/prompt-check";
 
 /**
- * Ob ein gespeicherter Prompt per Link geteilt ist (/geteilt/<token>, Migration 0057), so wie der Browser es bei
+ * Ob ein gespeicherter Prompt per Link geteilt ist (/shared/<token>, Migration 0057), so wie der Browser es bei
  * `GET /api/prompts/<id>/share` erfährt. Ein geteilter Prompt steht in seiner aktuellen Fassung sofort unter dem Link;
  * wer ihm einen neuen Text gibt (bearbeiten, eine alte Fassung wiederherstellen, im Chat als neue Version speichern),
  * prüft vorher auf Schlüssel und persönliche Angaben wie vor dem Teilen.

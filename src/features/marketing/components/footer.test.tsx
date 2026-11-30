@@ -25,7 +25,7 @@ function hasPage(href: string): boolean {
 describe("Footer", () => {
   it("verlinkt nur Seiten, die es gibt, und keine der Seiten ohne Bezahlung", () => {
     render(<Footer />);
-    const nav = screen.getByRole("navigation", { name: "Seiten" });
+    const nav = screen.getByRole("navigation", { name: "Pages" });
     const internal = within(nav)
       .getAllByRole("link")
       .map((link) => link.getAttribute("href") ?? "");
@@ -39,11 +39,11 @@ describe("Footer", () => {
 
   it("ordnet die Seiten in drei Spalten mit Überschrift", () => {
     render(<Footer />);
-    const nav = screen.getByRole("navigation", { name: "Seiten" });
+    const nav = screen.getByRole("navigation", { name: "Pages" });
     expect(within(nav).getAllByRole("heading", { level: 2 }).map((h) => h.textContent)).toEqual(
       FOOTER_GROUPS.map((group) => group.title)
     );
-    expect(FOOTER_GROUPS.map((group) => group.title)).toEqual(["Produkt", "Hilfe und Kontakt", "Rechtliches"]);
+    expect(FOOTER_GROUPS.map((group) => group.title)).toEqual(["Product", "Help and contact", "Legal"]);
     // Die Navbar-Punkte stehen alle auch hier.
     const hrefs = FOOTER_GROUPS.flatMap((group) => group.links.map((link) => link.href));
     for (const item of MARKETING_NAV) expect(hrefs).toContain(item.href);
@@ -91,7 +91,7 @@ describe("Footer", () => {
 
 describe("Navbar", () => {
   it("führt die fünf Punkte, Open Source statt einer Preisseite", () => {
-    expect(MARKETING_NAV.map((item) => item.label)).toEqual(["Funktionen", "Open Source", "Skill", "CLI", "MCP"]);
+    expect(MARKETING_NAV.map((item) => item.label)).toEqual(["Features", "Open Source", "Skill", "CLI", "MCP"]);
     expect(MARKETING_NAV.find((item) => item.label === "Open Source")).toMatchObject({
       href: "/open-source",
       route: "/open-source",

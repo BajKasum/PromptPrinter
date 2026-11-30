@@ -2,10 +2,9 @@
 // listing, the prev/next footer on each article and the sitemap all read this
 // one array, so a new article is added in exactly one place.
 //
-// The order here is a deliberate reading path (Loslegen → Projekte →
-// Einstellungen → Konto), not an alphabetical index: the docs are meant to be
-// readable front to back on the first day, and each article's footer walks to
-// the next one. `step` numbers in the UI are derived from this order.
+// Die Reihenfolge ist ein bewusster Leseweg (Basics → Projects → Keys and plans → Account → Open source), kein
+// alphabetisches Register: die Hilfe soll sich am ersten Tag von vorne nach hinten lesen lassen, und der Fuss jedes
+// Artikels führt zum nächsten. Die Schrittnummern der Oberfläche leiten sich aus dieser Reihenfolge ab.
 
 export type DocArticle = {
   slug: string;
@@ -37,113 +36,114 @@ export type DocGroup = {
 
 export const DOCS_GROUPS: DocGroup[] = [
   {
-    title: "Loslegen",
+    // Nicht "Getting started": so heisst der erste Artikel, und ein Gruppenname, der einen Artikel doppelt, sagt nichts.
+    title: "Basics",
     articles: [
       {
-        slug: "erste-schritte",
-        title: "Erste Schritte",
+        slug: "getting-started",
+        title: "Getting started",
         summary:
-          "Konto anlegen, ersten Chat öffnen und in ein paar Minuten den ersten fertigen Prompt in der Hand halten.",
-        updated: "2026-11-25",
+          "Create an account, open your first chat and have your first finished prompt in hand within a few minutes.",
+        updated: "2026-11-30",
       },
       {
-        slug: "chat-mit-finn",
-        title: "Chat mit Finn",
+        slug: "chat-with-finn",
+        title: "Chat with Finn",
         summary:
-          "Warum Finn erst nachfragt statt sofort zu liefern, und wie du seine Rückfrage am schnellsten beantwortest.",
-        updated: "2026-11-26",
+          "Why Finn asks first instead of delivering straight away, and the quickest way to answer his question.",
+        updated: "2026-11-30",
       },
       {
-        slug: "der-fertige-prompt",
-        title: "Der fertige Prompt",
+        slug: "the-finished-prompt",
+        title: "The finished prompt",
         summary:
-          "Kopieren, exportieren, nachschärfen: was im Prompt steht und wie du ihn ohne Neustart änderst.",
-        updated: "2026-10-19",
+          "Copy, export, refine: what the prompt contains and how to change it without starting over.",
+        updated: "2026-11-30",
       },
     ],
   },
   {
-    title: "Projekte",
+    title: "Projects",
     articles: [
       {
-        slug: "projekte",
-        title: "Projekte als Arbeitsplatz",
+        slug: "projects",
+        title: "Projects as a workspace",
         summary:
-          "Wenn du länger an einer Sache arbeitest: ein Projekt hält Anweisungen, Struktur und mehrere Chats zusammen.",
-        updated: "2026-11-19",
+          "When you work on something for longer, a project keeps instructions, structure and several chats together.",
+        updated: "2026-11-30",
       },
       {
-        slug: "dateien",
-        title: "Dateien im Projekt",
+        slug: "files",
+        title: "Files in a project",
         summary:
-          "Lade Notizen, Schemas oder Exporte hoch, damit Finn deinen Kontext kennt, ohne dass du ihn tippst.",
-        updated: "2026-11-28",
+          "Upload notes, schemas or exports so that Finn knows your context without you typing it out.",
+        updated: "2026-11-30",
       },
       {
-        slug: "ergebnisse",
-        title: "Prompts speichern",
+        slug: "saved-prompts",
+        title: "Saving prompts",
         summary:
-          "Gute Prompts landen per Klick unter Gespeicherte Prompts: wiederfinden, ausfüllen, als Version weiterentwickeln, exportieren.",
-        updated: "2026-11-26",
+          "One click puts a good prompt in Saved prompts: find it again, fill it in, develop it in versions, export it.",
+        updated: "2026-11-30",
       },
     ],
   },
   {
-    title: "Keys und Pläne",
+    title: "Keys and plans",
     articles: [
       {
-        slug: "eigene-api-keys",
-        title: "Eigene API-Keys",
+        slug: "api-keys",
+        title: "Your own API keys",
         summary:
-          "Häng deinen eigenen Anthropic-, OpenAI-, Gemini- oder OpenAI-kompatiblen Key an und rechne direkt über dein Konto ab.",
-        updated: "2026-11-19",
+          "Add your own Anthropic, OpenAI, Gemini or OpenAI-compatible key and pay for usage directly through your own account.",
+        updated: "2026-11-30",
       },
       {
-        slug: "plaene-und-limits",
-        title: "Pläne und Limits",
+        slug: "plans-and-limits",
+        title: "Plans and limits",
         summary:
-          "Was PromptPrinter kostet (nichts), wie die drei Gratis-Prompts zählen und welche Grenzen auch mit eigenem Key bleiben.",
-        updated: "2026-11-19",
+          "What PromptPrinter costs (nothing), how the three free prompts are counted and which limits remain even with your own key.",
+        updated: "2026-11-30",
       },
     ],
   },
   {
-    title: "Konto",
+    title: "Account",
     articles: [
       {
-        slug: "konto-und-daten",
-        title: "Konto und Daten",
+        slug: "account-and-data",
+        title: "Account and data",
         summary:
-          "Passwort ändern, E-Mail-Adresse wechseln, zweiter Faktor, Anmeldewege, was gespeichert wird, wie du deine Daten herunterlädst und dein Konto restlos wieder löschst.",
-        updated: "2026-11-26",
+          "Changing your password or email address, the second factor, ways to sign in, what is stored, how to download your data and how to delete your account completely.",
+        updated: "2026-11-30",
       },
       {
-        slug: "terminal-anmeldung",
-        title: "Terminal und MCP",
+        slug: "terminal-and-mcp",
+        title: "Terminal and MCP",
         published: "2026-10-29",
         summary:
-          "Das Terminal-Programm: ohne Passwort per Code anmelden, Prompts mit /pp schreiben, über MCP an Claude Code oder Claude Desktop geben und wieder abmelden.",
-        updated: "2026-11-29",
+          "The terminal app: sign in with a code instead of a password, write prompts with /pp, hand them to Claude Code or Claude Desktop over MCP and sign out again.",
+        updated: "2026-11-30",
       },
       {
-        slug: "tastenkuerzel",
-        title: "Tastenkürzel",
+        slug: "keyboard-shortcuts",
+        title: "Keyboard shortcuts",
         summary:
-          "Die Handvoll Tastenkürzel, mit denen du ohne Maus durch Chats, Projekte und Suche kommst.",
-        updated: "2026-10-01",
+          "The handful of keyboard shortcuts that get you through chats, projects and search without a mouse.",
+        updated: "2026-11-30",
       },
     ],
   },
   {
-    title: "Open Source",
+    title: "Open source",
     articles: [
       {
-        slug: "selbst-betreiben",
-        title: "Selbst betreiben",
+        slug: "self-hosting",
+        title: "Self-hosting",
         published: "2026-11-19",
         summary:
-          "PromptPrinter auf deinem eigenen Rechner, mit einem freien Modell über Ollama: was du brauchst, die Schritte in Kurzform und was dann anders ist.",
-        updated: "2026-11-19",
+          "PromptPrinter on your own computer with a free model through Ollama: what you need, the steps in brief and what is different then.",
+        updated: "2026-11-30",
       },
     ],
   },
@@ -160,7 +160,7 @@ export function docBySlug(slug: string): DocArticle | undefined {
   return DOCS_ORDER.find((a) => a.slug === slug);
 }
 
-/** 1-based position in the reading path, for the "Schritt n von m" label. */
+/** 1-based position in the reading path, for the "Step n of m" label. */
 export function docStep(slug: string): number {
   return DOCS_ORDER.findIndex((a) => a.slug === slug) + 1;
 }

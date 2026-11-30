@@ -1,5 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { act, fireEvent, render, screen } from "@testing-library/react";
+import { CAPTCHA_MISSING_MESSAGE } from "@/shared/ui/use-turnstile";
 import { ContactForm } from "./contact-form";
 
 // Mit gesetztem Site-Key und dem echten Widget: nur Cloudflares `window.turnstile` ist nachgebildet. Ein Token ist
@@ -31,11 +32,11 @@ beforeEach(() => {
 const deliver = (token: string) => act(() => callback(token));
 const submit = () =>
   act(async () => {
-    fireEvent.click(screen.getByRole("button", { name: /Nachricht senden/ }));
+    fireEvent.click(screen.getByRole("button", { name: /Send message/ }));
   });
 const fill = () => {
-  fireEvent.change(screen.getByLabelText("E-Mail"), { target: { value: "mira@example.com" } });
-  fireEvent.change(screen.getByLabelText("Deine Nachricht"), { target: { value: "Eine lange genug Nachricht." } });
+  fireEvent.change(screen.getByLabelText("Email"), { target: { value: "mira@example.com" } });
+  fireEvent.change(screen.getByLabelText("Your message"), { target: { value: "A message that is long enough." } });
 };
 const sentTokens = () => fetchMock.mock.calls.map((call) => JSON.parse(call[1].body as string).turnstileToken);
 
@@ -53,7 +54,7 @@ describe("Kontaktformular: Turnstile-Token", () => {
     expect(reset).toHaveBeenCalledWith("widget-1");
 
     await submit();
-    expect(screen.getByRole("alert")).toHaveTextContent("ein Mensch bist");
+    expect(screen.getByRole("alert")).toHaveTextContent(CAPTCHA_MISSING_MESSAGE);
     expect(fetchMock).toHaveBeenCalledTimes(1);
 
     deliver("token-2");
@@ -67,12 +68,12 @@ describe("Kontaktformular: Turnstile-Token", () => {
     fill();
     deliver("token-1");
     await submit();
-    fireEvent.click(screen.getByRole("button", { name: "Noch eine Nachricht schreiben" }));
+    fireEvent.click(screen.getByRole("button", { name: "Write another message" }));
     expect(rendered).toBe(2);
 
     fill();
     await submit();
-    expect(screen.getByRole("alert")).toHaveTextContent("ein Mensch bist");
+    expect(screen.getByRole("alert")).toHaveTextContent(CAPTCHA_MISSING_MESSAGE);
     expect(fetchMock).toHaveBeenCalledTimes(1);
   });
 });

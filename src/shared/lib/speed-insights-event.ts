@@ -11,7 +11,7 @@
 // - Hinter dem Fragezeichen können Einmalwerte stehen (Anmelde- und
 //   Bestätigungslinks hängen `code` oder `token_hash` an), hinter dem Doppelkreuz
 //   Fragmente. Beides ist für eine Ladezeit ohne Wert.
-// - Ein geteilter Prompt trägt seinen Link-Code im Pfad (`/geteilt/<token>`,
+// - Ein geteilter Prompt trägt seinen Link-Code im Pfad (`/shared/<token>`,
 //   server/prompt-share.ts). Er ist keine UUID, aber ein Schlüssel: wer ihn
 //   kennt, liest den Prompt. In eine Messreihe gehört er so wenig wie eine Kennung.
 //
@@ -22,7 +22,7 @@
 // weniger als einer, den wir nicht geprüft haben.
 
 const UUID = /[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/gi;
-const SHARE_TOKEN = /^\/geteilt\/[^/]+/;
+const SHARE_TOKEN = /^\/shared\/[^/]+/;
 
 // Vor dem Parsen muss etwas stehen, das eine relative Adresse auflöst. Der Wert
 // kommt nie in die Ausgabe, nur der Pfad.
@@ -37,7 +37,7 @@ export function scrubSpeedInsightsEvent<T extends { url: string }>(event: T): T 
     return null;
   }
 
-  const path = parsed.pathname.replace(UUID, "[id]").replace(SHARE_TOKEN, "/geteilt/[token]");
+  const path = parsed.pathname.replace(UUID, "[id]").replace(SHARE_TOKEN, "/shared/[token]");
   // Form der Eingabe beibehalten: Mit Ursprung rein, mit Ursprung raus, relativ
   // rein, relativ raus.
   const url = ABSOLUTE_URL.test(event.url) ? `${parsed.origin}${path}` : path;

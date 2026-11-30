@@ -24,7 +24,7 @@ import { thirdPartiesFor, type ThirdParties } from "@/shared/lib/third-party-pat
 // aus dem Root-Layout entfernt, um die oeffentlichen Seiten statisch
 // auszuliefern — ein `headers()`-Aufruf dort haette wieder den GESAMTEN
 // Routenbaum dynamisch gemacht). Auf jeder anderen Route — Landing, `/open-source`,
-// `/login`, `/signup`, `/agb`, `/docs/*` — threadet nichts mehr einen Nonce zu
+// `/login`, `/signup`, `/terms`, `/docs/*` — threadet nichts mehr einen Nonce zu
 // Next' eigenen Hydration-Scripts durch. Die STRIKTE, nonce-only-Policy darf
 // deshalb nicht auf JEDE Antwort: Next' eigene `<script>`-Tags (die die
 // serialisierten Server-Component-Daten tragen) haben dort keinen zur Antwort
@@ -60,7 +60,7 @@ import { thirdPartiesFor, type ThirdParties } from "@/shared/lib/third-party-pat
 // wegdiskutieren, aber seine Wirkung begrenzen:
 //
 // 1. Cloudflare Turnstile steht nur in der Policy der Routen, die es laden.
-//    Auf /agb, in der Hilfe und auf der Startseite hätte ein eingeschleustes
+//    Auf /terms, in der Hilfe und auf der Startseite hätte ein eingeschleustes
 //    Skript sonst einen fremden Host mehr zum Nachladen, ohne dass die Seite
 //    ihn je braucht. Eine Route bekommt nur, was sie einbindet
 //    (`thirdPartiesFor`).

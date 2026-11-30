@@ -19,7 +19,7 @@ describe("Vergleiche", () => {
 
     expect(comparisonBySlug(first.slug)).toBe(first);
     expect(comparisonBySlug("gibt-es-nicht")).toBeUndefined();
-    expect(comparisonHref(first.slug)).toBe(`/vergleich/${first.slug}`);
+    expect(comparisonHref(first.slug)).toBe(`/compare/${first.slug}`);
   });
 
   // Die Seite ist als Frage gebaut: die h1 ist eine, und jede h2 darunter
@@ -38,7 +38,7 @@ describe("Vergleiche", () => {
   it("nennt auf jeder Seite, wann der andere Weg der bessere ist", () => {
     for (const comparison of COMPARISONS) {
       const questions = comparison.sections.map((section) => section.question).join(" ");
-      expect(questions, comparison.slug).toMatch(/Wann (reicht|tippe ich besser)/);
+      expect(questions, comparison.slug).toMatch(/When (is [^?]+ enough\?|am I better off )/);
     }
   });
 
@@ -53,13 +53,13 @@ describe("Vergleiche", () => {
   });
 
   // Regel 3: PromptPrinter kostet nichts. Kein Euro-Betrag, kein Plan Pro und keine Preisseite, die nur noch umleitet.
-  it("nennt keinen Preis und keinen Plan, und sagt in der Zeile Kosten, dass es nichts kostet", () => {
+  it("nennt keinen Preis und keinen Plan, und sagt in der Zeile Cost, dass es nichts kostet", () => {
     const text = JSON.stringify(COMPARISONS);
 
-    expect(text).not.toMatch(/€|\bPro\b|Free-Plan/);
+    expect(text).not.toMatch(/€|\bPro\b|[Ff]ree[- ][Pp]lan/);
     for (const comparison of COMPARISONS) {
-      const costs = comparison.rows.find((row) => row.topic === "Kosten");
-      if (costs) expect(costs.promptprinter, comparison.slug).toMatch(/^Kostenlos und Open Source/);
+      const costs = comparison.rows.find((row) => row.topic === "Cost");
+      if (costs) expect(costs.promptprinter, comparison.slug).toMatch(/^Free and open source/);
       expect(comparison.related.map((link) => link.href), comparison.slug).not.toContain("/pricing");
     }
   });

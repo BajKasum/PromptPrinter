@@ -31,25 +31,25 @@ describe("Vorschaukarten", () => {
     OpengraphImage();
     expect(renderSocialCard).toHaveBeenCalledWith({
       label: "Open Source",
-      title: { lead: "Aus deiner Idee\u00a0", highlight: "der fertige Prompt." },
+      title: { lead: "From your idea\u00a0", highlight: "to the finished prompt." },
     });
     expect(home.size).toEqual({ width: 1200, height: 630 });
     expect(home.contentType).toBe("image/png");
   });
 
   it("eine Unterseite zeichnet Art und Titel der Seite und darf eine Stunde zwischengespeichert werden", async () => {
-    const response = await get("docs", "erste-schritte.png");
+    const response = await get("docs", "getting-started.png");
     expect(response.status).toBe(200);
     expect(renderSocialCard).toHaveBeenCalledWith({
-      label: "Hilfe",
-      title: "Erste Schritte",
+      label: "Help",
+      title: "Getting started",
       headers: { "cache-control": "public, max-age=3600, s-maxage=86400, stale-while-revalidate=604800" },
     });
   });
 
   it("antwortet auf eine unbekannte Karte mit 404, ohne zu zeichnen", async () => {
     expect((await get("docs", "gibt-es-nicht.png")).status).toBe(404);
-    expect((await get("pricing", "erste-schritte.png")).status).toBe(404);
+    expect((await get("pricing", "getting-started.png")).status).toBe(404);
     expect(renderSocialCard).not.toHaveBeenCalled();
   });
 });

@@ -3,9 +3,9 @@ import { isMailCooldownError, mailCooldownMessage, translateAuthError, UNKNOWN_A
 
 describe("translateAuthError", () => {
   it("translates known Supabase error strings", () => {
-    expect(translateAuthError("Invalid login credentials")).toBe("Email oder Passwort falsch");
-    expect(translateAuthError("Email not confirmed")).toContain("noch nicht bestätigt");
-    expect(translateAuthError("User already registered")).toContain("bereits registriert");
+    expect(translateAuthError("Invalid login credentials")).toBe("Wrong email or password");
+    expect(translateAuthError("Email not confirmed")).toContain("not confirmed yet");
+    expect(translateAuthError("User already registered")).toContain("already registered");
   });
 
   it("passes through an unrecognized message unchanged", () => {
@@ -31,15 +31,15 @@ describe("translateAuthError", () => {
       expect(isMailCooldownError("Invalid login credentials")).toBe(false);
     });
 
-    it("uebersetzt die Cooldown-Meldung ins Deutsche, mit der genannten Wartezeit", () => {
+    it("uebersetzt die Cooldown-Meldung, mit der genannten Wartezeit", () => {
       expect(translateAuthError("For security purposes, you can only request this after 51 seconds.")).toBe(
-        "Bitte warte noch 51 Sekunden, bevor du eine weitere Mail anforderst."
+        "Please wait 51 more seconds before you request another email."
       );
     });
 
     it("faellt auf eine generische Meldung zurueck, wenn keine Sekundenzahl steckt", () => {
       expect(mailCooldownMessage("Email rate limit exceeded")).toBe(
-        "Zu viele Versuche, bitte kurz warten."
+        "Too many attempts, please wait a moment."
       );
     });
 
@@ -49,7 +49,7 @@ describe("translateAuthError", () => {
     it("zeigt 0 Sekunden korrekt an, statt auf die generische Meldung zurueckzufallen", () => {
       expect(
         translateAuthError("For security purposes, you can only request this after 0 seconds.")
-      ).toBe("Bitte warte noch 0 Sekunden, bevor du eine weitere Mail anforderst.");
+      ).toBe("Please wait 0 more seconds before you request another email.");
     });
   });
 });

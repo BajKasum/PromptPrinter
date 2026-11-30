@@ -1,26 +1,26 @@
 <!doctype html>
-<html lang="de">
+<html lang="en">
   <body style="margin:0;padding:24px;background:#f6f4ef;font-family:-apple-system,'Segoe UI',Helvetica,Arial,sans-serif;color:#1c1b19;">
     <div style="max-width:480px;margin:0 auto;padding:32px;background:#ffffff;border-radius:12px;">
       <p style="margin:0 0 20px;font-size:15px;font-weight:600;">PromptPrinter</p>
-      <h1 style="margin:0 0 12px;font-size:22px;line-height:1.25;">Bestätige deine E-Mail-Adresse</h1>
+      <h1 style="margin:0 0 12px;font-size:22px;line-height:1.25;">Confirm your email address</h1>
       <p style="margin:0 0 24px;font-size:15px;line-height:1.55;">
-        Schön, dass du da bist. Mit einem Klick ist dein Konto startklar.
+        Good to have you here. One click and your account is ready.
       </p>
       <p style="margin:0 0 24px;">
-        <a href="{{ .SiteURL }}/auth/callback?token_hash={{ .TokenHash }}&type=signup&next=/chats/new" style="display:inline-block;padding:12px 20px;background:#1c1b19;color:#ffffff;text-decoration:none;border-radius:8px;font-size:15px;">E-Mail bestätigen</a>
+        <a href="{{ .SiteURL }}/auth/callback?token_hash={{ .TokenHash }}&type=signup&next=/chats/new" style="display:inline-block;padding:12px 20px;background:#1c1b19;color:#ffffff;text-decoration:none;border-radius:8px;font-size:15px;">Confirm email</a>
       </p>
       <p style="margin:0 0 8px;font-size:13px;line-height:1.5;color:#5f5c55;">
-        Der Knopf geht nicht? Kopiere diesen Link in deinen Browser:
+        Button not working? Copy this link into your browser:
       </p>
       <p style="margin:0 0 24px;font-size:13px;line-height:1.5;word-break:break-all;">
         <a href="{{ .SiteURL }}/auth/callback?token_hash={{ .TokenHash }}&type=signup&next=/chats/new" style="color:#1c1b19;">{{ .SiteURL }}/auth/callback?token_hash={{ .TokenHash }}&type=signup&next=/chats/new</a>
       </p>
       <p style="margin:0 0 16px;font-size:13px;line-height:1.5;color:#5f5c55;">
-        Du hast dich nicht bei PromptPrinter angemeldet? Dann ignoriere diese Mail, es passiert nichts.
+        You didn't sign up for PromptPrinter? Then ignore this email, nothing will happen.
       </p>
       <p style="margin:0;font-size:12px;line-height:1.5;color:#8a867d;">
-        <a href="{{ .SiteURL }}/impressum" style="color:#8a867d;">Impressum</a>
+        <a href="{{ .SiteURL }}/legal-notice" style="color:#8a867d;">Legal notice</a>
       </p>
     </div>
   </body>

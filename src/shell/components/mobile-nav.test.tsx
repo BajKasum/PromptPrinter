@@ -115,7 +115,7 @@ describe("MobileNav", () => {
     expect(more).toHaveAttribute("aria-expanded", "true");
     expect(screen.getByRole("link", { name: /Nutzungsrichtlinie/ })).toHaveAttribute(
       "href",
-      "/nutzungsrichtlinie"
+      "/acceptable-use"
     );
   });
 

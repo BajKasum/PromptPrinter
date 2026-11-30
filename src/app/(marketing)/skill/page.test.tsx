@@ -37,13 +37,13 @@ describe("Seite /skill", () => {
 
   it("verlinkt das ZIP auf dieser Seite und das Repository auf GitHub, das ZIP ohne neuen Tab", () => {
     render(<SkillPage />);
-    const zip = screen.getByRole("link", { name: /ZIP herunterladen/ });
+    const zip = screen.getByRole("link", { name: /Download ZIP/ });
     expect(zip).toHaveAttribute("href", SKILL_ZIP_URL);
     // Eine feste Datei dieser Seite (#240): was die Seite zeigt, kann sich nicht unter den Besuchern verschieben.
     expect(SKILL_ZIP_URL).toBe(`/skill/${SKILL_ZIP_FILENAME}`);
     expect(zip).toHaveAttribute("download", SKILL_ZIP_FILENAME);
     expect(zip).not.toHaveAttribute("target");
-    const repo = screen.getByRole("link", { name: /Auf GitHub ansehen/ });
+    const repo = screen.getByRole("link", { name: /View on GitHub/ });
     expect(repo).toHaveAttribute("href", SKILL_SOURCE_URL);
     expect(repo).toHaveAttribute("target", "_blank");
     expect(repo.getAttribute("rel")).toContain("noopener");
@@ -51,7 +51,7 @@ describe("Seite /skill", () => {
 
   it("zeigt die SHA-256 der Datei, die der Knopf lädt, im Kasten und sagt, wie man sie vergleicht", () => {
     render(<SkillPage />);
-    const box = screen.getByRole("region", { name: "So bekommst du ihn" });
+    const box = screen.getByRole("region", { name: "How to get it" });
     expect(within(box).getByTestId("skill-sha256")).toHaveTextContent(SKILL_ZIP_SHA256);
     // Die Befehle nennen den Dateinamen, unter dem der Knopf speichert, nicht einen erfundenen.
     expect(box.textContent).toContain(`shasum -a 256 ${SKILL_ZIP_FILENAME}`);
@@ -67,31 +67,31 @@ describe("Seite /skill", () => {
 
   it("zeigt den Download direkt unter der Überschrift in einem hellblauen Kasten, vor der Erklärung", () => {
     const { container } = render(<SkillPage />);
-    const box = screen.getByRole("region", { name: "So bekommst du ihn" });
+    const box = screen.getByRole("region", { name: "How to get it" });
     expect(box.className).toContain("bg-accent");
-    expect(within(box).getByRole("link", { name: /ZIP herunterladen/ })).toHaveAttribute("href", SKILL_ZIP_URL);
-    expect(within(box).getByRole("link", { name: /Auf GitHub ansehen/ })).toHaveAttribute("href", SKILL_SOURCE_URL);
+    expect(within(box).getByRole("link", { name: /Download ZIP/ })).toHaveAttribute("href", SKILL_ZIP_URL);
+    expect(within(box).getByRole("link", { name: /View on GitHub/ })).toHaveAttribute("href", SKILL_SOURCE_URL);
     // Die drei Schritte stehen im Kasten, nicht erst darunter.
     expect(within(box).getAllByRole("listitem").map((li) => li.querySelector("h3")?.textContent)).toEqual([
-      "Herunterladen",
-      "Installieren",
-      "Benutzen",
+      "Download",
+      "Install",
+      "Use it",
     ]);
 
     const text = container.textContent ?? "";
-    expect(text.indexOf("So bekommst du ihn")).toBeLessThan(text.indexOf("Er liest, was da ist"));
-    expect(text.indexOf("Auf GitHub ansehen")).toBeLessThan(text.indexOf("Er liest, was da ist"));
+    expect(text.indexOf("How to get it")).toBeLessThan(text.indexOf("It reads what's there"));
+    expect(text.indexOf("View on GitHub")).toBeLessThan(text.indexOf("It reads what's there"));
     // Die Erklärung (die drei Karten) kommt nach dem Kasten.
-    expect(within(box).queryByText("Er liest, was da ist")).toBeNull();
-    expect(text).toContain("Er schreibt einen Auftrag");
-    expect(text).toContain("Er wartet auf dein Ja");
+    expect(within(box).queryByText("It reads what's there")).toBeNull();
+    expect(text).toContain("It writes a work order");
+    expect(text).toContain("It waits for your yes");
   });
 
   it("sagt nichts über ein Experiment und nennt keine Messzahlen", () => {
     const { container } = render(<SkillPage />);
     const text = container.textContent ?? "";
-    expect(text).not.toMatch(/Ehrlich vorab|Experiment|verfehlt|Messlatte|Plan-Modus|nicht blind/i);
-    expect(text).not.toMatch(/\d+ von \d+ (Fakten|Punkten|Aufgaben)/);
+    expect(text).not.toMatch(/Ehrlich vorab|Experiment|verfehlt|Messlatte|Plan-Modus|nicht blind|honest up front|missed|benchmark|plan mode/i);
+    expect(text).not.toMatch(/\d+ (von|of|out of) \d+ (Fakten|Punkten|Aufgaben|facts|points|tasks)/);
   });
 
   it("nennt keine Bau-Tools und keinen Preis", () => {

@@ -97,8 +97,8 @@ test.describe("Zweiter Faktor", () => {
 
       // Jede App-Seite führt zum Nachweis, das Ziel bleibt erhalten.
       await second.goto("/settings");
-      await expect(second).toHaveURL(/\/login\/zweiter-faktor\?next=%2Fsettings/);
-      await expect(second.getByRole("heading", { name: "Noch ein Schritt", level: 1 })).toBeVisible();
+      await expect(second).toHaveURL(/\/login\/second-factor\?next=%2Fsettings/);
+      await expect(second.getByRole("heading", { name: "One more step", level: 1 })).toBeVisible();
 
       // Konto löschen, Keys verwalten, Terminal freigeben: 403 aal2_required, und nichts ist passiert.
       const deletion = await second.request.delete("/api/account", { headers: { origin: E2E_ORIGIN } });
@@ -127,14 +127,15 @@ test.describe("Zweiter Faktor", () => {
       const polled = await cli.post("/api/cli/token", { data: { deviceCode: terminal.deviceCode } });
       expect((await polled.json()).status).toBe("pending");
 
-      // Ein falscher Code hilft nicht weiter.
-      await second.getByLabel("Code aus der App").fill("000000");
-      await second.getByRole("button", { name: "Bestätigen" }).click();
+      // Ein falscher Code hilft nicht weiter. Die Seite ist englisch, die Meldung kommt von /api/auth/mfa in der Sprache
+      // des Cookies (Deutsch, support/fixtures.ts).
+      await second.getByLabel("Code from the app").fill("000000");
+      await second.getByRole("button", { name: "Confirm" }).click();
       await expect(second.getByRole("alert").filter({ hasText: "Dieser Code stimmt nicht" })).toBeVisible();
 
       // Der richtige führt ans Ziel, und jetzt gehen auch die heiklen Aktionen.
-      await second.getByLabel("Code aus der App").fill(totpCode(secret));
-      await second.getByRole("button", { name: "Bestätigen" }).click();
+      await second.getByLabel("Code from the app").fill(totpCode(secret));
+      await second.getByRole("button", { name: "Confirm" }).click();
       await expect(second).toHaveURL(/\/settings/);
       await expect(second.getByRole("heading", { name: "Einstellungen", level: 1 })).toBeVisible();
 
@@ -156,8 +157,8 @@ test.describe("Zweiter Faktor", () => {
       await fresh.goto("/login?next=%2Fprompts");
       await fresh.locator("#login-email").fill(account.email);
       await fresh.locator("#login-password").fill(account.password);
-      await fresh.getByRole("button", { name: "Einloggen" }).click();
-      await expect(fresh).toHaveURL(/\/login\/zweiter-faktor\?next=%2Fprompts/, { timeout: 30_000 });
+      await fresh.getByRole("button", { name: "Sign in" }).click();
+      await expect(fresh).toHaveURL(/\/login\/second-factor\?next=%2Fprompts/, { timeout: 30_000 });
     } finally {
       await context.close();
     }
@@ -171,18 +172,18 @@ test.describe("Zweiter Faktor", () => {
     const { context, page: second } = await passwordOnly(browser, account);
     try {
       await second.goto("/settings");
-      await expect(second).toHaveURL(/\/login\/zweiter-faktor/);
-      await second.getByRole("button", { name: /Gerät verloren/ }).click();
+      await expect(second).toHaveURL(/\/login\/second-factor/);
+      await second.getByRole("button", { name: /Lost your device/ }).click();
 
-      // Ein erfundener Code ändert nichts.
-      await second.getByLabel("Wiederherstellungscode").fill("BCDF-GHJK-LMNP-QRST");
-      await second.getByRole("button", { name: "Code einlösen" }).click();
+      // Ein erfundener Code ändert nichts. Die Meldung kommt von /api/auth/mfa, deutsch wie der Cookie.
+      await second.getByLabel("Recovery code").fill("BCDF-GHJK-LMNP-QRST");
+      await second.getByRole("button", { name: "Use code" }).click();
       await expect(second.getByRole("alert").filter({ hasText: "Wiederherstellungscode" })).toBeVisible();
       expect(await verifiedFactors(account.id)).toHaveLength(1);
 
       // Ein echter führt ans Ziel: Faktor weg, alle Codes weg, Eintrag im Protokoll.
-      await second.getByLabel("Wiederherstellungscode").fill(recoveryCodes[0]);
-      await second.getByRole("button", { name: "Code einlösen" }).click();
+      await second.getByLabel("Recovery code").fill(recoveryCodes[0]);
+      await second.getByRole("button", { name: "Use code" }).click();
       await expect(second).toHaveURL(/\/settings/);
       await expect(second.getByRole("button", { name: "Einrichten" })).toBeVisible();
 
@@ -234,21 +235,21 @@ test.describe("Zweiter Faktor", () => {
 
       await page.goto("/reset-password");
       await page.locator("#reset-email").fill(account.email);
-      await page.getByRole("button", { name: /Link senden/ }).click();
+      await page.getByRole("button", { name: /Send link/ }).click();
       const mail = await waitForMail(account.email);
 
       // Der Link führt zuerst zum Nachweis, nicht zum Formular.
       await page.goto(callbackLink(mail.html).onTestServer);
-      await expect(page).toHaveURL(/\/login\/zweiter-faktor\?next=%2Freset-password%2Fupdate/, { timeout: 30_000 });
+      await expect(page).toHaveURL(/\/login\/second-factor\?next=%2Freset-password%2Fupdate/, { timeout: 30_000 });
 
       await expect(page.locator("#new-password")).toHaveCount(0);
 
-      await page.getByLabel("Code aus der App").fill(totpCode(secret));
-      await page.getByRole("button", { name: "Bestätigen" }).click();
+      await page.getByLabel("Code from the app").fill(totpCode(secret));
+      await page.getByRole("button", { name: "Confirm" }).click();
       await expect(page).toHaveURL(/\/reset-password\/update/, { timeout: 30_000 });
       await page.locator("#new-password").fill(NEW_PASSWORD);
       await page.locator("#confirm-password").fill(NEW_PASSWORD);
-      await page.getByRole("button", { name: "Passwort speichern" }).click();
+      await page.getByRole("button", { name: "Save password" }).click();
       await expect(page).toHaveURL(/\/chats\/new/, { timeout: 30_000 });
 
       const { url, anonKey } = localSupabase();

@@ -10,7 +10,7 @@ import { describe, expect, it } from "vitest";
 // next-themes' Anti-Flash-Nonce zu holen — und ein `headers()`-Aufruf im
 // Root-Layout macht den GESAMTEN Routenbaum dynamisch. Ergebnis: alle 38
 // Routen wurden pro Aufruf gerendert und mit `Cache-Control: no-store`
-// ausgeliefert, auch `/agb`, `/impressum` und die zehn `/docs`-Seiten. Live
+// ausgeliefert, auch `/terms`, `/legal-notice` und die zehn `/docs`-Seiten. Live
 // gemessen 360–510 ms TTFB bei durchgehend `X-Vercel-Cache: MISS`.
 //
 // Genau diese Zeile kommt zurueck, sobald jemand im Root-Layout etwas

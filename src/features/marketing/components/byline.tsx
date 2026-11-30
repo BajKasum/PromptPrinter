@@ -7,14 +7,14 @@ import { cn } from "@/shared/lib/utils";
  * Autorenzeile unter dem Seitenkopf: wer den Text geschrieben hat und von
  * wann er ist.
  *
- * Der Name verlinkt auf /ueber, die eine Seite, auf der sich der Mensch
+ * Der Name verlinkt auf /about, die eine Seite, auf der sich der Mensch
  * hinter PromptPrinter vorstellt. Das Datum ist ein echtes `<time>`, dieselbe
  * Angabe steht als `dateModified` im JSON-LD der Seite (article-schema.ts).
  */
 export function Byline({ updated, className }: { updated: string; className?: string }) {
   return (
     <p className={cn("text-[13px] leading-[1.6] text-tertiary", className)}>
-      Von{" "}
+      By{" "}
       <Link
         href={AUTHOR_PATH}
         rel="author"
@@ -23,7 +23,7 @@ export function Byline({ updated, className }: { updated: string; className?: st
         {LEGAL.operator}
       </Link>
       <span aria-hidden> · </span>
-      Aktualisiert am <time dateTime={updated}>{formatLongDate(updated)}</time>
+      Updated <time dateTime={updated}>{formatLongDate(updated)}</time>
     </p>
   );
 }

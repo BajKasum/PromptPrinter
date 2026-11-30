@@ -34,7 +34,7 @@ function pagesIn(dir: string): string[] {
   });
 }
 
-/** `src/app/(marketing)/(legal)/agb/page.tsx` wird zu `/agb`. */
+/** `src/app/(marketing)/(legal)/terms/page.tsx` wird zu `/terms`. */
 function routeOf(file: string): string {
   const segments = relative(APP_DIR, file)
     .replace(/\\/g, "/")
@@ -71,7 +71,7 @@ beforeAll(async () => {
       continue;
     }
 
-    // Eine dynamische Route (/vergleich/[slug]) steht für so viele Seiten,
+    // Eine dynamische Route (/compare/[slug]) steht für so viele Seiten,
     // wie generateStaticParams nennt. Jede davon wird einzeln geprüft.
     if (mod.generateStaticParams && mod.generateMetadata) {
       for (const params of await mod.generateStaticParams()) {
@@ -110,7 +110,7 @@ function duplicates(values: string[]): string[] {
 
 describe("SEO-Metadaten der öffentlichen Seiten", () => {
   it("nimmt nur die geteilten Prompts aus der Suche", () => {
-    expect(noindexRoutes).toEqual(["/geteilt/[token]"]);
+    expect(noindexRoutes).toEqual(["/shared/[token]"]);
   });
 
   it("findet die öffentlichen Seiten überhaupt", () => {
@@ -155,13 +155,13 @@ describe("SEO-Metadaten der öffentlichen Seiten", () => {
   // und sie als Artikel ausweisen, mit denselben Daten wie die Autorenzeile.
   describe("Hilfe-Artikel, Vergleiche und Aufgabenseiten", () => {
     const articles = () =>
-      pages.filter((page) => /^\/(docs|vergleich|aufgaben)\/[^/]+$/.test(page.route));
+      pages.filter((page) => /^\/(docs|compare|tasks)\/[^/]+$/.test(page.route));
 
     it("findet alle Sorten", () => {
       const routes = articles().map((page) => page.route);
       expect(routes.some((route) => route.startsWith("/docs/"))).toBe(true);
-      expect(routes.some((route) => route.startsWith("/vergleich/"))).toBe(true);
-      expect(routes.some((route) => route.startsWith("/aufgaben/"))).toBe(true);
+      expect(routes.some((route) => route.startsWith("/compare/"))).toBe(true);
+      expect(routes.some((route) => route.startsWith("/tasks/"))).toBe(true);
     });
 
     it("senden og:type article mit Veröffentlichungs- und Änderungsdatum", () => {
@@ -182,7 +182,7 @@ describe("SEO-Metadaten der öffentlichen Seiten", () => {
         return typeof first === "string" ? first : first instanceof URL ? first.pathname : (first?.url ?? "");
       });
 
-      for (const url of urls) expect(String(url)).toMatch(/^\/og\/(docs|vergleich|aufgaben)\/[\w-]+\.png$/);
+      for (const url of urls) expect(String(url)).toMatch(/^\/og\/(docs|compare|tasks)\/[\w-]+\.png$/);
       expect(duplicates(urls.map(String))).toEqual([]);
     });
 
