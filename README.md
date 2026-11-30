@@ -28,6 +28,9 @@ question, only about what matters for this task (for a text: reader, tone, lengt
 login), and then writes a prompt that stands on its own. Copy it into whichever AI you use. What Finn can't know
 stays in the prompt as a visible gap instead of being made up.
 
+If you would rather write prompts yourself, the [prompt engineering guide](https://promptprinter.app/prompt-engineering)
+teaches it in eleven short chapters with exercises and templates, backed by the guides of Anthropic, OpenAI and Google.
+
 PromptPrinter ran as a paid service until November 2026 and is now an open-source project.
 [promptprinter.app](https://promptprinter.app) stays online as a demo.
 
@@ -203,8 +206,9 @@ Setup, operations and the structure in detail are in [docs/SETUP.md](docs/SETUP.
 The source code is under the [MIT License](LICENSE): use it, change it, run it yourself, pass it on.
 
 Not covered are the name PromptPrinter, the logo ([`docs/brand/`](docs/brand/)) and the pictures of Finn
-([`public/mascot/`](public/mascot/), also visible in the screenshots in [`docs/readme/`](docs/readme/) and in
-the logos in [`cli/assets/`](cli/assets/) and [`skill/assets/`](skill/assets/)). A fork may
+([`public/mascot/`](public/mascot/) and [`public/guide/`](public/guide/), also visible in the screenshots in
+[`docs/readme/`](docs/readme/) and in the logos in [`cli/assets/`](cli/assets/) and
+[`skill/assets/`](skill/assets/)). A fork may
 keep them for trying things out; a release of your own gets its own name and its own pictures.
 
 The state as a paid service (with Pro and payments through Lemon Squeezy) is kept as the tag

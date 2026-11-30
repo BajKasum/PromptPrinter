@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import Link from "next/link";
 import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
 import { Byline } from "@/features/marketing/components/byline";
+import { GuideScene } from "@/features/marketing/components/guide/guide-art";
 import { GuideShell } from "@/features/marketing/components/guide/guide-shell";
 import { articleJsonLd } from "@/features/marketing/lib/article-schema";
 import {
@@ -62,7 +63,7 @@ function Sources({ ids }: { ids: GuideSourceId[] }) {
                 rel="noopener"
                 className="focus-glow inline-flex items-start gap-1.5 rounded-sm text-secondary underline underline-offset-2 transition-colors hover:text-foreground"
               >
-                <ArrowUpRight aria-hidden className="mt-1 size-3.5 shrink-0" strokeWidth={1.8} />
+                <ArrowUpRight aria-hidden className="mt-1 h-3.5 w-3.5 shrink-0" strokeWidth={1.8} />
                 <span>
                   {source.publisher}: {source.title}
                 </span>
@@ -83,7 +84,7 @@ function Neighbours({ slug }: { slug: string }) {
     <nav aria-label="More chapters" className="mt-10 grid gap-3 sm:grid-cols-2">
       <Link href={previous.href} className="card-surface focus-glow block p-4">
         <span className="flex items-center gap-1.5 text-[12px] text-tertiary">
-          <ArrowLeft aria-hidden className="size-3.5" />
+          <ArrowLeft aria-hidden className="h-3.5 w-3.5" />
           Previous
         </span>
         <span className="mt-1 block text-[14.5px] font-medium text-foreground">{previous.title}</span>
@@ -92,7 +93,7 @@ function Neighbours({ slug }: { slug: string }) {
         <Link href={guideHref(next.slug)} className="card-surface focus-glow block p-4 text-right">
           <span className="flex items-center justify-end gap-1.5 text-[12px] text-tertiary">
             Next
-            <ArrowRight aria-hidden className="size-3.5" />
+            <ArrowRight aria-hidden className="h-3.5 w-3.5" />
           </span>
           <span className="mt-1 block text-[14.5px] font-medium text-foreground">{next.title}</span>
         </Link>
@@ -101,7 +102,18 @@ function Neighbours({ slug }: { slug: string }) {
   );
 }
 
-export function GuideChapterPage({ chapter, intro, children }: { chapter: GuideChapter; intro: string; children: ReactNode }) {
+export function GuideChapterPage({
+  chapter,
+  intro,
+  hideScene = false,
+  children,
+}: {
+  chapter: GuideChapter;
+  intro: string;
+  /** Das Kapitel zeigt seine Szene selbst in einer Abbildung, der Kopf bleibt dann ohne Bild: ein Finn je Bildschirm. */
+  hideScene?: boolean;
+  children: ReactNode;
+}) {
   const [breadcrumbs, article] = chapterJsonLd(chapter);
 
   return (
@@ -109,15 +121,23 @@ export function GuideChapterPage({ chapter, intro, children }: { chapter: GuideC
       <JsonLd data={breadcrumbs} />
       <JsonLd data={article} />
       <Rise>
-        <header>
-          <p className="mb-4 font-mono text-[11px] uppercase tracking-[0.08em] text-accent-text">
-            {guideEyebrow(chapter.slug)}
-          </p>
-          <h1 className="text-balance text-[34px] font-semibold leading-[1.1] tracking-[-0.03em] text-foreground md:text-[44px]">
-            {chapter.title}
-          </h1>
-          <p className="mt-5 max-w-2xl text-[17px] leading-[1.65] text-secondary">{intro}</p>
-          <Byline updated={chapter.updated} className="mt-5" />
+        {/* Am Handy steht die Szene über der Überschrift, ab sm rechts daneben. */}
+        <header className="flex flex-col-reverse gap-4 sm:flex-row sm:justify-between">
+          <div className="min-w-0">
+            <p className="mb-4 font-mono text-[11px] uppercase tracking-[0.08em] text-accent-text">
+              {guideEyebrow(chapter.slug)}
+            </p>
+            <h1 className="text-balance text-[34px] font-semibold leading-[1.1] tracking-[-0.03em] text-foreground md:text-[44px]">
+              {chapter.title}
+            </h1>
+            <p className="mt-5 max-w-2xl text-[17px] leading-[1.65] text-secondary">{intro}</p>
+            <Byline updated={chapter.updated} className="mt-5" />
+          </div>
+          {!hideScene && (
+            <div className="flex shrink-0 items-start justify-center">
+              <GuideScene art={chapter.art} size={160} priority className="w-40" />
+            </div>
+          )}
         </header>
       </Rise>
       <div className="guide-prose mt-10">{children}</div>

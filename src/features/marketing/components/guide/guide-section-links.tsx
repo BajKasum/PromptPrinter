@@ -19,7 +19,7 @@ export function GuideSectionLinks({ sections }: { sections: GuideSection[] }) {
               href={`#${section.id}`}
               aria-current={current ? "location" : undefined}
               className={cn(
-                "focus-glow -ml-px block rounded-r-sm border-l-2 py-1.5 pl-3 text-[13px] leading-snug transition-colors",
+                "focus-glow -ml-px block rounded-sm border-l-2 py-1.5 pl-3 text-[13px] leading-snug transition-colors",
                 current
                   ? "border-accent font-medium text-foreground"
                   : "border-transparent text-tertiary hover:border-border-strong hover:text-foreground"

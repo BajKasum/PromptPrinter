@@ -1,5 +1,15 @@
 @import 'tailwindcss';
 
+/*
+ * Klassen erzeugt nur, was die Oberfläche baut. Doku, Skills und Tests nennen Klassennamen als Text, und jede davon
+ * stünde sonst im CSS.
+ */
+@source not "../../docs";
+@source not "../../.claude";
+@source not "../../tests";
+@source not "../../e2e";
+@source not "../**/*.test.{ts,tsx}";
+
 @custom-variant dark (&:is(.dark *));
 
 /*
@@ -405,6 +415,8 @@
     margin-bottom: 1rem;
   }
   .guide-prose :where(h2) {
+    /* Zusätzlich zum scroll-padding der Seite: am Handy liegt unter dem Kopf noch der Balken "Contents". */
+    scroll-margin-top: 2.5rem;
     margin: 3.5rem 0 1rem;
     font-size: 24px;
     font-weight: 600;

@@ -13,10 +13,10 @@ export function Section({ chapter, id, children }: { chapter: GuideChapter; id: 
   const section = guideSection(chapter, id);
   return (
     <section aria-labelledby={section.id}>
-      <h2 id={section.id} className="max-lg:scroll-mt-10">
+      <h2 id={section.id}>
         <a href={`#${section.id}`} className="group text-foreground no-underline">
           {section.title}
-          <span aria-hidden className="ml-2 text-tertiary opacity-0 transition-opacity group-hover:opacity-100">
+          <span aria-hidden className="pl-3 text-tertiary opacity-0 transition-opacity group-hover:opacity-100">
             #
           </span>
         </a>
@@ -34,10 +34,10 @@ export function Cite({ id }: { id: GuideSourceId }) {
       href={source.url}
       rel="noopener"
       title={`${source.publisher}: ${source.title}`}
-      className="focus-glow ml-0.5 inline-flex items-center gap-0.5 whitespace-nowrap rounded-full border border-border bg-surface-raised px-2 py-px align-baseline text-[11.5px] font-medium text-secondary no-underline transition-colors hover:border-border-strong hover:text-foreground"
+      className="focus-glow ml-0.5 inline-flex items-center gap-1 whitespace-nowrap rounded-full border border-border bg-surface-raised px-2 py-px text-[11.5px] font-medium text-secondary no-underline transition-colors hover:border-border-strong hover:text-foreground"
     >
       {source.publisher}
-      <ArrowUpRight aria-hidden className="size-3" strokeWidth={1.8} />
+      <ArrowUpRight aria-hidden className="h-3 w-3" strokeWidth={1.8} />
     </a>
   );
 }
@@ -45,8 +45,8 @@ export function Cite({ id }: { id: GuideSourceId }) {
 /** Ein Hinweis von Finn, mit dem Ausdruck, der zum Inhalt passt. */
 export function FinnNote({ state, title, children }: { state: MascotState; title: string; children: ReactNode }) {
   return (
-    <aside className="my-8 flex gap-4 rounded-2xl border border-border bg-accent-subtle p-4 sm:p-5">
-      <Mascot state={state} size={64} className="size-14 shrink-0 sm:size-16" />
+    <aside className="mt-8 mb-8 flex gap-4 rounded-2xl border border-border bg-accent-subtle p-4">
+      <Mascot state={state} size={64} className="h-14 w-14 shrink-0" />
       <div className="min-w-0 text-[14px] leading-[1.65] text-secondary">
         <p className="mb-1 font-semibold text-foreground">{title}</p>
         {children}
@@ -62,9 +62,9 @@ export function Checklist({ items }: { items: ReactNode[] }) {
         <li key={index} className="flex gap-3">
           <span
             aria-hidden
-            className="mt-[3px] flex size-5 shrink-0 items-center justify-center rounded-md border border-border-strong bg-surface-raised"
+            className="mt-1 flex size-5 shrink-0 items-center justify-center rounded-md border border-border-strong bg-surface-raised"
           >
-            <Check className="size-3.5 text-accent-text" strokeWidth={2.2} />
+            <Check className="h-3.5 w-3.5 text-accent-text" strokeWidth={2.2} />
           </span>
           <span className="min-w-0">{item}</span>
         </li>
@@ -76,13 +76,13 @@ export function Checklist({ items }: { items: ReactNode[] }) {
 /** Eine Übung: die Aufgabe offen, die Hilfe zum Vergleichen hinter einem Klick (natives <details>, ohne JavaScript). */
 export function Exercise({ title, answerLabel, answer, children }: { title: string; answerLabel: string; answer: ReactNode; children: ReactNode }) {
   return (
-    <div className="card-surface my-6 p-5">
+    <div className="card-surface mt-6 mb-6 p-5">
       <p className="mb-1 font-mono text-[11px] uppercase tracking-[0.08em] text-accent-text">Exercise</p>
       <p className="mb-2 text-[16px] font-semibold text-foreground">{title}</p>
       {children}
       <details className="group mt-3 border-t border-border pt-3">
-        <summary className="focus-glow flex min-h-9 cursor-pointer list-none items-center gap-2 rounded-sm text-[14px] font-medium text-accent-text [&::-webkit-details-marker]:hidden">
-          <ChevronDown aria-hidden className="size-4 transition-transform group-open:rotate-180" strokeWidth={1.8} />
+        <summary className="focus-glow flex py-2 cursor-pointer list-none items-center gap-2 rounded-sm text-[14px] font-medium text-accent-text marker:hidden">
+          <ChevronDown aria-hidden className="h-4 w-4 transition-transform group-open:rotate-180" strokeWidth={1.8} />
           {answerLabel}
         </summary>
         <div className="pt-3">{answer}</div>
@@ -94,7 +94,7 @@ export function Exercise({ title, answerLabel, answer, children }: { title: stri
 /** Eine Abbildung mit Bildunterschrift. */
 export function Figure({ caption, children }: { caption: ReactNode; children: ReactNode }) {
   return (
-    <figure className="my-8">
+    <figure className="mt-8 mb-8">
       {children}
       <figcaption className="mt-4 text-center text-[13px] leading-[1.6] text-tertiary">{caption}</figcaption>
     </figure>

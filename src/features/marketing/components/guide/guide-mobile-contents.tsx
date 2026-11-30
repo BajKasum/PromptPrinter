@@ -30,17 +30,17 @@ export function GuideMobileContents({ current, children }: { current: string; ch
           }
         }}
       >
-        <summary className="focus-glow container-x flex min-h-11 cursor-pointer list-none items-center gap-2.5 pb-1 text-[14px] [&::-webkit-details-marker]:hidden">
-          <ListTree aria-hidden className="size-4 shrink-0 text-accent-text" strokeWidth={1.8} />
+        <summary className="focus-glow container-x flex min-h-11 cursor-pointer list-none items-center gap-2.5 pb-1 text-[14px] marker:hidden">
+          <ListTree aria-hidden className="h-4 w-4 shrink-0 text-accent-text" strokeWidth={1.8} />
           <span className="font-medium text-foreground">Contents</span>
           <span className="min-w-0 flex-1 truncate text-tertiary">{current}</span>
           <ChevronDown
             aria-hidden
-            className="size-4 shrink-0 text-tertiary transition-transform group-open:rotate-180"
+            className="h-4 w-4 shrink-0 text-tertiary transition-transform group-open:rotate-180"
             strokeWidth={1.8}
           />
         </summary>
-        <div className="container-x relative max-h-[calc(100dvh-10rem)] overflow-y-auto border-t border-border py-4">
+        <div className="container-x relative max-h-[calc(100dvh-8rem)] overflow-y-auto border-t border-border py-4">
           {children}
         </div>
       </details>

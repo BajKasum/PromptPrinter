@@ -354,3 +354,31 @@ export type MascotState =
 4. ⬜ **Statische State-Platzierungen** pro Section verdrahten (§5).
 5. ⬜ **Animations-Presets** ergänzen (§7), reduced-motion verifizieren.
 6. ⬜ **Phase 2 (optional):** „Finn reist mit" (persistenter Mini-Guide), Mikro-Captions, Octodex.
+
+---
+
+## 11. Szenen der Prompting-Anleitung
+
+Unter `public/guide/`, zusätzlich zu den 14 Zuständen und nicht Teil der Registry: je Kapitel der Anleitung
+(`/prompt-engineering`) und für ihre Startseite eine Szene, die zum Inhalt passt (Karte, Lesebrille, Puzzle, Beispielkarten, Glühbirne, Treppe,
+Dokumentenstapel, Fahne auf der Pyramide, Detektiv, Labor, Training, Werkzeugkiste). Zuordnung und Alternativtext
+stehen in `src/features/marketing/lib/guide-nav.ts`, `guide-art.test.ts` hält Grösse und Gewicht fest.
+
+**Erzeugt** am 2026-11-30 mit Figma (`generate_image`, Modell `gpt-image-2.5-sunburst`, 2 Credits je Bild). Der
+Zugang nimmt kein Referenzbild, die Figur steht deshalb vollständig im Prompt. Für neue Szenen denselben Anfang
+verwenden und nur `Scene:` ändern:
+
+> Flat vector sticker illustration of "Finn", a cute chibi dolphin mascot. Character design (keep exactly): a rounded
+> bean-shaped body that stands upright on two short stubby flipper feet; big head merged into the body; short rounded
+> dolphin snout with a wide friendly smile; two large glossy dark navy eyes, each with one big and one small white
+> highlight dot; two soft coral-pink blush cheeks; a large cream-white belly patch (#F2F1E0) reaching from the chin down
+> to the bottom; muted steel-blue skin (#6592AE) with one slightly darker blue cel-shadow and two tiny glossy
+> highlights on the forehead; short rounded flipper arms; a small dorsal fin on the back; a curled dolphin tail with a
+> two-lobed fluke showing on one side near the feet. Linework: thick, even, dark navy outline (#172A4D) around every
+> shape. Flat cel shading only, no gradients, no texture, no 3D. Scene: … Composition: one single full-body character
+> centred with generous empty margin on all sides. Background: plain solid pure white (#FFFFFF), no ground line, no
+> shadow, no scenery, no text, no letters, no numbers, no watermark.
+
+**Nachbearbeitet:** Hintergrund entfernt (liefert das Modell Transparenz, gilt dessen Alpha; sonst vom Rand her das
+Weiss), auf den Inhalt beschnitten, quadratisch und unten bündig auf 560 × 560 px, WebP mit Alpha, höchstens 80 KB.
+Wie die Mascot-Bilder nicht unter der MIT-Lizenz (README, "License").
