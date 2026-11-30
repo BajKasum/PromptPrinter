@@ -27,5 +27,5 @@ export const LEGAL = {
    * britisch geschrieben wie die Seiten. Die Sitemap liest das Datum über `isoFromEnglishDate`
    * (shared/lib/english-date.ts), ein anderes Format bricht den Test der Sitemap.
    */
-  lastUpdated: "25 November 2026",
+  lastUpdated: "30 November 2026",
 } as const;

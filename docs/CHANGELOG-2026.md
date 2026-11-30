@@ -11,6 +11,17 @@ verschobene Datei zeigt auf ihren neuen Ort (`src/server/llm.ts` → `src/server
 
 ---
 
+## 2026-11-30: Datenschutzerklärung berichtigt (Branch `fix/datenschutz-export-sprachcookie`)
+
+Die zwei Stellen aus dem Eintrag „Rechtstexte auf Englisch“, die inhaltlich nicht mehr stimmten. Kasums Ja vom
+selben Tag zum genauen Wortlaut („Ja, veröffentlichen“), weiterhin ohne juristische Prüfung.
+
+- **Ziffer 2 („Cookies“):** nennt jetzt auch `pp-locale` (die gewählte Sprache der App), wie `/cookies`.
+- **Ziffer 7 (Rechte):** statt „keine Schaltfläche in der App“ steht dort der Datenexport in den Einstellungen
+  („Your data“) samt dem, was die Datei nicht enthält (Dateiinhalte, API-Keys); alles Übrige wird weiter von Hand
+  erledigt.
+- **Datum:** `LEGAL.lastUpdated` auf „30 November 2026“, es gilt für alle fünf Rechtstexte.
+
 ## 2026-11-30: Rechtstexte auf Englisch (Branch `feat/legal-english`)
 
 Kasums Entscheid vom selben Tag ("A, übersetzen"): die fünf Rechtstexte werden übersetzt, Englisch ist danach die

@@ -211,10 +211,12 @@ export default function DatenschutzPage() {
       <h3>Cookies</h3>
       <p>
         We only use <strong>strictly necessary cookies</strong>: sign-in cookies from our
-        authentication service (prefix <code>sb-</code>), which keep you signed in, and two cookies
-        for the sidebar (<code>pp-sidebar</code>, <code>pp-sidebar-width</code>), which contain no
-        personal data. Your theme setting (light/dark) and your consent to voice mode are kept in
-        your browser&apos;s local storage and are not sent to us.{" "}
+        authentication service (prefix <code>sb-</code>), which keep you signed in, two cookies for
+        the sidebar (<code>pp-sidebar</code>, <code>pp-sidebar-width</code>), which contain no
+        personal data, and one that remembers the language you have chosen for the app{" "}
+        (<code>pp-locale</code>) and contains only a language code. Your theme setting (light/dark)
+        and your consent to voice mode are kept in your browser&apos;s local storage and are not
+        sent to us.{" "}
         <strong>No tracking, analytics or advertising cookies</strong> are used, and we do not use
         any third-party tracking; the measurement of loading speed described above works without
         cookies. Because all the cookies we use are strictly necessary, no consent is required for
@@ -348,10 +350,13 @@ export default function DatenschutzPage() {
       </ul>
       <p>
         To exercise these rights, a message to <a href={`mailto:${LEGAL.email}`}>{LEGAL.email}</a>{" "}
-        is enough. We handle requests for access, rectification and a copy of your data manually;
-        there is no button for this in the app (yet). We reply as quickly as possible, at the latest
-        within 30 days. You can, however, delete your account yourself at any time; see section 8.
-        You also have the right to lodge a complaint with a supervisory authority: in Switzerland
+        is enough. You can download a copy of your account data yourself at any time in Settings
+        under “Your data”: one JSON file with your projects, chats, saved prompts and more. Uploaded
+        files and images appear by name only, and your API keys are not included. We handle
+        everything else manually, including access requests, rectification and anything the file
+        does not contain. We reply as quickly as possible, at the latest within 30 days. You can
+        also delete your account yourself at any time; see section 8. You also have the right to
+        lodge a complaint with a supervisory authority: in Switzerland
         with the Federal Data Protection and Information Commissioner (FDPIC), in the EU with the
         data protection authority responsible for you.
       </p>
