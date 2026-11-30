@@ -2,7 +2,7 @@ import { COMPARISONS, comparisonHref } from "@/features/marketing/lib/comparison
 import { TASK_GUIDES, taskGuideHref } from "@/features/marketing/lib/task-guides";
 import { DOCS_ORDER, docHref } from "@/shared/lib/docs-nav";
 import { FREE_TRIAL } from "@/shared/lib/plans";
-import { LEGAL, LEGAL_EN } from "@/shared/lib/legal";
+import { LEGAL } from "@/shared/lib/legal";
 import { REPO_URL, SELF_HOSTING_DOC_PATH } from "@/features/marketing/lib/open-source";
 import { siteUrl } from "@/shared/lib/site-url";
 
@@ -42,7 +42,7 @@ export function buildLlmsTxt(): string {
 
 > An AI chat that asks until it's clear what you need, then gives you the finished prompt, for any AI and any task.
 
-PromptPrinter is for anyone who wants to use an AI for something and needs a good prompt for it, whether for a document, a website, a database or a security review. Before the prompt is written, the chat assistant Finn asks one bundled question about what matters for the task, then delivers the finished prompt, which works in any AI and can be tailored to a specific one on request. The website is in English. The app is available in English, German, French, Italian and Spanish, and Finn answers in the language you write in. A solo project by ${LEGAL.operator}, ${LEGAL.postalCity}, ${LEGAL_EN.country}.
+PromptPrinter is for anyone who wants to use an AI for something and needs a good prompt for it, whether for a document, a website, a database or a security review. Before the prompt is written, the chat assistant Finn asks one bundled question about what matters for the task, then delivers the finished prompt, which works in any AI and can be tailored to a specific one on request. The website is in English. The app is available in English, German, French, Italian and Spanish, and Finn answers in the language you write in. A solo project by ${LEGAL.operator}, ${LEGAL.postalCity}, ${LEGAL.country}.
 
 ## Cost
 PromptPrinter is free and open source; there is no paid plan. In the browser, the first ${numberWord(FREE_TRIAL.prompts).toLowerCase()} prompts are free without your own key. After that you chat with your own AI key (Anthropic, OpenAI, Gemini or another OpenAI-compatible provider; a Gemini key is free). Self-hosting and licence: see the section "Open source" below.

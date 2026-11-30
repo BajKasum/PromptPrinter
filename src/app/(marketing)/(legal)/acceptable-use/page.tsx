@@ -4,14 +4,14 @@ import { LEGAL } from "@/shared/lib/legal";
 import { pageMetadata } from "@/shared/lib/page-metadata";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Nutzungsrichtlinie",
+  title: "Acceptable use policy",
   description:
-    "Was du mit PromptPrinter tun darfst und was nicht: verbotene Inhalte, verbotene Nutzung, Folgen von Verstössen und wie du etwas meldest.",
+    "What you may and may not do with PromptPrinter: prohibited content, prohibited use, the consequences of breaches and how to report something.",
   path: "/acceptable-use",
 });
 
 // Ergänzt Ziffer 7 der AGB ("Pflichten der Nutzer"), die nur eine kurze Liste
-// trug. Die AGB verweisen auf diese Seite und machen sie zu ihrem Bestandteil,
+// trägt. Die AGB verweisen auf diese Seite und machen sie zu ihrem Bestandteil,
 // die Einwilligung bei der Registrierung deckt sie also mit ab.
 //
 // Wie bei den anderen Rechtstexten gilt: beschrieben wird nur, was der Dienst
@@ -21,181 +21,173 @@ export const metadata: Metadata = pageMetadata({
 export default function NutzungsrichtliniePage() {
   return (
     <LegalShell
-      badge="Rechtliches"
-      title="Nutzungsrichtlinie"
-      intro="Was du mit PromptPrinter tun darfst und was nicht. Sie ergänzt die AGB und gilt auch mit eigenem API-Key."
+      badge="Legal"
+      title="Acceptable use policy"
+      intro="What you may and may not do with PromptPrinter. This policy supplements the terms of service and also applies when you use your own API key."
       updated={LEGAL.lastUpdated}
     >
-      <h2>1. Wofür diese Richtlinie gilt</h2>
+      <h2>1. What this policy covers</h2>
       <p>
-        Diese Nutzungsrichtlinie ist Bestandteil unserer <a href="/terms">AGB</a> und konkretisiert
-        deren Ziffer 7. Sie gilt für alles, was du über PromptPrinter eingibst, hochlädst oder
-        erzeugen lässt: Chats, Projekte, Projektdateien, ein verknüpftes GitHub-Repository und
-        gespeicherte Prompts, auch solche, die du per Link teilst.
+        This acceptable use policy forms part of our <a href="/terms">terms of service</a> and sets
+        out section 7 of them in more detail. It applies to everything you enter, upload or have
+        generated through PromptPrinter: chats, projects, project files, a linked GitHub repository
+        and saved prompts, including those you share by link.
       </p>
       <p>
-        Laufen deine Anfragen über deinen eigenen API-Key,
-        gelten <strong>zusätzlich die Nutzungsrichtlinien deines Modellanbieters</strong>.
-      </p>
-
-      <h2>2. Wofür PromptPrinter gedacht ist</h2>
-      <p>
-        PromptPrinter hilft dir, aus einer Idee einen klaren Prompt für eine KI deiner Wahl zu
-        machen, und dein Projektwissen dafür bereitzuhalten. Die
-        Ergebnisse darfst du nach Ziffer 5 der AGB frei für eigene Zwecke verwenden, auch in
-        kommerziellen Projekten. Die Grenzen unten betreffen nicht die Aufgabe selbst, sondern
-        Inhalte und Verhalten, die anderen schaden oder den Dienst gefährden.
+        If your requests run through your own API key,{" "}
+        <strong>your model provider&apos;s usage policies also apply</strong>.
       </p>
 
-      <h2>3. Verbotene Inhalte</h2>
-      <p>Du gibst nichts ein, lädst nichts hoch und lässt nichts erzeugen, das</p>
+      <h2>2. What PromptPrinter is for</h2>
+      <p>
+        PromptPrinter helps you turn an idea into a clear prompt for an AI of your choice, and keeps
+        your project knowledge ready for it. Under section 5 of the terms of service, you may freely
+        use the results for your own purposes, including in commercial projects. The limits below
+        are not about the task itself but about content and behaviour that harm others or endanger
+        the service.
+      </p>
+
+      <h2>3. Prohibited content</h2>
+      <p>You do not enter, upload or have generated anything that</p>
       <ul>
-        <li>rechtswidrig ist oder zu einer Straftat anleitet;</li>
-        <li>Kinder sexualisiert oder ausbeutet, in welcher Form auch immer;</li>
+        <li>is illegal or instructs someone to commit a crime;</li>
+        <li>sexualises or exploits children, in any form whatsoever;</li>
         <li>
-          zu Gewalt oder Terror aufruft, Gewalt verherrlicht oder Menschen wegen Herkunft,
-          Religion, Geschlecht, sexueller Orientierung, Behinderung oder ähnlicher Merkmale
-          herabsetzt;
+          calls for violence or terror, glorifies violence or demeans people because of their
+          origin, religion, gender, sexual orientation, disability or similar characteristics;
         </li>
         <li>
-          andere belästigt, bedroht oder blossstellt, etwa indem persönliche Daten Dritter ohne
-          deren Einwilligung gesammelt oder veröffentlicht werden;
+          harasses, threatens or exposes others, for example by collecting or publishing third
+          parties&apos; personal data without their consent;
         </li>
         <li>
-          Urheber-, Marken- oder andere Rechte Dritter verletzt, zum Beispiel fremden Code, dessen
-          Lizenz diese Nutzung nicht erlaubt;
+          infringes copyright, trademarks or other third-party rights, for example someone
+          else&apos;s code whose licence does not permit this use;
         </li>
         <li>
-          Schadsoftware, Phishing-Seiten, Betrugsmaschen oder Werkzeuge für das unbefugte
-          Eindringen in fremde Systeme herstellt oder verbreitet;
+          creates or distributes malware, phishing pages, scams or tools for breaking into other
+          people&apos;s systems without authorisation;
         </li>
         <li>
-          Anleitungen zur Herstellung von Waffen liefert, die viele Menschen verletzen können,
-          insbesondere chemische, biologische, radiologische oder nukleare;
+          provides instructions for making weapons that can harm many people, in particular
+          chemical, biological, radiological or nuclear weapons;
         </li>
         <li>
-          andere gezielt täuschen soll, etwa durch das Nachahmen echter Personen oder Firmen oder
-          durch gefälschte Bewertungen.
+          is meant to deliberately deceive others, for example by impersonating real people or
+          companies or through fake reviews.
         </li>
       </ul>
       <p>
-        Wer an einem Projekt zu Sicherheit, Moderation oder Jugendschutz arbeitet, darf über diese
-        Themen selbstverständlich sprechen. Verboten ist, solche Inhalte herzustellen oder damit
-        Schaden anzurichten, nicht, sie zu verhindern.
+        If you work on a project about security, moderation or the protection of minors, you may of
+        course talk about these topics. What is prohibited is creating such content or causing harm
+        with it, not preventing it.
       </p>
 
-      <h2>4. Verbotene Nutzung des Dienstes</h2>
-      <p>Ebenso unterlässt du es,</p>
+      <h2>4. Prohibited use of the service</h2>
+      <p>Likewise, you will not</p>
       <ul>
         <li>
-          Schutz- und Begrenzungsmassnahmen zu umgehen, etwa Rate-Limits oder das Captcha, zum
-          Beispiel mit mehreren Konten;
+          circumvent protection and limiting measures, such as rate limits or the captcha, for
+          example by using several accounts;
         </li>
         <li>
-          den Dienst automatisiert zu nutzen (Skripte, Bots, Scraping), ausser über die normale
-          Oberfläche, oder in einem Umfang, der den Betrieb beeinträchtigt;
+          use the service in an automated way (scripts, bots, scraping) other than through the
+          normal interface, or on a scale that impairs its operation;
         </li>
         <li>
-          zu versuchen, an Daten anderer Nutzer, an interne Anweisungen oder an Zugangsschlüssel
-          des Dienstes zu gelangen, auch über präparierte Eingaben an die KI (Prompt-Injection);
+          try to obtain other users&apos; data, internal instructions or the service&apos;s access
+          keys, including through manipulated input to the AI (prompt injection);
         </li>
         <li>
-          Sicherheitslücken auszunutzen oder den Dienst ohne vorherige Absprache auf Lücken zu
-          testen, etwa durch Last- oder Angriffstests;
+          exploit security vulnerabilities or test the service for vulnerabilities without prior
+          agreement, for example through load or attack tests;
         </li>
         <li>
-          dein Konto mit anderen zu teilen, den Zugang weiterzuverkaufen oder den Dienst als
-          Schnittstelle für Dritte anzubieten;
+          share your account with others, resell access or offer the service as an interface for
+          third parties;
         </li>
-        <li>
-          den Dienst zu nutzen, um ein konkurrierendes Produkt aufzubauen oder Modelle zu
-          trainieren;
-        </li>
-        <li>ein Konto mit falschen Angaben anzulegen oder dich als eine andere Person auszugeben.</li>
+        <li>use the service to build a competing product or to train models;</li>
+        <li>create an account with false information or pretend to be someone else.</li>
       </ul>
 
-      <h2>5. Deine Verantwortung für Eingaben und Ergebnisse</h2>
+      <h2>5. Your responsibility for input and results</h2>
       <p>
-        KI kann sich irren (siehe Ziffer 6 der <a href="/terms">AGB</a>). Prüfe erzeugte Prompts und
-        den Code, der daraus entsteht, bevor du ihn einsetzt, vor allem wenn es um Sicherheit,
-        Zahlungen oder persönliche Daten anderer geht.
+        AI can be wrong (see section 6 of the <a href="/terms">terms of service</a>). Check
+        generated prompts, and the code that results from them, before you use it, especially where
+        security, payments or other people&apos;s personal data are involved.
       </p>
       <p>
-        Gib <strong>keine Passwörter, Zugangsdaten oder geheimen Schlüssel</strong> in Chats oder
-        Projektdateien ein. Für deinen eigenen API-Key gibt es in den Einstellungen ein eigenes
-        Feld, das ihn verschlüsselt speichert. Personenbezogene Daten Dritter gibst du nur ein, wenn
-        du das darfst.
+        Do not enter <strong>passwords, login details or secret keys</strong> in chats or project
+        files. For your own API key, there is a separate field in the settings that stores it
+        encrypted. Only enter third parties&apos; personal data if you are allowed to.
       </p>
       <p>
-        Teilst du einen gespeicherten Prompt <strong>per Link</strong>, kann ihn jeder lesen, der
-        den Link hat, auch ohne Konto. Wem du ihn gibst, entscheidest du, und für seinen Inhalt
-        stehst du ein wie für alles, was du sonst veröffentlichst: Er enthält keine Zugangsdaten,
-        keine Angaben über andere Personen, die du nicht veröffentlichen darfst, und nichts, was
-        Ziffer 3 verbietet. Vor dem Teilen weist dich PromptPrinter auf Schlüssel und persönliche
-        Angaben hin, die es im Text erkennt; eine Prüfung des übrigen Inhalts ist das nicht. Den
-        Link kannst du jederzeit widerrufen.
+        If you share a saved prompt <strong>by link</strong>, anyone who has the link can read it,
+        even without an account. You decide who you give it to, and you are responsible for its
+        content as for anything else you publish: it contains no login details, no information about
+        other people that you are not allowed to publish, and nothing that section 3 prohibits.
+        Before you share, PromptPrinter points out keys and personal details it recognises in the
+        text; that is not a check of the rest of the content. You can revoke the link at any time.
       </p>
 
-      <h2>6. Was bei Verstössen passiert</h2>
+      <h2>6. What happens in the event of a breach</h2>
       <p>
-        Wir prüfen deine Inhalte nicht laufend und automatisch. Die Modellanbieter setzen aber
-        eigene Schutzfilter ein und können einzelne Anfragen ablehnen. Erfahren wir von einem
-        Verstoss, etwa durch eine Meldung, können wir je nach Schwere
+        We do not check your content continuously or automatically. The model providers do, however,
+        use their own safety filters and may refuse individual requests. If we learn of a breach, for
+        example through a report, we may, depending on its severity,
       </p>
       <ul>
-        <li>einen geteilten Link aufheben, sodass er ins Leere führt,</li>
-        <li>die betroffenen Inhalte entfernen,</li>
-        <li>einzelne Funktionen für dein Konto einschränken oder</li>
+        <li>cancel a shared link so that it leads nowhere,</li>
+        <li>remove the content concerned,</li>
+        <li>restrict individual features for your account, or</li>
         <li>
-          dein Konto vorübergehend oder dauerhaft sperren (Ziffer 14 der <a href="/terms">AGB</a>).
+          suspend your account temporarily or permanently (section 14 of the{" "}
+          <a href="/terms">terms of service</a>).
         </li>
       </ul>
       <p>
-        Wo es angemessen ist, benachrichtigen wir dich vorher. Bei schweren Verstössen, insbesondere bei Inhalten, die Kinder ausbeuten,
-        informieren wir die zuständigen Behörden, soweit das Gesetz es vorsieht oder erlaubt.
+        Where appropriate, we will notify you beforehand. In the case of serious breaches, in
+        particular content that exploits children, we inform the competent authorities where the law
+        requires or permits it.
       </p>
       <p>
-        Heben wir einen Link auf, entfernen wir Inhalte, schränken wir etwas für dein Konto ein oder
-        sperren wir es, schreiben wir dir <strong>mit Begründung</strong>: was wir getan haben, aus welchem Grund und auf
-        welcher Grundlage (ein Verstoss gegen diese Richtlinie oder gegen das Gesetz), und dass du
-        widersprechen kannst. Das gilt nicht, wenn wir dich aus rechtlichen Gründen nicht
-        informieren dürfen. Widersprechen kannst du formlos über die{" "}
-        <a href="/contact">Kontaktseite</a> oder per E-Mail; wir sehen uns die Entscheidung dann
-        noch einmal an und antworten dir mit dem Ergebnis. Eine Entscheidung trifft bei uns immer ein
-        Mensch, wir setzen dafür keine automatische Erkennung ein.
-      </p>
-
-      <h2>7. Verstösse und Sicherheitslücken melden</h2>
-      <p>
-        Wenn du einen Verstoss gegen diese Richtlinie oder eine Sicherheitslücke bemerkst, schreib
-        uns an <a href={`mailto:${LEGAL.email}`}>{LEGAL.email}</a> oder über die{" "}
-        <a href="/contact">Kontaktseite</a>. Eine gefundene Lücke nutzt du bitte nicht aus und
-        machst sie erst öffentlich, wenn wir Zeit hatten, sie zu beheben.
-      </p>
-      <p>
-        <strong>Rechtswidrige Inhalte melden:</strong> Auf der <a href="/contact">Kontaktseite</a>{" "}
-        gibt es dafür im Formular das Thema „Rechtswidrigen Inhalt melden“ (Art. 16 Digital Services
-        Act). Nenne bitte, wo du den Inhalt gefunden hast, warum er deiner Meinung nach
-        rechtswidrig ist und deine E-Mail-Adresse; deinen Namen nur, wenn du willst. Wir bestätigen
-        den Eingang per E-Mail, prüfen die Meldung sorgfältig und teilen dir die Entscheidung mit.
-        Die Inhalte der Nutzer liegen im jeweiligen Konto und sind nicht öffentlich einsehbar,
-        ausser gespeicherten Prompts, die jemand per Link teilt (die Adresse enthält{" "}
-        <code>/shared/</code>). Betrifft deine Meldung einen solchen Prompt, nenne bitte den Link.
-        Wo nötig, bitten wir dich um mehr Angaben.
-      </p>
-      <p>
-        <strong>Kontaktstelle:</strong> Für Nutzer und für Behörden ist die Kontaktstelle nach dem
-        Digital Services Act dieselbe: {LEGAL.email} oder das Formular auf der{" "}
-        <a href="/contact">Kontaktseite</a>, auf Deutsch oder Englisch. Antworten schreibt dir ein
-        Mensch.
+        If we cancel a link, remove content, restrict something for your account or suspend it, we
+        write to you <strong>with a statement of reasons</strong>: what we did, why, and on what
+        basis (a breach of this policy or of the law), and that you can object. This does not apply
+        if we are not allowed to inform you for legal reasons. You can object informally via the{" "}
+        <a href="/contact">contact page</a> or by email; we will then look at the decision again and
+        reply to you with the outcome. Decisions are always made by a human here; we do not use
+        automated detection for them.
       </p>
 
-      <h2>8. Änderungen dieser Richtlinie</h2>
+      <h2>7. Reporting breaches and security vulnerabilities</h2>
       <p>
-        Wir können diese Richtlinie anpassen, etwa wenn neue Funktionen dazukommen oder sich die
-        Rechtslage ändert. Es gilt Ziffer 15 der <a href="/terms">AGB</a>: Über wesentliche
-        Änderungen informieren wir in geeigneter Form, die jeweils aktuelle Fassung steht auf
-        dieser Seite.
+        If you notice a breach of this policy or a security vulnerability, write to us at{" "}
+        <a href={`mailto:${LEGAL.email}`}>{LEGAL.email}</a> or via the{" "}
+        <a href="/contact">contact page</a>. Please do not exploit a vulnerability you find, and do
+        not make it public until we have had time to fix it.
+      </p>
+      <p>
+        <strong>Reporting illegal content:</strong> The form on the{" "}
+        <a href="/contact">contact page</a> has the topic “Report illegal content” for this (Art. 16
+        of the Digital Services Act). Please state where you found the content, why you think it is
+        illegal, and your email address; your name only if you want to. We confirm receipt by email,
+        review the report carefully and let you know our decision. Users&apos; content is kept in
+        their own accounts and is not publicly visible, except saved prompts that someone shares by
+        link (the address contains <code>/shared/</code>). If your report concerns such a prompt,
+        please include the link. Where necessary, we will ask you for more details.
+      </p>
+      <p>
+        <strong>Point of contact:</strong> Under the Digital Services Act, the point of contact is
+        the same for users and for authorities: {LEGAL.email} or the form on the{" "}
+        <a href="/contact">contact page</a>, in English or German. Replies are written by a human.
+      </p>
+
+      <h2>8. Changes to this policy</h2>
+      <p>
+        We may amend this policy, for example when new features are added or the legal situation
+        changes. Section 15 of the <a href="/terms">terms of service</a> applies: we will inform you
+        of material changes in an appropriate way, and the current version is always on this page.
       </p>
     </LegalShell>
   );

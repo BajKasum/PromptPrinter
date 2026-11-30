@@ -1,8 +1,8 @@
 import type { ReactNode } from "react";
 import { Rise } from "@/shared/motion/rise";
 
-// Shared chrome + typography for the legal pages (Impressum, Datenschutz, AGB)
-// so they share one header/footer and one prose style instead of drifting.
+// Gemeinsamer Rahmen und Textstil der fünf Rechtstexte, damit sie einen Kopf und eine Typografie teilen, statt
+// auseinanderzulaufen.
 export function LegalShell({
   badge,
   title,
@@ -36,7 +36,7 @@ export function LegalShell({
           </h1>
           {intro && <p className="mt-6 text-[16px] text-secondary max-w-2xl mx-auto">{intro}</p>}
           <p className="mt-4 text-[12px] font-mono uppercase tracking-[0.08em] text-tertiary">
-            Stand: {updated}
+            Last updated: {updated}
           </p>
         </Rise>
       </section>

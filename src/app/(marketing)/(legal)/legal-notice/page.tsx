@@ -4,15 +4,15 @@ import { LEGAL } from "@/shared/lib/legal";
 import { pageMetadata } from "@/shared/lib/page-metadata";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Impressum",
-  description: "Anbieterkennzeichnung und Kontaktangaben zu PromptPrinter.",
+  title: "Legal notice",
+  description: "Provider identification and contact details for PromptPrinter.",
   path: "/legal-notice",
 });
 
 export default function ImpressumPage() {
   return (
-    <LegalShell badge="Rechtliches" title="Impressum" updated={LEGAL.lastUpdated}>
-      <h2>Anbieter</h2>
+    <LegalShell badge="Legal" title="Legal notice" updated={LEGAL.lastUpdated}>
+      <h2>Provider</h2>
       <p>
         <strong>{LEGAL.operator}</strong>
         <br />
@@ -24,46 +24,45 @@ export default function ImpressumPage() {
       </p>
       {LEGAL.companyId && (
         <p>
-          Handelsregister-/UID-Nummer: <strong>{LEGAL.companyId}</strong>
+          Commercial register / UID number: <strong>{LEGAL.companyId}</strong>
         </p>
       )}
 
-      <h2>Kontakt</h2>
+      <h2>Contact</h2>
       <p>
-        E-Mail: <a href={`mailto:${LEGAL.email}`}>{LEGAL.email}</a>
+        Email: <a href={`mailto:${LEGAL.email}`}>{LEGAL.email}</a>
       </p>
 
-      <h2>Verantwortlich für den Inhalt</h2>
+      <h2>Responsible for the content</h2>
       <p>{LEGAL.operator}</p>
 
-      <h2>Haftung für Inhalte</h2>
+      <h2>Liability for content</h2>
       <p>
-        Die Inhalte dieser Website wurden mit grösstmöglicher Sorgfalt erstellt. Für die
-        Richtigkeit, Vollständigkeit und Aktualität der Inhalte wird jedoch keine Gewähr übernommen.
-        Als Diensteanbieter sind wir für eigene Inhalte auf diesen Seiten nach den allgemeinen
-        Gesetzen verantwortlich.
+        The content of this website has been prepared with the greatest possible care. However, no
+        guarantee is given that it is accurate, complete or up to date. As a service provider, we
+        are responsible for our own content on these pages under the general laws.
       </p>
 
-      <h2>Haftung für Links</h2>
+      <h2>Liability for links</h2>
       <p>
-        Unser Angebot enthält gegebenenfalls Links zu externen Websites Dritter, auf deren Inhalte
-        wir keinen Einfluss haben. Für diese fremden Inhalte ist stets der jeweilige Anbieter oder
-        Betreiber der Seiten verantwortlich. Eine permanente inhaltliche Kontrolle der verlinkten
-        Seiten ist ohne konkrete Anhaltspunkte einer Rechtsverletzung nicht zumutbar.
+        Our service may contain links to external third-party websites whose content we have no
+        influence over. The provider or operator of those pages is always responsible for their
+        content. Constant monitoring of the content of linked pages cannot reasonably be expected
+        without concrete indications of an infringement of the law.
       </p>
 
-      <h2>Urheberrecht</h2>
+      <h2>Copyright</h2>
       <p>
-        Die durch den Betreiber erstellten Inhalte und Werke auf diesen Seiten unterliegen dem
-        Urheberrecht. Beiträge Dritter sind als solche gekennzeichnet. Vervielfältigung, Bearbeitung
-        und jede Art der Verwertung ausserhalb der Grenzen des Urheberrechts bedürfen der
-        schriftlichen Zustimmung des jeweiligen Urhebers.
+        The content and works created by the operator on these pages are subject to copyright.
+        Contributions from third parties are marked as such. Reproduction, adaptation and any kind
+        of use beyond the limits of copyright law require the written consent of the respective
+        author.
       </p>
 
-      <h2>Datenschutz</h2>
+      <h2>Data protection</h2>
       <p>
-        Informationen zur Bearbeitung deiner Personendaten findest du in unserer{" "}
-        <a href="/privacy">Datenschutzerklärung</a>.
+        You can find information on how we process your personal data in our{" "}
+        <a href="/privacy">privacy policy</a>.
       </p>
     </LegalShell>
   );

@@ -1,64 +1,60 @@
-// Ziffer 4 der Datenschutzerklaerung, Teil 2: die Empfaenger, die nicht in unserem
-// Auftrag handeln oder vom Nutzer selbst gewaehlt werden (Browser-Spracherkennung,
-// Google- und GitHub-Anmeldung, eigener API-Schluessel), samt dem Satz zu Werbung und
-// Training. Aus der Seite ausgelagert, damit sie unter der Dateigrenze von 400 Zeilen
-// bleibt (tests/guards/file-size.test.ts). Der Text ist unveraendert.
+// Ziffer 4 der Datenschutzerklärung, Teil 2: die Empfänger, die nicht in unserem Auftrag handeln oder die jemand
+// selbst wählt (Spracherkennung im Browser, Anmeldung über Google und GitHub, eigener API-Schlüssel), samt dem Satz
+// zu Werbung und Training. Eigene Datei, damit die Seite unter der Dateigrenze von 400 Zeilen bleibt
+// (tests/guards/file-size.test.ts).
 export function DatenschutzWeitereEmpfaenger() {
   return (
     <>
       <p>
-        <strong>Spracherkennung im Sprachmodus (Ziffer 2):</strong> Nutzt du die Diktierfunktion
-        im Chat, bearbeitet nicht wir deine Sprachaufnahme, sondern dein <strong>Browser</strong>,
-        über eine in ihm eingebaute Funktion (die „Web Speech API“), auf deren Anbieter und
-        Umsetzung wir keinen Einfluss haben und für die wir keinen eigenen Vertrag geschlossen
-        haben. Je nachdem, welchen Browser du verwendest, geht die Aufnahme dabei an:
+        <strong>Speech recognition in voice mode (section 2):</strong> If you use the dictation
+        feature in the chat, it is not us who process your voice recording but your{" "}
+        <strong>browser</strong>, through a feature built into it (the “Web Speech API”), whose
+        provider and implementation we have no influence over and for which we have not concluded a
+        contract of our own. Depending on which browser you use, the recording goes to:
       </p>
       <ul>
         <li>
-          <strong>Google Chrome</strong>: an <strong>Google</strong> (Google Ireland Ltd. / Google
-          LLC, USA);
+          <strong>Google Chrome</strong>: <strong>Google</strong> (Google Ireland Ltd. / Google LLC,
+          USA);
         </li>
         <li>
-          <strong>Microsoft Edge</strong>: an <strong>Microsoft</strong> (Microsoft Ireland
-          Operations Ltd. / Microsoft Corporation, USA);
+          <strong>Microsoft Edge</strong>: <strong>Microsoft</strong> (Microsoft Ireland Operations
+          Ltd. / Microsoft Corporation, USA);
         </li>
         <li>
-          <strong>Safari</strong>: nach Angaben von Apple für unterstützte Sprachen direkt auf
-          deinem Gerät, ohne Übermittlung an einen Server;
+          <strong>Safari</strong>: according to Apple, processed directly on your device for
+          supported languages, without being sent to a server;
         </li>
-        <li>andere oder ältere Browser: je nach deren eigener Umsetzung, teils ganz ohne diese Funktion.</li>
+        <li>other or older browsers: depending on their own implementation, some without this feature at all.</li>
       </ul>
       <p>
-        Diese Übermittlung findet unmittelbar zwischen deinem Browser und dem jeweiligen Anbieter
-        statt; deine Sprachaufnahme durchläuft unsere Server zu keinem Zeitpunkt und wird von uns
-        nicht gespeichert. Weil wir diese Bearbeitung nicht steuern und keine
-        Auftragsbearbeitungsvereinbarung mit Google oder Microsoft für diesen Zweck getroffen
-        haben, handelt es sich dabei nicht um eine Auftragsbearbeitung in unserem Sinn, sondern um
-        eine Bearbeitung durch den Anbieter deines Browsers in eigener Verantwortung; es gelten
-        dessen eigene Datenschutzbestimmungen. Wenn du das vermeiden möchtest, nutze den Chat über
-        die Tastatur statt über den Sprachmodus, oder einen Browser mit lokaler Spracherkennung
-        wie Safari.
+        This transfer takes place directly between your browser and the provider in question; your
+        voice recording never passes through our servers and is not stored by us. Because we do not
+        control this processing and have not concluded a data processing agreement with Google or
+        Microsoft for this purpose, it is not processing on our behalf but processing by your
+        browser&apos;s provider under its own responsibility; its own privacy terms apply. If you
+        want to avoid this, use the chat via the keyboard instead of voice mode, or a browser with
+        local speech recognition such as Safari.
       </p>
       <p>
-        <strong>Anmeldung über Google oder GitHub (Ziffer 2):</strong> Wählst du diesen Weg, meldest
-        du dich direkt bei <strong>Google</strong> (Google Ireland Ltd. / Google LLC, USA) bzw.{" "}
-        <strong>GitHub</strong> (GitHub, Inc., USA) an, die uns danach die in Ziffer 2 genannten
-        Angaben übermitteln. Diese Anbieter handeln dabei in eigener Verantwortung, es gelten deren
-        Datenschutzbestimmungen. Für das Projekt-Gedächtnis ruft unser Server ausserdem öffentliche
-        Daten bei GitHub ab, ohne dabei Angaben über dich zu übermitteln.
+        <strong>Sign-in through Google or GitHub (section 2):</strong> If you choose this route, you
+        sign in directly with <strong>Google</strong> (Google Ireland Ltd. / Google LLC, USA) or{" "}
+        <strong>GitHub</strong> (GitHub, Inc., USA), which then send us the information named in
+        section 2. These providers act under their own responsibility, and their privacy terms
+        apply. For the project memory, our server also fetches public data from GitHub, without
+        sending any information about you.
       </p>
       <p>
-        <strong>Wenn du einen eigenen API-Schlüssel hinterlegst</strong>, gehen deine Eingaben nicht
-        mehr an die oben genannten Modellanbieter, sondern an den von dir gewählten Anbieter, je
-        nach deiner Auswahl etwa <strong>Anthropic</strong> (Anthropic PBC, USA),{" "}
-        <strong>OpenAI</strong> (OpenAI, L.L.C., USA), <strong>Google</strong> oder einen von dir
-        selbst eingetragenen, kompatiblen Endpunkt. In diesem Fall bestimmst du den Empfänger, und
-        es gelten zusätzlich dessen Datenschutzbestimmungen. Auf die Bearbeitung durch diesen
-        Anbieter haben wir keinen Einfluss.
+        <strong>If you add your own API key</strong>, your input no longer goes to the model
+        providers named above but to the provider you chose, depending on your choice for example{" "}
+        <strong>Anthropic</strong> (Anthropic PBC, USA), <strong>OpenAI</strong> (OpenAI, L.L.C.,
+        USA), <strong>Google</strong> or a compatible endpoint you entered yourself. In this case,
+        you determine the recipient, and its privacy terms also apply. We have no influence over
+        the processing by this provider.
       </p>
       <p>
-        Wir geben deine Daten nicht zu Werbezwecken weiter und verkaufen sie nicht. Wir werten deine
-        Inhalte nicht aus, um damit KI-Modelle zu trainieren.
+        We do not pass on your data for advertising purposes and do not sell it. We do not use your
+        content to train AI models.
       </p>
     </>
   );

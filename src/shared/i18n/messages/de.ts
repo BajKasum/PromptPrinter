@@ -420,7 +420,7 @@ export const de = {
     themeDark: "Dunkel",
     themeSystem: "System",
     language: "Sprache",
-    languageHint: "Die Sprache der App. Die Website ist englisch, die Rechtstexte sind deutsch.",
+    languageHint: "Die Sprache der App. Die Website ist englisch, auch die Rechtstexte.",
     apiKeys: "Eigene API-Keys",
     apiKeysHint: "Nach den Gratis-Prompts chattest du mit deinem eigenen Key.",
     apiKeysNote: "Mit eigenem Key zählen keine Gratis-Prompts mehr, es gelten die Grenzen deines Anbieters. Dein Projekt-Limit bleibt bestehen.",

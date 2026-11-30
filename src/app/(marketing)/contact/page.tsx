@@ -4,7 +4,7 @@ import { Bug, HelpCircle, Lightbulb, ShieldCheck } from "lucide-react";
 import { FadeIn } from "@/shared/motion/fade-in";
 import { Rise } from "@/shared/motion/rise";
 import { AnimatedMascot } from "@/shared/brand/animated-mascot";
-import { LEGAL, LEGAL_EN } from "@/shared/lib/legal";
+import { LEGAL } from "@/shared/lib/legal";
 import { ContactForm } from "@/features/marketing/components/contact-form";
 import { pageMetadata } from "@/shared/lib/page-metadata";
 
@@ -177,7 +177,7 @@ export default function KontaktPage() {
             <p>
               {LEGAL.operator}
               <br />
-              {LEGAL.postalCity}, {LEGAL_EN.country}
+              {LEGAL.postalCity}, {LEGAL.country}
               <br />
               Full details in the <Link href="/legal-notice">legal notice</Link>.
             </p>

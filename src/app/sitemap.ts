@@ -2,7 +2,7 @@ import type { MetadataRoute } from "next";
 import { COMPARISONS, COMPARISONS_UPDATED, comparisonHref } from "@/features/marketing/lib/comparisons";
 import { TASK_GUIDES, TASK_GUIDES_UPDATED, taskGuideHref } from "@/features/marketing/lib/task-guides";
 import { DOCS_ORDER, docHref } from "@/shared/lib/docs-nav";
-import { isoFromGermanDate } from "@/shared/lib/german-date";
+import { isoFromEnglishDate } from "@/shared/lib/english-date";
 import { LEGAL } from "@/shared/lib/legal";
 import { siteUrl } from "@/shared/lib/site-url";
 
@@ -16,7 +16,7 @@ import { siteUrl } from "@/shared/lib/site-url";
 export default function sitemap(): MetadataRoute.Sitemap {
   const BASE = siteUrl();
   const docsUpdated = DOCS_ORDER.map((article) => article.updated).sort().at(-1);
-  const legalUpdated = isoFromGermanDate(LEGAL.lastUpdated);
+  const legalUpdated = isoFromEnglishDate(LEGAL.lastUpdated);
 
   const marketing: MetadataRoute.Sitemap = [
     { url: `${BASE}/`, changeFrequency: "weekly", priority: 1 },

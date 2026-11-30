@@ -411,7 +411,7 @@ export const es: Messages = {
     themeDark: "Oscuro",
     themeSystem: "Sistema",
     language: "Idioma",
-    languageHint: "El idioma de la app. El sitio web está en inglés y los textos legales, en alemán.",
+    languageHint: "El idioma de la app. El sitio web está en inglés, incluidos los textos legales.",
     apiKeys: "Tus propias claves API",
     apiKeysHint: "Después de los prompts gratis, chateas con tu propia clave.",
     apiKeysNote: "Con tu propia clave, los prompts gratis ya no cuentan y se aplican los límites de tu proveedor. Tu límite de proyectos se mantiene.",
