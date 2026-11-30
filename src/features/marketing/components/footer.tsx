@@ -28,6 +28,7 @@ export const FOOTER_GROUPS = [
     title: "Help and contact",
     links: [
       { href: "/docs", label: "Help" },
+      { href: "/prompt-engineering", label: "Prompting guide" },
       { href: "/compare", label: "Comparisons" },
       { href: "/about", label: "About PromptPrinter" },
       { href: "/contact", label: "Contact" },

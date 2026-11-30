@@ -1,12 +1,13 @@
 import { comparisonBySlug } from "./comparisons";
 import { taskGuideBySlug } from "./task-guides";
+import { guideChapterBySlug } from "./guide-nav";
 import { docBySlug } from "@/shared/lib/docs-nav";
 
-// Die Vorschaukarte einer Hilfe-, Vergleichs- oder Aufgabenseite: dieselbe Karte wie die der Startseite, aber mit
-// dem Titel der Seite. Diese Datei sagt, welche Karten es gibt und was darauf steht; gezeichnet wird sie in
+// Die Vorschaukarte einer Hilfe-, Vergleichs- oder Aufgabenseite oder eines Kapitels der Prompting-Anleitung: dieselbe
+// Karte wie die der Startseite, aber mit dem Titel der Seite. Diese Datei sagt, welche Karten es gibt und was darauf steht; gezeichnet wird sie in
 // social-card-image.tsx, ausgeliefert von app/og/[kind]/[slug]/route.tsx.
 
-export type SocialCardKind = "docs" | "compare" | "tasks";
+export type SocialCardKind = "docs" | "compare" | "tasks" | "guide";
 
 export type SocialCard = {
   /** Die kleine Zeile über dem Titel. */
@@ -40,6 +41,10 @@ export function socialCardFor(kind: string, slug: string): SocialCard | null {
   if (kind === "tasks") {
     const guide = taskGuideBySlug(slug);
     return guide ? { label: "Task", title: guide.question } : null;
+  }
+  if (kind === "guide") {
+    const chapter = guideChapterBySlug(slug);
+    return chapter ? { label: "Prompting guide", title: chapter.title } : null;
   }
   return null;
 }

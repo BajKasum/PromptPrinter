@@ -13,6 +13,40 @@ export const metadata: Metadata = pageMetadata({
   path: "/docs",
 });
 
+// Wohin weiter, unter der Liste der Artikel.
+function DocsOutro() {
+  return (
+    <FadeIn>
+      <p className="mb-3 text-[14px] text-secondary">
+        Want to write better prompts yourself, with or without PromptPrinter? Read the{" "}
+        <Link href="/prompt-engineering" className="text-accent-text underline underline-offset-2">
+          prompt engineering guide
+        </Link>
+        .
+      </p>
+      <p className="mb-3 text-[14px] text-secondary">
+        Not sure yet whether you need this? The{" "}
+        <Link href="/compare" className="text-accent-text underline underline-offset-2">
+          comparisons
+        </Link>{" "}
+        show when PromptPrinter is worth it and when it isn&apos;t. What an AI needs from you for a letter, a website, a
+        database, a security review or a study plan is covered under{" "}
+        <Link href="/tasks" className="text-accent-text underline underline-offset-2">
+          Tasks
+        </Link>
+        .
+      </p>
+      <p className="text-[14px] text-secondary">
+        Can&apos;t find something, or spotted a mistake?{" "}
+        <Link href="/contact" className="text-accent-text underline underline-offset-2">
+          Write to me
+        </Link>
+        , and I&apos;ll look into it.
+      </p>
+    </FadeIn>
+  );
+}
+
 export default function DocsIndexPage() {
   // Continuous step numbers across groups: the list is one reading path, the
   // group headings only chapter it. Matches the "Step n of m" label the
@@ -91,37 +125,7 @@ export default function DocsIndexPage() {
             </FadeIn>
           ))}
 
-          <FadeIn>
-            <p className="mb-3 text-[14px] text-secondary">
-              Not sure yet whether you need this? The{" "}
-              <Link
-                href="/compare"
-                className="text-accent-text underline underline-offset-2"
-              >
-                comparisons
-              </Link>{" "}
-              show when PromptPrinter is worth it and when it isn&apos;t. What an AI needs from
-              you for a letter, a website, a database, a security review or a study plan is
-              covered under{" "}
-              <Link
-                href="/tasks"
-                className="text-accent-text underline underline-offset-2"
-              >
-                Tasks
-              </Link>
-              .
-            </p>
-            <p className="text-[14px] text-secondary">
-              Can&apos;t find something, or spotted a mistake?{" "}
-              <Link
-                href="/contact"
-                className="text-accent-text underline underline-offset-2"
-              >
-                Write to me
-              </Link>
-              , and I&apos;ll look into it.
-            </p>
-          </FadeIn>
+          <DocsOutro />
         </div>
       </section>
     </>
