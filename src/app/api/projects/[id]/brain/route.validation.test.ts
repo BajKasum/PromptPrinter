@@ -58,12 +58,14 @@ vi.mock("@/server/brain/analyze", async () => {
 
 import { POST } from "./route";
 
+// Die erwarteten Texte sind die deutschen: jede Anfrage trägt den Cookie pp-locale=de, ohne ihn antwortet die API englisch.
+
 const paramsOf = (c: Case) => ({ params: Promise.resolve({ id: c.id ?? PROJECT_ID }) });
 
 function request(c: Case) {
   return new Request(`https://promptprinter.app/api/projects/${c.id ?? PROJECT_ID}/brain`, {
     method: "POST",
-    headers: { "content-type": "application/json" },
+    headers: { "content-type": "application/json", cookie: "pp-locale=de" },
     body: c.raw !== undefined ? c.raw : JSON.stringify(c.body),
   });
 }

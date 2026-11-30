@@ -2,6 +2,8 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 import { de } from "@/shared/i18n/messages/de";
 import { DELETE, PATCH, POST } from "./route";
 
+// Die erwarteten Texte sind die deutschen: jede Anfrage trägt den Cookie pp-locale=de, ohne ihn antwortet die API englisch.
+
 // Wer Keys verwalten darf, und wie oft, steht je Methode gleich: Sitzung, zweiter Faktor, Stundenlimit mit Ausnahme
 // für Admins. Diese Matrix hält es für alle drei fest.
 
@@ -46,7 +48,7 @@ vi.mock("@/server/security/crypto", () => ({ encrypt: () => "encrypted", decrypt
 
 const URL = "https://promptprinter.app/api/settings/api-key";
 const json = (method: string, body: unknown) =>
-  new Request(URL, { method, headers: { "content-type": "application/json" }, body: JSON.stringify(body) });
+  new Request(URL, { method, headers: { "content-type": "application/json", cookie: "pp-locale=de" }, body: JSON.stringify(body) });
 
 const METHODS = [
   {
@@ -63,7 +65,7 @@ const METHODS = [
   },
   {
     method: "DELETE",
-    call: () => DELETE(new Request(`${URL}?provider=openai`, { method: "DELETE" })),
+    call: () => DELETE(new Request(`${URL}?provider=openai`, { method: "DELETE", headers: { cookie: "pp-locale=de" } })),
     limit: ["api-key-delete", 60],
     readFailed: de.api.keyRemoveFailed,
   },

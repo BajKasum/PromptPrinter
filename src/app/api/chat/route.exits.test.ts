@@ -4,6 +4,8 @@ import { ZAI_CONSENT_VERSION } from "@/server/consent";
 import { LlmBlockedError } from "@/server/llm/types";
 import { chatStreamSchemas, type ChatStreamEventName } from "@/shared/lib/chat-stream";
 
+// Die erwarteten Texte sind die deutschen: jede Anfrage trägt den Cookie pp-locale=de, ohne ihn antwortet die API englisch.
+
 // Ein Konto, das der Übermittlung an Z.ai zugestimmt hat (server/consent.ts): ohne sie antwortet der
 // Server-Key-Pfad mit 403 consentRequired. Das Verhalten ohne Zustimmung steht in consent.test.ts und im Abschnitt
 // "Zustimmung zur Übermittlung an Z.ai" der Route.
@@ -114,7 +116,7 @@ vi.mock("@/server/llm", async (importOriginal) => {
 function req(body: unknown = { messages: [{ role: "user", content: "Hi" }] }, signal?: AbortSignal) {
   return new Request("https://promptprinter.app/api/chat", {
     method: "POST",
-    headers: { "content-type": "application/json" },
+    headers: { "content-type": "application/json", cookie: "pp-locale=de" },
     body: typeof body === "string" ? body : JSON.stringify(body),
     ...(signal ? { signal } : {}),
   });

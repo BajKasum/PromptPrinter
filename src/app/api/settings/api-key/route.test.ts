@@ -1,6 +1,8 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { DELETE, PATCH, POST } from "./route";
 
+// Die erwarteten Texte sind die deutschen: jede Anfrage trägt den Cookie pp-locale=de, ohne ihn antwortet die API englisch.
+
 // QA finding C-6. This route is where a user's own provider key enters the
 // system: it decides what gets encrypted, what gets stored, and whether a bad
 // key fails loudly here or silently at the user's next chat turn.
@@ -70,7 +72,7 @@ vi.mock("@/server/security/crypto", () => ({
 function post(body: unknown) {
   return new Request("https://promptprinter.app/api/settings/api-key", {
     method: "POST",
-    headers: { "content-type": "application/json" },
+    headers: { "content-type": "application/json", cookie: "pp-locale=de" },
     body: typeof body === "string" ? body : JSON.stringify(body),
   });
 }
@@ -78,7 +80,7 @@ function post(body: unknown) {
 function patch(body: unknown) {
   return new Request("https://promptprinter.app/api/settings/api-key", {
     method: "PATCH",
-    headers: { "content-type": "application/json" },
+    headers: { "content-type": "application/json", cookie: "pp-locale=de" },
     body: JSON.stringify(body),
   });
 }
@@ -87,7 +89,7 @@ function del(provider?: string) {
   const url = provider
     ? `https://promptprinter.app/api/settings/api-key?provider=${provider}`
     : "https://promptprinter.app/api/settings/api-key";
-  return new Request(url, { method: "DELETE" });
+  return new Request(url, { method: "DELETE", headers: { cookie: "pp-locale=de" } });
 }
 
 describe("zweiter Faktor", () => {

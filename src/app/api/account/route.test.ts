@@ -1,6 +1,8 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { DELETE } from "./route";
 
+// Die erwarteten Texte sind die deutschen: jede Anfrage trägt den Cookie pp-locale=de, ohne ihn antwortet die API englisch.
+
 const getUser = vi.fn();
 const getClaims = vi.fn();
 const signOut = vi.fn();
@@ -80,7 +82,7 @@ vi.mock("@/shared/lib/observability", async (importOriginal) => ({
 }));
 
 function req() {
-  return new Request("https://promptprinter.app/api/account", { method: "DELETE" });
+  return new Request("https://promptprinter.app/api/account", { method: "DELETE", headers: { cookie: "pp-locale=de" } });
 }
 
 /** Ein AMR-Eintrag der Passwort-Anmeldung, die so viele Millisekunden her ist. */
@@ -129,14 +131,14 @@ describe("DELETE /api/account", () => {
   });
 
   it("hält das Löschen fest, nachdem es gelungen ist, und nur die Kennung", async () => {
-    const res = await DELETE(new Request("https://promptprinter.app/api/account", { method: "DELETE" }));
+    const res = await DELETE(new Request("https://promptprinter.app/api/account", { method: "DELETE", headers: { cookie: "pp-locale=de" } }));
     expect(res.status).toBe(200);
     expect(recordSecurityEvent.mock.calls).toEqual([["account.deleted", "user-1"]]);
   });
 
   it("hält nichts fest, wenn das Löschen scheitert", async () => {
     deleteUser.mockResolvedValueOnce({ error: new Error("auth down") });
-    const res = await DELETE(new Request("https://promptprinter.app/api/account", { method: "DELETE" }));
+    const res = await DELETE(new Request("https://promptprinter.app/api/account", { method: "DELETE", headers: { cookie: "pp-locale=de" } }));
     expect(res.status).toBe(500);
     expect(recordSecurityEvent).not.toHaveBeenCalled();
     expect(captureError).toHaveBeenCalledWith("account.delete_failed", expect.any(Error), { userId: "user-1" });
@@ -240,7 +242,7 @@ describe("DELETE /api/account", () => {
     getClaims.mockResolvedValue({
       data: { claims: { aal: "aal1", amr: [{ method: "password", timestamp: Math.floor(Date.now() / 1000) }] } },
     });
-    const res = await DELETE(new Request("https://promptprinter.app/api/account", { method: "DELETE" }));
+    const res = await DELETE(new Request("https://promptprinter.app/api/account", { method: "DELETE", headers: { cookie: "pp-locale=de" } }));
     expect(res.status).toBe(403);
     expect((await res.json()).code).toBe("aal2_required");
     expect(deleteUser).not.toHaveBeenCalled();
@@ -253,7 +255,7 @@ describe("DELETE /api/account", () => {
     getClaims.mockResolvedValue({
       data: { claims: { aal: "aal2", amr: [{ method: "totp", timestamp: Math.floor(Date.now() / 1000) }] } },
     });
-    const res = await DELETE(new Request("https://promptprinter.app/api/account", { method: "DELETE" }));
+    const res = await DELETE(new Request("https://promptprinter.app/api/account", { method: "DELETE", headers: { cookie: "pp-locale=de" } }));
     expect(res.status).toBe(200);
     expect(deleteUser).toHaveBeenCalledWith("user-1");
   });

@@ -8,7 +8,7 @@ import { fr } from "@/shared/i18n/messages/fr";
 import { it } from "@/shared/i18n/messages/it";
 import { es } from "@/shared/i18n/messages/es";
 import { DEFAULT_LOCALE, LOCALE_COOKIE, toLocale, type Locale } from "@/shared/i18n/locales";
-import { getSessionProfile } from "@/server/session";
+import { getSessionProfile, getSessionUser } from "@/server/session";
 
 // Alle Wörterbücher an einer Stelle, und nur auf dem Server: eine
 // Client-Komponente bekommt über den I18nProvider genau das aktive, die
@@ -32,18 +32,31 @@ export function localeFromSettings(settings: unknown): Locale | null {
 }
 
 /**
+ * Ab hier ist Englisch der Standard. Ein Konto von davor, das nie eine Sprache gewählt hat, kennt die App auf Deutsch
+ * und behält sie so, statt nach dem Umstieg der Website auf Englisch plötzlich Englisch zu sehen. Der Wert ist der Tag
+ * nach der Umstellung, damit auch die Konten vom Tag selbst zählen (Changelog, "Website auf Englisch").
+ */
+export const ENGLISH_DEFAULT_SINCE = "2026-12-01T00:00:00Z";
+
+/** Die Sprache für ein Konto ohne gewählte Sprache: Deutsch für Konten von vor ENGLISH_DEFAULT_SINCE, sonst Englisch. */
+export function defaultLocaleFor(accountCreatedAt: string | null | undefined): Locale {
+  const created = accountCreatedAt ? Date.parse(accountCreatedAt) : Number.NaN;
+  return created < Date.parse(ENGLISH_DEFAULT_SINCE) ? "de" : DEFAULT_LOCALE;
+}
+
+/**
  * Die Sprache dieses Requests, für Seiten und Layouts der eingeloggten App.
  *
  * Zuerst der Cookie: ihn setzt die Sprachwahl im Kontomenü, er kostet keine
  * Abfrage. Fehlt er (neues Gerät, gelöschte Cookies), gilt die Sprache aus dem
  * Profil; getSessionProfile() ist pro Request gecacht und läuft im Layout
- * ohnehin. Sonst Deutsch.
+ * ohnehin. Sonst der Standard für das Konto (defaultLocaleFor).
  */
 export const getLocale = cache(async (): Promise<Locale> => {
   const fromCookie = toLocale((await cookies()).get(LOCALE_COOKIE)?.value);
   if (fromCookie) return fromCookie;
-  const profile = await getSessionProfile();
-  return localeFromSettings(profile?.settings) ?? DEFAULT_LOCALE;
+  const [profile, user] = await Promise.all([getSessionProfile(), getSessionUser()]);
+  return localeFromSettings(profile?.settings) ?? defaultLocaleFor(user?.created_at);
 });
 
 /** Das Wörterbuch dieses Requests, für Server-Komponenten. */

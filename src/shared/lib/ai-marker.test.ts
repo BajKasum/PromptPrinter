@@ -30,7 +30,7 @@ describe("markAiMarkdown", () => {
     expect(AI_GENERATED_MARKER).toContain("ai-generated: true");
     expect(AI_GENERATED_MARKER).toContain("PromptPrinter");
     expect(AI_GENERATED_KEYWORD).toBe("ai-generated");
-    expect(AI_GENERATED_SUBJECT).toContain("KI");
-    expect(AI_GENERATED_FOOTER).toContain("mit KI erzeugt");
+    expect(AI_GENERATED_SUBJECT).toContain("AI");
+    expect(AI_GENERATED_FOOTER).toContain("made with AI");
   });
 });

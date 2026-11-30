@@ -1,6 +1,8 @@
-// Die Sprachen der eingeloggten App (Entscheid 29.09.2026). Die Landing Page,
-// Login/Registrierung und die Rechtstexte bleiben bewusst Deutsch: eine
-// übersetzte Datenschutzerklärung wäre rechtlich eine eigene Fassung.
+// Die Sprachen der eingeloggten App (Entscheid 29.09.2026). Die öffentliche
+// Website und die Anmeldung sind englisch und haben keine Sprachwahl (Kasums
+// Entscheid für Reichweite, Changelog). In der App ist Englisch der Standard für
+// alle, die keine Sprache gewählt haben; Konten aus der Zeit davor behalten
+// Deutsch (defaultLocaleFor in server/i18n.ts).
 //
 // Eine neue Sprache kommt so dazu: Code hier in LOCALES, Eigenname und Tags
 // darunter, ein Wörterbuch unter messages/<code>.ts, eingetragen in
@@ -11,7 +13,7 @@ export const LOCALES = ["de", "en", "fr", "it", "es"] as const;
 
 export type Locale = (typeof LOCALES)[number];
 
-export const DEFAULT_LOCALE: Locale = "de";
+export const DEFAULT_LOCALE: Locale = "en";
 
 /** Cookie mit der gewählten Sprache (siehe cookie-inventory.ts). */
 export const LOCALE_COOKIE = "pp-locale";

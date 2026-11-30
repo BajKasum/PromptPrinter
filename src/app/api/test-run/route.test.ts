@@ -1,5 +1,7 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
+// Die erwarteten Texte sind die deutschen: jede Anfrage trägt den Cookie pp-locale=de, ohne ihn antwortet die API englisch.
+
 const getUser = vi.fn();
 vi.mock("@/server/supabase/server", () => ({ createClient: async () => ({ auth: { getUser } }) }));
 const reserveModelCall = vi.fn();
@@ -17,14 +19,14 @@ const { TEST_RUN_MAX_OUTPUT_TOKENS, TEST_RUN_MAX_PROMPT_CHARS, TEST_RUN_SYSTEM }
 const req = (body: unknown) =>
   new Request("https://promptprinter.app/api/test-run", {
     method: "POST",
-    headers: { "content-type": "application/json" },
+    headers: { "content-type": "application/json", cookie: "pp-locale=de" },
     body: JSON.stringify(body),
   });
 
 const abortable = (body: unknown, controller: AbortController) =>
   new Request("https://promptprinter.app/api/test-run", {
     method: "POST",
-    headers: { "content-type": "application/json" },
+    headers: { "content-type": "application/json", cookie: "pp-locale=de" },
     body: JSON.stringify(body),
     signal: controller.signal,
   });

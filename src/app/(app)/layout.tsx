@@ -8,7 +8,7 @@ import { createClient } from "@/server/supabase/server";
 import { getSessionProfile, getSessionUser } from "@/server/session";
 import { I18nProvider } from "@/shared/i18n/provider";
 import { DEFAULT_LOCALE, LOCALE_COOKIE, toLocale } from "@/shared/i18n/locales";
-import { localeFromSettings, messagesFor } from "@/server/i18n";
+import { defaultLocaleFor, localeFromSettings, messagesFor } from "@/server/i18n";
 import { captureError } from "@/shared/lib/observability";
 
 type SidebarChatRow = { id: string; title: string };
@@ -67,13 +67,12 @@ export default async function AppLayout({ children }: { children: React.ReactNod
   const rawChats = rawChatsResult.error ? null : rawChatsResult.data;
   const rawProjects = rawProjectsResult.error ? null : rawProjectsResult.data;
 
-  // Sprache: Cookie zuerst, sonst die im Profil gespeicherte
-  // Wahl (neues Gerät), sonst Deutsch. Das Profil kam oben ohnehin, die
-  // Entscheidung kostet also keine weitere Abfrage. Kam sie aus dem Profil,
-  // schreibt der Provider den Cookie nach, damit auch die API-Routen (die nur
-  // den Cookie lesen) ab jetzt in dieser Sprache antworten.
+  // Sprache: Cookie zuerst, sonst die im Profil gespeicherte Wahl (neues Gerät), sonst der Standard für das Konto
+  // (Englisch, Deutsch für Konten von vor der Umstellung, defaultLocaleFor). Das Profil kam oben ohnehin, die
+  // Entscheidung kostet also keine weitere Abfrage. Weicht sie vom Standard ab, schreibt der Provider den Cookie nach,
+  // damit auch die API-Routen (die nur den Cookie lesen) ab jetzt in dieser Sprache antworten.
   const cookieLocale = toLocale(cookieStore.get(LOCALE_COOKIE)?.value);
-  const locale = cookieLocale ?? localeFromSettings(profile?.settings) ?? DEFAULT_LOCALE;
+  const locale = cookieLocale ?? localeFromSettings(profile?.settings) ?? defaultLocaleFor(user.created_at);
   const t = messagesFor(locale);
 
   const sidebarChats: SidebarChat[] = ((rawChats as SidebarChatRow[] | null) ?? []).map(

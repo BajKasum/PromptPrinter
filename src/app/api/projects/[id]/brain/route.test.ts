@@ -117,6 +117,8 @@ vi.mock("@/server/brain/analyze", async () => {
 import { DELETE, POST } from "./route";
 import { ZAI_CONSENT_VERSION } from "@/server/consent";
 
+// Die erwarteten Texte sind die deutschen: jede Anfrage trägt den Cookie pp-locale=de, ohne ihn antwortet die API englisch.
+
 // Ein Konto, das der Übermittlung an Z.ai zugestimmt hat (server/consent.ts): ohne sie antwortet der
 // Server-Key-Pfad mit 403 consentRequired. Das Verhalten ohne Zustimmung steht in consent.test.ts und im Abschnitt
 // "Zustimmung zur Übermittlung an Z.ai" der Route.
@@ -146,7 +148,7 @@ const COLLECTED = {
 function req(body: unknown = {}) {
   return new Request(`https://promptprinter.app/api/projects/${PROJECT_ID}/brain`, {
     method: "POST",
-    headers: { "content-type": "application/json" },
+    headers: { "content-type": "application/json", cookie: "pp-locale=de" },
     body: typeof body === "string" ? body : JSON.stringify(body),
   });
 }
@@ -495,28 +497,28 @@ describe("DELETE /api/projects/[id]/brain", () => {
   });
 
   it("deletes the brain", async () => {
-    const res = await DELETE(new Request("https://x/y", { method: "DELETE" }), params);
+    const res = await DELETE(new Request("https://x/y", { method: "DELETE", headers: { cookie: "pp-locale=de" } }), params);
     expect(res.status).toBe(200);
     expect(adminWrites).toContainEqual({ table: "project_brains", op: "delete", values: {} });
   });
 
   it("requires authentication", async () => {
     getUser.mockResolvedValue({ data: { user: null } });
-    const res = await DELETE(new Request("https://x/y", { method: "DELETE" }), params);
+    const res = await DELETE(new Request("https://x/y", { method: "DELETE", headers: { cookie: "pp-locale=de" } }), params);
     expect(res.status).toBe(401);
     expect(adminWrites).toHaveLength(0);
   });
 
   it("404s a project the caller does not own, and deletes nothing", async () => {
     tableResults.projects = { data: null, error: null };
-    const res = await DELETE(new Request("https://x/y", { method: "DELETE" }), params);
+    const res = await DELETE(new Request("https://x/y", { method: "DELETE", headers: { cookie: "pp-locale=de" } }), params);
     expect(res.status).toBe(404);
     expect(adminWrites).toHaveLength(0);
   });
 
   it("antwortet auf eine Kennung, die keine UUID ist, mit 404, vor Anmeldung und Datenbank, ohne Eintrag im Fehlerprotokoll", async () => {
     tableResults.projects = { data: null, error: UUID_REJECTED };
-    const res = await DELETE(new Request("https://x/y", { method: "DELETE" }), malformed);
+    const res = await DELETE(new Request("https://x/y", { method: "DELETE", headers: { cookie: "pp-locale=de" } }), malformed);
     expect(res.status).toBe(404);
     expect((await res.json()).detail).toBe("Projekt nicht gefunden.");
     expect(captureError).not.toHaveBeenCalled();
