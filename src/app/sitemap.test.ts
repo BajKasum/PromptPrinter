@@ -2,7 +2,7 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import { COMPARISONS, COMPARISONS_UPDATED, comparisonHref } from "@/features/marketing/lib/comparisons";
 import { TASK_GUIDES, TASK_GUIDES_UPDATED, taskGuideHref } from "@/features/marketing/lib/task-guides";
 import { DOCS_ORDER, docHref } from "@/shared/lib/docs-nav";
-import { isoFromGermanDate } from "@/shared/lib/german-date";
+import { isoFromEnglishDate } from "@/shared/lib/english-date";
 import { LEGAL } from "@/shared/lib/legal";
 import sitemap from "./sitemap";
 
@@ -86,7 +86,7 @@ describe("sitemap", () => {
 
     it("nimmt für Rechtstexte das Datum aus legal.ts als ISO-Datum", () => {
       const entries = byPath();
-      const legalUpdated = isoFromGermanDate(LEGAL.lastUpdated);
+      const legalUpdated = isoFromEnglishDate(LEGAL.lastUpdated);
       expect(legalUpdated).toMatch(/^\d{4}-\d{2}-\d{2}$/);
       for (const path of ["/privacy", "/cookies", "/terms", "/acceptable-use", "/legal-notice"]) {
         expect(entries.get(path), path).toBe(legalUpdated);

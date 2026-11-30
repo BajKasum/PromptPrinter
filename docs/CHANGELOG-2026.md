@@ -11,6 +11,32 @@ verschobene Datei zeigt auf ihren neuen Ort (`src/server/llm.ts` → `src/server
 
 ---
 
+## 2026-11-30: Rechtstexte auf Englisch (Branch `feat/legal-english`)
+
+Kasums Entscheid vom selben Tag ("A, übersetzen"): die fünf Rechtstexte werden übersetzt, Englisch ist danach die
+einzige Fassung wie auf der übrigen Website. Von der KI übersetzt, Inhalt unverändert, bewusst ohne juristische
+Prüfung. Schliesst den offenen Punkt "Rechtstexte" aus dem Eintrag "Website auf Englisch".
+
+- **Übersetzt:** `/legal-notice`, `/terms`, `/privacy`, `/cookies`, `/acceptable-use`, dazu die beiden Teile der
+  Datenschutzerklärung (`datenschutz-weitere-empfaenger.tsx`, `datenschutz-drittlaender.tsx`), die Einträge in
+  `cookie-inventory.ts` und der Rahmen (`legal-shell.tsx`: Abzeichen "Legal", "Last updated"). Natürliches Englisch,
+  britische Schreibung, Gliederung und Ziffern unverändert ("Ziffer 6" heisst "section 6"). DSGVO heisst GDPR, das
+  Schweizer DSG FADP (Swiss Federal Act on Data Protection), der EDÖB FDPIC; Artikel in englischer Form
+  ("Art. 6(1)(b) GDPR"). Namen, Adressen, Anbieter und Fristen wie zuvor. Die Rechtstexte zitieren das Kontaktthema
+  "Report illegal content".
+- **Titel:** Legal notice, Terms of service, Privacy policy, Cookie policy, Acceptable use policy, wie `llms.txt`
+  und das Kontomenü der App. Dort hiess der englische Eintrag "Usage policy", jetzt wie die Seite.
+- **`legal.ts`:** `country` "Switzerland", `dataRegion` "EU (Ireland)", `lastUpdated` "25 November 2026" (dasselbe
+  Datum). `LEGAL_EN` entfällt, Kontaktseite, Hilfe und `llms.txt` nehmen `LEGAL`. Die Sitemap liest das Datum über
+  `shared/lib/english-date.ts` (vorher `german-date.ts`), Test daneben; `legal.test.ts` hält die englischen Werte fest.
+- **Hinweise nachgezogen:** `settings.languageHint` in allen fünf Wörterbüchern (fr/it/es nie von Muttersprachlern
+  geprüft), der Hilfe-Artikel "Account and data", `CONTRIBUTING.md`, `CLAUDE.md`. In den angefassten Dateien sagen die
+  Kommentare, was gilt, ohne Verlauf (Basiswert in `comment-history.baseline.json` gesenkt).
+- **Gefunden, nicht geändert (Inhalt, braucht Kasums Ja):** Ziffer 7 der Datenschutzerklärung sagt, für Auskunft und
+  Herausgabe gebe es "(noch) keine Schaltfläche in der App"; die Einstellungen bieten den Datenexport aber schon
+  (`server/account-export.ts`). Ziffer 2 ("Cookies") nennt das Cookie `pp-locale` nicht, `/cookies` schon.
+- **Nicht geprüft:** juristisch (bewusst), die Wirkung auf die Suche.
+
 ## 2026-11-30: README-Bilder auf Englisch (Branch `docs/readme-images-english`)
 
 Der letzte offene Punkt von #479 nach der englischen Website (Eintrag darunter). Schliesst #479.

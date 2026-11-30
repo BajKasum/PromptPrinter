@@ -38,4 +38,12 @@ describe("LEGAL", () => {
   it("states the Supabase region, verified against the live project as eu-west-1", () => {
     expect(LEGAL.dataRegion).toContain("EU");
   });
+
+  // Every page that renders these values is English, the legal texts included, so a German country name or date
+  // would stand in the middle of an English sentence.
+  it("names country, data region and date in English", () => {
+    expect(LEGAL.country).toBe("Switzerland");
+    expect(LEGAL.dataRegion).toBe("EU (Ireland)");
+    expect(LEGAL.lastUpdated).toMatch(/^\d{1,2} (January|February|March|April|May|June|July|August|September|October|November|December) \d{4}$/);
+  });
 });

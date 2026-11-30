@@ -133,7 +133,7 @@ describe("Karten", () => {
     for (const hint of [
       "Wie du in deinem Workspace erscheinst.",
       "Dein Konto auf einen Blick.",
-      "Die Sprache der App. Die Website ist englisch, die Rechtstexte sind deutsch.",
+      "Die Sprache der App. Die Website ist englisch, auch die Rechtstexte.",
       "Nach den Gratis-Prompts chattest du mit deinem eigenen Key.",
       "Ändere dein Passwort.",
       "Deine Zustimmung für Chats ohne eigenen Key (Gratis-Prompts).",

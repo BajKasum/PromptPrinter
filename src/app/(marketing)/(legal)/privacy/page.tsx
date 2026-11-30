@@ -13,35 +13,32 @@ import {
   MAX_ATTACHMENTS_PER_MESSAGE,
 } from "@/shared/lib/chat-limits";
 
-// Die Dateigrenzen kommen aus project-files.ts, derselben Quelle, die Upload
-// und Migration 0038 durchsetzen. Bis 28.09.2026 stand hier von Hand
-// ".md, .txt, .json, .csv", obwohl seit dem Projekt-Gedaechtnis auch Code,
-// Konfiguration und Bilder erlaubt sind.
+// Die Dateigrenzen kommen aus project-files.ts, derselben Quelle, die Upload und Migration 0038 durchsetzen, die
+// Grenzen der Anhänge aus chat-limits.ts, derselben Quelle wie Composer und Route: so nennt die Seite nie eine
+// Zahl, die der Dienst nicht einhält.
 const MAX_PROJECT_MB = Math.round(MAX_PROJECT_FILE_BYTES / (1024 * 1024));
-// Dasselbe fuer die Anhaenge einer Chat-Nachricht: die Zahlen stehen in
-// chat-limits.ts, derselben Quelle, die der Composer und die Route durchsetzen.
 const MAX_ATTACHMENT_STORAGE_MB = Math.round(MAX_ATTACHMENT_STORAGE_PER_USER / (1024 * 1024));
 
 export const metadata: Metadata = pageMetadata({
-  title: "Datenschutz",
+  title: "Privacy policy",
   description:
-    "Wie PromptPrinter deine Personendaten bearbeitet: Konto, Eingaben, KI-Verarbeitung und deine Rechte.",
+    "How PromptPrinter processes your personal data: your account, your input, AI processing and your rights.",
   path: "/privacy",
 });
 
 export default function DatenschutzPage() {
   return (
     <LegalShell
-      badge="Rechtliches"
-      title="Datenschutzerklärung"
-      intro="Wir bearbeiten nur die Daten, die für den Betrieb von PromptPrinter nötig sind, und legen offen, an wen sie weitergegeben werden."
+      badge="Legal"
+      title="Privacy policy"
+      intro="We only process the data needed to run PromptPrinter, and we disclose who it is passed on to."
       updated={LEGAL.lastUpdated}
     >
-      <h2>1. Verantwortlicher</h2>
+      <h2>1. Controller</h2>
       <p>
-        Verantwortlich für die Bearbeitung deiner Personendaten im Sinne des Schweizer
-        Datenschutzgesetzes (revDSG) und (soweit anwendbar) der EU-Datenschutz-Grundverordnung
-        (DSGVO) ist:
+        The controller responsible for processing your personal data within the meaning of the
+        Swiss Federal Act on Data Protection (FADP) and (where applicable) the EU General Data
+        Protection Regulation (GDPR) is:
       </p>
       <p>
         <strong>{LEGAL.operator}</strong>
@@ -50,349 +47,329 @@ export default function DatenschutzPage() {
         <br />
         {LEGAL.postalCity}, {LEGAL.country}
         <br />
-        E-Mail: <a href={`mailto:${LEGAL.email}`}>{LEGAL.email}</a>
+        Email: <a href={`mailto:${LEGAL.email}`}>{LEGAL.email}</a>
       </p>
 
-      <h2>2. Welche Daten wir bearbeiten</h2>
-      <h3>Kontodaten</h3>
+      <h2>2. What data we process</h2>
+      <h3>Account data</h3>
       <p>
-        Bei der Registrierung mit E-Mail erfassen wir deine <strong>E-Mail-Adresse</strong> und ein
-        <strong> Passwort</strong>. Das Passwort wird ausschliesslich verschlüsselt (gehasht) durch
-        unseren Authentifizierungs-Dienst gespeichert; wir sehen es zu keinem Zeitpunkt im Klartext.
+        When you sign up with your email, we collect your <strong>email address</strong> and a{" "}
+        <strong>password</strong>. The password is stored only in encrypted (hashed) form by our
+        authentication service; we never see it in plain text.
       </p>
       <p>
-        Wir speichern bei deinem Konto ausserdem, <strong>wann du</strong> der
-        Übermittlung deiner Nachrichten an Z.ai <strong>zugestimmt hast</strong> und zu welcher Fassung
-        des Hinweises (siehe Ziffer 5). Du kannst die Zustimmung in den Einstellungen einsehen und
-        widerrufen.
+        With your account, we also store <strong>when you consented</strong> to your messages being
+        sent to Z.ai, and to which version of the notice (see section 5). You can view and withdraw
+        your consent in the settings.
       </p>
       <p>
-        Systemmails, etwa den Link zum Zurücksetzen deines Passworts oder die Bestätigung einer
-        neuen oder geänderten E-Mail-Adresse, schicken wir dir über einen E-Mail-Dienst (siehe
-        Ziffer 4). Dieser erhält dafür deine E-Mail-Adresse und den Inhalt der Nachricht.
+        We send you system emails, such as the link to reset your password or the confirmation of a
+        new or changed email address, through an email service (see section 4). For this, it
+        receives your email address and the content of the message.
       </p>
       <p>
-        Meldest du dich stattdessen über <strong>Google</strong> oder <strong>GitHub</strong> an,
-        gibt es bei uns kein Passwort. Wir erhalten dann vom jeweiligen Anbieter deine
-        E-Mail-Adresse, deinen Namen bzw. Benutzernamen, die Adresse deines Profilbilds und eine
-        Kennung deines Kontos bei diesem Anbieter. Diese Angaben speichert unser
-        Authentifizierungs-Dienst zusammen mit deinem Konto; das Profilbild zeigen wir nicht an.
+        If you sign in with <strong>Google</strong> or <strong>GitHub</strong> instead, we hold no
+        password for you. We then receive from that provider your email address, your name or
+        username, the address of your profile picture and an identifier of your account with that
+        provider. Our authentication service stores this information together with your account; we
+        do not display the profile picture.
       </p>
       <p>
-        Als <strong>Anzeigenamen</strong> verwenden wir den Namen aus Google oder GitHub oder, wenn
-        es keinen gibt, den Teil deiner E-Mail-Adresse vor dem @. Du kannst ihn in den Einstellungen
-        ändern.
+        As your <strong>display name</strong>, we use the name from Google or GitHub or, if there is
+        none, the part of your email address before the @. You can change it in the settings.
       </p>
-      <h3>Inhaltsdaten</h3>
+      <h3>Content data</h3>
       <p>
-        Wir bearbeiten, was du im Dienst eingibst und ablegst:{" "}
-        <strong>Chat-Nachrichten</strong> (deine Eingaben und die Antworten des Modells),{" "}
-        <strong>Projekte</strong> samt Name, Anweisungen und Kontextangaben,{" "}
-        <strong>gespeicherte Prompts</strong> sowie <strong>Dateien</strong>, die du an ein Projekt
-        anhängst (Text-, Code- und Konfigurationsdateien sowie Bilder wie Screenshots, höchstens{" "}
-        {MAX_FILES_PER_PROJECT} Dateien und {MAX_PROJECT_MB} MB pro Projekt). Diese Inhalte werden in
-        deinem Workspace gespeichert, damit du sie wieder aufrufen kannst.
+        We process what you enter and store in the service: <strong>chat messages</strong> (your
+        input and the model&apos;s replies), <strong>projects</strong> with their name, instructions
+        and context, <strong>saved prompts</strong> and <strong>files</strong> you attach to a
+        project (text, code and configuration files as well as images such as screenshots, at most{" "}
+        {MAX_FILES_PER_PROJECT} files and {MAX_PROJECT_MB} MB per project). This content is stored
+        in your workspace so that you can open it again.
       </p>
-      <h3>Geteilte Prompts (optional)</h3>
+      <h3>Shared prompts (optional)</h3>
       <p>
-        Einen gespeicherten Prompt kannst du <strong>per Link teilen</strong>. Dafür speichern wir
-        zu ihm einen zufälligen, nicht erratbaren Link-Code, deine Konto-Kennung und den Zeitpunkt
-        der Freigabe. Unter dem Link kann <strong>jeder, der ihn kennt</strong>, Titel und Text des
-        Prompts lesen, auch ohne Konto; dein Name, deine E-Mail-Adresse und deine übrigen Inhalte
-        stehen dort nicht. Änderst du den Text, zeigt der Link die neue Fassung. Die Seite ist so
-        gekennzeichnet, dass Suchmaschinen sie nicht aufnehmen sollen. Vor dem Teilen weisen wir
-        dich auf Schlüssel und persönliche Angaben hin, die wir im Text erkennen.
+        You can <strong>share a saved prompt by link</strong>. For this, we store a random,
+        unguessable link code with it, your account identifier and the time you shared it.{" "}
+        <strong>Anyone who knows the link</strong> can read the prompt&apos;s title and text there,
+        even without an account; your name, your email address and the rest of your content do not
+        appear there. If you change the text, the link shows the new version. The page is marked so
+        that search engines should not include it. Before you share, we point out keys and personal
+        details that we recognise in the text.
       </p>
       <p>
-        Widerrufst du die Freigabe oder löschst du den Prompt oder dein Konto, löschen wir den
-        Link-Code, und der Link führt ins Leere. Was andere vorher gelesen, kopiert oder
-        weitergegeben haben, können wir nicht zurückholen. Wie oft der Link aufgerufen werden kann,
-        begrenzen wir je IP-Adresse der aufrufenden Person (siehe „Nutzungs- und Protokolldaten“).
+        If you revoke the share or delete the prompt or your account, we delete the link code and the
+        link leads nowhere. We cannot retrieve what others have read, copied or passed on before
+        then. We limit how often the link can be opened per IP address of the person opening it (see
+        “Usage and log data”).
       </p>
-      <h3>Anhänge im Chat (optional)</h3>
+      <h3>Chat attachments (optional)</h3>
       <p>
-        An eine Chat-Nachricht kannst du <strong>Fotos und Dateien</strong> hängen (Bilder wie
-        Screenshots sowie Text-, Code- und Konfigurationsdateien, höchstens{" "}
-        {MAX_ATTACHMENTS_PER_MESSAGE} je Nachricht). Fotos verkleinert dein Browser vor dem Senden.
-        Wir speichern sie in einem privaten Dateispeicher, auf den nur dein Konto Zugriff hat,
-        zusammen mit dem Dateinamen, und zeigen sie dir über kurzlebige Adressen im Chat wieder an.
-        Insgesamt kann ein Konto höchstens {MAX_ATTACHMENT_STORAGE_MB} MB an Anhängen belegen.
-      </p>
-      <p>
-        Damit das Modell sie berücksichtigen kann, gehen sie bei der Antwort an den Modellanbieter
-        (Ziffer 4). Das gilt auch für spätere Antworten im selben Chat, solange die Nachricht im
-        Verlauf steht: begrenzt auf die jüngsten Anhänge, Textdateien nur zu Beginn gekürzt. Wir
-        durchsuchen Anhänge nicht und werten sie nicht für andere Zwecke aus. Löschst du den Chat,
-        das Projekt oder dein Konto, werden die Dateien aus dem Speicher mit gelöscht.
-      </p>
-      <h3>Projekt-Gedächtnis (optional)</h3>
-      <p>
-        Startest du in einem Projekt die Analyse für das <strong>Projekt-Gedächtnis</strong>, werten
-        wir die angehängten Dateien und Screenshots aus und, falls du eines angibst, ein{" "}
-        <strong>öffentliches GitHub-Repository</strong>. Dafür ruft unser Server bei GitHub die
-        öffentlich zugänglichen Angaben und einzelne Dateien dieses Repositorys ab; GitHub erfährt
-        dabei nur Besitzer- und Repository-Namen, nicht, wer du bist. Die Inhalte gehen zur
-        Auswertung an den Modellanbieter (Ziffer 4). Gespeichert werden nur das Ergebnis, also eine
-        kurze Zusammenfassung von Technik, Aufbau und Konventionen deines Projekts, die Adresse des
-        Repositorys und die Namen der ausgewerteten Quellen, nicht deren Inhalt.
-      </p>
-      <h3>Sprachmodus (Mikrofon, optional)</h3>
-      <p>
-        Wenn du im Chat den optionalen <strong>Sprachmodus</strong> nutzt, greifst du über eine
-        Funktion deines Browsers auf dein <strong>Mikrofon</strong> zu, um eine Nachricht zu
-        diktieren statt zu tippen. Die Spracherkennung selbst läuft nicht über unsere Server,
-        sondern über deinen Browser, siehe dazu Ziffer 4. Bei uns kommt ausschliesslich der
-        daraus erzeugte <strong>Text</strong> an, wie bei einer getippten Nachricht. Der
-        Sprachmodus ist rein optional und braucht deine ausdrückliche Freigabe des Mikrofons;
-        ohne sie funktioniert der Chat unverändert über die Tastatur.
+        You can attach <strong>photos and files</strong> to a chat message (images such as
+        screenshots as well as text, code and configuration files, at most{" "}
+        {MAX_ATTACHMENTS_PER_MESSAGE} per message). Your browser scales photos down before sending
+        them. We store them, together with the file name, in private file storage that only your
+        account can access, and show them to you again in the chat via short-lived addresses. In
+        total, an account can use at most {MAX_ATTACHMENT_STORAGE_MB} MB for attachments.
       </p>
       <p>
-        Bevor du ihn zum ersten Mal nutzt, fragen wir dich, ob du damit einverstanden bist, dass
-        dein Browser die Aufnahme an den Anbieter der Spracherkennung schickt (Ziffer 4). Deine
-        Zustimmung merkt sich dein Browser, nicht wir (Eintrag{" "}
-        <code>pp-voice-consent</code>, siehe <a href="/cookies">Cookie-Richtlinie</a>). Du kannst
-        sie jederzeit im Sprachmodus widerrufen oder den Eintrag in deinem Browser löschen.
+        So that the model can take them into account, they go to the model provider when it replies
+        (section 4). This also applies to later replies in the same chat as long as the message is
+        in the history: limited to the most recent attachments, with text files shortened to their
+        beginning. We do not search attachments or use them for any other purpose. If you delete the
+        chat, the project or your account, the files are deleted from storage as well.
       </p>
-      <h3>Eigene API-Schlüssel (optional)</h3>
+      <h3>Project memory (optional)</h3>
       <p>
-        Wenn du in den Einstellungen einen <strong>eigenen Zugang zu einem Modellanbieter</strong>{" "}
-        hinterlegst, speichern wir diesen Schlüssel <strong>verschlüsselt</strong> (AES-256-GCM) mit
-        einem Schlüssel, der ausserhalb der Datenbank auf dem Server liegt. Er wird ausschliesslich
-        dazu verwendet, deine Anfragen bei deinem Anbieter auszuführen, und niemals im Klartext
-        angezeigt. Du kannst ihn jederzeit wieder entfernen.
+        If you start the analysis for a project&apos;s <strong>project memory</strong>, we analyse
+        the attached files and screenshots and, if you give one, a{" "}
+        <strong>public GitHub repository</strong>. For this, our server fetches the publicly
+        available details and individual files of that repository from GitHub; GitHub only learns
+        the owner and repository name, not who you are. The content goes to the model provider for
+        analysis (section 4). We only store the result, meaning a short summary of your
+        project&apos;s technology, structure and conventions, the repository&apos;s address and the
+        names of the sources analysed, not their content.
       </p>
-      <h3>Kontaktformular</h3>
+      <h3>Voice mode (microphone, optional)</h3>
       <p>
-        Schreibst du mir über das Formular auf der <a href="/contact">Kontaktseite</a>, bearbeiten
-        wir deine <strong>E-Mail-Adresse</strong>, deine Nachricht, das gewählte Thema und, wenn du
-        ihn angibst, deinen Namen. Die Nachricht geht per E-Mail an uns (Versand über Resend, siehe
-        Ziffer 4); wir speichern sie nicht in unserer Datenbank. Auf der Seite läuft die
-        Mensch-Prüfung von Cloudflare, dabei wird deine IP-Adresse übermittelt, und wir zählen die
-        Nachrichten je IP-Adresse, um Missbrauch zu begrenzen. Meldest du über das Formular einen
-        rechtswidrigen Inhalt (Thema „Rechtswidrigen Inhalt melden“), schicken wir dir zusätzlich eine
-        Eingangsbestätigung an deine Adresse, ohne deine Nachricht darin zu wiederholen. Du kannst
-        uns auch direkt per E-Mail schreiben.
+        If you use the optional <strong>voice mode</strong> in the chat, you use a feature of your
+        browser to access your <strong>microphone</strong> so that you can dictate a message instead
+        of typing it. The speech recognition itself does not run on our servers but through your
+        browser; see section 4. All we receive is the resulting <strong>text</strong>, just as with
+        a typed message. Voice mode is entirely optional and needs your explicit permission to use
+        the microphone; without it, the chat works as usual via the keyboard.
       </p>
-      <h3>Nutzungs- und Protokolldaten</h3>
       <p>
-        Zum Schutz vor Missbrauch und zur Begrenzung der Anfragen (Rate-Limiting) bearbeiten wir
-        deine <strong>IP-Adresse</strong> sowie technische Zeitstempel. Beim Anmelden, Registrieren
-        und beim Zurücksetzen des Passworts wird deine IP-Adresse zusätzlich an den Captcha-Dienst
-        von Cloudflare übermittelt, um automatisierte Zugriffe abzuwehren (siehe Ziffer 4). Wir
-        führen serverseitige Fehler- und Betriebsprotokolle, in denen Zugangsdaten und Schlüssel
-        automatisch unkenntlich gemacht werden. Diese Daten dienen ausschliesslich dem sicheren
-        Betrieb und werden nicht zur Profilbildung verwendet.
+        Before you use it for the first time, we ask whether you agree to your browser sending the
+        recording to the speech recognition provider (section 4). Your browser remembers your
+        consent, not us (entry <code>pp-voice-consent</code>, see the{" "}
+        <a href="/cookies">cookie policy</a>). You can withdraw it at any time in voice mode or
+        delete the entry in your browser.
       </p>
-      <h3>Sicherheitsprotokoll</h3>
+      <h3>Your own API keys (optional)</h3>
       <p>
-        Einzelne sicherheitsrelevante Vorgänge halten wir länger fest: das Speichern, Umschalten und
-        Entfernen eigener API-Schlüssel, das Erteilen und Widerrufen der Einwilligung für Z.ai, das
-        Freigeben und Abmelden von Terminals, das Ein- und Ausschalten des zweiten Faktors und das
-        Löschen des Kontos. Gespeichert werden Art und Zeitpunkt des Vorgangs, deine Konto-Kennung und
-        kurze technische Angaben wie der Name des Anbieters, nie deine E-Mail-Adresse, ein Schlüssel
-        oder Inhalte.
+        If you add <strong>your own access to a model provider</strong> in the settings, we store
+        this key <strong>encrypted</strong> (AES-256-GCM) with a key that is kept on the server
+        outside the database. It is used solely to carry out your requests with your provider and is
+        never displayed in plain text. You can remove it again at any time.
       </p>
-      <h3>Terminal-Anmeldung (optional)</h3>
+      <h3>Contact form</h3>
       <p>
-        Meldest du ein Terminal an, zeigen wir dir zur Prüfung, von welcher IP-Adresse, von welchem
-        ungefähren Ort und mit welchem Programm die Anfrage kam. Diese Angaben löschen wir spätestens
-        einen Tag nach Ablauf der Anfrage. Angemeldete Terminals führen wir mit dem Gerätenamen, den das
-        Terminal angibt, und den Zeitpunkten der Anmeldung und der letzten Nutzung, bis du sie abmeldest,
-        höchstens 30 Tage.
+        If you write to us using the form on the <a href="/contact">contact page</a>, we process your{" "}
+        <strong>email address</strong>, your message, the topic you chose and, if you give it, your
+        name. The message is sent to us by email (delivered via Resend, see section 4); we do not
+        store it in our database. The page runs Cloudflare&apos;s human verification, which
+        transmits your IP address, and we count messages per IP address to limit abuse. If you use
+        the form to report illegal content (topic “Report illegal content”), we also send an
+        acknowledgement of receipt to your address, without repeating your message in it. You can
+        also write to us directly by email.
       </p>
-      <h3>Zweiter Faktor (optional)</h3>
+      <h3>Usage and log data</h3>
       <p>
-        Richtest du ihn ein, speichert unser Anmeldedienst (Supabase, Ziffer 4) den Schlüssel für deine
-        Authenticator-App. Deine Wiederherstellungscodes speichern wir nur als Hash.
+        To protect against abuse and to limit requests (rate limiting), we process your{" "}
+        <strong>IP address</strong> and technical timestamps. When you sign in, sign up or reset
+        your password, your IP address is also sent to Cloudflare&apos;s captcha service to fend off
+        automated access (see section 4). We keep server-side error and operating logs in which
+        login details and keys are automatically masked. This data serves solely to run the service
+        securely and is not used for profiling.
       </p>
-      <h3>Messung der Ladegeschwindigkeit</h3>
+      <h3>Security log</h3>
       <p>
-        Damit wir sehen, wie schnell PromptPrinter bei dir lädt und wo es hakt, messen wir mit{" "}
-        <strong>Vercel Speed Insights</strong> die Ladezeiten der Seiten (die sogenannten Web
-        Vitals). Dein Browser meldet dazu bei jedem Seitenaufruf Messwerte an Vercel. Mit jedem
-        Messwert werden gespeichert: die aufgerufene Seite, die Netzwerkgeschwindigkeit, Browser,
-        Gerätetyp und Betriebssystem, das Land, die Art des Messwerts samt dem betroffenen
-        Seitenelement, die Version der Messbibliothek und der Zeitpunkt des Empfangs. Adressen mit
-        einer Kennung, etwa die eines einzelnen Chats, Projekts oder geteilten Prompts, kürzen wir
-        vor dem Senden auf ein Muster, und Angaben hinter einem Fragezeichen oder Doppelkreuz in der Adresse senden wir gar
-        nicht erst mit. Nach Angaben von Vercel sind die Messwerte weder einer einzelnen Person noch
-        einer IP-Adresse zugeordnet und erlauben es nicht, einen Besuch über mehrere Seiten hinweg
-        nachzuvollziehen. Dafür werden weder Cookies gesetzt noch Daten in deinem Browser gespeichert.
+        We keep a longer record of certain security-relevant events: saving, switching and removing
+        your own API keys, giving and withdrawing consent for Z.ai, approving and signing out
+        terminals, turning the second factor on and off, and deleting the account. We store the type
+        and time of the event, your account identifier and brief technical details such as the
+        provider&apos;s name, never your email address, a key or any content.
+      </p>
+      <h3>Terminal sign-in (optional)</h3>
+      <p>
+        If you sign in a terminal, we show you, so that you can check it, which IP address,
+        approximate location and program the request came from. We delete this information no later
+        than one day after the request expires. We keep signed-in terminals on record with the device
+        name the terminal reports and the times of sign-in and last use until you sign them out, for
+        at most 30 days.
+      </p>
+      <h3>Second factor (optional)</h3>
+      <p>
+        If you set one up, our sign-in service (Supabase, section 4) stores the key for your
+        authenticator app. We store your recovery codes only as a hash.
+      </p>
+      <h3>Measuring loading speed</h3>
+      <p>
+        So that we can see how quickly PromptPrinter loads for you and where it gets stuck, we use{" "}
+        <strong>Vercel Speed Insights</strong> to measure how long pages take to load (the so-called
+        Web Vitals). For this, your browser reports measurements to Vercel on every page view. Stored
+        with each measurement are: the page visited, the network speed, browser, device type and
+        operating system, the country, the type of measurement together with the page element
+        concerned, the version of the measuring library and the time it was received. Addresses
+        containing an identifier, such as those of a single chat, project or shared prompt, are
+        reduced to a pattern before sending, and anything after a question mark or hash sign in the
+        address is not sent at all. According to Vercel, the measurements are not linked to any
+        individual person or IP address and do not make it possible to follow a visit across several
+        pages. No cookies are set for this and no data is stored in your browser.
       </p>
       <h3>Cookies</h3>
       <p>
-        Wir setzen ausschliesslich <strong>technisch notwendige Cookies</strong> ein: Anmelde-Cookies
-        unseres Authentifizierungs-Dienstes (Präfix <code>sb-</code>), die deine Sitzung
-        aufrechterhalten, und zwei Cookies für die Seitenleiste (<code>pp-sidebar</code>,{" "}
-        <code>pp-sidebar-width</code>), die keine Personendaten enthalten. Deine Theme-Einstellung
-        (hell/dunkel) und deine Zustimmung zum Sprachmodus liegen im lokalen Speicher deines
-        Browsers und werden nicht an uns übertragen. Es
-        kommen <strong>keine Tracking-, Analyse- oder Werbe-Cookies</strong> zum Einsatz und wir
-        betreiben kein Drittanbieter-Tracking; die oben beschriebene Messung der Ladegeschwindigkeit
-        arbeitet ohne Cookies. Weil alle eingesetzten Cookies
-        technisch notwendig sind, ist dafür keine Einwilligung erforderlich, es gibt daher bewusst
-        kein Cookie-Banner. Jeden Eintrag mit Zweck und Speicherdauer sowie den Weg, Cookies
-        abzulehnen, findest du in der <a href="/cookies">Cookie-Richtlinie</a>.
+        We only use <strong>strictly necessary cookies</strong>: sign-in cookies from our
+        authentication service (prefix <code>sb-</code>), which keep you signed in, and two cookies
+        for the sidebar (<code>pp-sidebar</code>, <code>pp-sidebar-width</code>), which contain no
+        personal data. Your theme setting (light/dark) and your consent to voice mode are kept in
+        your browser&apos;s local storage and are not sent to us.{" "}
+        <strong>No tracking, analytics or advertising cookies</strong> are used, and we do not use
+        any third-party tracking; the measurement of loading speed described above works without
+        cookies. Because all the cookies we use are strictly necessary, no consent is required for
+        them, which is why there is deliberately no cookie banner. You will find each entry with its
+        purpose and storage period, and how to refuse cookies, in the{" "}
+        <a href="/cookies">cookie policy</a>.
       </p>
 
-      <h2>3. Zwecke und Rechtsgrundlagen</h2>
+      <h2>3. Purposes and legal bases</h2>
       <ul>
         <li>
-          <strong>Bereitstellung des Dienstes</strong> (Konto, Erstellung und Speicherung von
-          Projekten, KI-Generierung, Teilen gespeicherter Prompts per Link), zur Erfüllung des
-          Nutzungsvertrags (Art. 6 Abs. 1 lit. b
-          DSGVO; Art. 31 Abs. 1 revDSG).
+          <strong>Providing the service</strong> (account, creating and storing projects, AI
+          generation, sharing saved prompts by link), to perform the contract of use (Art. 6(1)(b)
+          GDPR; Art. 31(1) FADP).
         </li>
         <li>
-          <strong>Sicherheit und Missbrauchsschutz</strong> (Rate-Limiting, Captcha auf den
-          Anmeldeformularen, Protokolle), aufgrund unseres berechtigten Interesses am stabilen und
-          sicheren Betrieb und am Schutz vor automatisierten Angriffen (Art. 6 Abs. 1 lit. f DSGVO;
-          Art. 31 Abs. 1 revDSG).
+          <strong>Security and protection against abuse</strong> (rate limiting, captcha on the
+          sign-in forms, logs), based on our legitimate interest in stable and secure operation and
+          in protection against automated attacks (Art. 6(1)(f) GDPR; Art. 31(1) FADP).
         </li>
         <li>
-          <strong>Messung der Ladegeschwindigkeit</strong> (Vercel Speed Insights), aufgrund unseres
-          berechtigten Interesses, den Dienst schnell zu halten und Leistungsprobleme zu erkennen
-          (Art. 6 Abs. 1 lit. f DSGVO; Art. 31 Abs. 1 revDSG).
+          <strong>Measuring loading speed</strong> (Vercel Speed Insights), based on our legitimate
+          interest in keeping the service fast and detecting performance problems (Art. 6(1)(f)
+          GDPR; Art. 31(1) FADP).
         </li>
         <li>
-          <strong>Beantwortung deiner Anfragen</strong> über das Kontaktformular oder per E-Mail,
-          aufgrund unseres berechtigten Interesses, dir zu antworten, und, wenn es um dein Konto
-          oder den Vertrag geht, zu dessen Erfüllung (Art. 6 Abs. 1 lit. b und f DSGVO; Art. 31
-          Abs. 1 revDSG).
+          <strong>Answering your enquiries</strong> via the contact form or by email, based on our
+          legitimate interest in replying to you and, where it concerns your account or the
+          contract, to perform it (Art. 6(1)(b) and (f) GDPR; Art. 31(1) FADP).
         </li>
         <li>
-          <strong>KI-Verarbeitung deiner Eingaben</strong> zur Erzeugung der Antworten im Chat und,
-          wenn du es startest, zur Analyse für das Projekt-Gedächtnis, zur Erfüllung des
-          Nutzungsvertrags und, soweit sie an Z.ai gehen, aufgrund deiner Einwilligung (Ziffer 5).
+          <strong>AI processing of your input</strong> to generate the replies in the chat and, if
+          you start it, for the project memory analysis, to perform the contract of use and, insofar
+          as your input goes to Z.ai, based on your consent (section 5).
         </li>
       </ul>
       <p>
-        Für ein Konto brauchen wir eine E-Mail-Adresse oder die Anmeldung über Google bzw. GitHub;
-        ohne sie können wir den Dienst nicht bereitstellen. Alle übrigen Angaben sind freiwillig.
+        For an account, we need an email address or sign-in through Google or GitHub; without it,
+        we cannot provide the service. All other information is voluntary.
       </p>
       <p>
-        Wir treffen keine automatisierten Einzelentscheidungen, die dir gegenüber rechtliche Wirkung
-        entfalten oder dich erheblich beeinträchtigen, und wir betreiben kein Profiling. Die KI
-        erzeugt Textvorschläge für dich, sie entscheidet nichts über dich.
+        We do not make any automated individual decisions that have legal effects on you or
+        significantly affect you, and we do not carry out profiling. The AI generates text
+        suggestions for you; it does not decide anything about you.
       </p>
 
-      <h2>4. Eingesetzte Dienste und Auftragsbearbeiter</h2>
+      <h2>4. Services used and processors</h2>
       <p>
-        Wir setzen sorgfältig ausgewählte Dienstleister ein, die Daten in unserem Auftrag bearbeiten,
-        jeweils auf Grundlage der von diesen Anbietern bereitgestellten Vereinbarungen zur
-        Auftragsbearbeitung:
+        We use carefully selected service providers that process data on our behalf, in each case on
+        the basis of the data processing agreements these providers make available:
       </p>
       <ul>
         <li>
-          <strong>Supabase</strong> (Supabase Pte. Ltd., Singapur): Authentifizierung, Datenbank und
-          Dateispeicher für deine Konto- und Inhaltsdaten, einschliesslich hochgeladener
-          Projektdateien und Chat-Anhänge.
-          Datenregion: {LEGAL.dataRegion}. Nach den Bedingungen von Supabase kann die Bearbeitung
-          auch dort stattfinden, wo Supabase oder seine Unterauftragnehmer Einrichtungen betreiben.
+          <strong>Supabase</strong> (Supabase Pte. Ltd., Singapore): authentication, database and
+          file storage for your account and content data, including uploaded project files and chat
+          attachments. Data region: {LEGAL.dataRegion}. Under Supabase&apos;s terms, processing may
+          also take place wherever Supabase or its subprocessors operate facilities.
         </li>
         <li>
-          <strong>Resend</strong> (Plus Five Five, Inc., USA): Versand der System-E-Mails, nämlich
-          des Links zum Zurücksetzen deines Passworts und, wenn sie ausgelöst werden, der Mails zur
-          Bestätigung oder Änderung deiner E-Mail-Adresse, ausserdem die Zustellung der Nachrichten
-          aus dem Kontaktformular an uns. Dafür werden deine{" "}
-          <strong>E-Mail-Adresse</strong> und der Inhalt der jeweiligen Nachricht (Link, Zeitpunkt)
-          an den Anbieter übermittelt. Für unsere Absenderadresse ist die Region Irland eingestellt;
-          nach der Vereinbarung zur Auftragsbearbeitung kann die Bearbeitung dennoch überwiegend
-          in den USA stattfinden. Resend gibt an, unter dem EU-US Data Privacy Framework
-          zertifiziert zu sein; ergänzend gelten die Standardvertragsklauseln in seiner
-          Vereinbarung zur Auftragsbearbeitung. Nach Angaben von Resend werden Mailinhalte 30 Tage
-          aufbewahrt.
+          <strong>Resend</strong> (Plus Five Five, Inc., USA): sending the system emails, namely the
+          link to reset your password and, when they are triggered, the emails to confirm or change
+          your email address, as well as delivering messages from the contact form to us. For this,
+          your <strong>email address</strong> and the content of the message in question (link,
+          time) are transmitted to the provider. The region set for our sender address is Ireland;
+          under the data processing agreement, processing may nevertheless take place mainly in the
+          USA. Resend states that it is certified under the EU-US Data Privacy Framework; in
+          addition, the Standard Contractual Clauses in its data processing agreement apply.
+          According to Resend, email content is kept for 30 days.
         </li>
         <li>
-          <strong>{LEGAL.appHost}</strong>: Betrieb und Auslieferung der Anwendung. Dabei fallen
-          serverseitige Zugriffs- und Fehlerprotokolle an.
+          <strong>{LEGAL.appHost}</strong>: running and delivering the application. This produces
+          server-side access and error logs.
         </li>
         <li>
-          <strong>Vercel Speed Insights</strong> (Vercel Inc., USA): Messung der Ladegeschwindigkeit,
-          siehe Ziffer 2. Das Messskript wird über unsere eigene Adresse ausgeliefert, die Messwerte
-          gehen an Vercel.
+          <strong>Vercel Speed Insights</strong> (Vercel Inc., USA): measuring loading speed, see
+          section 2. The measuring script is served from our own address; the measurements go to
+          Vercel.
         </li>
         <li>
-          <strong>Cloudflare</strong> (Cloudflare, Inc.): Captcha (Turnstile) auf den Formularen für
-          Anmeldung, Registrierung, Passwort-Zurücksetzen und Kontakt. Dazu wird ein Skript von Cloudflare in
-          deinem Browser geladen und deine <strong>IP-Adresse</strong> sowie technische
-          Browser-Merkmale werden zur Prüfung übermittelt, ob die Anfrage automatisiert ist.
+          <strong>Cloudflare</strong> (Cloudflare, Inc.): captcha (Turnstile) on the forms for
+          signing in, signing up, resetting your password and contacting us. For this, a script from
+          Cloudflare is loaded in your browser, and your <strong>IP address</strong> and technical
+          characteristics of your browser are transmitted to check whether the request is automated.
         </li>
         <li>
-          <strong>Z.ai</strong> (JINGSHENG HENGXING TECHNOLOGY PTE. LTD., Singapur, die internationale
-          Plattform des chinesischen KI-Unternehmens Zhipu AI): deine Chat-Nachrichten und der
-          jeweilige Projektkontext, angehängte Fotos und Dateien, beim Projekt-Gedächtnis auch
-          Projektdateien, Screenshots und Repository-Inhalte, werden zur Erzeugung der Antwort an
-          die Z.ai-API übermittelt. Nach
-          Angaben von Z.ai werden sie in der Regel in <strong>Singapur</strong> bearbeitet. Eine
-          Bearbeitung durch Konzerngesellschaften in <strong>China</strong> können wir nicht
-          ausschliessen. Nach der Vereinbarung zur Auftragsbearbeitung von Z.ai speichert Z.ai die
-          Inhalte von API-Anfragen nicht auf seinen Servern, sondern verarbeitet sie in Echtzeit.
+          <strong>Z.ai</strong> (JINGSHENG HENGXING TECHNOLOGY PTE. LTD., Singapore, the
+          international platform of the Chinese AI company Zhipu AI): your chat messages and the
+          project context in question, attached photos and files, and for the project memory also
+          project files, screenshots and repository content, are sent to the Z.ai API to generate the
+          reply. According to Z.ai, they are usually processed in <strong>Singapore</strong>. We
+          cannot rule out processing by group companies in <strong>China</strong>. Under Z.ai&apos;s
+          data processing agreement, Z.ai does not store the content of API requests on its servers
+          but processes it in real time.
         </li>
         <li>
-          <strong>Upstash</strong> (Upstash Inc., USA): Rate-Limiting und Kontingentzählung;
-          bearbeitet zu diesem Zweck deine IP-Adresse bzw. eine Nutzerkennung. Datenregion: EU
-          (Frankfurt).
+          <strong>Upstash</strong> (Upstash Inc., USA): rate limiting and quota counting; for this
+          purpose, it processes your IP address or a user identifier. Data region: EU (Frankfurt).
         </li>
       </ul>
       <DatenschutzWeitereEmpfaenger />
 
       <DatenschutzDrittlaender />
 
-      <h2>6. Speicherdauer</h2>
+      <h2>6. Storage period</h2>
       <p>
-        Wir speichern deine Konto- und Inhaltsdaten, solange dein Konto besteht. Löschst du dein
-        Konto, werden Profil, Chats samt Anhängen, Projekte, gespeicherte Prompts sowie hochgeladene
-        Projektdateien gelöscht. Dasselbe gilt für Anhänge, wenn du einen einzelnen Chat oder ein
-        Projekt löschst. Eine Freigabe per Link speichern wir, bis du sie widerrufst oder den Prompt
-        oder dein Konto löschst. Zähler für Rate-Limiting liegen in einem
-        Zwischenspeicher mit automatischem Ablauf (je nach Zweck von wenigen Minuten bis zu 45 Tagen)
-        und werden danach selbsttätig entfernt. Nachrichten aus dem Kontaktformular und E-Mails an uns
-        bewahren wir in unserem Postfach so lange auf, wie wir sie für die Antwort und mögliche
-        Rückfragen brauchen. Der E-Mail-Dienst (Ziffer 4) bewahrt die Mailinhalte, auch die des
-        Kontaktformulars, nach eigenen Angaben 30 Tage auf. Server- und Fehlerprotokolle unseres Hosting-Anbieters
-        sowie die Messwerte zur Ladegeschwindigkeit werden nach dessen Aufbewahrungsfristen gelöscht. Gesetzliche Aufbewahrungspflichten
-        bleiben vorbehalten.
-        Sprachaufnahmen aus dem Sprachmodus durchlaufen unsere Server nicht und werden von uns
-        nicht gespeichert (Ziffer 4); wie lange dein Browser-Anbieter sie bei sich verarbeitet,
-        richtet sich nach dessen eigenen Bestimmungen. Das Sicherheitsprotokoll löschen wir nach 180 Tagen
-        automatisch, auch wenn du dein Konto vorher löschst.
+        We store your account and content data for as long as your account exists. If you delete your
+        account, your profile, chats including attachments, projects, saved prompts and uploaded
+        project files are deleted. The same applies to attachments when you delete a single chat or
+        project. We keep a share link until you revoke it or delete the prompt or your account.
+        Rate-limiting counters are kept in a cache that expires automatically (depending on the
+        purpose, from a few minutes up to 45 days) and are then removed automatically. We keep
+        messages from the contact form and emails to us in our mailbox for as long as we need them to
+        reply and for any follow-up questions. According to its own statements, the email service
+        (section 4) keeps email content, including that of the contact form, for 30 days. Server and
+        error logs of our hosting provider and the loading speed measurements are deleted according
+        to its retention periods. This is subject to any statutory retention obligations. Voice
+        recordings from voice mode do not pass through our servers and are not stored by us (section
+        4); how long your browser&apos;s provider processes them is governed by its own terms. We
+        automatically delete the security log after 180 days, even if you delete your account before
+        then.
       </p>
 
-      <h2>7. Deine Rechte</h2>
-      <p>Du hast (im Rahmen des anwendbaren Rechts) das Recht auf:</p>
+      <h2>7. Your rights</h2>
+      <p>Within the scope of applicable law, you have the following rights:</p>
       <ul>
-        <li>Auskunft über die zu dir bearbeiteten Personendaten;</li>
-        <li>Berichtigung unrichtiger Daten;</li>
-        <li>Löschung deiner Daten;</li>
-        <li>Einschränkung der Bearbeitung und Widerspruch;</li>
-        <li>Datenübertragbarkeit (Herausgabe in einem gängigen Format).</li>
+        <li>access to the personal data processed about you;</li>
+        <li>rectification of inaccurate data;</li>
+        <li>erasure of your data;</li>
+        <li>restriction of processing and objection;</li>
+        <li>data portability (receiving your data in a common format).</li>
       </ul>
       <p>
-        Zur Ausübung dieser Rechte genügt eine Nachricht an{" "}
-        <a href={`mailto:${LEGAL.email}`}>{LEGAL.email}</a>. Auskunft, Berichtigung und Herausgabe
-        deiner Daten bearbeiten wir manuell, es gibt dafür (noch) keine Schaltfläche in der App; wir
-        antworten so rasch wie möglich, spätestens innerhalb von 30 Tagen. Das Löschen deines Kontos
-        kannst du dagegen jederzeit selbst auslösen, siehe Ziffer 8. Du hast zudem das Recht, dich
-        bei einer Aufsichtsbehörde zu beschweren, in der Schweiz beim Eidgenössischen Datenschutz-
-        und Öffentlichkeitsbeauftragten (EDÖB), in der EU bei der für dich zuständigen
-        Datenschutzbehörde.
+        To exercise these rights, a message to <a href={`mailto:${LEGAL.email}`}>{LEGAL.email}</a>{" "}
+        is enough. We handle requests for access, rectification and a copy of your data manually;
+        there is no button for this in the app (yet). We reply as quickly as possible, at the latest
+        within 30 days. You can, however, delete your account yourself at any time; see section 8.
+        You also have the right to lodge a complaint with a supervisory authority: in Switzerland
+        with the Federal Data Protection and Information Commissioner (FDPIC), in the EU with the
+        data protection authority responsible for you.
       </p>
 
-      <h2>8. Konto und Daten löschen</h2>
+      <h2>8. Deleting your account and data</h2>
       <p>
-        Du kannst dein Konto jederzeit selbst löschen, direkt in der App unter{" "}
-        <strong>Einstellungen</strong>. Dabei werden dein Profil, deine Chats und Nachrichten, deine
-        Projekte samt hochgeladenen Dateien und Projekt-Gedächtnis, alle Anhänge deiner Chats, deine
-        gespeicherten Prompts samt ihren Freigaben per Link sowie hinterlegte API-Schlüssel
-        unwiderruflich entfernt. Die Löschung erfolgt sofort und nicht erst nach
-        einer Frist. Ausgenommen ist das Sicherheitsprotokoll (Ziffer 2): Seine Einträge enthalten nur
-        deine frühere Konto-Kennung und werden nach spätestens 180 Tagen automatisch gelöscht.
+        You can delete your account yourself at any time, directly in the app under{" "}
+        <strong>Settings</strong>. This irreversibly removes your profile, your chats and messages,
+        your projects including uploaded files and project memory, all attachments in your chats,
+        your saved prompts including their share links, and any API keys you have added. The
+        deletion happens immediately, not after a waiting period. The exception is the security log
+        (section 2): its entries contain only your former account identifier and are deleted
+        automatically after 180 days at the latest.
       </p>
 
-      <h2>9. Kontakt</h2>
+      <h2>9. Contact</h2>
       <p>
-        Bei Fragen zum Datenschutz erreichst du uns unter{" "}
+        If you have questions about data protection, you can reach us at{" "}
         <a href={`mailto:${LEGAL.email}`}>{LEGAL.email}</a>.
       </p>
     </LegalShell>

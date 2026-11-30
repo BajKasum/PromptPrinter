@@ -17,7 +17,7 @@
 export type StorageEntry = {
   /** Name, wie ihn der Browser in den Entwicklerwerkzeugen zeigt. */
   name: string;
-  kind: "Cookie" | "Lokaler Speicher (localStorage)";
+  kind: "Cookie" | "Local storage (localStorage)";
   /** Wer den Eintrag setzt. */
   setBy: string;
   purpose: string;
@@ -33,40 +33,40 @@ export const FIRST_PARTY_STORAGE: StorageEntry[] = [
     // Bibliotheks-Standard (400 Tage), siehe server/supabase/cookie-options.ts.
     name: "sb-…-auth-token",
     kind: "Cookie",
-    setBy: "PromptPrinter, über unseren Anmeldedienst Supabase",
+    setBy: "PromptPrinter, through our sign-in service Supabase",
     purpose:
-      "Hält deine Anmeldung aufrecht. Ohne dieses Cookie wüsste die App bei jedem Klick nicht mehr, wer du bist.",
-    when: "Nach dem Anmelden.",
+      "Keeps you signed in. Without this cookie, the app would forget who you are with every click.",
+    when: "After you sign in.",
     duration:
-      "Bis du dich abmeldest, höchstens 400 Tage. Bei grossen Sitzungen wird es in mehrere Teile mit der Endung .0, .1 usw. aufgeteilt.",
+      "Until you sign out, at most 400 days. For large sessions, it is split into several parts ending in .0, .1 and so on.",
   },
   {
     // PKCE: supabase-js legt `${storageKey}-code-verifier` an und entfernt es
     // beim Code-Tausch in /auth/callback wieder.
     name: "sb-…-auth-token-code-verifier",
     kind: "Cookie",
-    setBy: "PromptPrinter, über unseren Anmeldedienst Supabase",
+    setBy: "PromptPrinter, through our sign-in service Supabase",
     purpose:
-      "Ein Sicherheitswert, der verhindert, dass ein abgefangener Anmelde- oder Bestätigungslink von jemand anderem benutzt werden kann.",
-    when: "Während einer Anmeldung über Google oder GitHub und bei Links aus unseren E-Mails, etwa zum Bestätigen des Kontos oder Zurücksetzen des Passworts.",
-    duration: "Wird gelöscht, sobald die Anmeldung abgeschlossen ist.",
+      "A security value that prevents an intercepted sign-in or confirmation link from being used by someone else.",
+    when: "While you sign in through Google or GitHub, and with links from our emails, for example to confirm your account or reset your password.",
+    duration: "Deleted as soon as the sign-in is complete.",
   },
   {
     name: "pp-sidebar",
     kind: "Cookie",
     setBy: "PromptPrinter",
     purpose:
-      "Merkt sich, ob du die Seitenleiste ein- oder ausgeklappt hast. Enthält nur die Ziffer 0 oder 1.",
-    when: "Erst wenn du in der App die Seitenleiste ein- oder ausklappst.",
-    duration: "1 Jahr.",
+      "Remembers whether you have expanded or collapsed the sidebar. Contains only the digit 0 or 1.",
+    when: "Only once you expand or collapse the sidebar in the app.",
+    duration: "1 year.",
   },
   {
     name: "pp-sidebar-width",
     kind: "Cookie",
     setBy: "PromptPrinter",
-    purpose: "Merkt sich, wie breit du die Seitenleiste gezogen hast. Enthält nur eine Pixelzahl.",
-    when: "Erst wenn du in der App die Breite der Seitenleiste veränderst.",
-    duration: "1 Jahr.",
+    purpose: "Remembers how wide you have dragged the sidebar. Contains only a number of pixels.",
+    when: "Only once you change the width of the sidebar in the app.",
+    duration: "1 year.",
   },
   {
     // shared/i18n/locales.ts (LOCALE_COOKIE). Gesetzt von der Sprachwahl
@@ -76,29 +76,29 @@ export const FIRST_PARTY_STORAGE: StorageEntry[] = [
     kind: "Cookie",
     setBy: "PromptPrinter",
     purpose:
-      "Merkt sich die Sprache, die du für die App gewählt hast. Enthält nur ein Sprachkürzel wie de oder en.",
-    when: "Erst wenn du in der App eine Sprache wählst, oder beim ersten Aufruf auf einem neuen Gerät, wenn in deinem Konto schon eine gespeichert ist.",
-    duration: "1 Jahr.",
+      "Remembers the language you have chosen for the app. Contains only a language code such as de or en.",
+    when: "Only once you choose a language in the app, or the first time you open it on a new device if a language is already saved in your account.",
+    duration: "1 year.",
   },
   {
     // features/chat/hooks/use-voice-consent.ts. Der Wert ist die Fassung des
     // Hinweises, damit ein geänderter Hinweis neu gefragt wird.
     name: "pp-voice-consent",
-    kind: "Lokaler Speicher (localStorage)",
+    kind: "Local storage (localStorage)",
     setBy: "PromptPrinter",
     purpose:
-      "Merkt sich, dass du dem Hinweis zur Spracherkennung deines Browsers zugestimmt hast. Enthält nur das Datum der Fassung des Hinweises und wird nie an uns übertragen.",
-    when: "Erst wenn du im Chat den Sprachmodus öffnest und auf „Einverstanden“ klickst.",
-    duration: "Bis du die Zustimmung im Sprachmodus widerrufst oder ihn in deinem Browser löschst.",
+      "Remembers that you have agreed to the notice about your browser's speech recognition. Contains only the date of the notice's version and is never sent to us.",
+    when: "Only once you open voice mode in the chat and click “I agree”.",
+    duration: "Until you withdraw your consent in voice mode or delete the entry in your browser.",
   },
   {
     // next-themes' Standard-storageKey, (app)/layout.tsx setzt keinen eigenen.
     name: "theme",
-    kind: "Lokaler Speicher (localStorage)",
+    kind: "Local storage (localStorage)",
     setBy: "PromptPrinter",
     purpose:
-      "Merkt sich, ob die App hell, dunkel oder passend zu deinem System erscheinen soll. Wird nie an uns übertragen.",
-    when: "Erst wenn du in der App ein Farbschema wählst.",
-    duration: "Bis du ihn in deinem Browser löschst.",
+      "Remembers whether the app should appear light, dark or matching your system. Never sent to us.",
+    when: "Only once you choose a colour scheme in the app.",
+    duration: "Until you delete it in your browser.",
   },
 ];

@@ -4,186 +4,181 @@ import { LEGAL } from "@/shared/lib/legal";
 import { pageMetadata } from "@/shared/lib/page-metadata";
 
 export const metadata: Metadata = pageMetadata({
-  title: "AGB",
-  description:
-    "Allgemeine Geschäftsbedingungen (Nutzungsbedingungen) für PromptPrinter.",
+  title: "Terms of service",
+  description: "The general terms and conditions (terms of use) for PromptPrinter.",
   path: "/terms",
 });
 
 export default function AgbPage() {
   return (
     <LegalShell
-      badge="Rechtliches"
-      title="Allgemeine Geschäftsbedingungen"
-      intro="Die Nutzungsbedingungen von PromptPrinter, kurz gehalten und in verständlicher Sprache."
+      badge="Legal"
+      title="Terms of service"
+      intro="The terms for using PromptPrinter, kept short and in plain language."
       updated={LEGAL.lastUpdated}
     >
-      <h2>1. Geltungsbereich und Anbieter</h2>
+      <h2>1. Scope and provider</h2>
       <p>
-        Diese Allgemeinen Geschäftsbedingungen (AGB) regeln die Nutzung des Dienstes PromptPrinter
-        (nachfolgend „Dienst“), angeboten von {LEGAL.operator}, {LEGAL.postalCity}, {LEGAL.country}.
-        Mit der Registrierung oder Nutzung des Dienstes akzeptierst du diese AGB. Die vollständigen
-        Anbieterangaben findest du im <a href="/legal-notice">Impressum</a>.
+        These terms of service (the “terms”) govern the use of the PromptPrinter service (the
+        “service”), provided by {LEGAL.operator}, {LEGAL.postalCity}, {LEGAL.country}. By signing up
+        for or using the service, you accept these terms. You will find the provider&apos;s full
+        details in the <a href="/legal-notice">legal notice</a>.
       </p>
 
-      <h2>2. Leistungsbeschreibung</h2>
+      <h2>2. Description of the service</h2>
       <p>
-        Der Dienst bietet einen KI-gestützten Chat mit Finn, der dich beim Formulieren,
-        Strukturieren und Verfeinern von Prompts für beliebige KI-Anwendungen (z. B. Claude,
-        ChatGPT, Gemini) unterstützt. Dazu kommen Projekte als Arbeitsbereiche mit eigenem Kontext,
-        das Anhängen von Dateien, ein Projekt-Gedächtnis, das deine Projektdateien und auf Wunsch ein
-        öffentliches GitHub-Repository auswertet, und das Speichern fertiger Prompts.
+        The service offers an AI-powered chat with Finn that helps you phrase, structure and refine
+        prompts for any AI application (such as Claude, ChatGPT or Gemini). It also offers projects
+        as workspaces with their own context, file attachments, a project memory that analyses your
+        project files and, if you wish, a public GitHub repository, and the saving of finished
+        prompts.
       </p>
       <p>
-        Der Dienst befindet sich in einer <strong>Beta-Phase</strong>. Funktionsumfang, Grenzen und
-        Verfügbarkeit können sich ändern, einzelne Funktionen können hinzukommen oder entfallen.
-      </p>
-
-      <h2>3. Registrierung und Konto</h2>
-      <p>
-        Für die Nutzung ist ein Konto erforderlich. Du musst mindestens 16 Jahre alt sein oder die
-        Zustimmung deiner gesetzlichen Vertretung haben. Du machst bei der Registrierung
-        wahrheitsgemässe Angaben und hältst deine Zugangsdaten geheim. Für Handlungen über dein Konto
-        bist du verantwortlich. Wenn du den Verdacht hast, dass dein Konto unbefugt genutzt wird,
-        informiere uns bitte umgehend.
+        The service is in a <strong>beta phase</strong>. Its features, limits and availability may
+        change, and individual features may be added or removed.
       </p>
 
-      <h2>4. Deine Inhalte</h2>
+      <h2>3. Registration and account</h2>
       <p>
-        Was du eingibst oder hochlädst, bleibt deins. Du räumst uns lediglich das Recht ein, diese
-        Inhalte zu speichern, zu verarbeiten und anzuzeigen, soweit das nötig ist, um den Dienst für
-        dich zu betreiben. Dazu gehört die Übermittlung an die eingesetzten Modellanbieter, um
-        überhaupt eine Antwort erzeugen zu können, siehe <a href="/privacy">Datenschutzerklärung</a>.
-      </p>
-      <p>
-        Du sicherst zu, dass du die nötigen Rechte an dem hast, was du eingibst oder hochlädst, und
-        dass es keine Rechte Dritter verletzt. Wir werten deine Inhalte nicht aus, um damit Modelle
-        zu trainieren.
+        You need an account to use the service. You must be at least 16 years old or have the
+        consent of your legal guardian. You give truthful information when you sign up and keep your
+        login details secret. You are responsible for anything done through your account. If you
+        suspect that someone is using your account without authorisation, please let us know
+        immediately.
       </p>
 
-      <h2>5. Nutzung der Ergebnisse</h2>
+      <h2>4. Your content</h2>
       <p>
-        Die Inhalte, die du über den Dienst erhältst, darfst du für eigene Zwecke frei verwenden. Du
-        bist allein dafür verantwortlich, wie du sie einsetzt, insbesondere für die Prüfung auf
-        rechtliche Zulässigkeit, Richtigkeit und Eignung für deinen konkreten Anwendungsfall.
+        What you enter or upload remains yours. You only grant us the right to store, process and
+        display this content to the extent necessary to run the service for you. This includes
+        passing it to the model providers we use, without which no answer could be generated at all;
+        see the <a href="/privacy">privacy policy</a>.
+      </p>
+      <p>
+        You confirm that you hold the necessary rights to what you enter or upload and that it does
+        not infringe any third-party rights. We do not use your content to train models.
       </p>
 
-      <h2>6. KI-generierte Inhalte: keine Gewähr</h2>
+      <h2>5. Use of the results</h2>
       <p>
-        Die Ergebnisse werden automatisiert durch KI-Modelle erzeugt und können{" "}
-        <strong>Fehler, Ungenauigkeiten oder unpassende Inhalte</strong> enthalten. Sie sind eine
-        Arbeitshilfe und keine fachliche, rechtliche oder sonstige Beratung. Wir übernehmen keine
-        Gewähr für Richtigkeit, Vollständigkeit oder Eignung der Ergebnisse für einen bestimmten
-        Zweck. Eine eigenverantwortliche Prüfung vor dem Einsatz ist erforderlich.
-      </p>
-      <p>
-        Gleiche Eingaben können zu unterschiedlichen Ergebnissen führen. Ein Anspruch auf ein
-        bestimmtes Ergebnis besteht nicht.
+        You may freely use the content you receive through the service for your own purposes. You
+        alone are responsible for how you use it, in particular for checking that it is lawful,
+        accurate and suitable for your specific use case.
       </p>
 
-      <h2>7. Pflichten der Nutzer</h2>
-      <p>Du verpflichtest dich, den Dienst nicht zu missbrauchen. Insbesondere unterlässt du es,</p>
+      <h2>6. AI-generated content: no guarantee</h2>
+      <p>
+        The results are generated automatically by AI models and may contain{" "}
+        <strong>errors, inaccuracies or unsuitable content</strong>. They are a working aid, not
+        professional, legal or any other kind of advice. We give no guarantee that the results are
+        accurate, complete or fit for a particular purpose. You must check them yourself before you
+        use them.
+      </p>
+      <p>
+        The same input can lead to different results. There is no entitlement to any particular
+        result.
+      </p>
+
+      <h2>7. Users&apos; obligations</h2>
+      <p>You agree not to misuse the service. In particular, you will not</p>
       <ul>
-        <li>rechtswidrige, rechteverletzende oder beleidigende Inhalte einzugeben;</li>
-        <li>technische Schutz- oder Begrenzungsmassnahmen (z. B. Rate-Limits) zu umgehen;</li>
-        <li>den Dienst automatisiert in einem Umfang zu nutzen, der den Betrieb beeinträchtigt;</li>
-        <li>auf Konten, Daten oder Systeme zuzugreifen, die dir nicht gehören;</li>
-        <li>
-          den Dienst zu nutzen, um ein konkurrierendes Produkt aufzubauen oder Modelle zu trainieren;
-        </li>
-        <li>Rechte Dritter oder geltendes Recht zu verletzen.</li>
+        <li>enter unlawful, infringing or offensive content;</li>
+        <li>circumvent technical protection or limiting measures (such as rate limits);</li>
+        <li>use the service in an automated way on a scale that impairs its operation;</li>
+        <li>access accounts, data or systems that do not belong to you;</li>
+        <li>use the service to build a competing product or to train models;</li>
+        <li>infringe the rights of third parties or break applicable law.</li>
       </ul>
       <p>
-        Einzelheiten dazu, welche Inhalte und welche Nutzung nicht erlaubt sind und was bei einem
-        Verstoss geschieht, stehen in der <a href="/acceptable-use">Nutzungsrichtlinie</a>. Sie
-        ist Bestandteil dieser AGB.
+        Details of which content and which uses are not allowed, and what happens in the event of a
+        breach, are set out in the <a href="/acceptable-use">acceptable use policy</a>. It forms
+        part of these terms.
       </p>
 
-      <h2>8. Nutzungsgrenzen</h2>
+      <h2>8. Usage limits</h2>
       <p>
-        Der Dienst enthält mengenmässige Grenzen, etwa für Chat-Antworten und für die Zahl
-        der Projekte, sowie einen stündlichen Missbrauchsschutz. Diese Grenzen halten den Betrieb
-        bezahlbar und stabil. Die jeweils geltenden Werte sind in der{" "}
-        <a href="/docs/plans-and-limits">Hilfe</a> dokumentiert und können angepasst werden; sie
-        werden nicht eingesetzt, um einzelne Nutzer zu benachteiligen.
+        The service has quantity limits, for example on chat replies and on the number of projects,
+        as well as hourly protection against abuse. These limits keep the service affordable and
+        stable. The values that currently apply are documented in the{" "}
+        <a href="/docs/plans-and-limits">help</a> and may be adjusted; they are not used to
+        disadvantage individual users.
       </p>
 
-      <h2>9. Eigene API-Keys</h2>
+      <h2>9. Your own API keys</h2>
       <p>
-        Du kannst einen eigenen Zugang zu einem Modellanbieter hinterlegen. Dann laufen deine
-        Anfragen über dein Konto bei diesem Anbieter, und das Nachrichtenlimit entfällt.
+        You can add your own access to a model provider. Your requests then run through your account
+        with that provider, and the message limit does not apply.
       </p>
       <p>
-        In diesem Fall gelten <strong>zusätzlich die Bedingungen und Preise deines Anbieters</strong>,
-        und die dort anfallenden Kosten trägst du selbst. Wir haben darauf keinen Einfluss und keinen
-        Zugriff. Hinterlegte Keys werden verschlüsselt gespeichert; du bist dafür verantwortlich, sie
-        bei deinem Anbieter zu widerrufen, wenn du sie hier entfernst.
-      </p>
-
-      <h2>10. Drittdienste</h2>
-      <p>
-        Der Dienst greift auf Dritte zurück, insbesondere auf Modellanbieter für die Erzeugung der
-        Antworten, auf Supabase für Konto, Datenbank und Dateispeicher, auf die Anmeldung über
-        Google oder GitHub sowie auf den Hosting-Anbieter. Wer das im Einzelnen ist und welche Daten
-        dorthin gelangen, steht in der <a href="/privacy">Datenschutzerklärung</a>. Für Dienste,
-        die wir nicht kontrollieren, übernehmen wir keine Verantwortung.
+        In this case, <strong>your provider&apos;s terms and prices also apply</strong>, and you
+        bear any costs incurred there yourself. We have no influence over this and no access to it.
+        Stored keys are encrypted; you are responsible for revoking them with your provider when you
+        remove them here.
       </p>
 
-      <h2>11. Verfügbarkeit</h2>
+      <h2>10. Third-party services</h2>
       <p>
-        Wir bemühen uns um eine möglichst hohe Verfügbarkeit, schulden jedoch keinen
-        unterbrechungsfreien Betrieb. Wartungsarbeiten, Störungen oder Anpassungen können zu
-        zeitweiligen Einschränkungen führen. Der Dienst wird als Solo-Projekt betrieben, es gibt
-        keine zugesicherte Reaktionszeit und keine Rufbereitschaft.
+        The service relies on third parties, in particular on model providers to generate the
+        answers, on Supabase for accounts, database and file storage, on sign-in through Google or
+        GitHub, and on the hosting provider. Who they are in detail and what data reaches them is
+        set out in the <a href="/privacy">privacy policy</a>. We accept no responsibility for
+        services we do not control.
       </p>
 
-      <h2>12. Geistiges Eigentum</h2>
+      <h2>11. Availability</h2>
       <p>
-        Der Dienst selbst, einschliesslich Software, Gestaltung, Marke und Maskottchen, steht dem
-        Anbieter zu und ist rechtlich geschützt. Diese AGB verschaffen dir daran keine Rechte,
-        abgesehen vom Recht, den Dienst bestimmungsgemäss zu nutzen. Deine eigenen Inhalte bleiben
-        davon unberührt, siehe Ziffer 4.
+        We aim for the highest possible availability but do not owe uninterrupted operation.
+        Maintenance, outages or changes may lead to temporary restrictions. The service is run as a
+        solo project; there is no guaranteed response time and no on-call support.
       </p>
 
-      <h2>13. Haftung</h2>
+      <h2>12. Intellectual property</h2>
       <p>
-        Wir haften für Schäden nur bei Vorsatz oder grober Fahrlässigkeit sowie bei der Verletzung
-        wesentlicher Vertragspflichten. Im Übrigen ist die Haftung (soweit gesetzlich zulässig)
-        ausgeschlossen. Für mittelbare Schäden, Folgeschäden sowie für Datenverlust wird nicht
-        gehaftet; bewahre wichtige Inhalte deshalb zusätzlich selbst auf. Eine Haftung, die
-        gesetzlich nicht beschränkt werden kann, bleibt unberührt.
+        The service itself, including its software, design, brand and mascot, belongs to the
+        provider and is protected by law. These terms do not give you any rights to it, apart from
+        the right to use the service as intended. Your own content is not affected by this; see
+        section 4.
       </p>
 
-      <h2>14. Sperrung und Kündigung</h2>
+      <h2>13. Liability</h2>
       <p>
-        Du kannst dein Konto jederzeit über die Einstellungen löschen. Wir können Konten bei
-        Verstössen gegen diese AGB oder zum Schutz des Dienstes sperren oder löschen, wo angemessen
-        mit vorheriger Benachrichtigung. Nach einer Löschung ist der Zugriff auf deine Inhalte
-        nicht mehr möglich. Informationen zur Datenlöschung findest du in unserer{" "}
-        <a href="/privacy">Datenschutzerklärung</a>. Bestimmungen, die ihrer Natur nach
-        fortgelten sollen, etwa zu geistigem Eigentum und Haftung, gelten weiter.
+        We are liable for damage only in cases of intent or gross negligence and for breaches of
+        material contractual obligations. Otherwise, liability is excluded (to the extent permitted
+        by law). We are not liable for indirect or consequential damage or for loss of data, so keep
+        your own copy of important content as well. Liability that cannot be limited by law remains
+        unaffected.
       </p>
 
-      <h2>15. Änderungen dieser AGB</h2>
+      <h2>14. Suspension and termination</h2>
       <p>
-        Wir können diese AGB anpassen, etwa bei Änderungen des Funktionsumfangs oder der Rechtslage.
-        Über wesentliche Änderungen informieren wir in geeigneter Form. Die jeweils aktuelle Fassung
-        ist auf dieser Seite abrufbar. Nutzt du den Dienst nach Inkrafttreten weiter, gilt das als
-        Zustimmung.
+        You can delete your account at any time in the settings. We may suspend or delete accounts
+        in the event of breaches of these terms or to protect the service, with prior notice where
+        appropriate. After deletion, your content can no longer be accessed. You will find
+        information on data deletion in our <a href="/privacy">privacy policy</a>. Provisions that
+        by their nature are meant to continue, such as those on intellectual property and
+        liability, remain in force.
       </p>
 
-      <h2>16. Anwendbares Recht und Gerichtsstand</h2>
+      <h2>15. Changes to these terms</h2>
       <p>
-        Es gilt schweizerisches Recht unter Ausschluss der Kollisionsnormen. Soweit gesetzlich
-        zulässig, ist Gerichtsstand {LEGAL.jurisdiction}. Zwingende Verbraucherschutzbestimmungen
-        deines Wohnsitzstaates bleiben unberührt.
+        We may amend these terms, for example when the features or the legal situation change. We
+        will inform you of material changes in an appropriate way. The current version is always
+        available on this page. If you continue to use the service after the changes take effect,
+        this counts as your agreement.
       </p>
 
-      <h2>17. Kontakt</h2>
+      <h2>16. Applicable law and place of jurisdiction</h2>
       <p>
-        Bei Fragen zu diesen AGB erreichst du uns unter{" "}
-        <a href={`mailto:${LEGAL.email}`}>{LEGAL.email}</a> oder über die{" "}
-        <a href="/contact">Kontaktseite</a>.
+        Swiss law applies, excluding its conflict-of-law rules. To the extent permitted by law, the
+        place of jurisdiction is {LEGAL.jurisdiction}. Mandatory consumer protection provisions of
+        your country of residence remain unaffected.
+      </p>
+
+      <h2>17. Contact</h2>
+      <p>
+        If you have questions about these terms, you can reach us at{" "}
+        <a href={`mailto:${LEGAL.email}`}>{LEGAL.email}</a> or via the{" "}
+        <a href="/contact">contact page</a>.
       </p>
     </LegalShell>
   );

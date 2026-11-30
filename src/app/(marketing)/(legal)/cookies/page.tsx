@@ -6,9 +6,9 @@ import { LEGAL } from "@/shared/lib/legal";
 import { pageMetadata } from "@/shared/lib/page-metadata";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Cookies",
+  title: "Cookie policy",
   description:
-    "Welche Cookies und Browser-Speicher PromptPrinter verwendet, wofür und wie lange, und warum es kein Cookie-Banner gibt.",
+    "Which cookies and browser storage PromptPrinter uses, what for and for how long, and why there is no cookie banner.",
   path: "/cookies",
 });
 
@@ -18,28 +18,27 @@ export const metadata: Metadata = pageMetadata({
 export default function CookiesPage() {
   return (
     <LegalShell
-      badge="Rechtliches"
-      title="Cookie-Richtlinie"
-      intro="Kurz: nur technisch notwendige Cookies, kein Tracking, keine Werbung. Deshalb gibt es auch kein Cookie-Banner."
+      badge="Legal"
+      title="Cookie policy"
+      intro="In short: only strictly necessary cookies, no tracking, no advertising. That's why there is no cookie banner either."
       updated={LEGAL.lastUpdated}
     >
-      <h2>1. Das Wichtigste</h2>
+      <h2>1. The key points</h2>
       <p>
-        Wir setzen ausschliesslich Cookies und Browser-Speicher ein, die für den Betrieb von
-        PromptPrinter technisch notwendig sind: damit du angemeldet bleibst, damit deine
-        Einstellungen an der Oberfläche erhalten bleiben und damit die Anmeldeformulare vor
-        automatisierten Zugriffen geschützt sind. Es gibt{" "}
-        <strong>keine Analyse-, Tracking- oder Werbe-Cookies</strong>, und wir binden keine
-        Drittanbieter für Werbung oder Tracking ein. Einzig die Ladegeschwindigkeit der Seiten
-        messen wir (siehe Ziffer 3), ebenfalls ohne Cookies und ohne etwas im Browser zu speichern.
+        We only use cookies and browser storage that are technically necessary to run PromptPrinter:
+        so that you stay signed in, so that your interface settings are kept, and so that the
+        sign-in forms are protected against automated access. There are{" "}
+        <strong>no analytics, tracking or advertising cookies</strong>, and we do not include any
+        third parties for advertising or tracking. The only thing we measure is how fast the pages
+        load (see section 3), also without cookies and without storing anything in your browser.
       </p>
       <p>
-        Wer nur die öffentlichen Seiten besucht, also Startseite, Hilfe und Rechtstexte,
-        bekommt von uns nichts im Browser gespeichert. Die Einträge unten entstehen erst beim
-        Anmelden oder in der App selbst.
+        If you only visit the public pages, such as the home page, the help and the legal texts, we
+        store nothing in your browser. The entries below are only created when you sign in or in the
+        app itself.
       </p>
 
-      <h2>2. Was wir im Browser speichern</h2>
+      <h2>2. What we store in your browser</h2>
       {FIRST_PARTY_STORAGE.map((entry) => (
         <Fragment key={entry.name}>
           <h3>
@@ -47,64 +46,62 @@ export default function CookiesPage() {
           </h3>
           <ul>
             <li>
-              <strong>Art:</strong> {entry.kind}, gesetzt von {entry.setBy}
+              <strong>Type:</strong> {entry.kind}, set by {entry.setBy}
             </li>
             <li>
-              <strong>Zweck:</strong> {entry.purpose}
+              <strong>Purpose:</strong> {entry.purpose}
             </li>
             <li>
-              <strong>Wann:</strong> {entry.when}
+              <strong>When:</strong> {entry.when}
             </li>
             <li>
-              <strong>Speicherdauer:</strong> {entry.duration}
+              <strong>Storage period:</strong> {entry.duration}
             </li>
           </ul>
         </Fragment>
       ))}
 
-      <h2>3. Dienste von Drittanbietern</h2>
-      <h3>Vercel Speed Insights (Messung der Ladegeschwindigkeit)</h3>
+      <h2>3. Third-party services</h2>
+      <h3>Vercel Speed Insights (measuring loading speed)</h3>
       <p>
-        Auf allen Seiten, auch den öffentlichen, misst ein kleines Skript, wie schnell die Seite bei
-        dir geladen wurde, und meldet die Messwerte an Vercel, unseren Hosting-Anbieter. Das Skript
-        wird über unsere eigene Adresse ausgeliefert. Es setzt keine Cookies und speichert nichts in
-        deinem Browser. Gemeldet werden die aufgerufene Seite (ohne Angaben hinter einem
-        Fragezeichen und mit gekürzten Kennungen), Netzwerkgeschwindigkeit, Browser, Gerätetyp,
-        Betriebssystem, Land und der Messwert selbst. Nach Angaben von Vercel sind diese Daten
-        keiner einzelnen Person und keiner IP-Adresse zugeordnet. Einzelheiten stehen in der{" "}
-        <a href="/privacy">Datenschutzerklärung</a>.
+        On every page, including the public ones, a small script measures how quickly the page
+        loaded for you and reports the measurements to Vercel, our hosting provider. The script is
+        served from our own address. It sets no cookies and stores nothing in your browser. It
+        reports the page visited (without anything after a question mark and with identifiers
+        shortened), network speed, browser, device type, operating system, country and the
+        measurement itself. According to Vercel, this data is not linked to any individual person or
+        IP address. Details are in the <a href="/privacy">privacy policy</a>.
       </p>
-      <h3>Cloudflare Turnstile (Schutz vor Bots)</h3>
+      <h3>Cloudflare Turnstile (protection against bots)</h3>
       <p>
-        Auf den Formularen für Anmeldung, Registrierung, Passwort-Zurücksetzen und Kontakt prüft das Captcha
-        „Turnstile“ von Cloudflare, ob ein Mensch oder ein Programm das Formular abschickt. Dazu lädt
-        dein Browser ein Skript von Cloudflare, das kurzzeitig technische Merkmale deines Browsers
-        auswertet. Cookies setzt Turnstile dabei nach Angaben von Cloudflare in der
-        Standardeinstellung nicht. Der Zweck ist ausschliesslich der Schutz dieser Formulare vor automatisierten Zugriffen.
-      </p>
-
-      <h2>4. Warum es kein Cookie-Banner gibt</h2>
-      <p>
-        Für Cookies, ohne die ein von dir ausdrücklich gewünschter Dienst nicht funktioniert, braucht
-        es weder nach Schweizer Recht noch nach dem Recht der EU eine Einwilligung. Das Schweizer
-        Fernmeldegesetz (Art. 45c) verlangt, dass wir dich über diese Speicherung und ihren Zweck
-        informieren und dir sagen, wie du sie ablehnen kannst. Genau dafür ist diese Seite da. Sollten
-        wir je Cookies einsetzen wollen, die nicht technisch notwendig sind, fragen wir dich vorher
-        um Erlaubnis.
+        On the forms for signing in, signing up, resetting your password and contacting us,
+        Cloudflare&apos;s captcha “Turnstile” checks whether a human or a program is submitting the
+        form. For this, your browser loads a script from Cloudflare that briefly analyses technical
+        characteristics of your browser. According to Cloudflare, Turnstile does not set any cookies
+        in its default setting. The sole purpose is to protect these forms against automated access.
       </p>
 
-      <h2>5. So lehnst du Cookies ab oder löschst sie</h2>
+      <h2>4. Why there is no cookie banner</h2>
       <p>
-        Du kannst Cookies und den lokalen Speicher jederzeit in den Einstellungen deines Browsers
-        blockieren oder löschen. Beachte: Ohne die Anmelde-Cookies ist keine Anmeldung möglich, und
-        ohne die gespeicherten Einstellungen startet die Oberfläche jeweils in der Standardansicht.
-        Wenn du dich abmeldest, entfernen wir die Anmelde-Cookies selbst.
+        Neither Swiss law nor EU law requires consent for cookies without which a service you have
+        expressly asked for cannot work. The Swiss Telecommunications Act (Art. 45c) requires us to
+        inform you about this storage and its purpose and to tell you how you can refuse it. That is
+        exactly what this page is for. Should we ever want to use cookies that are not strictly
+        necessary, we will ask for your permission first.
       </p>
 
-      <h2>6. Mehr dazu</h2>
+      <h2>5. How to refuse or delete cookies</h2>
       <p>
-        Wie wir Personendaten insgesamt bearbeiten, steht in der{" "}
-        <a href="/privacy">Datenschutzerklärung</a>. Fragen beantworten wir unter{" "}
+        You can block or delete cookies and local storage at any time in your browser&apos;s
+        settings. Please note: without the sign-in cookies, you cannot sign in, and without the
+        stored settings, the interface always starts in its default view. When you sign out, we
+        remove the sign-in cookies ourselves.
+      </p>
+
+      <h2>6. More information</h2>
+      <p>
+        How we process personal data overall is described in the{" "}
+        <a href="/privacy">privacy policy</a>. We answer questions at{" "}
         <a href={`mailto:${LEGAL.email}`}>{LEGAL.email}</a>.
       </p>
     </LegalShell>

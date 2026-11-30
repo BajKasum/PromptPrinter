@@ -2,15 +2,12 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { DocsShell } from "@/features/marketing/components/docs-shell";
 import { docBySlug } from "@/shared/lib/docs-nav";
-import { LEGAL, LEGAL_EN } from "@/shared/lib/legal";
+import { LEGAL } from "@/shared/lib/legal";
 import { docMetadata } from "@/features/marketing/lib/article-metadata";
 
 const doc = docBySlug("account-and-data")!;
 
 export const metadata: Metadata = docMetadata(doc);
-
-// legal.ts nennt die Region deutsch, so wie die Datenschutzerklärung sie zeigt; die Hilfe ist englisch.
-const DATA_REGION = LEGAL_EN.dataRegion;
 
 export default function Page() {
   return (
@@ -88,8 +85,8 @@ export default function Page() {
         The app&apos;s interface is available in German, English, French,
         Italian and Spanish. You choose which one you see under{" "}
         <strong>Settings</strong> → <strong>Language</strong>. Finn answers in
-        the language you write in. The public pages, such as the home page and
-        this help, are only in English; the legal texts are in German.
+        the language you write in. The public pages, such as the home page, this
+        help and the legal texts, are only in English.
       </p>
 
       <h2>What data does PromptPrinter store?</h2>
@@ -120,7 +117,7 @@ export default function Page() {
         </li>
       </ul>
       <p>
-        The data is stored with Supabase in the {DATA_REGION} region. For the
+        The data is stored with Supabase in the {LEGAL.dataRegion} region. For the
         answers themselves, your text is sent to the model provider; who
         exactly that is and what it means is explained in the{" "}
         <Link href="/privacy">privacy policy</Link>.
