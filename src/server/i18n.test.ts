@@ -1,10 +1,18 @@
 import { describe, expect, it, vi } from "vitest";
 
-vi.mock("@/server/session", () => ({ getSessionProfile: vi.fn(async () => null) }));
-vi.mock("next/headers", () => ({ cookies: vi.fn() }));
+const session = vi.hoisted(() => ({
+  getSessionProfile: vi.fn(async (): Promise<{ settings: unknown } | null> => null),
+  getSessionUser: vi.fn(async (): Promise<{ created_at: string } | null> => null),
+}));
+const cookieJar = vi.hoisted(() => ({ value: undefined as string | undefined }));
+vi.mock("@/server/session", () => session);
+vi.mock("next/headers", () => ({
+  cookies: vi.fn(async () => ({ get: () => (cookieJar.value ? { value: cookieJar.value } : undefined) })),
+}));
 
-import { localeFromSettings, messagesFor, requestT } from "./i18n";
+import { defaultLocaleFor, ENGLISH_DEFAULT_SINCE, getLocale, localeFromSettings, messagesFor, requestT } from "./i18n";
 import { de } from "@/shared/i18n/messages/de";
+import { en } from "@/shared/i18n/messages/en";
 
 function req(cookie?: string) {
   return new Request("http://localhost/api/chat", {
@@ -14,9 +22,10 @@ function req(cookie?: string) {
 }
 
 describe("requestT", () => {
-  it("falls back to German without a cookie", () => {
-    expect(requestT(req()).locale).toBe("de");
-    expect(requestT(req()).t).toBe(de);
+  // Die Website ist englisch, neue Besucher sehen die App auf Englisch (30.11.2026).
+  it("falls back to English without a cookie", () => {
+    expect(requestT(req()).locale).toBe("en");
+    expect(requestT(req()).t).toBe(en);
   });
 
   it("reads pp-locale among other cookies", () => {
@@ -48,8 +57,8 @@ describe("requestT", () => {
   });
 
   it("ignores unknown values and look-alike cookie names", () => {
-    expect(requestT(req("pp-locale=xx")).locale).toBe("de");
-    expect(requestT(req("xpp-locale=de")).locale).toBe("de");
+    expect(requestT(req("pp-locale=xx")).locale).toBe("en");
+    expect(requestT(req("xpp-locale=de")).locale).toBe("en");
   });
 });
 
@@ -68,5 +77,44 @@ describe("localeFromSettings", () => {
 describe("messagesFor", () => {
   it("serves the German dictionary for de", () => {
     expect(messagesFor("de")).toBe(de);
+  });
+});
+
+// Englisch ist der Standard für alle, die keine Sprache gewählt haben. Konten aus der Zeit, als die App deutsch
+// startete, behalten Deutsch, statt nach dem Umstieg plötzlich Englisch zu sehen. Eine gewählte Sprache geht vor.
+describe("defaultLocaleFor", () => {
+  it("gives accounts from before the switch German and newer ones English", () => {
+    expect(ENGLISH_DEFAULT_SINCE).toBe("2026-12-01T00:00:00Z");
+    expect(defaultLocaleFor("2026-10-15T12:34:56.789012+00:00")).toBe("de");
+    expect(defaultLocaleFor("2026-11-30T23:59:59Z")).toBe("de");
+    expect(defaultLocaleFor("2026-12-01T00:00:00Z")).toBe("en");
+    expect(defaultLocaleFor("2027-01-02T08:00:00.000Z")).toBe("en");
+  });
+
+  it("falls back to English when the date is missing or unreadable", () => {
+    expect(defaultLocaleFor(undefined)).toBe("en");
+    expect(defaultLocaleFor(null)).toBe("en");
+    expect(defaultLocaleFor("")).toBe("en");
+    expect(defaultLocaleFor("kein Datum")).toBe("en");
+  });
+});
+
+describe("getLocale", () => {
+  it("prefers the cookie, then the profile, then the account's default", async () => {
+    cookieJar.value = "fr";
+    expect(await getLocale()).toBe("fr");
+
+    cookieJar.value = undefined;
+    session.getSessionProfile.mockResolvedValueOnce({ settings: { locale: "it" } });
+    session.getSessionUser.mockResolvedValueOnce({ created_at: "2026-10-01T00:00:00Z" });
+    expect(await getLocale()).toBe("it");
+
+    session.getSessionProfile.mockResolvedValueOnce({ settings: {} });
+    session.getSessionUser.mockResolvedValueOnce({ created_at: "2026-10-01T00:00:00Z" });
+    expect(await getLocale()).toBe("de");
+
+    session.getSessionProfile.mockResolvedValueOnce({ settings: {} });
+    session.getSessionUser.mockResolvedValueOnce({ created_at: "2026-12-05T00:00:00Z" });
+    expect(await getLocale()).toBe("en");
   });
 });

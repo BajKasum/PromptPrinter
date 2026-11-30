@@ -20,9 +20,9 @@
  */
 export const AI_GENERATED_MARKER = "<!-- ai-generated: true; generator: PromptPrinter (Finn) -->";
 
-export const AI_GENERATED_SUBJECT = "Mit KI erzeugt (PromptPrinter)";
+export const AI_GENERATED_SUBJECT = "Made with AI (PromptPrinter)";
 export const AI_GENERATED_KEYWORD = "ai-generated";
-export const AI_GENERATED_FOOTER = "PromptPrinter · mit KI erzeugt";
+export const AI_GENERATED_FOOTER = "PromptPrinter · made with AI";
 
 /** Setzt die Markierung vor ein Markdown-Dokument, einmal (ein markiertes Dokument bleibt, wie es ist). */
 export function markAiMarkdown(markdown: string): string {

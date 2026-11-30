@@ -25,8 +25,8 @@ Ein durchdachter Habit-Tracker.
 
     expect(raw).toContain("ai-generated");
     // Klammern stehen in PDF-Zeichenketten maskiert, deshalb nur der Anfang des Betreffs.
-    expect(raw).toMatch(/\/Subject \(Mit KI erzeugt/);
-    expect(raw).toContain("mit KI erzeugt");
+    expect(raw).toMatch(/\/Subject \(Made with AI/);
+    expect(raw).toContain("made with AI");
   });
 
   it("paginates long content across multiple pages", () => {

@@ -3,6 +3,8 @@ import { fileURLToPath } from "node:url";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { POST } from "./route";
 
+// Die erwarteten Texte sind die deutschen: jede Anfrage trägt den Cookie pp-locale=de, ohne ihn antwortet die API englisch.
+
 // Vertrag der Eingabeprüfung (Betriebs-Audit, Folgesitzung 2026-10-07, Teil F, zod 4): was ein Aufrufer von
 // POST /api/projects für jede Eingabe zurückbekommt, Statuscode und die GANZE Antwort (Fehlertext, Feldpfade,
 // Meldungen von zod). Die Fälle stehen in route.validation.cases.json. Sie wurden gegen zod 3.25.76 aufgenommen
@@ -40,7 +42,7 @@ vi.mock("@/server/security/rate-limit", () => ({
 function request(c: Case) {
   return new Request("https://promptprinter.app/api/projects", {
     method: "POST",
-    headers: { "content-type": "application/json" },
+    headers: { "content-type": "application/json", cookie: "pp-locale=de" },
     body: c.raw !== undefined ? c.raw : JSON.stringify(c.body),
   });
 }

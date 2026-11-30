@@ -1,6 +1,8 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { POST } from "./route";
 
+// Die erwarteten Texte sind die deutschen: jede Anfrage trägt den Cookie pp-locale=de, ohne ihn antwortet die API englisch.
+
 // QA finding C-6. This route enforces the plan's project cap and the admin
 // exemption — both things that quietly stop working if nobody checks them.
 
@@ -32,7 +34,7 @@ vi.mock("@/server/security/rate-limit", () => ({
 function req(body: unknown = { name: "Mein Projekt" }) {
   return new Request("https://promptprinter.app/api/projects", {
     method: "POST",
-    headers: { "content-type": "application/json" },
+    headers: { "content-type": "application/json", cookie: "pp-locale=de" },
     body: typeof body === "string" ? body : JSON.stringify(body),
   });
 }

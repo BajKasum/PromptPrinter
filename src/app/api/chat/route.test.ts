@@ -115,13 +115,15 @@ vi.mock("@/server/llm", async (importOriginal) => {
   };
 });
 
+// Die Texte in diesen Tests sind die deutschen: der Cookie wählt das deutsche Wörterbuch, ohne ihn antwortet die Route
+// englisch (DEFAULT_LOCALE).
 function req(
   body: unknown = { messages: [{ role: "user", content: "Hi" }] },
   signal?: AbortSignal
 ) {
   return new Request("https://promptprinter.app/api/chat", {
     method: "POST",
-    headers: { "content-type": "application/json" },
+    headers: { "content-type": "application/json", cookie: "pp-locale=de" },
     body: JSON.stringify(body),
     ...(signal ? { signal } : {}),
   });

@@ -23,6 +23,15 @@ describe("Finns Systemprompt", () => {
     expect(CHAT_SYSTEM_PROMPT).toMatch(/works in any capable AI/);
   });
 
+  // Die Website ist seit 2026-11-30 englisch und neue Besucher sehen die App auf Englisch: Finn antwortet in der Sprache,
+  // in der jemand schreibt, und auf Englisch, wenn die Nachricht keine Sprache erkennen lässt (nur Code, ein Link, ein
+  // Name). Ob das Modell es befolgt, zeigt nur ein Lauf gegen das echte Modell, nicht dieser Test.
+  it("antwortet in der Sprache der Person, ohne Anhaltspunkt auf Englisch", () => {
+    expect(CHAT_SYSTEM_PROMPT).toMatch(/Respond in the language the person writes in\./);
+    expect(CHAT_SYSTEM_PROMPT).toMatch(/no\s+clear sign of a language[^.]*\),\s+answer in English\./);
+    expect(CHAT_SYSTEM_PROMPT).toMatch(/never the formal "Sie", "vous",\s+"Lei" or "usted"/);
+  });
+
   it("behält die Form der Antwort: ein Prompt im Codeblock, bei Änderungen immer vollständig", () => {
     expect(CHAT_SYSTEM_PROMPT).toMatch(/ONE finished prompt inside a fenced ```text/);
     expect(CHAT_SYSTEM_PROMPT).toMatch(/FULL updated prompt again/);

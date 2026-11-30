@@ -12,6 +12,8 @@ import AppLayout from "./layout";
 let client = tablesClient();
 let jar: Record<string, string> = {};
 let settings: unknown = null;
+// Ein Konto von nach der Umstellung auf Englisch (server/i18n.ts, ENGLISH_DEFAULT_SINCE), wenn ein Test nichts anderes sagt.
+let createdAt = "2026-12-05T10:00:00Z";
 const captureError = vi.fn();
 const sidebar = vi.fn();
 const i18n = vi.fn();
@@ -23,7 +25,7 @@ vi.mock("next/headers", () => ({
 }));
 vi.mock("@/server/supabase/server", () => ({ createClient: async () => client }));
 vi.mock("@/server/session", () => ({
-  getSessionUser: async () => ({ id: "user-1", email: "anna@example.test" }),
+  getSessionUser: async () => ({ id: "user-1", email: "anna@example.test", created_at: createdAt }),
   getSessionProfile: async () => ({ display_name: "Anna", is_admin: false, settings }),
 }));
 vi.mock("@/shared/lib/observability", () => ({ captureError: (...args: unknown[]) => captureError(...args) }));
@@ -50,6 +52,7 @@ const i18nProps = () => i18n.mock.lastCall?.[0] as Record<string, unknown>;
 beforeEach(() => {
   jar = {};
   settings = null;
+  createdAt = "2026-12-05T10:00:00Z";
   captureError.mockClear();
   sidebar.mockClear();
   i18n.mockClear();
@@ -89,17 +92,23 @@ describe("AppLayout: Lesefehler der Seitenleiste", () => {
 });
 
 describe("AppLayout: Sprache", () => {
-  it("ist ohne Cookie und Profil Deutsch und schreibt keinen Cookie", async () => {
+  it("ist ohne Cookie und Profil Englisch und schreibt keinen Cookie", async () => {
     await open();
-    expect(i18nProps()).toMatchObject({ locale: "de", messages: de, persistCookie: false });
-    expect(screen.getByRole("link", { name: de.shell.skipToContent })).toHaveAttribute("href", "#main-content");
+    expect(i18nProps()).toMatchObject({ locale: "en", messages: en, persistCookie: false });
+    expect(screen.getByRole("link", { name: en.shell.skipToContent })).toHaveAttribute("href", "#main-content");
   });
 
   it("nimmt die im Profil gespeicherte Wahl und schreibt den Cookie nach", async () => {
-    settings = { locale: "en" };
+    settings = { locale: "de" };
     await open();
-    expect(i18nProps()).toMatchObject({ locale: "en", messages: en, persistCookie: true });
-    expect(screen.getByRole("link", { name: en.shell.skipToContent })).toBeInTheDocument();
+    expect(i18nProps()).toMatchObject({ locale: "de", messages: de, persistCookie: true });
+    expect(screen.getByRole("link", { name: de.shell.skipToContent })).toBeInTheDocument();
+  });
+
+  it("lässt ein Konto von vor der Umstellung ohne gewählte Sprache auf Deutsch und schreibt den Cookie nach", async () => {
+    createdAt = "2026-10-01T08:00:00Z";
+    await open();
+    expect(i18nProps()).toMatchObject({ locale: "de", messages: de, persistCookie: true });
   });
 
   it("zieht den Cookie dem Profil vor", async () => {
@@ -110,10 +119,10 @@ describe("AppLayout: Sprache", () => {
   });
 
   it("ignoriert einen unbekannten Cookie-Wert", async () => {
-    settings = { locale: "en" };
+    settings = { locale: "fr" };
     jar = { "pp-locale": "xx" };
     await open();
-    expect(i18nProps()).toMatchObject({ locale: "en", persistCookie: true });
+    expect(i18nProps()).toMatchObject({ locale: "fr", persistCookie: true });
   });
 });
 

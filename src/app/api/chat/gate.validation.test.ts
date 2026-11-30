@@ -17,10 +17,11 @@ const CASES_FILE = fileURLToPath(new URL("./gate.validation.cases.json", import.
 type Case = { name: string; body: unknown; raw?: string; result?: unknown };
 const recorded: Case[] = JSON.parse(readFileSync(CASES_FILE, "utf8"));
 
+// Die Fälle sind gegen das deutsche Wörterbuch aufgenommen: der Cookie wählt es, ohne ihn antwortet die Route englisch.
 function request(c: Case) {
   return new Request("https://promptprinter.app/api/chat", {
     method: "POST",
-    headers: { "content-type": "application/json" },
+    headers: { "content-type": "application/json", cookie: "pp-locale=de" },
     body: c.raw !== undefined ? c.raw : JSON.stringify(c.body),
   });
 }

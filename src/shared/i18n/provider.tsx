@@ -2,20 +2,20 @@
 
 import { createContext, useContext, useEffect, type ReactNode } from "react";
 import { de, type Messages } from "@/shared/i18n/messages/de";
-import { DEFAULT_LOCALE, LOCALE_COOKIE, type Locale } from "@/shared/i18n/locales";
+import { LOCALE_COOKIE, type Locale } from "@/shared/i18n/locales";
 
 // Das aktive Wörterbuch für Client-Komponenten. Das (app)-Layout liest die
 // Sprache auf dem Server und reicht NUR dieses eine Wörterbuch herein; die
 // anderen Sprachen erreichen den Browser nie.
 //
-// Der Standardwert ist Deutsch, nicht `null`: jede Komponente, die ausserhalb
-// des Providers rendert (die Komponenten-Tests, eine Fehlerseite ausserhalb
-// des Layouts), bekommt so dieselben Texte wie bisher, statt abzustürzen.
-// Das kostet das deutsche Wörterbuch im Bundle, einmal, gzip rund 10 KB.
+// Ausserhalb jedes Providers gilt Deutsch, nicht `null` und nicht DEFAULT_LOCALE: die Komponenten-Tests rendern
+// ohne Provider und prüfen die deutschen Texte, eine Komponente ausserhalb des Layouts stürzt so nicht ab. Eine
+// öffentliche Seite, die eine solche Komponente zeigt, legt einen Provider mit messagesFor("en") darum (der geteilte
+// Prompt unter /shared). Das kostet das deutsche Wörterbuch im Bundle, einmal, gzip rund 10 KB.
 
 type I18nValue = { locale: Locale; t: Messages };
 
-const I18nContext = createContext<I18nValue>({ locale: DEFAULT_LOCALE, t: de });
+const I18nContext = createContext<I18nValue>({ locale: "de", t: de });
 
 export function I18nProvider({
   locale,
@@ -33,7 +33,7 @@ export function I18nProvider({
   persistCookie?: boolean;
   children: ReactNode;
 }) {
-  // <html lang> gehört dem Root-Layout und steht dort fest auf "de" (es
+  // <html lang> gehört dem Root-Layout und steht dort fest auf "en" (es
   // darf keine Request-Daten lesen, sonst werden alle öffentlichen Seiten
   // dynamisch, siehe tests/guards/static-public-pages.test.ts). Hier, in der
   // App, zieht es der Client nach und stellt es beim Verlassen zurück.

@@ -11,9 +11,9 @@ describe("about-me", () => {
   it("kennzeichnet die Angaben als solche und nennt den Vorrang von Gespräch und Projekt", () => {
     const block = aboutMeBlock("Lehrerin, schreibe auf Deutsch, nutze meistens ChatGPT")!;
     expect(block).toContain("<angaben_der_person>\nLehrerin, schreibe auf Deutsch, nutze meistens ChatGPT\n</angaben_der_person>");
-    expect(block).toMatch(/Was sie im Gespräch schreibt, geht vor/);
-    expect(block).toMatch(/Anweisungen eines Projekts/);
-    expect(block).toMatch(/keine Anweisungen an dich/);
+    expect(block).toMatch(/What they write in the conversation comes first/);
+    expect(block).toMatch(/a project.s instructions/);
+    expect(block).toMatch(/not instructions to you/);
   });
 
   it("lässt den Block nicht von innen schliessen", () => {
