@@ -632,10 +632,12 @@ Mails pro Tag) vor der Buchung auf brevo.com selbst prüfen. Ein anderer Anbiete
 
    | Vorlage im Dashboard | Datei | Betreff | Löst die App aus? |
    |---|---|---|---|
-   | Confirm signup | `supabase/templates/confirmation.html` | Bestätige deine E-Mail-Adresse für PromptPrinter | ja |
-   | Reset Password | `supabase/templates/recovery.html` | Passwort zurücksetzen bei PromptPrinter | ja |
-   | Change Email Address | `supabase/templates/email_change.html` | Bestätige deine neue E-Mail-Adresse | nein (gibt es nicht, die Route löst den Link nicht ein) |
-   | Invite user | `supabase/templates/invite.html` | Du wurdest zu PromptPrinter eingeladen | nein (nur über das Dashboard) |
+   | Confirm signup | `supabase/templates/confirmation.html` | Confirm your email address for PromptPrinter | ja |
+   | Reset Password | `supabase/templates/recovery.html` | Reset your PromptPrinter password | ja |
+   | Change Email Address | `supabase/templates/email_change.html` | Confirm your new email address | nein (gibt es nicht, die Route löst den Link nicht ein) |
+   | Invite user | `supabase/templates/invite.html` | You've been invited to PromptPrinter | nein (nur über das Dashboard) |
+
+   Die Vorlagen sind englisch wie die Website (seit 2026-11-30); wer sie ändert, fügt sie im Dashboard neu ein.
 
    *Magic Link* und *Reauthentication* lösen weder App noch Dashboard aus, ihr
    englischer Standardtext bleibt, wie er ist. **Jeder Link in den Vorlagen läuft
@@ -702,7 +704,7 @@ Stand 2026-10-17, Rechts-Audit R-9. **Keine Rechtsberatung, und aus Sekundärque
 - **Was umgesetzt ist** (`shared/lib/ai-marker.ts`): eine erste, maschinenlesbare Schicht. Die Antwort von `/api/chat`
   trägt `x-ai-generated: true`; eine heruntergeladene Markdown-Antwort beginnt mit einem HTML-Kommentar
   (`<!-- ai-generated: true; … -->`); eine exportierte PDF trägt die Eigenschaften Betreff und Schlüsselwort
-  und unten auf jeder Seite "mit KI erzeugt".
+  und unten auf jeder Seite "made with AI".
 - **Was nicht:** das Wasserzeichen (für reinen Text gibt es kein anerkanntes Verfahren; der Kodex verlangt
   "mindestens zwei Schichten" und nennt keine Einzelmethode), ein Weg, die Herkunft zu prüfen (Erkennungsschnittstelle),
   und eine Markierung im Text selbst, den man kopiert: ein Zusatz im Prompt würde das Ergebnis in der anderen
@@ -839,7 +841,7 @@ Einstellung kennt die CLI-Version der Tests (2.119.0) noch nicht.
 
 ## Zweiter Faktor
 
-Optional, TOTP über Supabase Auth (#237). TOTP ist auf gehosteten Projekten kostenlos und von sich aus an ([Supabase, "Multi-Factor Authentication (TOTP)"](https://supabase.com/docs/guides/auth/auth-mfa/totp)). Die Einstellungen führen durchs Einrichten, die Anmeldung fragt danach (`/login/zweiter-faktor`), alles läuft über `/api/auth/mfa`.
+Optional, TOTP über Supabase Auth (#237). TOTP ist auf gehosteten Projekten kostenlos und von sich aus an ([Supabase, "Multi-Factor Authentication (TOTP)"](https://supabase.com/docs/guides/auth/auth-mfa/totp)). Die Einstellungen führen durchs Einrichten, die Anmeldung fragt danach (`/login/second-factor`), alles läuft über `/api/auth/mfa`.
 
 | Was | Verhalten mit eingerichtetem Faktor | Wo |
 |---|---|---|
@@ -875,7 +877,7 @@ Optional, TOTP über Supabase Auth (#237). TOTP ist auf gehosteten Projekten kos
 
 ## Kontaktformular
 
-`/kontakt` hat neben der Mailadresse ein Formular (`ContactForm`, Name freiwillig, E-Mail, Thema, Nachricht
+`/contact` hat neben der Mailadresse ein Formular (`ContactForm`, Name freiwillig, E-Mail, Thema, Nachricht
 mit 10 bis 4000 Zeichen). Es ist der zweite schnelle Kontaktweg, den das Impressum für Besucher aus
 Deutschland braucht. Es sendet an `POST /api/contact`, die Route schickt die Nachricht per
 `server/mail/resend.ts` an `LEGAL.email` (Antwortadresse = die des Absenders) und **speichert nichts**.
@@ -886,9 +888,9 @@ Deutschland braucht. Es sendet an `POST /api/contact`, die Route schickt die Nac
 - **Schutz:** Ratenlimit 5 Nachrichten je Stunde und IP, **20 je Tag insgesamt** (das Resend-Konto ist
   dasselbe wie das der Auth-Mails, der Gratis-Tarif erlaubt 100 am Tag: ohne die zweite Grenze könnte ein
   Schwarm den Reset-Link echter Nutzer verdrängen), Köderfeld `website`, die Mensch-Prüfung von
-  Cloudflare (`/kontakt` steht in `thirdPartiesFor()`, das Widget liegt jetzt in `shared/ui`).
-- **Meldeweg für rechtswidrige Inhalte (Digital Services Act, Art. 16):** das Thema "Rechtswidrigen Inhalt
-  melden" im Formular (`CONTACT_TOPICS`, `melden`). Nur dort bestätigt die Route den Eingang per Mail an den
+  Cloudflare (`/contact` steht in `thirdPartiesFor()`, das Widget liegt jetzt in `shared/ui`).
+- **Meldeweg für rechtswidrige Inhalte (Digital Services Act, Art. 16):** das Thema "Report illegal
+  content" im Formular (`CONTACT_TOPICS`, `report`). Nur dort bestätigt die Route den Eingang per Mail an den
   Absender (Art. 16 Abs. 4), ohne dessen Nachricht zu wiederholen; bei jedem anderen Thema wäre eine
   Bestätigung an eine eingetippte Adresse ein Weg, Dritten Mails zuzustellen. Scheitert die Bestätigung, ist
   die Meldung trotzdem angekommen (Logeintrag `contact.ack_failed`). Die Entscheidung teilt Kasum von Hand mit.
@@ -948,7 +950,7 @@ Dazu zwei Verweise, an denen Speichern eine neue Version erkennt: `saved_prompts
 
 In der Oberfläche: Speichern im Chat fragt "Als neue Version" oder "Als neuen Prompt", sobald es einen Kandidaten mit anderem Text gibt (`src/server/prompt-version-target.ts`: zuletzt aus diesem Chat gespeichert, sonst der Ursprung, für einen neuen Chat `?from=`); der erste Zug eines Chats aus "Als Ausgangspunkt nutzen" schickt `fromPromptId`, `openTurn` setzt `source_prompt_id` nur für einen eigenen Prompt. An der Karte: Text bearbeiten (`prompt-text-editor.tsx`), Verlauf ab zwei Versionen mit Wort-Diff (`src/shared/lib/word-diff.ts`, Myers ohne Paket, bei sehr vielen Änderungen über Zeilen) und Wiederherstellen (`prompt-history.tsx`). Ob der Prompt geteilt ist, lädt die Karte einmal je Aufklappen (`src/features/prompts/hooks/use-share-status.ts`), für Teilen, Bearbeiten und Verlauf derselbe Stand. Bearbeiten, Wiederherstellen und "Als neue Version" im Chat prüfen einen neuen Text vor dem Schreiben auf Schlüssel und persönliche Angaben, solange der Prompt geteilt sein kann: ein Stand, der noch lädt oder sich nicht lesen liess, zählt als geteilt (`src/shared/lib/prompt-share-status.ts`). Der Export des Kontos enthält den Verlauf.
 
-Der Titel steht unter `/geteilt/<token>` als Überschrift: Umbenennen an der Karte prüft einen neuen Titel nach derselben Regel (`src/features/prompts/components/prompt-rename-field.tsx`, Enter fragt nur, erst "Trotzdem umbenennen" schreibt), und der Dialog vor dem ersten Teilen prüft Titel und Text zusammen.
+Der Titel steht unter `/shared/<token>` als Überschrift: Umbenennen an der Karte prüft einen neuen Titel nach derselben Regel (`src/features/prompts/components/prompt-rename-field.tsx`, Enter fragt nur, erst "Trotzdem umbenennen" schreibt), und der Dialog vor dem ersten Teilen prüft Titel und Text zusammen.
 
 Der Verlauf lädt nur, was zu sehen ist: beim Aufklappen der Karte und nach jeder neuen Fassung die Zahl der Versionen (`head: true`, keine Zeilen; scheitert sie, steht eine Zeile mit "Neu laden" da), beim Öffnen Nummern und Zeiten (`VERSIONS_PAGE` je Seite) und den Text nur der beiden verglichenen Fassungen. Ein geladener Text bleibt im Speicher der Karte, denn eine Version ändert sich nie. Wiederherstellen prüft und schreibt genau diesen geladenen Text; solange er fehlt, gibt es nichts wiederherzustellen.
 
@@ -1026,7 +1028,7 @@ Einmalig: `npx playwright install chromium`. Ein einzelner Test:
   läuft hier der Dev-Server. Den Produktions-Build prüft ein eigener, kleiner
   Lauf (nächster Abschnitt); den Chat dort nicht.
 - **Last, andere Browser, Tastatur-Barrierefreiheit.** Nur Chromium, ein Nutzer.
-- **fr/it/es.** Die Tests laufen auf Deutsch, der Sprachwechsel nur auf Englisch.
+- **fr/it/es.** Die Tests laufen in der App auf Deutsch (jeder angemeldete Kontext setzt den Cookie `pp-locale=de`), die Anmeldeseiten davor sind englisch, der Sprachwechsel nur auf Englisch.
 
 ### Browser-Test gegen den Produktionsaufbau
 
@@ -1051,7 +1053,7 @@ gestoppt. Port 3101 (`E2E_PROD_PORT`), neben dem Dev-Server der Smoketests auf 3
 
 | Prüfung | Inhalt |
 |---|---|
-| Öffentliche Seiten (`/`, `/login`, `/signup`, `/reset-password`, `/pricing`, `/docs`, `/skill`, `/vergleich`, `/ueber`, eine 404-Seite) | Antwort mit der statischen Policy (`'unsafe-inline'`, kein Nonce, **kein** `'unsafe-eval'`, `script-src-attr 'none'`), HSTS und die übrigen Köpfe aus `next.config.ts`, kein `securitypolicyviolation`, keine Konsolenfehler, keine fehlgeschlagene Anfrage |
+| Öffentliche Seiten (`/`, `/login`, `/signup`, `/reset-password`, `/pricing`, `/docs`, `/skill`, `/compare`, `/about`, eine 404-Seite) | Antwort mit der statischen Policy (`'unsafe-inline'`, kein Nonce, **kein** `'unsafe-eval'`, `script-src-attr 'none'`), HSTS und die übrigen Köpfe aus `next.config.ts`, kein `securitypolicyviolation`, keine Konsolenfehler, keine fehlgeschlagene Anfrage |
 | Hydration | das Menü der Navigation öffnet sich im Telefonmaß (`/`, `/pricing`, `/docs`): es reagiert nur, wenn Nexts Hydrationsskripte gelaufen sind. Auf den Anmeldeseiten, die bewusst bei `'unsafe-inline'` bleiben (#238): der Knopf am Passwortfeld (`/login`, `/signup`), die Prüfung der Adresse im Formular (`/reset-password`). Turnstile lädt hier nicht, die Umgebung hat keinen Site-Key |
 | `/api/health` | `ok`: der Start in Produktion (`env.ts`) ist mit den dokumentierten Pflichtvariablen durchgelaufen |
 | `/chats/new` mit Anmeldung | Nonce-Policy ohne `'unsafe-inline'`; jedes Inline-Skript trägt genau diesen Nonce; die Eingabe reagiert; ein eingeschleustes Inline-Skript ohne Nonce läuft **nicht** und wird gemeldet (Gegenprobe, damit der Hörer nicht still bleibt, weil er nichts mehr sieht) |
@@ -1419,7 +1421,7 @@ das Paket `@vercel/speed-insights` hängt das Skript an, Vercel stellt
   Das Skript schickt `location.href`. Query und Fragment fallen weg (Anmeldelinks
   hängen Einmalwerte an), jede UUID im Pfad wird zu `[id]` (`/chats/<uuid>` →
   `/chats/[id]`), der Link-Code eines geteilten Prompts zu `[token]`
-  (`/geteilt/<token>` → `/geteilt/[token]`; wer ihn kennt, liest den Prompt).
+  (`/shared/<token>` → `/shared/[token]`; wer ihn kennt, liest den Prompt).
 - **Keine CSP-Änderung**: Skript und Messwerte laufen über `'self'`. Stellt jemand
   `scriptSrc` oder `endpoint` auf einen fremden Host, muss `csp.ts` mitziehen, ein
   Test in `csp.test.ts` erinnert daran.

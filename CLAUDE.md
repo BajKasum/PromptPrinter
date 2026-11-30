@@ -26,18 +26,18 @@ Zielmodell des Workspace-Umbaus bleibt [REDESIGN.md](docs/REDESIGN.md).
 - **Projekte sind Workspaces:** Anweisungen, Struktur (je nach `projects.type`
   allgemein oder Software, `shared/lib/project-kind.ts`), Dateien, mehrere Chats, das **Gedächtnis**
   (einmalige Analyse von Dateien, bei Software auch eines öffentlichen GitHub-Repos, Tabelle
-  `project_brains`) und gespeicherte Prompts ("Ergebnisse", ohne Auto-Generieren), per Link teilbar (`/geteilt/<token>`, noindex, `server/prompt-share.ts`).
+  `project_brains`) und gespeicherte Prompts ("Ergebnisse", ohne Auto-Generieren), per Link teilbar (`/shared/<token>`, noindex, `server/prompt-share.ts`).
   Gespeicherte und geteilte Prompts füllen Platzhalter aus wie der Chat (`shared/ui/placeholder-form.tsx`); "Als Ausgangspunkt nutzen" öffnet einen neuen Chat mit `?from=<id>` (Text nur serverseitig geladen, RLS plus `user_id`, `server/start-from-prompt.ts`, ungesendet im Eingabefeld); "Für Entwickler exportieren" baut JSON (OpenAI-kompatibel, Anthropic, Gemini), curl, Python, JavaScript und `.prompt.md` im Browser (`shared/lib/prompt-export.ts`, Platzhalter erst dort zu `{{name}}`). **Versionen:** `saved_prompts.outputs` bleibt die aktuelle Fassung (CLI, MCP, Teilen, Export lesen nur sie), den Verlauf schreibt allein ein Trigger in `saved_prompt_versions` (0061, `docs/SETUP.md`, "Versionen gespeicherter Prompts"). Speichern im selben Chat oder in einem Chat aus "Als Ausgangspunkt nutzen" fragt "Als neue Version" oder "Als neuen Prompt" (Kandidat: `server/prompt-version-target.ts`, `saved_prompts.conversation_id`, `conversations.source_prompt_id`); an der Karte Text bearbeiten (`prompt-text-editor.tsx`), Verlauf mit Wort-Diff ohne Paket (`shared/lib/word-diff.ts`) und Wiederherstellen (`prompt-history.tsx`). Der Vergleich im Probelauf (Paket 3) wartet auf Kasum.
 - **Kostenlos, ein Plan (Free, `shared/lib/plans.ts`):** drei Gratis-Prompts auf dem Server-Key (`server/free-trial.ts`, Redis, je IP und Tag
   begrenzt, eigenes Tagesbudget), danach nur mit eigenem Key (der Key-Assistent führt im Chat-Hinweis und in
   den Einstellungen zu einem Gratis-Gemini-Key), Projekt-Grenze 3. **BYOK** (Anthropic, OpenAI, Gemini am Key-Format erkannt, dazu jeder
   OpenAI-kompatible Endpunkt) hebt das Chat-Limit auf. Admins (`profiles.is_admin`): Server-Key und Projekte ohne Grenze.
   Bezahlung gibt es nicht (seit 2026-11-19, Stand davor im Tag `v1-saas`); `/usage` zeigt Projekte, Gratis-Prompts und den eigenen Key.
-- **Sprachen:** die eingeloggte App gibt es auf de/en/fr/it/es
-  (`src/shared/i18n/messages/`), Landing, Auth-Seiten und Rechtstexte bleiben deutsch. Das README ist englisch (Gesicht des Open-Source-Projekts, Bilder in `docs/readme/`): wer Funktionen, die Wege zum Ausprobieren oder die Lizenz ändert, zieht es mit, ohne Pro, Preise und Bau-Tools, Zahlen nur gemessen.
+- **Sprachen:** Website, Hilfe, Anmeldeseiten, Auth-Mails, Metadaten und `llms.txt` sind englisch, ohne Sprachwahl (Kasums Entscheid 2026-11-30: Reichweite; ersetzt die alte Regel "Website bleibt deutsch"); die deutschen Adressen leiten dauerhaft weiter (`GERMAN_PATHS` in `next.config.ts`, `redirects.test.ts`). Neue Texte dort englisch, natürlich statt Wort für Wort, britische Schreibung wie im README. Die eingeloggte App gibt es auf en/de/fr/it/es
+  (`src/shared/i18n/messages/`): Englisch ist Standard für alle ohne gewählte Sprache, Konten von vor dem 2026-12-01 behalten Deutsch (`defaultLocaleFor` in `server/i18n.ts`); eine öffentliche Seite mit einer Komponente aus dem App-Wörterbuch legt einen `I18nProvider` mit `messagesFor("en")` darum (wie `/shared/<token>`). Finn antwortet in der Sprache, in der jemand schreibt, ohne Anhaltspunkt englisch (Systemprompt). Die Rechtstexte sind deutsch, bis Kasum die Übersetzung freigibt. Das README ist englisch (Gesicht des Open-Source-Projekts, Bilder in `docs/readme/`): wer Funktionen, die Wege zum Ausprobieren oder die Lizenz ändert, zieht es mit, ohne Pro, Preise und Bau-Tools, Zahlen nur gemessen.
 - **Öffentlich:** Landing (Hero, HowItWorks, ProductShowcase, FinalCTA), `/open-source` (kostenlos und Open Source, ohne Preis; `/pricing` und `/pro-bald` leiten dorthin), `/skill` (der Skill `/pp` aus `skill/` zum Herunterladen als ZIP aus `public/skill/` mit SHA-256, Kasten oben, keine Messung auf der Seite; `skill-data.ts`, der Test daneben rechnet die Prüfsumme nach), `/terminal` (Header "CLI", `/cli` ist die Geräte-Anmeldung, dazu der Weg ohne Konto mit `--local`) und `/mcp` für die Terminal-App und ihren MCP-Server (Befehle in `terminal-data.ts`, `NPM_PUBLISHED` true: das Paket liegt als `promptprinter` auf npm, der MCP-Server im offiziellen MCP-Register, `cli/server.json`),
-  Hilfe `/docs` (mit "Selbst betreiben", Befehle in `self-hosting.ts`, gegen `docs/SETUP.md` getestet), `/ueber`, `/kontakt` (mit Formular, `/api/contact` über Resend), `/vergleich` mit vier Vergleichen, `/aufgaben` mit fünf Aufgabenseiten (Beispiel-Prompts von Hand nach Finns Regeln, keine Messwerte) und die
-  Rechtstexte (Impressum, AGB, Datenschutz, Cookies, Nutzungsrichtlinie; `/rueckerstattung` leitet auf `/agb`). Dass PromptPrinter Open Source ist, steht auf Landing, `/open-source`, `/ueber`, `/terminal`, in der Hilfe und in `llms.txt` (Links aus `features/marketing/lib/open-source.ts`, Guard `open-source-pages.test.ts`).
+  Hilfe `/docs` (mit "Self-hosting", Befehle in `self-hosting.ts`, gegen `docs/SETUP.md` getestet), `/about`, `/contact` (mit Formular, `/api/contact` über Resend), `/compare` mit vier Vergleichen, `/tasks` mit fünf Aufgabenseiten (Beispiel-Prompts von Hand nach Finns Regeln, keine Messwerte) und die
+  Rechtstexte (`/legal-notice`, `/terms`, `/privacy`, `/cookies`, `/acceptable-use`; `/rueckerstattung` leitet auf `/terms`). Dass PromptPrinter Open Source ist, steht auf Landing, `/open-source`, `/about`, `/terminal`, in der Hilfe und in `llms.txt` (Links aus `features/marketing/lib/open-source.ts`, Guard `open-source-pages.test.ts`).
 - **Entfernt, nicht wiederherstellen:** Bezahlung und Pro (Lemon Squeezy, Checkout, Webhook, Kundenportal, `/billing` und `/plans` leiten auf `/usage`), die Generierungs-Pipeline (`/api/generate`,
   Paket-Prompts, 10-Tab-Ergebnisse), Modus-Wahl, Ziel-Tool-Auswahl, Erst-Login-Tour,
   Topbar, Profilbild-Upload, `/features`, die Sektionen Problem, ExampleOutput,
@@ -89,7 +89,7 @@ Auth-Mails Plan 2026-10-06; Stand der Umsetzung je Punkt im Changelog)
 
 - **Kritisch, nicht Teil der M-Punkte:** K1 Backup und Tarife (Supabase Free, Vercel Hobby),
   K2 Alarm-Webhook (bewusst nicht eingerichtet). K3 (der Bezahlweg) entfällt mit der Bezahlung.
-- **Wartet auf Kasum:** `RESEND_API_KEY` in Vercel für das Kontaktformular (docs/SETUP.md, "Kontaktformular"); Entscheid zum Fehler-Tracker; der Eintrag bei AlternativeTo (#249, braucht sein Konto; Future Tools am 2026-11-03 eingereicht); **ab Februar 2027** die Search-Console-Zahlen der `/aufgaben`-Seiten ins Changelog;
+- **Wartet auf Kasum:** `RESEND_API_KEY` in Vercel für das Kontaktformular (docs/SETUP.md, "Kontaktformular"); Entscheid zum Fehler-Tracker; der Eintrag bei AlternativeTo (#249, braucht sein Konto; Future Tools am 2026-11-03 eingereicht); **ab Februar 2027** die Search-Console-Zahlen der Aufgabenseiten (`/tasks`, bis 2026-11-30 `/aufgaben`) ins Changelog; die englischen Auth-Mail-Vorlagen und Betreffe aus `supabase/templates/` und `supabase/config.toml` im Supabase-Dashboard einfügen (Stand 2026-11-30: im Repo englisch, im Dashboard noch deutsch);
   **Auth-Mails** (Resend, 2026-10-15 eingerichtet: Domain verifiziert, SMTP und Vorlagen im
   Dashboard, `_dmarc` angelegt, Reset mit eigener Adresse am 2026-11-29 geprüft, **mit fremder nie**, "Confirm email" bleibt aus): Test mit fremder
   Adresse (Resend steht seit 2026-10-15 im Datenschutz, PR #103); **nach dem Ausbau der Bezahlung:** in Vercel `NEXT_PUBLIC_LEMONSQUEEZY_CHECKOUT_URL` und `LEMON_SQUEEZY_*` löschen, bei Lemon Squeezy Produkt und Live-Webhook archivieren, alte Zeilen mit `profiles.plan = 'pro'` (der Trigger `enforce_project_cap` nimmt sie von der Projekt-Grenze aus) per Update oder Migration auf Free.
@@ -258,7 +258,7 @@ npm run audit:gate && npm run typecheck && npm run lint && npm run test && npm r
 | Cookie oder `localStorage`-Schlüssel | Eintrag in `features/marketing/lib/cookie-inventory.ts` (und `/cookies` stimmt dann) |
 | Seite in der eingeloggten App | Eintrag in `APP_PREFIXES`, öffentliche Seite in `PUBLIC_PREFIXES`, beide Listen in `shared/lib/app-routes.ts` |
 | Seite mit Captcha | Eintrag in `thirdPartiesFor()` (`shared/lib/third-party-paths.ts`; ein Seitenwechsel im Browser behält die Policy der ersten Seite, `FreshDocumentForThirdParties` im Root-Layout lädt dann neu) |
-| Öffentliche Seite | Metadaten über `pageMetadata()`; keine `FadeIn` und kein `motion.h1` um eine `h1` |
+| Öffentliche Seite | Englischer Text (keine Sprachwahl, ausser den Rechtstexten); Metadaten über `pageMetadata()`; keine `FadeIn` und kein `motion.h1` um eine `h1`; eine Komponente aus dem App-Wörterbuch in einem `I18nProvider` mit `messagesFor("en")` |
 | Text eines Hilfe-Artikels geändert | `updated` in `docs-nav.ts` nachziehen |
 | UI-Text | Wörterbuch `shared/i18n/messages/`, alle fünf Sprachen (fr/it/es sind nie von Muttersprachlern geprüft: im PR kennzeichnen) |
 | Migration | Policy und Grant mitliefern, vorher `revoke all` für `anon` und `authenticated`; jede an `authenticated` vergebene Funktion von `PUBLIC` entziehen (`migrations.test.ts`). Auf Produktion nur mit Kasums Ja; braucht der Code die Migration, erst sie, dann den Code |
@@ -391,10 +391,10 @@ Werte in `animated-mascot.test.tsx`, ebenso die `Floaters`): läuft im Composito
 
 Die öffentliche Website stellt das Produkt auf zwei Seiten vor: die Landing Page
 und `/open-source`. `/features` gibt es nicht mehr (`next.config.ts` leitet auf
-`/#funktionen` um). Daneben stehen die Hilfe (`/docs`), `/ueber`, `/kontakt`,
-`/vergleich` mit vier Vergleichsseiten und die Rechtstexte. Die Vergleiche sind wie
+`/#features` um). Daneben stehen die Hilfe (`/docs`), `/about`, `/contact`,
+`/compare` mit vier Vergleichsseiten und die Rechtstexte. Die Vergleiche sind wie
 die Hilfe geschrieben, nicht in Finns Ich-Form, und nur über Footer, Hilfe-Übersicht,
-Sitemap und `llms.txt` erreichbar (die Aufgabenseiten unter `/aufgaben` über Hilfe-Übersicht, Sitemap und `llms.txt`), nicht über die Navbar. Die Landing Page stellt keine
+Sitemap und `llms.txt` erreichbar (die Aufgabenseiten unter `/tasks` über Hilfe-Übersicht, Sitemap und `llms.txt`), nicht über die Navbar. Die Landing Page stellt keine
 Fragen; dass PromptPrinter nichts kostet und wie man es selbst betreibt, steht auf `/open-source`.
 
 **Reihenfolge** (`src/app/(marketing)/page.tsx`):
@@ -404,12 +404,12 @@ Navbar → Hero → HowItWorks → ProductShowcase → FinalCTA → Footer
 
 | Datei | Zustand | Finn |
 |---|---|---|
-| `hero.tsx` | Finn + Sprechblase links, Headline und CTAs rechts, darunter die HeroDemo in drei Stufen (Idee → Rückfrage → Prompt, spiegelt das echte CodeBlock-Chrome aus `chat-markdown.tsx`). „Erst mal zuschauen" springt auf `#produkt`. Keine Key-Zeile unter den Knöpfen (Kasum 2026-10-20, `landing-key-hint.test.ts` hält es fest). | `welcoming` + Stage-States |
-| `how-it-works.tsx` | Drei Schritte (Idee → kurz klären → startklar) in flachen `card-surface`-Karten. Trägt `id="funktionen"`, das Sprungziel der Navbar. Darunter die Karte „Einmal vorab": der KI-Key und im zweiten Absatz Open Source und Selbstbetrieb („Ganz ohne Key", Links GitHub und `/docs/selbst-betreiben`), bewusst kein vierter Schritt. | `building` |
+| `hero.tsx` | Finn + Sprechblase links, Headline und CTAs rechts, darunter die HeroDemo in drei Stufen (Idee → Rückfrage → Prompt, spiegelt das echte CodeBlock-Chrome aus `chat-markdown.tsx`). „Take a look first" springt auf `#product`. Keine Key-Zeile unter den Knöpfen (Kasum 2026-10-20, `landing-key-hint.test.ts` hält es fest). | `welcoming` + Stage-States |
+| `how-it-works.tsx` | Drei Schritte (Idee → kurz klären → startklar) in flachen `card-surface`-Karten. Trägt `id="features"`, das Sprungziel der Navbar. Darunter die Karte „Good to know": der AI-Key und im zweiten Absatz Open Source und Selbstbetrieb („No key at all", Links GitHub und `/docs/self-hosting`), bewusst kein vierter Schritt. | `building` |
 | `product-showcase.tsx` | Interaktive Workspace-Vorschau (Chats / Projekte) mit demselben Pillen-Umschalter (`NavSwitcher`) wie die echte Sidebar. Einziges „Schau es dir an"-Element. | `organizing` |
-| `final-cta.tsx` | Persönlicher Abschluss, „Den Rest mach ich mit dir.", darunter Gratis-Prompts, KI-Key und dass der Code offen auf GitHub liegt (kein Wort zu Zahlungsmitteln). | `celebrating` |
-| `footer.tsx` | Links Finn, ein Satz in seiner Stimme und drei blaue Knöpfe nach draussen (GitHub, LinkedIn, Portfolio; `author-links.ts`), rechts die Seiten in drei Spalten mit Überschrift (Produkt, Hilfe und Kontakt, Rechtliches), darunter Linie und Copyright. Kein Agentur-Credit (Kasum 2026-11-20). | `idle` |
-| `navbar.tsx` | Fest oben und beim Scrollen unverändert (keine Pille, keine Linie): helle, leicht durchscheinende Fläche mit Blur (`--header-surface`), darunter eine Wasserkante aus drei Lagen (`header-water.tsx`, unter reduced-motion still). Raster `1fr auto 1fr`: Logo, fünf Links mittig ohne Untermenü (`MARKETING_NAV`: Funktionen, Open Source, Skill, CLI `/terminal`, MCP), Knöpfe. | kein Finn |
+| `final-cta.tsx` | Persönlicher Abschluss, „The idea is the hard part. We'll do the rest together.", darunter Gratis-Prompts, AI-Key und dass der Code offen auf GitHub liegt (kein Wort zu Zahlungsmitteln). | `celebrating` |
+| `footer.tsx` | Links Finn, ein Satz in seiner Stimme und drei blaue Knöpfe nach draussen (GitHub, LinkedIn, Portfolio; `author-links.ts`), rechts die Seiten in drei Spalten mit Überschrift (Product, Help and contact, Legal), darunter Linie und Copyright. Kein Agentur-Credit (Kasum 2026-11-20). | `idle` |
+| `navbar.tsx` | Fest oben und beim Scrollen unverändert (keine Pille, keine Linie): helle, leicht durchscheinende Fläche mit Blur (`--header-surface`), darunter eine Wasserkante aus drei Lagen (`header-water.tsx`, unter reduced-motion still). Raster `1fr auto 1fr`: Logo, fünf Links mittig ohne Untermenü (`MARKETING_NAV`: Features, Open Source, Skill, CLI `/terminal`, MCP), Knöpfe. | kein Finn |
 
 **`/open-source`:** Fliesstext in Finns Ich-Form, vier Abschnitte (Browser, selbst betreiben, Terminal mit
 `--local`, Code und Lizenz), Finn `helping`; bewusst keine Karten, sie läsen sich wie Tarife.
