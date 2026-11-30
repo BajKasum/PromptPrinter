@@ -151,17 +151,20 @@ describe("SEO-Metadaten der öffentlichen Seiten", () => {
     expect(skill?.metadata?.description).toContain("Claude Code");
   });
 
-  // #253: Hilfe-Artikel, Vergleiche und Aufgabenseiten werden als Antwort auf eine Frage geteilt. Die Vorschau muss ihr Thema zeigen
-  // und sie als Artikel ausweisen, mit denselben Daten wie die Autorenzeile.
-  describe("Hilfe-Artikel, Vergleiche und Aufgabenseiten", () => {
+  // #253: Hilfe-Artikel, Vergleiche, Aufgabenseiten und Kapitel der Prompting-Anleitung werden als Antwort auf eine Frage
+  // geteilt. Die Vorschau muss ihr Thema zeigen und sie als Artikel ausweisen, mit denselben Daten wie die Autorenzeile.
+  describe("Hilfe-Artikel, Vergleiche, Aufgabenseiten und Anleitung", () => {
     const articles = () =>
-      pages.filter((page) => /^\/(docs|compare|tasks)\/[^/]+$/.test(page.route));
+      pages.filter((page) => /^\/(docs|compare|tasks|prompt-engineering)\/[^/]+$/.test(page.route));
+    // Die Karten der Anleitung heissen kürzer als ihr Pfad.
+    const cardKind = (segment: string) => (segment === "prompt-engineering" ? "guide" : segment);
 
     it("findet alle Sorten", () => {
       const routes = articles().map((page) => page.route);
       expect(routes.some((route) => route.startsWith("/docs/"))).toBe(true);
       expect(routes.some((route) => route.startsWith("/compare/"))).toBe(true);
       expect(routes.some((route) => route.startsWith("/tasks/"))).toBe(true);
+      expect(routes.some((route) => route.startsWith("/prompt-engineering/"))).toBe(true);
     });
 
     it("senden og:type article mit Veröffentlichungs- und Änderungsdatum", () => {
@@ -182,14 +185,14 @@ describe("SEO-Metadaten der öffentlichen Seiten", () => {
         return typeof first === "string" ? first : first instanceof URL ? first.pathname : (first?.url ?? "");
       });
 
-      for (const url of urls) expect(String(url)).toMatch(/^\/og\/(docs|compare|tasks)\/[\w-]+\.png$/);
+      for (const url of urls) expect(String(url)).toMatch(/^\/og\/(docs|compare|tasks|guide)\/[\w-]+\.png$/);
       expect(duplicates(urls.map(String))).toEqual([]);
     });
 
     it("zeigen auf eine Karte, die es gibt", () => {
       for (const page of articles()) {
-        const [, kind, slug] = page.route.split("/");
-        expect(socialCardFor(kind, slug), page.route).not.toBeNull();
+        const [, segment, slug] = page.route.split("/");
+        expect(socialCardFor(cardKind(segment), slug), page.route).not.toBeNull();
       }
     });
   });

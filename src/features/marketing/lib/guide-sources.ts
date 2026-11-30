@@ -18,6 +18,11 @@ export const GUIDE_SOURCES = {
     title: "Define success criteria and build evaluations",
     url: "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests",
   },
+  "anthropic-hallucinations": {
+    publisher: "Anthropic",
+    title: "Reduce hallucinations",
+    url: "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+  },
   "openai-guide": {
     publisher: "OpenAI",
     title: "Prompt engineering",

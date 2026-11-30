@@ -1,7 +1,7 @@
 import type { MetadataRoute } from "next";
 import { COMPARISONS, COMPARISONS_UPDATED, comparisonHref } from "@/features/marketing/lib/comparisons";
 import { TASK_GUIDES, TASK_GUIDES_UPDATED, taskGuideHref } from "@/features/marketing/lib/task-guides";
-import { GUIDE_INDEX, GUIDE_PATH, GUIDE_PUBLISHED_CHAPTERS, guideHref } from "@/features/marketing/lib/guide-nav";
+import { GUIDE_CHAPTERS, GUIDE_INDEX, GUIDE_PATH, guideHref } from "@/features/marketing/lib/guide-nav";
 import { DOCS_ORDER, docHref } from "@/shared/lib/docs-nav";
 import { isoFromEnglishDate } from "@/shared/lib/english-date";
 import { LEGAL } from "@/shared/lib/legal";
@@ -56,7 +56,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.6,
   }));
 
-  const guideChapters: MetadataRoute.Sitemap = GUIDE_PUBLISHED_CHAPTERS.map((chapter) => ({
+  const guideChapters: MetadataRoute.Sitemap = GUIDE_CHAPTERS.map((chapter) => ({
     url: `${BASE}${guideHref(chapter.slug)}`,
     lastModified: chapter.updated,
     changeFrequency: "monthly" as const,

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Checklist, Cite, Exercise, FinnNote, Section } from "@/features/marketing/components/guide/guide-blocks";
 import { GuideChapterPage } from "@/features/marketing/components/guide/guide-chapter";
-import { MetaFlow } from "@/features/marketing/components/guide/figures/meta-flow";
+import { Flow } from "@/features/marketing/components/guide/figures/flow";
 import { MetaPyramid } from "@/features/marketing/components/guide/figures/meta-pyramid";
 import { PromptBlock } from "@/features/marketing/components/guide/prompt-block";
 import { guideMetadata } from "@/features/marketing/lib/article-metadata";
@@ -17,7 +17,7 @@ Task: [what the prompt should get done]
 Reader: [who reads the result]
 A good result: [two to four things it must do]
 Avoid: [limits, topics, tone]
-Material I will paste in each time: [for example an e-mail, a table or a file]
+Material I will paste in each time: [for example an email, a table or a file]
 
 Before you write it, ask me in one message about anything important that is missing, four questions at most.
 Then give me the prompt in a code block, with [square brackets] wherever I have to fill something in.
@@ -38,6 +38,12 @@ I wanted: [describe the better result]
 Which few phrases would you add to the prompt, or remove from it, so that it does what I wanted?
 Keep everything else as it is, and explain each change in one sentence.`;
 
+const META_FLOW = [
+  { name: "Meta-prompt", text: "“Write me a prompt that gets a good summary.”", then: "the model writes" },
+  { name: "Prompt", text: "Instructions for your real task, with gaps to fill in.", then: "you run it", focus: true },
+  { name: "Result", text: "The thing you actually wanted." },
+];
+
 function WhatItIs() {
   return (
     <Section chapter={chapter} id="what">
@@ -45,7 +51,7 @@ function WhatItIs() {
         Usually you write a prompt and the model produces a result. In meta-prompting you step back one level: you ask a
         model for the instructions, or for feedback on yours, and then run those instructions on your real task.
       </p>
-      <MetaFlow />
+      <Flow steps={META_FLOW} caption="A meta-prompt produces a prompt. The prompt produces the result." />
       <p>
         The model makers describe this themselves. Anthropic points to a recipe that drafts a prompt from a description
         of your task <Cite id="anthropic-overview" />. OpenAI describes using a model as its own prompter{" "}
@@ -100,8 +106,8 @@ function FirstDraft() {
           <strong>“Write the prompt, not the answer”</strong> stops the model from simply doing the task.
         </li>
         <li>
-          <strong>“Ask me first”</strong> turns guesses into questions. Finn, the assistant in PromptPrinter, works this
-          way too: one bundled question, then the prompt.
+          <strong>“Before you write it, ask me”</strong> turns guesses into questions. Finn, the assistant in PromptPrinter,
+          works this way too: the open questions in one message, then the prompt.
         </li>
         <li>
           <strong>Square brackets</strong> keep personal details out until you fill them in yourself.
@@ -180,6 +186,7 @@ export default function Page() {
   return (
     <GuideChapterPage
       chapter={chapter}
+      hideScene
       intro="Meta-prompting means asking a model to write, critique or repair a prompt for you. It saves real time, as long as you still decide what good looks like."
     >
       <WhatItIs />

@@ -11,6 +11,35 @@ verschobene Datei zeigt auf ihren neuen Ort (`src/server/llm.ts` → `src/server
 
 ---
 
+## 2026-11-30: Prompting-Anleitung unter `/prompt-engineering` (Branch `feat/prompting-guide`, #437)
+
+Kasum wünscht eine Dokumentation zum Durchlesen, mit der man selbst gute Prompts schreiben lernt, ohne eine KI zu
+fragen: Seitenleiste mit Inhaltsverzeichnis, eigene Finn-Bilder, die zum Inhalt passen. Entwurf (Gliederung, Startseite,
+Kapitel Meta-prompting) von Kasum angenommen, dazu das Ja zu den Figma-Credits.
+
+- **Eigene Route statt Hilfe-Gruppe:** die Hilfe erklärt PromptPrinter, die Anleitung das Prompten mit jeder KI. Elf
+  Kapitel in drei Teilen (Foundations, Techniques, Practice) plus Startseite mit dem ganzen Verzeichnis. Seitenleiste ab
+  `lg` (alle Kapitel, beim offenen seine Abschnitte, gelesener Abschnitt markiert), darunter ein Balken "Contents".
+  Erreichbar über Fuss, Hilfe-Übersicht, Sitemap, `llms.txt` und README, bewusst nicht im Kopf der Website.
+- **Eine Quelle:** `features/marketing/lib/guide-nav.ts` (Titel, Abschnitte, Datum, Szene, Quellen); Seiten holen ihre
+  Abschnitte von dort, `guide-pages.test.tsx` vergleicht die gerenderten Überschriften.
+- **Fachaussagen** nur mit Quelle bei Anthropic, OpenAI oder Google (`guide-sources.ts`, am 2026-11-30 gegen die Seiten
+  geprüft, danach von einem unabhängigen Prüflauf gegen die Quellen gelesen und berichtigt: Ratschläge für einzelne
+  Modelle stehen als solche da); wo die Anbieter sich widersprechen (Beispiele, Reihenfolge), sagt es der Text. Der Test lässt weder Zitate ausserhalb der
+  Liste noch ungenannte Einträge zu. Die Regeln decken sich mit Finns Systemprompt (Rolle, Aufgabe, Kontext, Grenzen,
+  Format, Platzhalter statt Personendaten).
+- **Bilder:** zwölf neue Szenen aus Figma (24 Credits, im Starter-Plan enthalten, nichts gekauft; Higgsfield hatte 0
+  Credits), freigestellt und als WebP (10 bis 52 KB) unter `public/guide/`; Grafiken (Pyramide, Aufbau eines Prompts,
+  Abläufe) als HTML. Die 14 Mascot-Dateien bleiben unverändert, die Lizenz-Ausnahme im README nennt jetzt auch
+  `public/guide/`. Prompt und Nachbearbeitung: [MASCOT.md](MASCOT.md#11-szenen-der-prompting-anleitung).
+- **Ein Stylesheet:** mit den neuen Klassen lag das CSS über Turbopacks Grenze. Tailwind liest jetzt nur noch den
+  Oberflächen-Code (`@source not` für Doku, Skills, Tests; das erzeugte schon vorher rund 2,4 KB ungenutzte Regeln),
+  und die Anleitung nutzt vorhandene Klassen: 98 124 Bytes, vorher auf main 100 867.
+- **Hell:** die öffentliche Website bleibt hell; Inhalt und Grafiken sind mit den Tokens auch unter `.dark` lesbar (der
+  Kopf der Website ist es dort schon vorher nicht).
+- **Schranken:** neue Tests für Verzeichnis, Quellen und Szenen, der SEO-Guard prüft die Kapitel mit; je Schranke eine
+  Mutation, alle erkannt.
+
 ## 2026-11-30: Datenschutzerklärung berichtigt (Branch `fix/datenschutz-export-sprachcookie`)
 
 Die zwei Stellen aus dem Eintrag „Rechtstexte auf Englisch“, die inhaltlich nicht mehr stimmten. Kasums Ja vom

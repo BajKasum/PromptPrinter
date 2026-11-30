@@ -1,10 +1,9 @@
-import { existsSync } from "node:fs";
+import { existsSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import {
   GUIDE_CHAPTERS,
   GUIDE_PATH,
-  GUIDE_PUBLISHED_CHAPTERS,
   guideChapter,
   guideEyebrow,
   guideHref,
@@ -13,7 +12,7 @@ import {
 } from "./guide-nav";
 import { GUIDE_SOURCES } from "./guide-sources";
 
-const pageOf = (slug: string) => join(process.cwd(), "src", "app", "(marketing)", GUIDE_PATH.slice(1), slug, "page.tsx");
+const guideDir = join(process.cwd(), "src", "app", "(marketing)", GUIDE_PATH.slice(1));
 
 describe("Inhaltsverzeichnis der Prompting-Anleitung", () => {
   it("vergibt jeden Slug und je Kapitel jede Abschnitts-id nur einmal", () => {
@@ -32,29 +31,31 @@ describe("Inhaltsverzeichnis der Prompting-Anleitung", () => {
     expect(ids).not.toContain("sources");
   });
 
-  it("hat für jedes geschriebene Kapitel eine Seite und für kein anderes", () => {
-    for (const chapter of GUIDE_CHAPTERS) {
-      expect(existsSync(pageOf(chapter.slug)), chapter.slug).toBe(!chapter.draft);
-    }
+  it("hat für jedes Kapitel eine Seite und keine Seite ohne Kapitel", () => {
+    const pages = readdirSync(guideDir, { withFileTypes: true })
+      .filter((entry) => entry.isDirectory() && existsSync(join(guideDir, entry.name, "page.tsx")))
+      .map((entry) => entry.name);
+    expect(pages.sort()).toEqual(GUIDE_CHAPTERS.map((chapter) => chapter.slug).sort());
   });
 
-  it("nennt für jedes geschriebene Kapitel Quellen, die es gibt", () => {
-    for (const chapter of GUIDE_PUBLISHED_CHAPTERS) {
+  it("nennt für jedes Kapitel Quellen, die es gibt, jede einmal", () => {
+    for (const chapter of GUIDE_CHAPTERS) {
       expect(chapter.sources.length, chapter.slug).toBeGreaterThan(0);
+      expect(new Set(chapter.sources).size, chapter.slug).toBe(chapter.sources.length);
       for (const id of chapter.sources) expect(GUIDE_SOURCES[id], `${chapter.slug}: ${id}`).toBeDefined();
     }
   });
 
-  it("führt vom ersten zum letzten geschriebenen Kapitel", () => {
-    const [first] = GUIDE_PUBLISHED_CHAPTERS;
-    const last = GUIDE_PUBLISHED_CHAPTERS.at(-1)!;
-    expect(guideNeighbours(first.slug).prev).toBeNull();
+  it("führt vom ersten zum letzten Kapitel", () => {
+    const [first, second] = GUIDE_CHAPTERS;
+    const last = GUIDE_CHAPTERS.at(-1)!;
+    expect(guideNeighbours(first.slug)).toEqual({ prev: null, next: second });
     expect(guideNeighbours(last.slug).next).toBeNull();
     expect(guideNeighbours("gibt-es-nicht")).toEqual({ prev: null, next: null });
   });
 
   it("bricht bei einem unbekannten Kapitel oder Abschnitt ab, statt eine leere Seite zu zeigen", () => {
-    const chapter = GUIDE_PUBLISHED_CHAPTERS[0];
+    const [chapter] = GUIDE_CHAPTERS;
     expect(() => guideChapter("gibt-es-nicht")).toThrow(/Unbekanntes Kapitel/);
     expect(() => guideSection(chapter, "gibt-es-nicht")).toThrow(/keinen Abschnitt/);
     expect(guideSection(chapter, chapter.sections[0].id)).toBe(chapter.sections[0]);

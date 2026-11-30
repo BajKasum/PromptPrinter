@@ -21,11 +21,11 @@ export function GuideShell({
   return (
     <div className="pt-16 lg:pt-0">
       <GuideMobileContents current={current}>{contents}</GuideMobileContents>
-      <div className="container-x pb-24 pt-8 lg:flex lg:gap-14 lg:pt-32">
+      <div className="container-x pb-24 pt-8 lg:flex lg:gap-14">
         <aside className="hidden w-64 shrink-0 lg:block">
           <div className="sticky top-28 max-h-[calc(100dvh-8rem)] overflow-y-auto pb-6 pr-2">{contents}</div>
         </aside>
-        <article id="main-content" tabIndex={-1} className="min-w-0 max-w-[46rem] flex-1 focus:outline-hidden">
+        <article id="main-content" tabIndex={-1} className="min-w-0 max-w-3xl flex-1 focus:outline-hidden">
           {children}
         </article>
       </div>

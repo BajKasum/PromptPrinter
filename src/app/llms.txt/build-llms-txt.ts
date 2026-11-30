@@ -1,6 +1,6 @@
 import { COMPARISONS, comparisonHref } from "@/features/marketing/lib/comparisons";
 import { TASK_GUIDES, taskGuideHref } from "@/features/marketing/lib/task-guides";
-import { GUIDE_PATH, GUIDE_PUBLISHED_CHAPTERS, guideHref } from "@/features/marketing/lib/guide-nav";
+import { GUIDE_CHAPTERS, GUIDE_PATH, guideHref } from "@/features/marketing/lib/guide-nav";
 import { DOCS_ORDER, docHref } from "@/shared/lib/docs-nav";
 import { FREE_TRIAL } from "@/shared/lib/plans";
 import { LEGAL } from "@/shared/lib/legal";
@@ -39,7 +39,7 @@ export function buildLlmsTxt(): string {
     (guide) => `- [${guide.question}](${base}${taskGuideHref(guide.slug)}): ${guide.summary}`
   ).join("\n");
 
-  const guideChapters = GUIDE_PUBLISHED_CHAPTERS.map(
+  const guideChapters = GUIDE_CHAPTERS.map(
     (chapter) => `- [${chapter.title}](${base}${guideHref(chapter.slug)}): ${chapter.summary}`
   ).join("\n");
 

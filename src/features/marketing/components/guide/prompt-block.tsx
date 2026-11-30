@@ -11,15 +11,15 @@ export function PromptBlock({ label, text }: { label: string; text: string }) {
   const status = copied ? "Copied" : failed ? "Select the text to copy it" : "Copy";
 
   return (
-    <div className="my-6 overflow-hidden rounded-xl border border-border bg-surface-raised">
+    <div className="mt-6 mb-6 overflow-hidden rounded-xl border border-border bg-surface-raised">
       <div className="flex items-center justify-between gap-3 border-b border-border bg-surface py-1.5 pl-4 pr-2">
         <p className="mb-0 min-w-0 font-mono text-[11px] uppercase tracking-[0.08em] text-tertiary">{label}</p>
         <button
           type="button"
           onClick={() => void copy(text, { quiet: true })}
-          className="touch-hit-y focus-glow relative inline-flex min-h-8 shrink-0 items-center gap-1.5 rounded-md px-2.5 text-[12.5px] font-medium text-secondary transition-colors hover:bg-surface-hover hover:text-foreground"
+          className="touch-hit-y focus-glow relative inline-flex h-8 shrink-0 items-center gap-1.5 rounded-md px-3 text-[12.5px] font-medium text-secondary transition-colors hover:bg-surface-hover hover:text-foreground"
         >
-          {copied ? <Check aria-hidden className="size-3.5" /> : <Copy aria-hidden className="size-3.5" />}
+          {copied ? <Check aria-hidden className="h-3.5 w-3.5" /> : <Copy aria-hidden className="h-3.5 w-3.5" />}
           <span aria-live="polite">{status}</span>
         </button>
       </div>

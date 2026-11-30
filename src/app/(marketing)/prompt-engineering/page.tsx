@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { GuideScene } from "@/features/marketing/components/guide/guide-art";
 import { GuideShell } from "@/features/marketing/components/guide/guide-shell";
 import { guideIndexMetadata } from "@/features/marketing/lib/article-metadata";
 import {
@@ -9,58 +10,36 @@ import {
   guideHref,
   type GuideChapter,
 } from "@/features/marketing/lib/guide-nav";
-import { AnimatedMascot } from "@/shared/brand/animated-mascot";
 import { Rise } from "@/shared/motion/rise";
 import { cn } from "@/shared/lib/utils";
 
 export const metadata: Metadata = guideIndexMetadata();
 
 const IDEAS = [
-  { title: "It only reads the page", text: "What you leave out, the model guesses. Usually towards the most ordinary answer." },
+  { title: "Your page is its briefing", text: "What you leave out about your task, the model guesses, often towards the ordinary." },
   { title: "Describe the result", text: "Say who it is for and what a good answer does, not only the topic." },
   { title: "Test, then change", text: "Run it, look at what came back and change one thing at a time." },
 ];
 
 function ChapterCard({ chapter, number }: { chapter: GuideChapter; number: number }) {
-  const head = (
-    <>
-      <span className="font-mono text-[12px] tabular-nums text-tertiary">{String(number).padStart(2, "0")}</span>
-      <span className="min-w-0 flex-1">
-        <span className="block text-[16px] font-medium text-foreground">{chapter.title}</span>
-        <span className="mt-1 block text-[14px] leading-[1.6] text-secondary">{chapter.summary}</span>
-      </span>
-      {chapter.draft && (
-        <span className="h-fit rounded-full border border-border px-2 text-[10px] uppercase leading-5 tracking-[0.06em] text-tertiary">
-          Soon
-        </span>
-      )}
-    </>
-  );
-
   return (
     <li className="border-b border-border py-5">
-      {chapter.draft ? (
-        <div className="flex gap-4">{head}</div>
-      ) : (
-        <Link href={guideHref(chapter.slug)} className="focus-glow flex gap-4 rounded-md">
-          {head}
-        </Link>
-      )}
-      <ul className="ml-9 mt-3 flex flex-wrap gap-1.5">
+      <Link href={guideHref(chapter.slug)} className="focus-glow flex gap-4 rounded-md">
+        <span className="font-mono text-[12px] tabular-nums text-tertiary">{String(number).padStart(2, "0")}</span>
+        <span className="min-w-0 flex-1">
+          <span className="block text-[16px] font-medium text-foreground">{chapter.title}</span>
+          <span className="mt-1 block text-[14px] leading-[1.6] text-secondary">{chapter.summary}</span>
+        </span>
+      </Link>
+      <ul className="pl-9 mt-3 flex flex-wrap gap-1.5">
         {chapter.sections.map((section) => (
           <li key={section.id}>
-            {chapter.draft ? (
-              <span className="inline-block rounded-full border border-border px-2.5 py-1 text-[12px] text-tertiary">
-                {section.title}
-              </span>
-            ) : (
-              <Link
-                href={`${guideHref(chapter.slug)}#${section.id}`}
-                className="focus-glow inline-block rounded-full border border-border bg-surface-raised px-2.5 py-1 text-[12px] text-secondary transition-colors hover:border-border-strong hover:text-foreground"
-              >
-                {section.title}
-              </Link>
-            )}
+            <Link
+              href={`${guideHref(chapter.slug)}#${section.id}`}
+              className="focus-glow inline-block rounded-full border border-border bg-surface-raised px-3 py-1 text-[12px] text-secondary transition-colors hover:border-border-strong hover:text-foreground"
+            >
+              {section.title}
+            </Link>
           </li>
         ))}
       </ul>
@@ -77,7 +56,7 @@ export default function PromptingGuidePage() {
             <p className="mb-4 font-mono text-[11px] uppercase tracking-[0.08em] text-accent-text">
               {GUIDE_INDEX.title}
             </p>
-            <h1 className="text-balance text-[38px] font-semibold leading-[1.07] tracking-[-0.035em] text-foreground md:text-[52px]">
+            <h1 className="text-balance text-[38px] font-semibold leading-[1.05] tracking-[-0.04em] text-foreground md:text-[56px]">
               Learn to write the prompt <span className="gradient-text">yourself.</span>
             </h1>
             <p className="mt-5 max-w-xl text-[17px] leading-[1.65] text-secondary">
@@ -85,13 +64,9 @@ export default function PromptingGuidePage() {
               instructions. {GUIDE_CHAPTERS.length} short chapters with pictures, templates and exercises, for any AI.
             </p>
           </div>
-          <AnimatedMascot
-            state="welcoming"
-            motion="float"
-            size={170}
-            className="shrink-0 self-center"
-            alt="Finn the dolphin waving hello"
-          />
+          <div className="finn-idle-float flex shrink-0 justify-center">
+            <GuideScene art={GUIDE_INDEX.art} size={192} priority className="w-48" />
+          </div>
         </header>
       </Rise>
 
@@ -127,7 +102,7 @@ export default function PromptingGuidePage() {
         })}
       </section>
 
-      <section aria-labelledby="where-from" className="mt-14 rounded-2xl border border-border bg-surface p-5 sm:p-6">
+      <section aria-labelledby="where-from" className="mt-14 rounded-2xl border border-border bg-surface p-5">
         <h2 id="where-from" className="text-[17px] font-semibold text-foreground">
           Where this comes from
         </h2>
@@ -137,7 +112,7 @@ export default function PromptingGuidePage() {
           you use.
         </p>
         <p className="mt-3 text-[14.5px] leading-[1.65] text-secondary">
-          Rather not write it yourself today? Finn asks one question and writes the prompt for you:{" "}
+          Rather not write it yourself today? Finn asks about the gaps in one message and writes the prompt for you:{" "}
           <Link href="/signup" className="text-accent-text underline underline-offset-2">
             start a chat
           </Link>
