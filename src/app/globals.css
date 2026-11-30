@@ -393,6 +393,59 @@
   }
 
   /*
+   * Fliesstext der Prompting-Anleitung (/prompt-engineering). In der components-Ebene und mit :where() ohne eigene
+   * Spezifität: jede Utility-Klasse an einem Baustein (Abbildung, Prompt-Block, Übung) gewinnt.
+   */
+  .guide-prose {
+    font-size: 15.5px;
+    line-height: 1.75;
+    color: hsl(var(--foreground) / 0.76);
+  }
+  .guide-prose :where(p, ul, ol) {
+    margin-bottom: 1rem;
+  }
+  .guide-prose :where(h2) {
+    margin: 3.5rem 0 1rem;
+    font-size: 24px;
+    font-weight: 600;
+    line-height: 1.25;
+    letter-spacing: -0.015em;
+    color: hsl(var(--foreground));
+  }
+  .guide-prose > :where(section:first-child) :where(h2) {
+    margin-top: 0;
+  }
+  .guide-prose :where(h3) {
+    margin: 1.75rem 0 0.5rem;
+    font-size: 16px;
+    font-weight: 600;
+    color: hsl(var(--foreground));
+  }
+  .guide-prose :where(ul) {
+    list-style: disc;
+    padding-left: 1.25rem;
+  }
+  .guide-prose :where(ol) {
+    list-style: decimal;
+    padding-left: 1.25rem;
+  }
+  .guide-prose :where(li) {
+    margin-bottom: 0.4rem;
+  }
+  .guide-prose :where(li)::marker {
+    color: hsl(var(--text-tertiary));
+  }
+  .guide-prose :where(a) {
+    color: hsl(var(--accent-text));
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+  .guide-prose :where(strong) {
+    font-weight: 600;
+    color: hsl(var(--foreground) / 0.92);
+  }
+
+  /*
    * Transitional shims — old decorative classes kept token-based so components
    * not yet migrated (Phase B/C) degrade gracefully instead of breaking.
    */

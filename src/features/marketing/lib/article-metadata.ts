@@ -6,9 +6,11 @@ import { AUTHOR_PATH } from "./entity-ids";
 import { COMPARISONS_UPDATED, comparisonHref, type Comparison } from "./comparisons";
 import { socialImageUrl } from "./social-card";
 import { TASK_GUIDES_UPDATED, taskGuideHref, type TaskGuide } from "./task-guides";
+import { GUIDE_INDEX, GUIDE_PATH, guideHref, type GuideChapter } from "./guide-nav";
 
-// Die Metadaten der Seiten mit Autorenzeile (Hilfe-Artikel, Vergleiche, Aufgabenseiten): eigene Vorschaukarte mit dem Titel der
-// Seite und `og:type` "article" mit denselben Daten, die die Autorenzeile und das JSON-LD (article-schema.ts) nennen.
+// Die Metadaten der Seiten mit Autorenzeile (Hilfe-Artikel, Vergleiche, Aufgabenseiten, Kapitel der Prompting-Anleitung):
+// eigene Vorschaukarte mit dem Titel der Seite und `og:type` "article" mit denselben Daten, die die Autorenzeile und das
+// JSON-LD (article-schema.ts) nennen.
 
 /** Metadaten eines Hilfe-Artikels; `docs-nav.ts` ist die Quelle von Titel, Zusammenfassung und Datum. */
 export function docMetadata(doc: DocArticle): Metadata {
@@ -39,6 +41,26 @@ export function comparisonMetadata(comparison: Comparison): Metadata {
       authors: [siteUrl(AUTHOR_PATH)],
     },
   });
+}
+
+/** Metadaten eines Kapitels der Prompting-Anleitung; `guide-nav.ts` ist die Quelle von Titel, Zusammenfassung und Datum. */
+export function guideMetadata(chapter: GuideChapter): Metadata {
+  return pageMetadata({
+    title: chapter.title,
+    description: chapter.summary,
+    path: guideHref(chapter.slug),
+    image: { url: socialImageUrl("guide", chapter.slug), alt: `${chapter.title}, PromptPrinter prompting guide` },
+    article: {
+      publishedTime: GUIDE_INDEX.published,
+      modifiedTime: chapter.updated,
+      authors: [siteUrl(AUTHOR_PATH)],
+    },
+  });
+}
+
+/** Metadaten der Startseite der Prompting-Anleitung. */
+export function guideIndexMetadata(): Metadata {
+  return pageMetadata({ title: GUIDE_INDEX.title, description: GUIDE_INDEX.summary, path: GUIDE_PATH });
 }
 
 /** Metadaten einer Aufgabenseite. Die Frage steht allein im Titel, sie nennt die Marke nicht und braucht ihren Platz. */

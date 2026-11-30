@@ -49,9 +49,6 @@
   "src/app/(marketing)/docs/files/page.tsx": {
     "Page": {"lines":[149]}
   },
-  "src/app/(marketing)/docs/page.tsx": {
-    "DocsIndexPage": {"lines":[107]}
-  },
   "src/app/(marketing)/docs/projects/page.tsx": {
     "Page": {"lines":[181]}
   },

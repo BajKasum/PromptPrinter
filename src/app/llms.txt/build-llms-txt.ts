@@ -1,5 +1,6 @@
 import { COMPARISONS, comparisonHref } from "@/features/marketing/lib/comparisons";
 import { TASK_GUIDES, taskGuideHref } from "@/features/marketing/lib/task-guides";
+import { GUIDE_PATH, GUIDE_PUBLISHED_CHAPTERS, guideHref } from "@/features/marketing/lib/guide-nav";
 import { DOCS_ORDER, docHref } from "@/shared/lib/docs-nav";
 import { FREE_TRIAL } from "@/shared/lib/plans";
 import { LEGAL } from "@/shared/lib/legal";
@@ -38,6 +39,10 @@ export function buildLlmsTxt(): string {
     (guide) => `- [${guide.question}](${base}${taskGuideHref(guide.slug)}): ${guide.summary}`
   ).join("\n");
 
+  const guideChapters = GUIDE_PUBLISHED_CHAPTERS.map(
+    (chapter) => `- [${chapter.title}](${base}${guideHref(chapter.slug)}): ${chapter.summary}`
+  ).join("\n");
+
   return `# PromptPrinter
 
 > An AI chat that asks until it's clear what you need, then gives you the finished prompt, for any AI and any task.
@@ -62,6 +67,10 @@ PromptPrinter is open source under the MIT License (the name, the logo and Finn'
 
 ## Documentation
 ${docs}
+
+## Prompting guide
+- [Prompt engineering guide](${base}${GUIDE_PATH}): how to write good prompts yourself, with sources from the model providers
+${guideChapters}
 
 ## Comparisons
 - [Comparisons and alternatives](${base}/compare): ${numberWord(COMPARISONS.length)} ways to a prompt compared, including the cases where PromptPrinter is not the best choice
