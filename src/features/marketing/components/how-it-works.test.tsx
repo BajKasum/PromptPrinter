@@ -20,6 +20,8 @@ vi.mock("framer-motion", async (importOriginal) => {
 
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
+import { hydrateRoot } from "react-dom/client";
+import { renderToStaticMarkup, renderToString } from "react-dom/server";
 import { HowItWorks, PULSE_STAGGER_S, SPINE_MARGIN } from "./how-it-works";
 
 type Callback = (entries: Partial<IntersectionObserverEntry>[], observer: unknown) => void;
@@ -86,6 +88,39 @@ describe("HowItWorks, Puls der Knoten", () => {
 
   it("versteckt die Ringe unter prefers-reduced-motion", () => {
     expect(css).toMatch(/@media \(prefers-reduced-motion: reduce\) \{[^@]*\.finn-pulse \{ display: none; \}/);
+  });
+});
+
+describe("HowItWorks, Server und Browser", () => {
+  // Der Server rendert immer ohne reduzierte Bewegung, der erste Durchgang im Browser mit der Einstellung des Besuchers.
+  // Weicht auch nur ein Attribut ab, meldet React einen Fehler beim Hydrieren und lässt das Server-HTML stehen.
+  it("liefert unter reduzierter Bewegung in der ganzen Sektion dasselbe HTML wie der Server", () => {
+    const server = renderToStaticMarkup(<HowItWorks />);
+    motion.reduce = true;
+    expect(renderToStaticMarkup(<HowItWorks />)).toBe(server);
+  });
+
+  it("hydriert unter reduzierter Bewegung ohne Fehler", async () => {
+    const errors = vi.spyOn(console, "error").mockImplementation(() => {});
+    const container = document.body.appendChild(document.createElement("div"));
+    container.innerHTML = renderToString(<HowItWorks />);
+
+    motion.reduce = true;
+    const recovered: unknown[] = [];
+    const root = await act(async () =>
+      hydrateRoot(container, <HowItWorks />, { onRecoverableError: (error) => recovered.push(error) })
+    );
+
+    expect(errors.mock.calls.map((call) => String(call[0]))).toEqual([]);
+    expect(recovered).toEqual([]);
+    act(() => root.unmount());
+    container.remove();
+    errors.mockRestore();
+  });
+
+  it("nimmt die dekorativen Knoten aus der Tab-Reihenfolge", () => {
+    const { container } = render(<HowItWorks />);
+    expect(container.querySelectorAll('[tabindex="0"]')).toHaveLength(0);
   });
 });
 
