@@ -10,7 +10,7 @@ import { isAppPath } from "@/shared/lib/app-routes";
 export async function proxy(request: NextRequest) {
   // Vor allem anderen: eine untergeschobene Anfrage bekommt weder eine Sitzungsrunde noch die Route.
   if (isForbiddenCrossOriginApiCall(request, request.nextUrl.pathname)) {
-    return problem(403, "Diese Anfrage kommt nicht von dieser Seite.", { kind: "origin" });
+    return problem(403, "This request didn't come from this site.", { kind: "origin" });
   }
 
   // Base64, weil eine CSP-Nonce nur dieses Alphabet kennt: die Bindestriche einer UUID sind dort ungültig.

@@ -23,13 +23,13 @@ import { COMMON_BASE_WORDS, COMMON_PASSWORDS } from "@/shared/lib/common-passwor
 export const MIN_PASSWORD_LENGTH = 10;
 
 /** The rule as a sentence, so every surface phrases it identically. */
-export const PASSWORD_RULE_HINT = `Mindestens ${MIN_PASSWORD_LENGTH} Zeichen`;
+export const PASSWORD_RULE_HINT = `At least ${MIN_PASSWORD_LENGTH} characters`;
 
 /**
  * The rule as a full error sentence, for the forms that report failure inline
  * rather than under the field.
  */
-export const PASSWORD_TOO_SHORT_MESSAGE = `Das Passwort braucht mindestens ${MIN_PASSWORD_LENGTH} Zeichen.`;
+export const PASSWORD_TOO_SHORT_MESSAGE = `The password needs at least ${MIN_PASSWORD_LENGTH} characters.`;
 
 export function isPasswordLongEnough(password: string): boolean {
   return password.length >= MIN_PASSWORD_LENGTH;
@@ -65,9 +65,9 @@ export function isPasswordLongEnough(password: string): boolean {
 export type WeakPasswordReason = "common" | "personal";
 
 export const PASSWORD_COMMON_MESSAGE =
-  "Dieses Passwort ist zu bekannt und leicht zu erraten. Bitte wähle ein anderes.";
+  "This password is too common and easy to guess. Please choose a different one.";
 export const PASSWORD_PERSONAL_MESSAGE =
-  "Das Passwort enthält deine E-Mail-Adresse. Bitte wähle ein anderes.";
+  "The password contains your email address. Please choose a different one.";
 
 export function weakPasswordMessage(reason: WeakPasswordReason): string {
   return reason === "personal" ? PASSWORD_PERSONAL_MESSAGE : PASSWORD_COMMON_MESSAGE;

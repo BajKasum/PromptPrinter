@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 import { z } from "@/shared/lib/zod";
 import { problem, rateLimitedProblem } from "@/server/http/api-problem";
 import { readValidatedBody } from "@/server/http/validated-body";
-import { de } from "@/shared/i18n/messages/de";
+import { messagesFor } from "@/server/i18n";
 import { createClient } from "@/server/supabase/server";
 import { hasVerifiedFactor } from "@/server/supabase/assurance";
 import { rateLimit, rateLimitKey, clientIp } from "@/server/security/rate-limit";
@@ -100,7 +100,7 @@ const MAIL_ACTION_MIN_MS = 1500;
 type AuthRequest = z.infer<typeof requestSchema>;
 
 const captchaRejected = () =>
-  problem(403, "Die Mensch-Prüfung ist fehlgeschlagen. Bitte lade die Seite neu und versuch es erneut.", {
+  problem(403, "The human check failed. Please reload the page and try again.", {
     kind: "captcha",
   });
 
@@ -136,10 +136,10 @@ function rejectedBySupabase(error: { message?: string; code?: string } | null, a
 
 async function readAuthRequest(req: Request): Promise<AuthRequest | Response> {
   const rl = await rateLimit(rateLimitKey(req, "auth"), RATE_LIMIT);
-  if (!rl.allowed) return rateLimitedProblem("Zu viele Versuche, bitte warte kurz und versuch es erneut.", rl);
+  if (!rl.allowed) return rateLimitedProblem("Too many attempts, please wait a moment and try again.", rl);
 
-  // Die Anmelde-Seiten sind deutsch (Landing, Auth und Rechtstexte bleiben es), also auch ihre Fehler.
-  const input = await readValidatedBody(req, requestSchema, { ...de.api, tooLarge: "Die Anfrage ist zu gross." });
+  // Die Anmeldeseiten sind englisch, ohne Sprachwahl, also auch ihre Fehler.
+  const input = await readValidatedBody(req, requestSchema, messagesFor("en").api);
   return input instanceof Response ? input : input.data;
 }
 
@@ -184,7 +184,7 @@ async function signIn(
   const attempt = await reserveSignInAttempt(input.email);
   if (attempt.throttled) {
     logSecurityEvent("auth.sign_in_failed", { reason: "throttled" });
-    return problem(429, "Zu viele Versuche, bitte warte kurz und versuch es erneut.");
+    return problem(429, "Too many attempts, please wait a moment and try again.");
   }
   let result: Awaited<ReturnType<AuthClient["auth"]["signInWithPassword"]>>;
   try {

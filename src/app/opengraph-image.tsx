@@ -9,13 +9,13 @@ export const runtime = "edge";
 // Root-Layouts ein, mit einer Prüfsumme in der Adresse. Die richtet sich nur nach dieser Datei: ändert sich allein
 // das Aussehen in social-card-image.tsx, bleibt die Adresse, und wer Bilder nach Adresse zwischenspeichert, zeigt
 // länger das alte.
-export const alt = "PromptPrinter, Aus deiner Idee der fertige Prompt";
+export const alt = "PromptPrinter, from your idea to the finished prompt";
 export const size = SOCIAL_CARD_SIZE;
 export const contentType = "image/png";
 
 export default function OpengraphImage() {
   return renderSocialCard({
     label: "Open Source",
-    title: { lead: "Aus deiner Idee\u00a0", highlight: "der fertige Prompt." },
+    title: { lead: "From your idea\u00a0", highlight: "to the finished prompt." },
   });
 }

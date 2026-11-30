@@ -27,18 +27,17 @@ export function FinalCTA() {
               motion="bob"
               size={132}
               className="mb-6"
-              alt="Der Delfin feiert mit dir den Start"
+              alt="Finn the dolphin celebrating your start"
             />
             <h2 className="text-balance text-[32px] md:text-[48px] leading-[1.1] tracking-[-0.03em] font-semibold text-foreground max-w-3xl mx-auto">
-              Die Idee ist der schwere Teil.{" "}
-              <span className="text-accent-text">Den Rest mach ich mit dir.</span>
+              The idea is the hard part.{" "}
+              <span className="text-accent-text">We&apos;ll do the rest together.</span>
             </h2>
             {/* Kein Wort zu Zahlungsmitteln: es gibt nichts zu bezahlen. Der zweite Satz sagt, dass der Code offen
                 liegt; wie man PromptPrinter selbst betreibt, steht in der Karte unter den drei Schritten. */}
             <p className="mt-6 text-[17px] text-secondary max-w-xl mx-auto">
-              Die ersten drei Prompts gehen auf mich, danach bringst du einen KI-Key mit, am einfachsten
-              einen kostenlosen von Google. Und wer wissen will, wie ich ticke: mein ganzer Code liegt
-              offen auf{" "}
+              Your first three prompts are on me. After that, you bring an AI key, and the easiest is a
+              free one from Google. If you want to know how I work: all of my code is open on{" "}
               <a
                 href={REPO_URL}
                 target="_blank"
@@ -52,7 +51,7 @@ export function FinalCTA() {
             <div className="mt-9 flex justify-center">
               <Button asChild size="lg" variant="primary">
                 <Link href="/signup">
-                  Leg mit Finn los
+                  Start with Finn
                   <ArrowRight className="h-4 w-4" />
                 </Link>
               </Button>

@@ -1,7 +1,7 @@
 import { siteUrl } from "@/shared/lib/site-url";
 
 /** Wo der Autor vorgestellt wird. Byline und JSON-LD zeigen auf dieselbe Seite. */
-export const AUTHOR_PATH = "/ueber";
+export const AUTHOR_PATH = "/about";
 
 /**
  * Die festen `@id` der Knoten, die mehrere Seiten gemeinsam nutzen (#248). Wer eine Organisation, den Autor oder

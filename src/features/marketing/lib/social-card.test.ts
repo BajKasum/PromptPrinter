@@ -8,28 +8,28 @@ describe("socialImageUrl", () => {
   // Der Matcher des Proxys lässt Pfade mit Bild-Endung aus (src/proxy.ts). Ohne .png bekäme ein
   // abgemeldeter Crawler eine Weiterleitung statt der Karte.
   it("endet auf .png, damit der Proxy die Karte durchlässt", () => {
-    expect(socialImageUrl("docs", "erste-schritte")).toBe("/og/docs/erste-schritte.png");
-    expect(socialImageUrl("vergleich", "prompt-vorlagen")).toBe("/og/vergleich/prompt-vorlagen.png");
-    expect(socialImageUrl("aufgaben", "lernplan-erstellen-lassen")).toBe("/og/aufgaben/lernplan-erstellen-lassen.png");
+    expect(socialImageUrl("docs", "getting-started")).toBe("/og/docs/getting-started.png");
+    expect(socialImageUrl("compare", "prompt-templates")).toBe("/og/compare/prompt-templates.png");
+    expect(socialImageUrl("tasks", "create-a-study-plan")).toBe("/og/tasks/create-a-study-plan.png");
   });
 
   it("lässt sich mit slugFromSegment umkehren", () => {
-    expect(slugFromSegment("erste-schritte.png")).toBe("erste-schritte");
-    expect(slugFromSegment("erste-schritte")).toBe("erste-schritte");
+    expect(slugFromSegment("getting-started.png")).toBe("getting-started");
+    expect(slugFromSegment("getting-started")).toBe("getting-started");
   });
 });
 
 describe("socialCardFor", () => {
   it("hat für jeden Hilfe-Artikel eine Karte mit dessen Titel", () => {
     for (const doc of DOCS_ORDER) {
-      expect(socialCardFor("docs", doc.slug), doc.slug).toEqual({ label: "Hilfe", title: doc.title });
+      expect(socialCardFor("docs", doc.slug), doc.slug).toEqual({ label: "Help", title: doc.title });
     }
   });
 
   it("hat für jeden Vergleich eine Karte mit dessen Frage", () => {
     for (const comparison of COMPARISONS) {
-      expect(socialCardFor("vergleich", comparison.slug), comparison.slug).toEqual({
-        label: "Vergleich",
+      expect(socialCardFor("compare", comparison.slug), comparison.slug).toEqual({
+        label: "Comparison",
         title: comparison.question,
       });
     }
@@ -37,14 +37,14 @@ describe("socialCardFor", () => {
 
   it("hat für jede Aufgabenseite eine Karte mit deren Frage", () => {
     for (const guide of TASK_GUIDES) {
-      expect(socialCardFor("aufgaben", guide.slug), guide.slug).toEqual({ label: "Aufgabe", title: guide.question });
+      expect(socialCardFor("tasks", guide.slug), guide.slug).toEqual({ label: "Task", title: guide.question });
     }
   });
 
   it("kennt weder fremde Arten noch unbekannte Seiten", () => {
     expect(socialCardFor("docs", "gibt-es-nicht")).toBeNull();
-    expect(socialCardFor("vergleich", "gibt-es-nicht")).toBeNull();
-    expect(socialCardFor("aufgaben", "gibt-es-nicht")).toBeNull();
-    expect(socialCardFor("pricing", "erste-schritte")).toBeNull();
+    expect(socialCardFor("compare", "gibt-es-nicht")).toBeNull();
+    expect(socialCardFor("tasks", "gibt-es-nicht")).toBeNull();
+    expect(socialCardFor("vergleich", "prompt-templates")).toBeNull();
   });
 });

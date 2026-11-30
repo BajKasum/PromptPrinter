@@ -24,10 +24,10 @@ describe("Seite /mcp", () => {
 
   it("zeigt die drei Schritte der Einrichtung mit Nummer und Befehl", () => {
     render(<McpPage />);
-    const items = within(screen.getByRole("region", { name: "So richtest du ihn ein" })).getAllByRole("listitem");
+    const items = within(screen.getByRole("region", { name: "How to set it up" })).getAllByRole("listitem");
     expect(items.map((li) => li.querySelector("span")?.textContent)).toEqual(["1", "2", "3"]);
     expect(items.map((li) => li.querySelector("h3")?.textContent)).toEqual([
-      "Einmal anmelden",
+      "Sign in once",
       "In Claude Code",
       "In Claude Desktop",
     ]);

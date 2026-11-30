@@ -91,7 +91,7 @@ export type Transcript = {
  * Chrome and Edge this API is not on-device. The browser streams the captured
  * audio to the vendor's own speech service and returns text. That makes the
  * browser vendor an additional processor for anything spoken here, which is not
- * currently named in the Datenschutzerklärung (src/app/datenschutz) — that page
+ * currently named in the Datenschutzerklärung (src/app/privacy) — that page
  * lists Z.ai, Gemini and Supabase. Safari transcribes on-device for short
  * utterances. Nothing about this is hidden from the user by the browser (the
  * recording indicator is on), but the privacy page needs a line before this

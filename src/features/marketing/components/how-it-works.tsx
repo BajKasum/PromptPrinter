@@ -50,10 +50,10 @@ export function HowItWorks() {
   const spineNear = useInView(railRef, { once: true, margin: SPINE_MARGIN });
 
   return (
-    // The navbar's "Funktionen" lands here: this is where the product
+    // The navbar's "Features" lands here: this is where the product
     // explanation on the landing page starts.
     <section
-      id="funktionen"
+      id="features"
       className="container-x relative scroll-mt-24 overflow-hidden pt-16 pb-24 md:pt-20 md:pb-32"
     >
       <Floaters items={FLOATERS} />
@@ -65,8 +65,8 @@ export function HowItWorks() {
               {title}
             </h2>
             <p className="mt-4 text-[17px] text-secondary max-w-xl">
-              Kein Formular, kein Fachchinesisch. Du redest ganz normal, um den
-              Rest kümmere ich mich.
+              No forms, no jargon. You talk the way you always do, and I take care
+              of the rest.
             </p>
             <p className="mt-3 max-w-xl text-[15px] leading-[1.65] text-secondary">{intro}</p>
           </div>
@@ -76,7 +76,7 @@ export function HowItWorks() {
             motion="bob"
             size={200}
             className="mx-auto shrink-0 md:mx-0"
-            alt="Der Delfin führt dich durch die drei Schritte"
+            alt="Finn the dolphin walking you through the three steps"
           />
         </div>
       </FadeIn>
@@ -127,7 +127,7 @@ export function HowItWorks() {
                     className="flex-1 rounded-2xl border border-border bg-surface-raised p-5 shadow-card transition-shadow duration-300 hover:border-accent/40 hover:shadow-elevated md:p-6"
                   >
                     <div className="mb-1.5 font-mono text-[11px] tracking-[0.12em] text-tertiary">
-                      Schritt {n}
+                      Step {n}
                     </div>
                     <h3 className="mb-2 text-[18px] font-semibold tracking-tight text-foreground">
                       {title}
@@ -139,10 +139,10 @@ export function HowItWorks() {
                     {chat && (
                       <div className="mt-4 space-y-2.5">
                         <div className="max-w-[88%] rounded-2xl rounded-bl-sm border border-border bg-surface px-3.5 py-2 text-[12.5px] leading-relaxed text-foreground/70">
-                          Für wen ist der Text, und wie lang darf er werden?
+                          Who is the text for, and how long can it be?
                         </div>
                         <div className="ml-auto max-w-[88%] rounded-2xl rounded-br-sm border border-accent/30 bg-accent-subtle px-3.5 py-2 text-[12.5px] leading-relaxed text-foreground">
-                          Für meine Chefin, eine halbe Seite.
+                          For my boss, half a page.
                         </div>
                       </div>
                     )}
@@ -165,20 +165,20 @@ export function HowItWorks() {
           <div className="flex items-start gap-3 md:gap-4">
             <KeyRound className="mt-0.5 h-5 w-5 shrink-0 text-accent-text" strokeWidth={1.8} aria-hidden />
             <p className="text-[14.5px] leading-[1.6] text-secondary">
-              <span className="font-medium text-foreground">Gut zu wissen:</span> Die ersten drei
-              Prompts gehen auf mich, ganz ohne Key. Danach brauchst du einen KI-Key, eine Art
-              Zugangscode zu einer KI. Am einfachsten ist der kostenlose von Google, im Chat führ
-              ich dich Schritt für Schritt hin.{" "}
-              <Link href="/docs/eigene-api-keys" className="text-accent-text underline underline-offset-2">
-                Mehr zu Keys
+              <span className="font-medium text-foreground">Good to know:</span> Your first three
+              prompts are on me, no key needed. After that you need an AI key, a kind of access code
+              for an AI. The easiest is the free one from Google, and in the chat I walk you there
+              step by step.{" "}
+              <Link href="/docs/api-keys" className="text-accent-text underline underline-offset-2">
+                More about keys
               </Link>
             </p>
           </div>
           <div className="flex items-start gap-3 md:gap-4">
             <Laptop className="mt-0.5 h-5 w-5 shrink-0 text-accent-text" strokeWidth={1.8} aria-hidden />
             <p className="text-[14.5px] leading-[1.6] text-secondary">
-              <span className="font-medium text-foreground">Ganz ohne Key:</span> Ich bin Open
-              Source, mein ganzer Code liegt offen auf{" "}
+              <span className="font-medium text-foreground">No key at all:</span> I&apos;m open
+              source, all of my code is on{" "}
               <a
                 href={REPO_URL}
                 target="_blank"
@@ -187,10 +187,10 @@ export function HowItWorks() {
               >
                 GitHub
               </a>
-              . Hol ihn dir und lass mich mit einem freien Modell auf deinem eigenen Rechner laufen,
-              dann bleibt alles bei dir.{" "}
+              . Get it and run me with a free model on your own computer, and everything stays
+              with you.{" "}
               <Link href={SELF_HOSTING_DOC_PATH} className="text-accent-text underline underline-offset-2">
-                So geht&apos;s
+                Here&apos;s how
               </Link>
             </p>
           </div>

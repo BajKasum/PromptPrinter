@@ -7,7 +7,7 @@ const SOCIAL_IMAGE = {
   url: "/opengraph-image",
   width: 1200,
   height: 630,
-  alt: "PromptPrinter, Aus deiner Idee der fertige Prompt",
+  alt: "PromptPrinter, from your idea to the finished prompt",
 };
 
 /**
@@ -74,7 +74,7 @@ export function pageMetadata({
       url: path,
       siteName: SITE_NAME,
       ...(article ? { type: "article" as const, ...article } : { type: "website" as const }),
-      locale: "de_CH",
+      locale: "en_GB",
       images: [socialImage],
     },
     twitter: {

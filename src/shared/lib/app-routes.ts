@@ -45,24 +45,24 @@ export const PUBLIC_PREFIXES = [
   "/signup",
   "/reset-password",
   "/auth", // the OAuth/email callback completes the session, so it can't need one
-  // No "/features": next.config.ts redirects it to /#funktionen, and
+  // No "/features": next.config.ts redirects it to /#features, and
   // next.config redirects resolve before the proxy runs, so the path never
   // reaches this check.
   "/open-source", // kostenlos und Open Source: die Demo, selbst betreiben, die Lizenz
   "/skill", // der Skill /pp zum Herunterladen
   "/terminal", // die Terminal-App, im Header "CLI" (/cli ist die Bestätigung der Geräte-Anmeldung)
   "/mcp", // der MCP-Server der Terminal-App
-  "/geteilt", // ein per Link geteilter Prompt (server/prompt-share.ts), noindex
+  "/shared", // ein per Link geteilter Prompt (server/prompt-share.ts), noindex
   "/docs",
-  "/agb",
+  "/terms",
   "/cookies",
-  "/nutzungsrichtlinie",
-  "/datenschutz",
-  "/impressum",
-  "/kontakt",
-  "/ueber",
-  "/vergleich",
-  "/aufgaben", // Was eine KI für eine Aufgabe wissen muss, je Aufgabe eine Seite (features/marketing/lib/task-guides.ts)
+  "/acceptable-use",
+  "/privacy",
+  "/legal-notice",
+  "/contact",
+  "/about",
+  "/compare",
+  "/tasks", // Was eine KI für eine Aufgabe wissen muss, je Aufgabe eine Seite (features/marketing/lib/task-guides.ts)
 ] as const;
 
 // Metadata routes Next serves from the app directory. Exact matches only, so

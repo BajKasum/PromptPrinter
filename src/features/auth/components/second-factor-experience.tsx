@@ -17,7 +17,7 @@ function codeDigits(value: string): string {
 }
 
 /**
- * Der zweite Schritt der Anmeldung (/login/zweiter-faktor): der Code aus der Authenticator-App, oder ohne Gerät ein
+ * Der zweite Schritt der Anmeldung (/login/second-factor): der Code aus der Authenticator-App, oder ohne Gerät ein
  * Wiederherstellungscode. Der Proxy schickt jede App-Seite hierher, solange die Sitzung den Faktor nicht nachgewiesen hat.
  * Braucht die Sitzung den Schritt gar nicht (kein Faktor, schon bestätigt), geht es sofort weiter.
  */
@@ -71,9 +71,9 @@ export function SecondFactorExperience() {
         return;
       }
       const body = (await res.json().catch(() => null)) as { detail?: string } | null;
-      setError(body?.detail ?? "Das hat nicht geklappt. Bitte versuch es noch einmal.");
+      setError(body?.detail ?? "That didn't work. Please try again.");
     } catch {
-      setError("Keine Verbindung zum Server. Bitte prüf deine Verbindung und versuch es erneut.");
+      setError("Can't reach the server. Please check your connection and try again.");
     } finally {
       setLoading(false);
     }
@@ -103,13 +103,13 @@ export function SecondFactorExperience() {
   const canSubmit = mode === "code" ? /^\d{6}$/.test(code) : recoveryCode.trim().length > 0;
 
   return (
-    <AuthExperienceShell panelTitle="Fast geschafft." panelSub="Nur noch der Code aus deiner App, dann bist du wieder drin.">
+    <AuthExperienceShell panelTitle="Almost there." panelSub="Just the code from your app, then you're back in.">
       <div className="space-y-1.5">
-        <h1 className="text-[2rem] font-bold leading-[1.1] tracking-tight text-foreground">Noch ein Schritt</h1>
+        <h1 className="text-[2rem] font-bold leading-[1.1] tracking-tight text-foreground">One more step</h1>
         <p className="text-[15px] font-light text-secondary">
           {mode === "code"
-            ? "Gib den sechsstelligen Code aus deiner Authenticator-App ein."
-            : "Ein Wiederherstellungscode schaltet den zweiten Faktor aus. Danach richtest du ihn in den Einstellungen neu ein."}
+            ? "Enter the six-digit code from your authenticator app."
+            : "A recovery code turns off the second factor. You then set it up again in the settings."}
         </p>
       </div>
 
@@ -117,7 +117,7 @@ export function SecondFactorExperience() {
         {mode === "code" ? (
           <div className="space-y-1.5">
             <label htmlFor="mfa-code" className="block text-[13px] font-medium text-foreground">
-              Code aus der App
+              Code from the app
             </label>
             <Input
               ref={codeRef}
@@ -133,7 +133,7 @@ export function SecondFactorExperience() {
         ) : (
           <div className="space-y-1.5">
             <label htmlFor="mfa-recovery" className="block text-[13px] font-medium text-foreground">
-              Wiederherstellungscode
+              Recovery code
             </label>
             <Input
               id="mfa-recovery"
@@ -160,7 +160,7 @@ export function SecondFactorExperience() {
             <Loader2 className="h-4 w-4 animate-spin" />
           ) : (
             <>
-              {mode === "code" ? "Bestätigen" : "Code einlösen"}
+              {mode === "code" ? "Confirm" : "Use code"}
               <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
             </>
           )}
@@ -174,7 +174,7 @@ export function SecondFactorExperience() {
             onClick={() => switchMode("recovery")}
             className="touch-hit-y relative text-accent-text underline underline-offset-2"
           >
-            Gerät verloren? Wiederherstellungscode eingeben
+            Lost your device? Enter a recovery code
           </button>
         ) : (
           <>
@@ -183,14 +183,14 @@ export function SecondFactorExperience() {
               onClick={() => switchMode("code")}
               className="touch-hit-y relative text-accent-text underline underline-offset-2"
             >
-              Zurück zum Code aus der App
+              Back to the code from the app
             </button>
             <p>
-              Auch die Codes sind weg? Schreib mir über das{" "}
-              <Link href="/kontakt" className="text-accent-text underline underline-offset-2">
-                Kontaktformular
+              Lost the codes too? Write to me through the{" "}
+              <Link href="/contact" className="text-accent-text underline underline-offset-2">
+                contact form
               </Link>
-              , von der Adresse deines Kontos aus.
+              , from your account&apos;s email address.
             </p>
           </>
         )}
@@ -200,7 +200,7 @@ export function SecondFactorExperience() {
             onClick={() => void signOut()}
             className="touch-hit-y relative text-tertiary transition-colors hover:text-foreground/80"
           >
-            Abmelden
+            Sign out
           </button>
         </p>
       </div>

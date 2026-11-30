@@ -42,14 +42,14 @@ test("Passwort-Reset über die Mail: Link der Vorlage, neues Passwort, alte Zuga
   try {
     await page.goto("/reset-password");
     await page.locator("#reset-email").fill(account.email);
-    await page.getByRole("button", { name: /Link senden/ }).click();
+    await page.getByRole("button", { name: /Send link/ }).click();
     // Die Oberfläche bestätigt neutral, ob es die Adresse gibt oder nicht.
     await expect(page.getByText(account.email)).toBeVisible({ timeout: 20_000 });
 
     // Die Mail, die ein Mensch bekäme.
     const mail = await waitForMail(account.email);
-    expect(mail.subject).toBe("Passwort zurücksetzen bei PromptPrinter");
-    expect(mail.html).toContain('lang="de"');
+    expect(mail.subject).toBe("Reset your PromptPrinter password");
+    expect(mail.html).toContain('lang="en"');
 
     // Der Link läuft über /auth/callback der App (nicht über Supabases /verify),
     // trägt das feste `next`, den Token und den richtigen type.
@@ -63,7 +63,7 @@ test("Passwort-Reset über die Mail: Link der Vorlage, neues Passwort, alte Zuga
     await expect(page).toHaveURL(/\/reset-password\/update/, { timeout: 30_000 });
     await page.locator("#new-password").fill(NEW_PASSWORD);
     await page.locator("#confirm-password").fill(NEW_PASSWORD);
-    await page.getByRole("button", { name: "Passwort speichern" }).click();
+    await page.getByRole("button", { name: "Save password" }).click();
     await expect(page).toHaveURL(/\/chats\/new/, { timeout: 30_000 });
 
     // Das neue Passwort gilt, das alte nicht mehr.

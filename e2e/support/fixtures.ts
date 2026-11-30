@@ -1,7 +1,8 @@
 import { randomUUID } from "node:crypto";
 import { createClient } from "@supabase/supabase-js";
-import { test as base, expect, type Page } from "@playwright/test";
-import { localSupabase } from "./env";
+import { test as base, expect, type BrowserContext, type Page } from "@playwright/test";
+import { LOCALE_COOKIE } from "../../src/shared/i18n/locales";
+import { E2E_ORIGIN, localSupabase } from "./env";
 
 // Gemeinsame Bausteine der Smoketests: ein frisches Konto pro Test, das Anmelden
 // auf dem schnellen Weg, und ein Zugriff mit Admin-Rechten NUR zum Aufräumen und
@@ -55,12 +56,22 @@ export async function removeAccount(id: string): Promise<void> {
 }
 
 /**
+ * Hält die eingeloggte App auf Deutsch (Cookie aus shared/i18n/locales.ts). Die Anmeldeseiten sind englisch und kennen
+ * keine Sprachwahl, die Prüfungen der App-Seiten sind aber für das deutsche Wörterbuch geschrieben
+ * (shared/i18n/messages/de.ts); ohne den Cookie bekäme ein neues Konto die Standardsprache.
+ */
+export async function pinAppToGerman(context: BrowserContext): Promise<void> {
+  await context.addCookies([{ name: LOCALE_COOKIE, value: "de", url: E2E_ORIGIN }]);
+}
+
+/**
  * Meldet über dieselbe Route an wie das Formular (/api/auth), ohne das Formular
- * selbst zu bedienen: die Sitzungs-Cookies landen im Browser-Kontext der Seite.
- * Das Formular prüft auth.spec.ts einmal gründlich, jeder andere Test soll nicht
- * jedes Mal denselben Weg durchklicken.
+ * selbst zu bedienen: die Sitzungs-Cookies landen im Browser-Kontext der Seite,
+ * dazu der Sprach-Cookie (pinAppToGerman). Das Formular prüft auth.spec.ts einmal
+ * gründlich, jeder andere Test soll nicht jedes Mal denselben Weg durchklicken.
  */
 export async function signIn(page: Page, account: Account): Promise<void> {
+  await pinAppToGerman(page.context());
   const res = await page.request.post("/api/auth", {
     // Je Konto eine eigene Adresse: das Ratenlimit zählt je Adresse (30 in zehn Minuten), die Suite meldet sich öfter an.
     headers: { "x-forwarded-for": `10.0.${parseInt(account.id.slice(0, 2), 16)}.${parseInt(account.id.slice(2, 4), 16)}` },

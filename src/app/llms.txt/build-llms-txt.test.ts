@@ -41,40 +41,38 @@ describe("llms.txt", () => {
   it("sagt, dass es kostenlos und Open Source ist, und nennt keinen Preis", () => {
     vi.stubEnv("NEXT_PUBLIC_APP_URL", "https://staging.example.com");
     const text = buildLlmsTxt();
-    const costs = text.split("## Kosten")[1]?.split("\n## ")[0] ?? "";
+    const costs = text.split("## Cost")[1]?.split("\n## ")[0] ?? "";
 
-    expect(costs).toContain("kostenlos und Open Source");
-    expect(costs).toContain(`ersten ${numberWord(FREE_TRIAL.prompts).toLowerCase()} Prompts`);
+    expect(costs).toContain("free and open source");
+    expect(costs).toContain(`first ${numberWord(FREE_TRIAL.prompts).toLowerCase()} prompts`);
     // Repo und Lizenz stehen einmal, im Abschnitt "Open Source"; "Kosten" verweist dorthin.
-    const openSource = text.split("## Open Source")[1]?.split("\n## ")[0] ?? "";
+    const openSource = text.split("## Open source")[1]?.split("\n## ")[0] ?? "";
     expect(openSource).toContain(REPO_URL);
-    expect(openSource).toContain("MIT-Lizenz");
-    expect(costs).toContain('Abschnitt "Open Source"');
+    expect(openSource).toContain("MIT License");
+    expect(costs).toContain('section "Open source"');
     expect(text).not.toMatch(/€|\bPro\b/);
     expect(text).toContain("](https://staging.example.com/open-source)");
     for (const gone of ["/pricing", "/pro-bald", "/rueckerstattung"]) expect(text).not.toContain(gone);
   });
 
-  // #252: Antwortmaschinen sollen die Sprachen der App kennen, ohne dass die Seiten übersetzt sind.
-  it("nennt die fünf Sprachen der App auf Deutsch und in einer englischen Zusammenfassung", () => {
+  // #252: Antwortmaschinen sollen die Sprachen der App kennen. Die Website ist englisch, die Datei auch.
+  it("nennt die fünf Sprachen der App und die Sprache der Website", () => {
     vi.stubEnv("NEXT_PUBLIC_APP_URL", "https://staging.example.com");
     const text = buildLlmsTxt();
 
-    expect(text).toContain("Deutsch, Englisch, Französisch, Italienisch und Spanisch");
-    const english = text.split("## English")[1];
-    expect(english).toBeDefined();
-    expect(english).toContain("German, English, French, Italian and Spanish");
-    expect(english).toContain("public website is in German only");
+    expect(text).toContain("English, German, French, Italian and Spanish");
+    expect(text).toContain("The website is in English.");
+    expect(text).not.toContain("## English");
   });
 
   it("lists the task pages with their question", () => {
     vi.stubEnv("NEXT_PUBLIC_APP_URL", "https://staging.example.com");
     const text = buildLlmsTxt();
 
-    expect(text).toContain("## Aufgaben");
-    expect(text).toContain("](https://staging.example.com/aufgaben)");
+    expect(text).toContain("## Tasks");
+    expect(text).toContain("](https://staging.example.com/tasks)");
     for (const guide of TASK_GUIDES) {
-      expect(text).toContain(`[${guide.question}](https://staging.example.com/aufgaben/${guide.slug})`);
+      expect(text).toContain(`[${guide.question}](https://staging.example.com/tasks/${guide.slug})`);
     }
   });
 
@@ -82,10 +80,10 @@ describe("llms.txt", () => {
     vi.stubEnv("NEXT_PUBLIC_APP_URL", "https://staging.example.com");
     const text = buildLlmsTxt();
 
-    expect(text).toContain("## Vergleiche");
+    expect(text).toContain("## Comparisons");
     for (const comparison of COMPARISONS) {
       expect(text).toContain(
-        `[${comparison.question}](https://staging.example.com/vergleich/${comparison.slug})`
+        `[${comparison.question}](https://staging.example.com/compare/${comparison.slug})`
       );
     }
   });
@@ -94,9 +92,9 @@ describe("llms.txt", () => {
 describe("Zahlwörter in llms.txt", () => {
   it("folgen der Länge der Listen", () => {
     const text = buildLlmsTxt();
-    expect(text).toContain(`${numberWord(COMPARISONS.length)} Wege zum Prompt im Vergleich`);
-    expect(text).toContain(`: ${numberWord(TASK_GUIDES.length)} Aufgaben, jeweils mit`);
-    expect(numberWord(4)).toBe("Vier");
+    expect(text).toContain(`${numberWord(COMPARISONS.length)} ways to a prompt compared`);
+    expect(text).toContain(`: ${numberWord(TASK_GUIDES.length)} tasks, each with`);
+    expect(numberWord(4)).toBe("Four");
     expect(numberWord(99)).toBe("99");
   });
 });

@@ -19,9 +19,9 @@ import {
 import { pageMetadata } from "@/shared/lib/page-metadata";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Skill /pp für Claude Code: fertige Aufträge",
+  title: "Skill /pp for Claude Code: finished work orders",
   description:
-    "Der Skill /pp für Claude Code: liest dein Projekt, schreibt einen fertigen Auftrag und wartet auf dein Ja. Kostenlos zum Herunterladen, MIT-Lizenz.",
+    "The /pp skill for Claude Code: it reads your project, writes a finished work order and waits for your yes. Free to download, MIT License.",
   path: "/skill",
 });
 
@@ -37,8 +37,8 @@ export default function SkillPage() {
       <PageHeader
         headline={
           <>
-            Meine Regeln für gute Aufträge,{" "}
-            <span className="text-accent-text">jetzt auch für deinen Coding-Agenten.</span>
+            My rules for good work orders,{" "}
+            <span className="text-accent-text">now for your coding agent too.</span>
           </>
         }
       />
@@ -53,23 +53,23 @@ export default function SkillPage() {
               id="skill-download"
               className="text-balance text-[26px] font-semibold leading-[1.1] tracking-[-0.03em] text-foreground md:text-[32px]"
             >
-              So bekommst du ihn
+              How to get it
             </h2>
             <p className="mt-2 text-[15px] text-foreground/75">
-              Version {SKILL_VERSION}, frei nutzbar unter der MIT-Lizenz.
+              Version {SKILL_VERSION}, free to use under the MIT License.
             </p>
 
             <div className="mt-5 flex flex-wrap gap-3">
               <Button asChild variant="primary">
                 <a href={SKILL_ZIP_URL} download={SKILL_ZIP_FILENAME}>
                   <Download className="h-4 w-4" strokeWidth={1.8} aria-hidden />
-                  ZIP herunterladen
+                  Download ZIP
                 </a>
               </Button>
               <Button asChild variant="ghost">
                 <a href={SKILL_SOURCE_URL} target="_blank" rel="noopener">
                   <GithubIcon className="h-4 w-4" aria-hidden />
-                  Auf GitHub ansehen
+                  View on GitHub
                 </a>
               </Button>
             </div>
@@ -77,11 +77,11 @@ export default function SkillPage() {
             {/* Die Prüfsumme der Datei, die der Knopf lädt: eine feste Datei dieser Seite, keine, die sich verschieben könnte. */}
             <details className="group mt-5 text-[14px] leading-[1.6] text-foreground/75">
               <summary className="cursor-pointer font-medium text-foreground/80 transition-colors hover:text-foreground">
-                Prüfsumme vergleichen (freiwillig)
+                Compare the checksum (optional)
               </summary>
               <div className="mt-3">
                 <p>
-                  SHA-256 der Datei <span className="break-all">{SKILL_ZIP_FILENAME}</span>:
+                  SHA-256 of <span className="break-all">{SKILL_ZIP_FILENAME}</span>:
                 </p>
                 <code
                   data-testid="skill-sha256"
@@ -90,15 +90,15 @@ export default function SkillPage() {
                   {SKILL_ZIP_SHA256}
                 </code>
                 <p className="mt-2">
-                  Vergleichen vor dem Entpacken, unter macOS und Linux mit{" "}
+                  Compare it before you unpack, on macOS and Linux with{" "}
                   <code className="break-all rounded border border-border bg-surface px-1.5 py-0.5 text-[13px] text-foreground">
                     shasum -a 256 {SKILL_ZIP_FILENAME}
                   </code>
-                  , unter Windows mit{" "}
+                  , on Windows with{" "}
                   <code className="break-all rounded border border-border bg-surface px-1.5 py-0.5 text-[13px] text-foreground">
                     Get-FileHash {SKILL_ZIP_FILENAME}
                   </code>
-                  . Stimmen die Werte nicht überein, führ nichts aus.
+                  . If the values don&apos;t match, don&apos;t run anything.
                 </p>
               </div>
             </details>
@@ -111,10 +111,10 @@ export default function SkillPage() {
       <section className="container-x pb-20 md:pb-28">
         <FadeIn>
           <p className="mx-auto max-w-2xl text-center text-[17px] leading-[1.7] text-secondary">
-            Du schreibst <code className="rounded border border-border bg-surface px-1.5 py-0.5 text-[14px] text-foreground">/pp</code>{" "}
-            und was als Nächstes passieren soll. Aus dem, was dein Agent schon weiß und was in deinem Projekt
-            steht, wird ein Auftrag, der sitzt. Ohne Konto und ohne Server: nichts verlässt deinen Rechner,
-            ausser dem, was dein Agent ohnehin an sein eigenes Modell schickt.
+            You type <code className="rounded border border-border bg-surface px-1.5 py-0.5 text-[14px] text-foreground">/pp</code>{" "}
+            and what should happen next. What your agent already knows and what is in your project turn into
+            a work order that fits. No account and no server: nothing leaves your computer except what your
+            agent sends to its own model anyway.
           </p>
         </FadeIn>
 
@@ -136,14 +136,14 @@ export default function SkillPage() {
           <div className="mx-auto flex max-w-3xl flex-col items-center gap-5 text-center">
             <AnimatedMascot state="welcoming" motion="float" size={96} alt="" />
             <h2 className="text-balance text-[26px] font-semibold leading-[1.15] tracking-[-0.02em] text-foreground md:text-[32px]">
-              Lieber im Browser? Dort frage ich dich selbst.
+              Prefer the browser? There I ask you myself.
             </h2>
             <div className="flex flex-wrap justify-center gap-3">
               <Button asChild variant="primary">
-                <Link href="/signup">Mit Finn starten</Link>
+                <Link href="/signup">Start with Finn</Link>
               </Button>
               <Button asChild variant="ghost">
-                <Link href="/#funktionen">Wie der Chat funktioniert</Link>
+                <Link href="/#features">How the chat works</Link>
               </Button>
             </div>
           </div>

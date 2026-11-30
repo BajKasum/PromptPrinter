@@ -46,7 +46,7 @@ describe("updateSession", () => {
         new Headers()
       );
       const location = new URL(locationOf(res)!);
-      expect(location.pathname).toBe("/login/zweiter-faktor");
+      expect(location.pathname).toBe("/login/second-factor");
       expect(location.searchParams.get("next")).toBe("/settings?tab=x");
     });
 
@@ -67,7 +67,7 @@ describe("updateSession", () => {
     it("hält öffentliche Seiten nicht auf: der Nachweis selbst und der Reset liegen dort", async () => {
       getUser.mockResolvedValue({ data: { user: enrolled } });
       getClaims.mockResolvedValue({ data: { claims: { aal: "aal1" } } });
-      for (const path of ["/reset-password/update", "/auth/callback", "/login/zweiter-faktor"]) {
+      for (const path of ["/reset-password/update", "/auth/callback", "/login/second-factor"]) {
         expect(locationOf(await updateSession(request(path), new Headers())), path).toBeNull();
       }
     });
@@ -141,19 +141,19 @@ describe("updateSession", () => {
       "/",
       "/open-source",
       "/docs",
-      "/docs/erste-schritte",
+      "/docs/getting-started",
       "/login",
       "/signup",
       "/reset-password/update",
-      "/impressum",
-      "/agb",
+      "/legal-notice",
+      "/terms",
       "/cookies",
-      "/nutzungsrichtlinie",
-      "/datenschutz",
-      "/kontakt",
-      "/ueber",
-      "/vergleich",
-      "/vergleich/prompt-vorlagen",
+      "/acceptable-use",
+      "/privacy",
+      "/contact",
+      "/about",
+      "/compare",
+      "/compare/prompt-templates",
       "/robots.txt",
       "/sitemap.xml",
       "/llms.txt",

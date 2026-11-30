@@ -45,6 +45,43 @@ const securityHeaders = [
   { key: "X-Permitted-Cross-Domain-Policies", value: "none" },
 ];
 
+// Die deutschen Adressen der Website und ihre englischen Nachfolger, [alt, neu].
+export const GERMAN_PATHS: readonly (readonly [string, string])[] = [
+  ["/geteilt/:token", "/shared/:token"],
+  ["/kontakt", "/contact"],
+  ["/ueber", "/about"],
+  ["/vergleich", "/compare"],
+  ["/vergleich/chatgpt-oder-claude-direkt-fragen", "/compare/ask-chatgpt-or-claude-directly"],
+  ["/vergleich/prompt-vorlagen", "/compare/prompt-templates"],
+  ["/vergleich/direkt-in-die-ki-tippen", "/compare/type-straight-into-the-ai"],
+  // Der Vorgänger von direkt-in-die-ki-tippen, umbenannt mit der Neuausrichtung auf jede KI (Changelog).
+  ["/vergleich/direkt-im-bau-tool-prompten", "/compare/type-straight-into-the-ai"],
+  ["/vergleich/prompt-verbessern-lassen", "/compare/prompt-improver"],
+  ["/aufgaben", "/tasks"],
+  ["/aufgaben/brief-schreiben-lassen", "/tasks/write-a-letter"],
+  ["/aufgaben/webseite-bauen-lassen", "/tasks/build-a-website"],
+  ["/aufgaben/datenbank-entwerfen-lassen", "/tasks/design-a-database"],
+  ["/aufgaben/sicherheitspruefung-vorbereiten", "/tasks/prepare-a-security-review"],
+  ["/aufgaben/lernplan-erstellen-lassen", "/tasks/create-a-study-plan"],
+  ["/docs/erste-schritte", "/docs/getting-started"],
+  ["/docs/chat-mit-finn", "/docs/chat-with-finn"],
+  ["/docs/der-fertige-prompt", "/docs/the-finished-prompt"],
+  ["/docs/projekte", "/docs/projects"],
+  ["/docs/dateien", "/docs/files"],
+  ["/docs/ergebnisse", "/docs/saved-prompts"],
+  ["/docs/eigene-api-keys", "/docs/api-keys"],
+  ["/docs/plaene-und-limits", "/docs/plans-and-limits"],
+  ["/docs/konto-und-daten", "/docs/account-and-data"],
+  ["/docs/terminal-anmeldung", "/docs/terminal-and-mcp"],
+  ["/docs/tastenkuerzel", "/docs/keyboard-shortcuts"],
+  ["/docs/selbst-betreiben", "/docs/self-hosting"],
+  ["/agb", "/terms"],
+  ["/datenschutz", "/privacy"],
+  ["/impressum", "/legal-notice"],
+  ["/nutzungsrichtlinie", "/acceptable-use"],
+  ["/login/zweiter-faktor", "/login/second-factor"],
+];
+
 const nextConfig: NextConfig = {
   reactStrictMode: true,
   // Der Browser-Test-Server (e2e/support/env.ts) läuft im Dev-Modus. Seit Next 16 zählt dessen Dev-Anzeige die
@@ -72,24 +109,24 @@ const nextConfig: NextConfig = {
   // sieht die Pfade also nicht. /admin ist heute ein Abschnitt von /usage, sichtbar nur für is_admin.
   //
   // PromptPrinter kostet nichts, es gibt keine Preise, keine Rückerstattung und keine Abrechnung: wer eine alte
-  // Preisseite verlinkt hat, landet bei /open-source, die Rückerstattung bei den AGB, Abrechnung und Tarife der
-  // App bei /usage.
+  // Preisseite verlinkt hat, landet bei /open-source, die Rückerstattung bei den Nutzungsbedingungen, Abrechnung und
+  // Tarife der App bei /usage.
+  //
+  // Die Website ist englisch, ihre Adressen auch. Die deutschen Adressen standen in Suchtreffern, Mails, geteilten
+  // Links und Lesezeichen und leiten deshalb dauerhaft auf die englischen (GERMAN_PATHS, die Liste prüft
+  // tests/guards/redirects.test.ts). Next reicht die Query weiter: /login/zweiter-faktor?next=/cli kommt mit next an.
   async redirects() {
     return [
-      { source: "/features", destination: "/#funktionen", permanent: true },
+      { source: "/features", destination: "/#features", permanent: true },
       { source: "/admin/:path*", destination: "/usage", permanent: true },
       { source: "/pricing", destination: "/open-source", permanent: true },
       { source: "/pro-bald", destination: "/open-source", permanent: true },
-      { source: "/rueckerstattung", destination: "/agb", permanent: true },
+      { source: "/rueckerstattung", destination: "/terms", permanent: true },
       { source: "/billing", destination: "/usage", permanent: true },
       { source: "/billing/:path*", destination: "/usage", permanent: true },
       { source: "/plans", destination: "/usage", permanent: true },
       { source: "/plans/:path*", destination: "/usage", permanent: true },
-      {
-        source: "/vergleich/direkt-im-bau-tool-prompten",
-        destination: "/vergleich/direkt-in-die-ki-tippen",
-        permanent: true,
-      },
+      ...GERMAN_PATHS.map(([source, destination]) => ({ source, destination, permanent: true })),
     ];
   },
 };

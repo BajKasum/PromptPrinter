@@ -6,7 +6,7 @@ import { AUTHOR_PATH, entityIds } from "./entity-ids";
 import { FREE_OFFER_TEXT, REPO_URL } from "./open-source";
 
 // Die Structured Data, die mehrere Seiten teilen: die Organisation und die Website im Layout aller öffentlichen
-// Seiten, die Software auf der Startseite, die Person auf /ueber. Jeder Knoten steht hier einmal und trägt seine
+// Seiten, die Software auf der Startseite, die Person auf /about. Jeder Knoten steht hier einmal und trägt seine
 // feste @id (entity-ids.ts); Artikel, Website und Software verweisen mit derselben @id darauf.
 //
 // `organization.sameAs` nennt genau das Repository, das der Footer auf jeder öffentlichen Seite verlinkt: Structured
@@ -63,7 +63,7 @@ export function websiteJsonLd() {
     name: "PromptPrinter",
     url: siteUrl(),
     description: SITE_DESCRIPTION,
-    inLanguage: "de",
+    inLanguage: "en",
     publisher: { "@id": entityIds().organization },
   };
 }

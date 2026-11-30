@@ -86,11 +86,11 @@ describe("AccountMenu: Mehr erfahren", () => {
     const hrefs = Array.from(group.querySelectorAll("a")).map((a) => a.getAttribute("href"));
     expect(hrefs).toEqual([
       "/docs",
-      "/agb",
-      "/nutzungsrichtlinie",
-      "/datenschutz",
+      "/terms",
+      "/acceptable-use",
+      "/privacy",
       "/cookies",
-      "/impressum",
+      "/legal-notice",
     ]);
     for (const a of Array.from(group.querySelectorAll("a"))) {
       expect(a).toHaveAttribute("target", "_blank");

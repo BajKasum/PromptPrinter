@@ -50,9 +50,9 @@ export const secondaryNav: NavItem[] = [
 // Beschriftung im Menü folgt der App-Sprache.
 export const learnMoreLinks: { labelKey: NavLabelKey; href: string }[] = [
   { labelKey: "help", href: "/docs" },
-  { labelKey: "terms", href: "/agb" },
-  { labelKey: "usagePolicy", href: "/nutzungsrichtlinie" },
-  { labelKey: "privacy", href: "/datenschutz" },
+  { labelKey: "terms", href: "/terms" },
+  { labelKey: "usagePolicy", href: "/acceptable-use" },
+  { labelKey: "privacy", href: "/privacy" },
   { labelKey: "cookies", href: "/cookies" },
-  { labelKey: "imprint", href: "/impressum" },
+  { labelKey: "imprint", href: "/legal-notice" },
 ];

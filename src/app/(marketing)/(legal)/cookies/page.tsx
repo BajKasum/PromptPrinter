@@ -72,7 +72,7 @@ export default function CookiesPage() {
         Fragezeichen und mit gekürzten Kennungen), Netzwerkgeschwindigkeit, Browser, Gerätetyp,
         Betriebssystem, Land und der Messwert selbst. Nach Angaben von Vercel sind diese Daten
         keiner einzelnen Person und keiner IP-Adresse zugeordnet. Einzelheiten stehen in der{" "}
-        <a href="/datenschutz">Datenschutzerklärung</a>.
+        <a href="/privacy">Datenschutzerklärung</a>.
       </p>
       <h3>Cloudflare Turnstile (Schutz vor Bots)</h3>
       <p>
@@ -104,7 +104,7 @@ export default function CookiesPage() {
       <h2>6. Mehr dazu</h2>
       <p>
         Wie wir Personendaten insgesamt bearbeiten, steht in der{" "}
-        <a href="/datenschutz">Datenschutzerklärung</a>. Fragen beantworten wir unter{" "}
+        <a href="/privacy">Datenschutzerklärung</a>. Fragen beantworten wir unter{" "}
         <a href={`mailto:${LEGAL.email}`}>{LEGAL.email}</a>.
       </p>
     </LegalShell>

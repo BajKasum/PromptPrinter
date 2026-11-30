@@ -48,7 +48,7 @@ const BUTTON_ROW =
   "flex h-11 w-full items-center justify-center gap-2.5 rounded-xl border border-border bg-surface-raised text-[14px] font-medium text-foreground transition-colors hover:bg-surface-hover disabled:pointer-events-none disabled:opacity-60 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring/50";
 
 /**
- * "Weiter mit Google / GitHub", Supabase OAuth (PKCE). Der Anbieter leitet auf /auth/callback zurück, das den Code
+ * "Continue with Google / GitHub", Supabase OAuth (PKCE). Der Anbieter leitet auf /auth/callback zurück, das den Code
  * einlöst und auf `?next=` der Seite weiterleitet; das Ziel wird erst beim Klick gelesen (lib/location-search.ts),
  * weil die Seite statisch gerendert ist. Die Anbieter müssen im Supabase-Dashboard eingeschaltet sein
  * (Authentication → Providers), sonst meldet Supabase "provider is not enabled", und das steht dann hier.
@@ -73,7 +73,7 @@ export function OAuthButtons() {
       }
       // On success the browser navigates to the provider, keep the spinner.
     } catch (err) {
-      setError(err instanceof Error ? translateAuthError(err.message) : "Unbekannter Fehler");
+      setError(err instanceof Error ? translateAuthError(err.message) : "Unknown error");
       setPending(null);
     }
   }
@@ -87,7 +87,7 @@ export function OAuthButtons() {
         className={BUTTON_ROW}
       >
         {pending === "google" ? <Loader2 className="h-4 w-4 animate-spin" /> : <GoogleMark />}
-        Weiter mit Google
+        Continue with Google
       </button>
       <button
         type="button"
@@ -96,7 +96,7 @@ export function OAuthButtons() {
         className={BUTTON_ROW}
       >
         {pending === "github" ? <Loader2 className="h-4 w-4 animate-spin" /> : <GitHubMark />}
-        Weiter mit GitHub
+        Continue with GitHub
       </button>
 
       {/* Dieser Weg umgeht die AGB-Checkbox des Registrierungsformulars, und
@@ -106,13 +106,13 @@ export function OAuthButtons() {
           28.09.2026). Deshalb hier, im Baustein selbst, und nicht nur auf
           /signup. */}
       <p className="text-[12px] leading-relaxed text-tertiary">
-        Entsteht dabei ein neues Konto, akzeptierst du damit die{" "}
-        <Link href="/agb" className="text-accent-text underline underline-offset-2">
-          AGB
+        If this creates a new account, you accept the{" "}
+        <Link href="/terms" className="text-accent-text underline underline-offset-2">
+          terms of service
         </Link>
-        . Welche Daten wir von Google oder GitHub erhalten, steht in der{" "}
-        <Link href="/datenschutz" className="text-accent-text underline underline-offset-2">
-          Datenschutzerklärung
+        . You can read which data we get from Google or GitHub in the{" "}
+        <Link href="/privacy" className="text-accent-text underline underline-offset-2">
+          privacy policy
         </Link>
         .
       </p>
@@ -121,7 +121,7 @@ export function OAuthButtons() {
 
       <div className="flex items-center gap-3 pt-1 text-[12px] text-tertiary">
         <span className="h-px flex-1 bg-border" />
-        oder mit Email
+        or with email
         <span className="h-px flex-1 bg-border" />
       </div>
     </div>

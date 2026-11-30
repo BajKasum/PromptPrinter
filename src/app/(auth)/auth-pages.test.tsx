@@ -5,7 +5,7 @@ import { describe, expect, it, vi } from "vitest";
 import { serverHtml } from "@tests/support/static-page";
 import LoginPage from "./login/page";
 import SignupPage from "./signup/page";
-import SecondFactorPage from "./login/zweiter-faktor/page";
+import SecondFactorPage from "./login/second-factor/page";
 
 // Anmelden, Registrieren und der zweite Faktor sind statische Seiten vom CDN (`X-Nextjs-Prerender: 1`). Ihr HTML muss
 // das Formular schon enthalten: mit `useSearchParams` in einem Suspense ohne Fallback stünde dort nur der Titel, und auf
@@ -28,7 +28,7 @@ const PAGES: { route: string; Page: ComponentType; page: string; component: stri
     Page: LoginPage,
     page: "app/(auth)/login/page.tsx",
     component: "features/auth/components/sign-in-experience.tsx",
-    heading: "Willkommen zurück",
+    heading: "Welcome back",
     field: 'id="login-email"',
   },
   {
@@ -36,15 +36,15 @@ const PAGES: { route: string; Page: ComponentType; page: string; component: stri
     Page: SignupPage,
     page: "app/(auth)/signup/page.tsx",
     component: "features/auth/components/sign-up-experience.tsx",
-    heading: "Konto erstellen",
+    heading: "Create your account",
     field: 'id="signup-email"',
   },
   {
-    route: "/login/zweiter-faktor",
+    route: "/login/second-factor",
     Page: SecondFactorPage,
-    page: "app/(auth)/login/zweiter-faktor/page.tsx",
+    page: "app/(auth)/login/second-factor/page.tsx",
     component: "features/auth/components/second-factor-experience.tsx",
-    heading: "Noch ein Schritt",
+    heading: "One more step",
     field: 'id="mfa-code"',
   },
 ];

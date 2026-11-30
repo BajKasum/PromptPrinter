@@ -40,7 +40,7 @@ export function requiresSession(pathname: string): boolean {
  * Braucht dieser Pfad ueberhaupt einen Blick auf die Session?
  *
  * Bis Planpunkt B-2 lief `supabase.auth.getUser()` auf JEDEM Request — auch
- * beim Abruf von `/agb`, `/docs` oder der Landing Page, wo das Ergebnis
+ * beim Abruf von `/terms`, `/docs` oder der Landing Page, wo das Ergebnis
  * niemanden interessiert. Fuer anonyme Besucher war das folgenlos, fuer
  * eingeloggte eine zusaetzliche Netzwerkrunde vor jedem Seitenaufruf.
  *
@@ -132,7 +132,7 @@ export async function updateSession(request: NextRequest, requestHeaders: Header
   // Wer einen zweiten Faktor eingerichtet hat, sieht die App erst nach dem Nachweis. Eine Weiterleitung statt einer Absage: die
   // Sitzung ist nicht falsch, ihr fehlt nur noch ein Schritt. Die Routen unter /api prüfen selbst, wo es zählt.
   if (user && isAppPath(pathname) && (await lacksSecondFactor(supabase, user))) {
-    return redirectWithNext(request, "/login/zweiter-faktor");
+    return redirectWithNext(request, "/login/second-factor");
   }
 
   if (user && (pathname === "/login" || pathname === "/signup")) {

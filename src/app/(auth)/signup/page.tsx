@@ -1,7 +1,7 @@
 import { SignUpExperience } from "@/features/auth/components/sign-up-experience";
 
 export const metadata = {
-  title: "Konto erstellen",
+  title: "Create account",
   alternates: { canonical: "/signup" },
 };
 

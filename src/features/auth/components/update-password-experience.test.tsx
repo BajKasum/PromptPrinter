@@ -3,7 +3,13 @@ import { fireEvent, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { UpdatePasswordExperience } from "./update-password-experience";
 import { fillBeforeHydration, renderStaticPage } from "@tests/support/static-page";
-import { MIN_PASSWORD_LENGTH, PASSWORD_TOO_SHORT_MESSAGE } from "@/shared/lib/password";
+import {
+  MIN_PASSWORD_LENGTH,
+  PASSWORD_COMMON_MESSAGE,
+  PASSWORD_PERSONAL_MESSAGE,
+  PASSWORD_TOO_SHORT_MESSAGE,
+} from "@/shared/lib/password";
+import { UNKNOWN_AUTH_ERROR } from "@/shared/lib/auth-errors";
 
 const push = vi.fn();
 const refresh = vi.fn();
@@ -43,8 +49,8 @@ vi.mock("@/shared/brand/success-celebration", () => ({
 
 async function fillAndSubmit(next: string, confirm: string) {
   const user = userEvent.setup();
-  const nextInput = screen.getByPlaceholderText(`Neues Passwort (mind. ${MIN_PASSWORD_LENGTH} Zeichen)`);
-  const confirmInput = screen.getByPlaceholderText("Passwort wiederholen");
+  const nextInput = screen.getByPlaceholderText(`New password (at least ${MIN_PASSWORD_LENGTH} characters)`);
+  const confirmInput = screen.getByPlaceholderText("Repeat password");
   if (next) await user.type(nextInput, next);
   if (confirm) await user.type(confirmInput, confirm);
   fireEvent.submit(nextInput.closest("form")!);
@@ -68,7 +74,7 @@ describe("UpdatePasswordExperience", () => {
   it("rejects mismatched passwords", async () => {
     render(<UpdatePasswordExperience email="user@example.com" />);
     await fillAndSubmit("Fensterbank-77x", "Fensterbank-78x");
-    expect(screen.getByRole("alert")).toHaveTextContent("stimmen nicht überein");
+    expect(screen.getByRole("alert")).toHaveTextContent("don't match");
     expect(updateUser).not.toHaveBeenCalled();
   });
 
@@ -77,7 +83,7 @@ describe("UpdatePasswordExperience", () => {
     async (password) => {
       render(<UpdatePasswordExperience email="user@example.com" />);
       await fillAndSubmit(password, password);
-      expect(screen.getByRole("alert")).toHaveTextContent(/bekannt/);
+      expect(screen.getByRole("alert")).toHaveTextContent(PASSWORD_COMMON_MESSAGE);
       expect(updateUser).not.toHaveBeenCalled();
     }
   );
@@ -85,7 +91,7 @@ describe("UpdatePasswordExperience", () => {
   it("weist ein Passwort mit der eigenen Adresse ab", async () => {
     render(<UpdatePasswordExperience email="kasumbajrami7@example.com" />);
     await fillAndSubmit("xx-kasumbajrami-xx-9", "xx-kasumbajrami-xx-9");
-    expect(screen.getByRole("alert")).toHaveTextContent(/E-Mail/);
+    expect(screen.getByRole("alert")).toHaveTextContent(PASSWORD_PERSONAL_MESSAGE);
     expect(updateUser).not.toHaveBeenCalled();
   });
 
@@ -93,7 +99,7 @@ describe("UpdatePasswordExperience", () => {
     updateUser.mockResolvedValue({ error: { message: "JWT expired" } });
     render(<UpdatePasswordExperience email="user@example.com" />);
     await fillAndSubmit("Fensterbank-77x", "Fensterbank-77x");
-    expect(await screen.findByRole("alert")).toHaveTextContent("Sitzung ist abgelaufen");
+    expect(await screen.findByRole("alert")).toHaveTextContent("session has expired");
   });
 
   it("maps a same-as-old-password error to friendly copy", async () => {
@@ -102,7 +108,7 @@ describe("UpdatePasswordExperience", () => {
     });
     render(<UpdatePasswordExperience email="user@example.com" />);
     await fillAndSubmit("Fensterbank-77x", "Fensterbank-77x");
-    expect(await screen.findByRole("alert")).toHaveTextContent("muss sich vom alten unterscheiden");
+    expect(await screen.findByRole("alert")).toHaveTextContent("different from the old one");
   });
 
   // #408: nur bekannte Fehler bekommen ihren Satz, der Wortlaut von Supabase und Browser erscheint nie.
@@ -112,18 +118,18 @@ describe("UpdatePasswordExperience", () => {
     [
       "ohne Verbindung (Status 0, so meldet es Supabase)",
       { message: "Failed to fetch", name: "AuthRetryableFetchError", status: 0 },
-      "Keine Verbindung zum Server",
+      "Can't reach the server",
     ],
-    ["bei einem 504", { message: "Gateway Timeout", name: "AuthRetryableFetchError", status: 504 }, "Das hat gerade nicht geklappt"],
-    ["bei einer HTML-Antwort", { message: HTML_PARSE_ERROR, name: "AuthUnknownError" }, "Das hat gerade nicht geklappt"],
-    ["bei einem unbekannten Fehler", { message: "Database error querying schema", status: 500 }, "Das hat gerade nicht geklappt"],
+    ["bei einem 504", { message: "Gateway Timeout", name: "AuthRetryableFetchError", status: 504 }, UNKNOWN_AUTH_ERROR],
+    ["bei einer HTML-Antwort", { message: HTML_PARSE_ERROR, name: "AuthUnknownError" }, UNKNOWN_AUTH_ERROR],
+    ["bei einem unbekannten Fehler", { message: "Database error querying schema", status: 500 }, UNKNOWN_AUTH_ERROR],
     [
       "bei einem als schwach bekannten Passwort",
       { message: "Password is known to be weak and easy to guess, please choose a different one.", status: 422 },
-      "Dieses Passwort ist zu schwach",
+      "This password is too weak",
     ],
-    ["bei einem zu langen Passwort", { message: "Password cannot be longer than 72 characters", status: 400 }, "höchstens 72 Zeichen"],
-  ])("zeigt %s einen deutschen Satz", async (_name, updateError, expected) => {
+    ["bei einem zu langen Passwort", { message: "Password cannot be longer than 72 characters", status: 400 }, "72 characters at most"],
+  ])("zeigt %s einen eigenen Satz", async (_name, updateError, expected) => {
     updateUser.mockResolvedValue({ error: updateError });
     render(<UpdatePasswordExperience email="user@example.com" />);
     await fillAndSubmit("Fensterbank-77x", "Fensterbank-77x");
@@ -133,9 +139,9 @@ describe("UpdatePasswordExperience", () => {
   });
 
   it.each([
-    ["einem TypeError", new TypeError("Failed to fetch"), "Keine Verbindung zum Server"],
-    ["etwas anderem", new Error("boom"), "Das hat gerade nicht geklappt"],
-  ])("zeigt auch bei %s, das geworfen wird, nur den deutschen Satz", async (_name, thrown, expected) => {
+    ["einem TypeError", new TypeError("Failed to fetch"), "Can't reach the server"],
+    ["etwas anderem", new Error("boom"), UNKNOWN_AUTH_ERROR],
+  ])("zeigt auch bei %s, das geworfen wird, nur den eigenen Satz", async (_name, thrown, expected) => {
     updateUser.mockRejectedValue(thrown);
     render(<UpdatePasswordExperience email="user@example.com" />);
     await fillAndSubmit("Fensterbank-77x", "Fensterbank-77x");
@@ -150,7 +156,7 @@ describe("UpdatePasswordExperience", () => {
     await fillAndSubmit("Fensterbank-77x", "Fensterbank-77x");
 
     expect(updateUser).toHaveBeenCalledWith({ password: "Fensterbank-77x" });
-    expect(await screen.findByRole("status")).toHaveTextContent("Passwort aktualisiert");
+    expect(await screen.findByRole("status")).toHaveTextContent("Password updated");
 
     await userEvent.setup().click(screen.getByRole("button", { name: "weiter" }));
     expect(push).toHaveBeenCalledWith("/chats/new");
@@ -169,10 +175,10 @@ describe("UpdatePasswordExperience", () => {
       },
     });
     expect(hydrationErrors).toEqual([]);
-    fireEvent.submit(screen.getByPlaceholderText("Passwort wiederholen").closest("form")!);
+    fireEvent.submit(screen.getByPlaceholderText("Repeat password").closest("form")!);
 
     expect(updateUser).toHaveBeenCalledWith({ password: "Fensterbank-77x" });
-    expect(await screen.findByRole("status")).toHaveTextContent("Passwort aktualisiert");
+    expect(await screen.findByRole("status")).toHaveTextContent("Password updated");
   });
 
   it("übernimmt jedes Feld in seinen eigenen State", async () => {
@@ -183,11 +189,11 @@ describe("UpdatePasswordExperience", () => {
         fillBeforeHydration(container, "#confirm-password", "Fensterbank-78x");
       },
     });
-    fireEvent.submit(screen.getByPlaceholderText("Passwort wiederholen").closest("form")!);
+    fireEvent.submit(screen.getByPlaceholderText("Repeat password").closest("form")!);
 
-    expect(screen.getByRole("alert")).toHaveTextContent("stimmen nicht überein");
+    expect(screen.getByRole("alert")).toHaveTextContent("don't match");
     expect(updateUser).not.toHaveBeenCalled();
-    expect(screen.getByPlaceholderText(`Neues Passwort (mind. ${MIN_PASSWORD_LENGTH} Zeichen)`)).toHaveValue("Fensterbank-77x");
-    expect(screen.getByPlaceholderText("Passwort wiederholen")).toHaveValue("Fensterbank-78x");
+    expect(screen.getByPlaceholderText(`New password (at least ${MIN_PASSWORD_LENGTH} characters)`)).toHaveValue("Fensterbank-77x");
+    expect(screen.getByPlaceholderText("Repeat password")).toHaveValue("Fensterbank-78x");
   });
 });

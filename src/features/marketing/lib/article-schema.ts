@@ -4,9 +4,9 @@ import { organizationRef, personRef } from "./site-schema";
 
 export { AUTHOR_PATH };
 
-/** "2026-10-01" wird zu "1. Oktober 2026". UTC, damit der Tag nicht kippt. */
+/** "2026-10-01" wird zu "1 October 2026" (britische Schreibweise). UTC, damit der Tag nicht kippt. */
 export function formatLongDate(isoDate: string): string {
-  return new Intl.DateTimeFormat("de-CH", {
+  return new Intl.DateTimeFormat("en-GB", {
     day: "numeric",
     month: "long",
     year: "numeric",
@@ -46,7 +46,7 @@ export function articleJsonLd({
     "@type": type,
     headline,
     description,
-    inLanguage: "de",
+    inLanguage: "en",
     datePublished: published,
     dateModified: updated,
     mainEntityOfPage: `${base}${path}`,

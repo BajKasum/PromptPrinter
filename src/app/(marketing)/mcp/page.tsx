@@ -18,9 +18,9 @@ import {
 import { pageMetadata } from "@/shared/lib/page-metadata";
 
 export const metadata: Metadata = pageMetadata({
-  title: "PromptPrinter als MCP-Server für deinen Agenten",
+  title: "PromptPrinter as an MCP server for your agent",
   description:
-    "Der MCP-Server von PromptPrinter: dein Agent holt sich bei Finn einen fertigen Prompt oder einen gespeicherten. Einrichtung für Claude Code und Claude Desktop.",
+    "PromptPrinter's MCP server: your agent gets a finished prompt from Finn, or one you saved. Setup for Claude Code and Claude Desktop.",
   path: "/mcp",
 });
 
@@ -38,8 +38,8 @@ export default function McpPage() {
       <PageHeader
         headline={
           <>
-            Dein Agent kann mich direkt fragen,{" "}
-            <span className="text-accent-text">über MCP.</span>
+            Your agent can ask me directly,{" "}
+            <span className="text-accent-text">through MCP.</span>
           </>
         }
       />
@@ -54,42 +54,42 @@ export default function McpPage() {
               id="mcp-setup"
               className="text-balance text-[26px] font-semibold leading-[1.1] tracking-[-0.03em] text-foreground md:text-[32px]"
             >
-              So richtest du ihn ein
+              How to set it up
             </h2>
             <p className="mt-2 text-[15px] text-foreground/75">
-              Der Server steckt in der Terminal-App. Starte sie einmal und melde dich an, danach braucht er kein
-              Passwort und keinen Key.
+              The server is part of the terminal app. Start it once and sign in, after that it needs no
+              password and no key.
             </p>
 
             <div className="mt-5 flex flex-wrap gap-3">
               <Button asChild variant="primary">
-                <Link href="/terminal">Erst die Terminal-App</Link>
+                <Link href="/terminal">Get the terminal app first</Link>
               </Button>
               <Button asChild variant="ghost">
                 <a href={CLI_SOURCE_URL} target="_blank" rel="noopener">
                   <GithubIcon className="h-4 w-4" aria-hidden />
-                  Auf GitHub ansehen
+                  View on GitHub
                 </a>
               </Button>
             </div>
 
             <StepList>
-              <Step n={1} title="Einmal anmelden">
+              <Step n={1} title="Sign in once">
                 <StepBody>
                   {NPM_PUBLISHED
-                    ? "Starte die Terminal-App und bestätige den Code im Browser."
-                    : "Hol dir die Terminal-App von GitHub, starte sie im geklonten Ordner und bestätige den Code im Browser."}
+                    ? "Start the terminal app and confirm the code in your browser."
+                    : "Get the terminal app from GitHub, start it in the cloned folder and confirm the code in your browser."}
                 </StepBody>
                 <StepCode>{cliStartCommand()}</StepCode>
               </Step>
               <Step n={2} title="In Claude Code">
                 <StepBody>
-                  Ein Befehl im Terminal{NPM_PUBLISHED ? "." : ","}
+                  One command in the terminal{NPM_PUBLISHED ? "." : ","}
                   {!NPM_PUBLISHED && (
                     <>
                       {" "}
-                      <code className={inlineCode}>{CLI_PATH_PLACEHOLDER}</code> ersetzt du durch den Ordner, in den du
-                      geklont hast.
+                      replace <code className={inlineCode}>{CLI_PATH_PLACEHOLDER}</code> with the folder you cloned
+                      into.
                     </>
                   )}
                 </StepBody>
@@ -97,8 +97,8 @@ export default function McpPage() {
               </Step>
               <Step n={3} title="In Claude Desktop">
                 <StepBody>
-                  In den Einstellungen unter Entwickler die Konfiguration öffnen und den Eintrag ergänzen, danach
-                  Claude Desktop neu starten.
+                  In Settings, under Developer, open the configuration and add the entry, then restart Claude
+                  Desktop.
                 </StepBody>
                 <StepCode>{setup.claudeDesktop}</StepCode>
               </Step>
@@ -107,20 +107,20 @@ export default function McpPage() {
         </FadeIn>
       </div>
 
-      <section aria-labelledby="mcp-werkzeuge" className="container-x pb-20 md:pb-28">
+      <section aria-labelledby="mcp-tools" className="container-x pb-20 md:pb-28">
         <div className="mx-auto grid max-w-5xl items-start gap-10 md:grid-cols-[1fr_1.15fr] md:gap-14 [&>*]:min-w-0">
           <FadeIn>
             <AnimatedMascot state="researching" motion="think" size={88} alt="" className="mb-4" />
             <h2
-              id="mcp-werkzeuge"
+              id="mcp-tools"
               className="text-balance text-[26px] font-semibold leading-[1.15] tracking-[-0.02em] text-foreground md:text-[32px]"
             >
-              Drei Werkzeuge, mehr braucht dein Agent nicht.
+              Three tools, that&apos;s all your agent needs.
             </h2>
             <p className="mt-4 text-[16px] leading-[1.7] text-secondary">
-              Dein Agent sagt mir, was er vorhat, und bekommt einen Prompt zurück, der für die Aufgabe sitzt. Oder
-              er holt einen, den du schon gespeichert hast. Es läuft über dein Konto, mit denselben Regeln wie im
-              Browser.
+              Your agent tells me what it&apos;s about to do and gets back a prompt that fits the task. Or it
+              fetches one you already saved. It all runs through your account, with the same rules as in the
+              browser.
             </p>
             <dl className="mt-6 divide-y divide-border border-y border-border">
               {MCP_TOOLS.map((t) => (
@@ -137,18 +137,18 @@ export default function McpPage() {
             <TerminalWindow
               title="claude"
               lines={[
-                { kind: "input", text: "Hol dir bei PromptPrinter einen Prompt für eine Login-Sperre nach fünf Fehlversuchen" },
+                { kind: "input", text: "Get a prompt from PromptPrinter for a login lockout after five failed attempts" },
                 { kind: "tool", text: "● promptprinter · create_prompt" },
                 {
                   kind: "box",
                   title: "Prompt",
                   lines: [
-                    "Baue eine Sperre für die Anmeldung:",
-                    "nach fünf Fehlversuchen in 15 Minuten",
-                    "wird das Konto kurz gesperrt …",
+                    "Build a lockout for sign-in: after",
+                    "five failed attempts in 15 minutes,",
+                    "the account is locked for a while …",
                   ],
                 },
-                { kind: "hint", text: "Der Agent liest den Prompt und arbeitet damit weiter." },
+                { kind: "hint", text: "The agent reads the prompt and keeps working with it." },
               ]}
             />
           </FadeIn>
@@ -160,14 +160,14 @@ export default function McpPage() {
           <div className="mx-auto flex max-w-3xl flex-col items-center gap-5 text-center">
             <AnimatedMascot state="helping" motion="float" size={96} alt="" />
             <h2 className="text-balance text-[26px] font-semibold leading-[1.15] tracking-[-0.02em] text-foreground md:text-[32px]">
-              Noch kein Konto? Leg eins an, dann geht es los.
+              No account yet? Create one and off you go.
             </h2>
             <div className="flex flex-wrap justify-center gap-3">
               <Button asChild variant="primary">
-                <Link href="/signup">Konto anlegen</Link>
+                <Link href="/signup">Create account</Link>
               </Button>
               <Button asChild variant="ghost">
-                <Link href="/skill">Lieber der Skill /pp</Link>
+                <Link href="/skill">Rather the /pp skill</Link>
               </Button>
             </div>
           </div>

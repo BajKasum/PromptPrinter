@@ -8,25 +8,25 @@ import { intro, steps, title } from "./how-it-works-data";
 describe("Startseite: Absatz zu dem, was PromptPrinter ist", () => {
   it("beginnt mit dem Namen und sagt in diesem Satz, was es ist", () => {
     const first = intro.split(". ")[0];
-    expect(first).toMatch(/^PromptPrinter ist ein Prompt-Generator/);
+    expect(first).toMatch(/^PromptPrinter is a prompt generator/);
   });
 
   it("nennt die KI, für die der Prompt gedacht ist, ohne sich auf eine festzulegen", () => {
-    expect(intro).toMatch(/ChatGPT, Claude, Gemini oder jede andere KI/);
+    expect(intro).toMatch(/ChatGPT, Claude, Gemini or any other AI/);
   });
 
-  it("spricht in Finns Ich-Form und duzt", () => {
-    expect(intro).toMatch(/\bIch bin Finn\b/);
-    expect(intro).toMatch(/\b(dir|du|dein|deine)\b/);
-    expect(intro).not.toMatch(/\b(Sie|Ihr|Ihre)\b/);
+  it("spricht in Finns Ich-Form und redet die Person direkt an", () => {
+    expect(intro).toMatch(/\bI'm Finn\b/);
+    expect(intro).toMatch(/\b(you|your)\b/);
+    expect(intro).not.toMatch(/\b(we|our|us)\b/i);
   });
 
   it("nennt keine Bau-Tools, keine Zielgruppe Vibe-Coder und keinen Fachjargon", () => {
-    expect(intro).not.toMatch(/Lovable|Cursor|\bv0\b|Bolt|Vibe|Blueprint|\bPRD\b|Long-Context|Artefakt|\bRLS\b|Schema/i);
+    expect(intro).not.toMatch(/Lovable|Cursor|\bv0\b|Bolt|Vibe|Blueprint|\bPRD\b|Long-Context|Artifact|Artefact|\bRLS\b|Schema/i);
   });
 
   it("sagt nichts über Preise, Messwerte oder Versprechen, die der Code nicht hält", () => {
-    expect(intro).not.toMatch(/€|\d+\s?%|\bgratis\b|\bkostenlos\b|\bgarantiert\b/i);
+    expect(intro).not.toMatch(/€|\$|\d+\s?%|\bfree\b|\bguarantee/i);
   });
 
   // Entscheid zu #247: die Schlüsselwörter im Root-Layout bleiben (Google ignoriert sie, bei sechs Einträgen schaden sie
@@ -34,11 +34,11 @@ describe("Startseite: Absatz zu dem, was PromptPrinter ist", () => {
   // der Kommentar in how-it-works-data.ts nicht mehr.
   it("der Begriff steht auch in den Schlüsselwörtern des Root-Layouts", () => {
     const layout = readFileSync(join(process.cwd(), "src", "app", "layout.tsx"), "utf8");
-    expect(layout).toContain('"Prompt-Generator"');
+    expect(layout).toContain('"prompt generator"');
   });
 
   it("bleibt bei den drei Schritten der Ablaufbeschreibung", () => {
-    expect(title).toBe("In drei Schritten von der Idee zum fertigen Prompt.");
+    expect(title).toBe("From idea to finished prompt in three steps.");
     expect(steps).toHaveLength(3);
   });
 });

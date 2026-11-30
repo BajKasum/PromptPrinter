@@ -40,7 +40,7 @@ describe("UpdatePasswordPage", () => {
 
     render(await UpdatePasswordPage());
 
-    expect(screen.getByText("Link ungültig oder abgelaufen")).toBeInTheDocument();
+    expect(screen.getByText("Invalid or expired link")).toBeInTheDocument();
     expect(screen.queryByTestId("update-password-experience")).not.toBeInTheDocument();
   });
 
@@ -56,7 +56,7 @@ describe("UpdatePasswordPage", () => {
 
     render(await UpdatePasswordPage());
 
-    expect(screen.getByText("Link ungültig oder abgelaufen")).toBeInTheDocument();
+    expect(screen.getByText("Invalid or expired link")).toBeInTheDocument();
     expect(screen.queryByTestId("update-password-experience")).not.toBeInTheDocument();
   });
 
@@ -84,7 +84,7 @@ describe("UpdatePasswordPage", () => {
 
     render(await UpdatePasswordPage());
 
-    expect(screen.getByText("Link ungültig oder abgelaufen")).toBeInTheDocument();
+    expect(screen.getByText("Invalid or expired link")).toBeInTheDocument();
     expect(screen.queryByTestId("update-password-experience")).not.toBeInTheDocument();
   });
 

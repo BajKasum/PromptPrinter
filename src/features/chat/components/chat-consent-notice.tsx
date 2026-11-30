@@ -48,7 +48,7 @@ export function ChatConsentNotice({ onGranted }: { onGranted: () => Promise<void
           <p className="mt-1 text-[13px] leading-relaxed text-secondary">
             {t.chat.consentBody}{" "}
             <a
-              href="/datenschutz"
+              href="/privacy"
               target="_blank"
               rel="noopener noreferrer"
               className="text-accent-text underline underline-offset-2"

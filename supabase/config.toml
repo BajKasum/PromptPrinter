@@ -65,19 +65,19 @@ secure_password_change = true
 # Dashboard ein (docs/SETUP.md, "Auth-Mails"), lokal liest sie der Stack von hier.
 # tests/guards/auth-mail-templates.test.ts haelt Datei, Betreff und Link fest.
 [auth.email.template.confirmation]
-subject = "Bestätige deine E-Mail-Adresse für PromptPrinter"
+subject = "Confirm your email address for PromptPrinter"
 content_path = "./supabase/templates/confirmation.html"
 
 [auth.email.template.recovery]
-subject = "Passwort zurücksetzen bei PromptPrinter"
+subject = "Reset your PromptPrinter password"
 content_path = "./supabase/templates/recovery.html"
 
 [auth.email.template.email_change]
-subject = "Bestätige deine neue E-Mail-Adresse"
+subject = "Confirm your new email address"
 content_path = "./supabase/templates/email_change.html"
 
 [auth.email.template.invite]
-subject = "Du wurdest zu PromptPrinter eingeladen"
+subject = "You've been invited to PromptPrinter"
 content_path = "./supabase/templates/invite.html"
 
 # Der zweite Faktor per TOTP (src/app/api/auth/mfa/route.ts). Ausdrücklich, damit ein geänderter Standard der CLI auffällt:

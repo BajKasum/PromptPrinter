@@ -28,7 +28,7 @@ describe("OAuthButtons", () => {
     visit("/login?next=/projects/42");
     render(<OAuthButtons />);
 
-    await userEvent.setup().click(screen.getByRole("button", { name: /Weiter mit Google/ }));
+    await userEvent.setup().click(screen.getByRole("button", { name: /Continue with Google/ }));
 
     expect(signInWithOAuth).toHaveBeenCalledWith({
       provider: "google",
@@ -42,7 +42,7 @@ describe("OAuthButtons", () => {
     signInWithOAuth.mockResolvedValue({ error: null });
     render(<OAuthButtons />);
 
-    await userEvent.setup().click(screen.getByRole("button", { name: /Weiter mit GitHub/ }));
+    await userEvent.setup().click(screen.getByRole("button", { name: /Continue with GitHub/ }));
 
     expect(signInWithOAuth).toHaveBeenCalledWith(
       expect.objectContaining({ provider: "github" })
@@ -54,7 +54,7 @@ describe("OAuthButtons", () => {
     visit("/signup?" + new URLSearchParams({ next: "https://evil.example/phish" }));
     render(<OAuthButtons />);
 
-    await userEvent.setup().click(screen.getByRole("button", { name: /Weiter mit GitHub/ }));
+    await userEvent.setup().click(screen.getByRole("button", { name: /Continue with GitHub/ }));
 
     expect(signInWithOAuth).toHaveBeenCalledWith({
       provider: "github",
@@ -68,11 +68,11 @@ describe("OAuthButtons", () => {
     });
     render(<OAuthButtons />);
 
-    await userEvent.setup().click(screen.getByRole("button", { name: /Weiter mit Google/ }));
+    await userEvent.setup().click(screen.getByRole("button", { name: /Continue with Google/ }));
 
     expect(await screen.findByRole("alert")).toBeInTheDocument();
     // Buttons recover so the user can retry or pick the other provider.
-    expect(screen.getByRole("button", { name: /Weiter mit Google/ })).toBeEnabled();
+    expect(screen.getByRole("button", { name: /Continue with Google/ })).toBeEnabled();
   });
 
   // OAuth skips the signup form's terms checkbox and can create an account
@@ -80,11 +80,11 @@ describe("OAuthButtons", () => {
   it("tells the user that a new account accepts the AGB", () => {
     render(<OAuthButtons />);
 
-    expect(screen.getByText(/akzeptierst du damit die/)).toBeInTheDocument();
-    expect(screen.getByRole("link", { name: "AGB" })).toHaveAttribute("href", "/agb");
-    expect(screen.getByRole("link", { name: "Datenschutzerklärung" })).toHaveAttribute(
+    expect(screen.getByText(/you accept the/)).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "terms of service" })).toHaveAttribute("href", "/terms");
+    expect(screen.getByRole("link", { name: "privacy policy" })).toHaveAttribute(
       "href",
-      "/datenschutz"
+      "/privacy"
     );
   });
 
@@ -93,9 +93,9 @@ describe("OAuthButtons", () => {
     signInWithOAuth.mockReturnValue(new Promise(() => {}));
     render(<OAuthButtons />);
 
-    await userEvent.setup().click(screen.getByRole("button", { name: /Weiter mit Google/ }));
+    await userEvent.setup().click(screen.getByRole("button", { name: /Continue with Google/ }));
 
-    expect(screen.getByRole("button", { name: /Weiter mit Google/ })).toBeDisabled();
-    expect(screen.getByRole("button", { name: /Weiter mit GitHub/ })).toBeDisabled();
+    expect(screen.getByRole("button", { name: /Continue with Google/ })).toBeDisabled();
+    expect(screen.getByRole("button", { name: /Continue with GitHub/ })).toBeDisabled();
   });
 });

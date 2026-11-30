@@ -10,9 +10,9 @@ import { cliStartCommand } from "@/features/marketing/lib/terminal-data";
 import { pageMetadata } from "@/shared/lib/page-metadata";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Kostenlos und Open Source",
+  title: "Free and open source",
   description:
-    "PromptPrinter kostet nichts und ist Open Source: drei Gratis-Prompts im Browser, danach dein eigener KI-Key. Oder du betreibst es selbst, mit deinem eigenen Modell.",
+    "PromptPrinter costs nothing and is open source: three free prompts in the browser, then your own AI key. Or run it yourself, with your own model.",
   path: "/open-source",
 });
 
@@ -38,15 +38,15 @@ export default function OpenSourcePage() {
           <div className="flex flex-col gap-10 md:flex-row md:items-center md:justify-between">
             <div className="max-w-2xl">
               <p className="mb-5 text-[11px] font-mono uppercase tracking-[0.08em] text-accent-text">
-                Open Source
+                Open source
               </p>
               <h1 className="text-balance text-[40px] md:text-[58px] leading-[1.05] tracking-[-0.04em] font-semibold text-foreground">
-                Ich koste dich nichts.{" "}
-                <span className="gradient-text">Und wie ich gebaut bin, liegt offen.</span>
+                I cost you nothing.{" "}
+                <span className="gradient-text">And how I&apos;m built is out in the open.</span>
               </h1>
               <p className="mt-6 text-[17px] leading-[1.7] text-secondary">
-                PromptPrinter ist kostenlos und Open Source. Es gibt keinen bezahlten Plan und nichts, das du später
-                freischalten musst. Zu mir führen drei Wege, je nachdem, wie viel du selbst in der Hand haben willst.
+                PromptPrinter is free and open source. There is no paid plan and nothing you have to unlock later.
+                Three ways lead to me, depending on how much you want to keep in your own hands.
               </p>
             </div>
             <AnimatedMascot
@@ -54,7 +54,7 @@ export default function OpenSourcePage() {
               motion="float"
               size={160}
               className="hidden shrink-0 lg:block"
-              alt="Der Delfin Finn streckt dir die Flosse hin"
+              alt="Finn the dolphin holding out a fin to you"
             />
           </div>
         </Rise>
@@ -65,86 +65,85 @@ export default function OpenSourcePage() {
           {/* Rise statt FadeIn: auf dem Handy steht dieser Abschnitt im ersten Bild, und sein Absatz ist das
               grösste Element der Seite. FadeIn liefert ihn mit opacity 0 aus, sichtbar erst nach dem Hydrieren. */}
           <Rise>
-            <section aria-labelledby="im-browser" className="py-12">
+            <section aria-labelledby="in-the-browser" className="py-12">
               <div className={PROSE}>
-                <h2 id="im-browser" className={H2}>
-                  Im Browser, gleich hier
+                <h2 id="in-the-browser" className={H2}>
+                  In the browser, right here
                 </h2>
                 <p>
-                  Im Browser gehen die ersten drei Prompts auf mich, ganz ohne Key. Danach chattest du mit deinem
-                  eigenen KI-Key: Anthropic, OpenAI, Gemini oder ein anderer Anbieter, der die Schnittstelle von
-                  OpenAI spricht. Einen Gemini-Key bekommst du kostenlos, wie das geht, steht unter{" "}
-                  <Link href="/docs/eigene-api-keys">Eigene API-Keys</Link>. Die Nutzung des Modells rechnest du
-                  dann direkt mit deinem Anbieter ab, bei mir zahlst du nichts.
+                  In the browser, the first three prompts are on me, no key needed. After that you chat with your
+                  own AI key: Anthropic, OpenAI, Gemini or any other provider that speaks OpenAI&apos;s interface. You
+                  can get a Gemini key for free, and{" "}
+                  <Link href="/docs/api-keys">Your own API keys</Link> shows you how. You then pay your provider
+                  directly for using the model, and you pay me nothing.
                 </p>
               </div>
               <div className="mt-2 flex flex-wrap gap-3">
                 <Button asChild variant="primary">
-                  <Link href="/signup">Mit Finn starten</Link>
+                  <Link href="/signup">Start with Finn</Link>
                 </Button>
               </div>
             </section>
           </Rise>
 
           <FadeIn>
-            <section aria-labelledby="selbst-betreiben" className={`py-12 ${PROSE}`}>
-              <h2 id="selbst-betreiben" className={H2}>
-                Auf deinem eigenen Rechner
+            <section aria-labelledby="self-hosting" className={`py-12 ${PROSE}`}>
+              <h2 id="self-hosting" className={H2}>
+                On your own computer
               </h2>
               <p>
-                Du kannst mich auch selbst betreiben, auf deinem Rechner oder deinem Server. Mit{" "}
-                <code className={CODE}>SELF_HOSTED=1</code> laufe ich ohne die Dienste von promptprinter.app, und
-                über <code className={CODE}>LLM_BASE_URL</code> spreche ich mit deinem eigenen Modell, zum Beispiel
-                mit Ollama. Gratis-Prompts und eigener Key fallen dann weg: jedes Konto chattet über dein Modell.
+                You can also run me yourself, on your computer or your server. With{" "}
+                <code className={CODE}>SELF_HOSTED=1</code> I run without the services of promptprinter.app, and
+                through <code className={CODE}>LLM_BASE_URL</code> I talk to your own model, Ollama for example.
+                Free prompts and your own key drop away then: every account chats through your model.
               </p>
-              <p>Du brauchst dafür Node, Docker für die Datenbank und einen Server für das Modell.</p>
+              <p>For that you need Node, Docker for the database and a server for the model.</p>
               <Link href={SELF_HOSTING_DOC_PATH} className="font-medium">
-                Zur Anleitung in der Hilfe
+                Read the guide in the help
               </Link>
             </section>
           </FadeIn>
 
           <FadeIn>
-            <section aria-labelledby="im-terminal" className={`py-12 ${PROSE}`}>
-              <h2 id="im-terminal" className={H2}>
-                Im Terminal, ohne Konto
+            <section aria-labelledby="in-the-terminal" className={`py-12 ${PROSE}`}>
+              <h2 id="in-the-terminal" className={H2}>
+                In the terminal, without an account
               </h2>
               <p>
-                Die Terminal-App braucht kein Konto, wenn du sie mit{" "}
+                The terminal app needs no account when you start it with{" "}
                 {/* Umbruch nur an Leerzeichen: hinter einem Bindestrich bräche der Browser sonst "--local" auseinander. */}
                 <code className={CODE}>
                   {cliStartCommand()} <span className="whitespace-nowrap">--local</span>
-                </code> startest. Dann spricht sie direkt mit
-                Ollama oder einem anderen Server, der die Schnittstelle von OpenAI spricht, und nichts geht über
-                promptprinter.app.
+                </code>. Then it talks straight to Ollama or another server that speaks OpenAI&apos;s
+                interface, and nothing goes through promptprinter.app.
               </p>
               <Link href="/terminal" className="font-medium">
-                Zur Terminal-App
+                Go to the terminal app
               </Link>
             </section>
           </FadeIn>
 
           <FadeIn>
-            <section aria-labelledby="lizenz" className="py-12">
+            <section aria-labelledby="licence" className="py-12">
               <div className={PROSE}>
-                <h2 id="lizenz" className={H2}>
-                  Der Code und die Lizenz
+                <h2 id="licence" className={H2}>
+                  The code and the licence
                 </h2>
                 <p>
-                  Der ganze Code liegt auf GitHub, unter der{" "}
+                  All of the code is on GitHub, under the{" "}
                   <a href={LICENSE_URL} target="_blank" rel="noopener">
-                    MIT-Lizenz
+                    MIT License
                   </a>
-                  : nutzen, verändern, selbst betreiben und weitergeben ist erlaubt. Ausgenommen sind der Name
-                  PromptPrinter, das Logo und meine Bilder. Ein Fork darf sie zum Ausprobieren behalten. Wer ihn
-                  veröffentlicht, gibt ihm einen eigenen Namen und eigene Bilder.
+                  : you may use it, change it, run it yourself and pass it on. The name PromptPrinter, the logo
+                  and my pictures are excluded. A fork may keep them while you try things out. Whoever publishes
+                  one gives it a name and pictures of its own.
                 </p>
               </div>
               <div className="mt-2 flex flex-wrap gap-3">
                 <Button asChild variant="ghost">
                   <a href={REPO_URL} target="_blank" rel="noopener">
                     <GithubIcon className="h-4 w-4" aria-hidden />
-                    Auf GitHub ansehen
+                    View on GitHub
                   </a>
                 </Button>
               </div>

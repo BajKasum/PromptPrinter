@@ -32,7 +32,13 @@ export const LEGAL = {
   jurisdiction: "Basel-Stadt",
   /**
    * Letzte Aktualisierung der Rechtstexte (gilt für alle fünf gemeinsam, inkl.
-   * /cookies und /nutzungsrichtlinie).
+   * /cookies und /acceptable-use).
    */
   lastUpdated: "25. November 2026",
+} as const;
+
+/** Land und Datenregion auf Englisch, für die englischen Seiten (Kontakt, Hilfe, llms.txt); die Rechtstexte nehmen LEGAL. */
+export const LEGAL_EN = {
+  country: "Switzerland",
+  dataRegion: "EU (Ireland)",
 } as const;

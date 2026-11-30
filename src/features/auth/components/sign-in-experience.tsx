@@ -29,23 +29,23 @@ import { adoptPrefilledValue } from "@/features/auth/lib/prefilled-input";
 // anyway — the credential either matches or it doesn't, and only Supabase can
 // say which.
 const schema = z.object({
-  email: z.string().email("Bitte eine gültige Email eingeben"),
-  password: z.string().min(1, "Bitte Passwort eingeben"),
+  email: z.string().email("Please enter a valid email address"),
+  password: z.string().min(1, "Please enter your password"),
 });
 
 // M-8 (Audit 06.09.2026): /auth/callback unterscheidet seither drei Faelle
 // statt einem — vorher landete jeder Fehlschlag hier im selben
 // "auth_callback_failed"-Satz, auch ein bei Google auf "Abbrechen" geklickter
 // OAuth-Versuch, der weder einen Bestaetigungs- noch einen Reset-Link kennt
-// und fuer den "fordere einen neuen an" keine sinnvolle Handlung ist.
+// und fuer den "request a new one" keine sinnvolle Handlung ist.
 function authCallbackErrorMessage(code: string | null): string | null {
   switch (code) {
     case "auth_callback_failed":
-      return "Der Bestätigungs- oder Reset-Link ist ungültig oder abgelaufen. Bitte fordere unten einen neuen an.";
+      return "The confirmation or reset link is invalid or has expired. Please request a new one below.";
     case "oauth_cancelled":
-      return "Die Anmeldung wurde abgebrochen. Du kannst es jederzeit erneut versuchen.";
+      return "Sign-in was cancelled. You can try again at any time.";
     case "oauth_failed":
-      return "Die Anmeldung hat nicht geklappt. Versuch es erneut, oder melde dich mit Email und Passwort an.";
+      return "Sign-in didn't work. Try again, or sign in with your email and password.";
     default:
       return null;
   }
@@ -85,7 +85,7 @@ export function SignInExperience() {
 
     const parsed = schema.safeParse({ email, password });
     if (!parsed.success) {
-      setError(parsed.error.issues[0]?.message ?? "Ungültige Eingabe");
+      setError(parsed.error.issues[0]?.message ?? "Invalid input");
       return;
     }
     if (captcha.missing) {
@@ -104,10 +104,10 @@ export function SignInExperience() {
         return;
       }
       if (result.mfaRequired) {
-        router.push(`/login/zweiter-faktor?next=${encodeURIComponent(nextPathFromLocation())}`);
+        router.push(`/login/second-factor?next=${encodeURIComponent(nextPathFromLocation())}`);
         return;
       }
-      setCelebrateMsg("Erfolgreich eingeloggt");
+      setCelebrateMsg("Signed in successfully");
     } finally {
       setLoading(false);
     }
@@ -115,8 +115,8 @@ export function SignInExperience() {
 
   return (
     <AuthExperienceShell
-      panelTitle="Schön, dass du wieder da bist."
-      panelSub="Deine Ideen warten schon, tauchen wir wieder ein."
+      panelTitle="Good to see you again."
+      panelSub="Your ideas are waiting. Let's dive back in."
       overlay={
         celebrateMsg && (
           <SuccessCelebration
@@ -131,10 +131,10 @@ export function SignInExperience() {
     >
       <div className="space-y-1.5">
         <h1 className="text-[2rem] font-bold leading-[1.1] tracking-tight text-foreground">
-          Willkommen zurück
+          Welcome back
         </h1>
         <p className="text-[15px] font-light text-secondary">
-          Melde dich in deinem PromptPrinter-Workspace an.
+          Sign in to your PromptPrinter workspace.
         </p>
       </div>
 
@@ -149,7 +149,7 @@ export function SignInExperience() {
             ref={emailRef}
             id="login-email"
             type="email"
-            placeholder="du@example.com"
+            placeholder="you@example.com"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             autoComplete="email"
@@ -160,19 +160,19 @@ export function SignInExperience() {
         <div className="space-y-1.5">
           <div className="flex items-baseline justify-between">
             <label htmlFor="login-password" className="text-[13px] font-medium text-foreground">
-              Passwort
+              Password
             </label>
             <Link
               href="/reset-password"
               className="text-[12.5px] text-tertiary transition-colors hover:text-foreground/80"
             >
-              Passwort vergessen?
+              Forgot your password?
             </Link>
           </div>
           <PasswordInput
             ref={passwordRef}
             id="login-password"
-            placeholder="Passwort"
+            placeholder="Password"
             value={password}
             onChange={(e) => setPassword(e.target.value)}
             autoComplete="current-password"
@@ -193,7 +193,7 @@ export function SignInExperience() {
             <Loader2 className="h-4 w-4 animate-spin" />
           ) : (
             <>
-              Einloggen
+              Sign in
               <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
             </>
           )}
@@ -201,9 +201,9 @@ export function SignInExperience() {
       </form>
 
       <p className="text-center text-[13px] text-secondary">
-        Noch kein Konto?{" "}
+        No account yet?{" "}
         <Link href="/signup" className="text-accent-text underline underline-offset-2">
-          Registrieren
+          Sign up
         </Link>
       </p>
     </AuthExperienceShell>

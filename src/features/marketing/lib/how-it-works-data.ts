@@ -6,33 +6,33 @@ import { Pencil, MessageSquare, Copy } from "lucide-react";
 // export, not the real array, and `.map` throws at request time. Both
 // HowItWorks (the animated rail) and the landing page's HowTo JSON-LD import
 // from here, so there's still exactly one list of steps.
-export const title = "In drei Schritten von der Idee zum fertigen Prompt.";
+export const title = "From idea to finished prompt in three steps.";
 
 // Der eine Absatz, der sagt, was PromptPrinter ist (#247): Name und Kategorie im selben Satz, in Finns Stimme. Die
 // Überschriften der Startseite sprechen alle in der Ich-Form und nennen den Namen nirgends; Suchmaschinen und
 // Antwortsysteme bauen die Beschreibung einer Marke aus dem Text der Seite, nicht aus <title> und Meta-Tags. Die
-// Kategorie "Prompt-Generator" steht auch in den Schlüsselwörtern des Root-Layouts.
+// Kategorie "prompt generator" steht auch in den Schlüsselwörtern des Root-Layouts.
 export const intro =
-  "PromptPrinter ist ein Prompt-Generator, der erst nachfragt. Ich bin Finn: Du sagst mir, was du vorhast, ich stelle dir einmal gebündelt die Fragen, die für deine Aufgabe zählen, und schreibe dir dann den fertigen Prompt für ChatGPT, Claude, Gemini oder jede andere KI.";
+  "PromptPrinter is a prompt generator that asks first. I'm Finn: you tell me what you have in mind, I ask you the questions that matter for your task, all at once, and then I write the finished prompt for ChatGPT, Claude, Gemini or any other AI.";
 
 export const steps = [
   {
     n: "01",
     Icon: Pencil,
-    title: "Sag mir, was du brauchst",
-    body: "Sag mir in einem Satz, wofür du eine KI brauchst, egal wie grob. Ein Dokument, eine Webseite, eine Datenbank, eine Sicherheitsprüfung: ein paar Notizen reichen. Ich hol dich da ab, wo du gerade stehst.",
+    title: "Tell me what you need",
+    body: "Tell me in one sentence what you need an AI for, however rough. A document, a website, a database, a security review: a few notes are enough. I'll meet you wherever you are.",
   },
   {
     n: "02",
     Icon: MessageSquare,
-    title: "Wir klären es kurz",
-    body: "Ich stell dir ein paar einfache Fragen, nur zu dem, was für deine Aufgabe zählt, und helf dir beim Entscheiden, wenn du etwas noch nicht weisst.",
+    title: "We sort it out quickly",
+    body: "I ask you a few simple questions, only about what matters for your task, and help you decide where you're not sure yet.",
     chat: true,
   },
   {
     n: "03",
     Icon: Copy,
-    title: "Du bekommst deinen Prompt, startklar",
-    body: "Fertig formuliert, direkt im Chat, und er funktioniert in jeder KI. Ein Klick, kopiert, und du legst los.",
+    title: "You get your prompt, ready to go",
+    body: "Fully written, right in the chat, and it works in any AI. One click copies it, and off you go.",
   },
 ];

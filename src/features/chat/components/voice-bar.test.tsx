@@ -33,7 +33,7 @@ describe("VoiceBar", () => {
 
     expect(screen.getByText(/an Google bzw\. Microsoft/)).toBeInTheDocument();
     const link = screen.getByRole("link", { name: "Datenschutz" });
-    expect(link).toHaveAttribute("href", "/datenschutz");
+    expect(link).toHaveAttribute("href", "/privacy");
     expect(link).toHaveAttribute("target", "_blank");
   });
 

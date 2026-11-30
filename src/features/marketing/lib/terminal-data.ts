@@ -1,4 +1,4 @@
-// Die Befehle der Seiten /terminal (im Header "CLI") und /mcp und der Hilfe /docs/terminal-anmeldung, an einer Stelle
+// Die Befehle der Seiten /terminal (im Header "CLI") und /mcp und der Hilfe /docs/terminal-and-mcp, an einer Stelle
 // und gegen das Programm in `cli/` dieses Repos gelesen (README, package.json: Befehl `promptprinter`, Einstieg die Datei promptprinter.mjs im
 // Ordner bin, Node 22 oder neuer, keine Abhängigkeiten; ohne Konto `--local` mit `--base-url`, `--model` und dem
 // Key nur in `PROMPTPRINTER_API_KEY`).
@@ -17,7 +17,7 @@ export const CLI_PACKAGE = "promptprinter";
 export const CLI_NODE_MIN = 22;
 
 /** Der Platzhalter für den Ordner des Programms im geklonten Repo. */
-export const CLI_PATH_PLACEHOLDER = "/pfad/zu/PromptPrinter/cli";
+export const CLI_PATH_PLACEHOLDER = "/path/to/PromptPrinter/cli";
 
 export type InstallStep = { title: string; body: string; code?: string };
 
@@ -25,37 +25,37 @@ export function cliInstallSteps(published: boolean = NPM_PUBLISHED): InstallStep
   if (published) {
     return [
       {
-        title: "Installieren",
-        body: `Node ${CLI_NODE_MIN} oder neuer, dann einmal global installieren. Ohne Installation geht es auch mit npx ${CLI_PACKAGE}.`,
+        title: "Install",
+        body: `Node ${CLI_NODE_MIN} or newer, then install it once, globally. Without installing, npx ${CLI_PACKAGE} works too.`,
         code: `npm install -g ${CLI_PACKAGE}`,
       },
       {
-        title: "Starten und anmelden",
-        body: "Beim ersten Start zeige ich dir einen Code. Du öffnest die Adresse, die dabei steht, meldest dich an und bestätigst den Code. Im Terminal tippst du kein Passwort.",
+        title: "Start and sign in",
+        body: "On the first start I show you a code. You open the address shown next to it, sign in and confirm the code. You never type a password into the terminal.",
         code: CLI_PACKAGE,
       },
       {
-        title: "Loslegen",
-        body: "Schreib /pp und deine Idee. Ich frage kurz nach, dann steht dein Prompt da.",
-        code: "/pp Eine Einladung zum Sommerfest im Verein",
+        title: "Get going",
+        body: "Type /pp and your idea. I ask a quick question, then your prompt is there.",
+        code: "/pp An invitation to our club's summer party",
       },
     ];
   }
   return [
     {
-      title: "Herunterladen",
-      body: `Noch liegt das Programm nicht auf npm, du holst es dir direkt von GitHub. Du brauchst Node ${CLI_NODE_MIN} oder neuer, sonst nichts.`,
+      title: "Download",
+      body: `The program isn't on npm yet, so you get it straight from GitHub. You need Node ${CLI_NODE_MIN} or newer, nothing else.`,
       code: `git clone --depth 1 ${CLI_REPO_URL}.git\ncd PromptPrinter/cli`,
     },
     {
-      title: "Starten und anmelden",
-      body: "Beim ersten Start zeige ich dir einen Code. Du öffnest die Adresse, die dabei steht, meldest dich an und bestätigst den Code. Im Terminal tippst du kein Passwort.",
+      title: "Start and sign in",
+      body: "On the first start I show you a code. You open the address shown next to it, sign in and confirm the code. You never type a password into the terminal.",
       code: "node bin/promptprinter.mjs",
     },
     {
-      title: "Loslegen",
-      body: "Schreib /pp und deine Idee. Ich frage kurz nach, dann steht dein Prompt da.",
-      code: "/pp Eine Einladung zum Sommerfest im Verein",
+      title: "Get going",
+      body: "Type /pp and your idea. I ask a quick question, then your prompt is there.",
+      code: "/pp An invitation to our club's summer party",
     },
   ];
 }
@@ -85,18 +85,18 @@ export function cliLocalSteps(published: boolean = NPM_PUBLISHED): InstallStep[]
   const start = `${cliStartCommand(published)} --local`;
   return [
     {
-      title: "Ein Modell holen",
-      body: "Installiere Ollama und hol dir ein freies Modell. Es läuft danach auf deinem eigenen Rechner.",
+      title: "Get a model",
+      body: "Install Ollama and get a free model. It then runs on your own computer.",
       code: `ollama pull ${CLI_LOCAL_MODEL}`,
     },
     {
-      title: "Mich ohne Konto starten",
-      body: `${published ? "Nach der Installation oben" : "Im Ordner aus Schritt 1 oben"}, mit --local. Ohne weitere Angabe rede ich mit Ollama unter ${CLI_LOCAL_DEFAULT_BASE_URL}. Hat es genau ein Modell, nehme ich das, bei mehreren sagst du mit --model, welches.`,
+      title: "Start me without an account",
+      body: `${published ? "After the installation above" : "In the folder from step 1 above"}, with --local. Without further options I talk to Ollama at ${CLI_LOCAL_DEFAULT_BASE_URL}. If it has exactly one model, I take that one; if it has several, you tell me which with --model.`,
       code: start,
     },
     {
-      title: "Ein anderer Server",
-      body: `Jeder Server mit der Chat-Schnittstelle von OpenAI geht auch, zum Beispiel LM Studio, mit --base-url. Verlangt er einen Key, gehört der in die Umgebungsvariable ${CLI_LOCAL_KEY_ENV}, nie in ein Argument: dort landete er im Verlauf deiner Shell.`,
+      title: "Another server",
+      body: `Any server with OpenAI's chat interface works too, LM Studio for example, with --base-url. If it needs a key, the key goes into the environment variable ${CLI_LOCAL_KEY_ENV}, never into an argument: there it would end up in your shell history.`,
       code: `${start} --base-url http://localhost:1234/v1`,
     },
   ];
@@ -104,25 +104,25 @@ export function cliLocalSteps(published: boolean = NPM_PUBLISHED): InstallStep[]
 
 /** Was man im Programm tippt. Reihenfolge wie im README des Repos. */
 export const CLI_COMMANDS = [
-  { command: "/pp <Idee>", body: "Ein neuer Prompt: ich frage kurz nach, dann schreibe ich ihn." },
+  { command: "/pp <idea>", body: "A new prompt: I ask a quick question, then I write it." },
   {
-    command: "/pp --kontext <Idee>",
-    body: "Ich lese dazu dein Projekt im aktuellen Ordner. Du siehst vorher, was mitgeht, und erst mit j wird gesendet.",
+    command: "/pp --kontext <idea>",
+    body: "I also read your project in the current folder. You see first what goes along, and nothing is sent until you confirm with y (j in German).",
   },
-  { command: "/copy", body: "Der letzte Prompt in die Zwischenablage." },
-  { command: "/save", body: "Der letzte Prompt als Markdown-Datei im aktuellen Ordner." },
-  { command: "/an claude", body: "Gibt den fertigen Prompt an Claude Code weiter." },
-  { command: "/an codex", body: "Gibt den fertigen Prompt an Codex weiter." },
+  { command: "/copy", body: "Copies the last prompt to the clipboard." },
+  { command: "/save", body: "Saves the last prompt as a Markdown file in the current folder." },
+  { command: "/an claude", body: "Hands the finished prompt to Claude Code." },
+  { command: "/an codex", body: "Hands the finished prompt to Codex." },
 ] as const;
 
 /** Die Werkzeuge, die der MCP-Server anbietet (`promptprinter mcp`, stdio). */
 export const MCP_TOOLS = [
   {
     name: "create_prompt",
-    body: "Dein Agent gibt mir eine Idee, ich gebe einen fertigen Prompt zurück. Fehlt mir etwas Wichtiges, sage ich, was.",
+    body: "Your agent gives me an idea, I give back a finished prompt. If something important is missing, I say what.",
   },
-  { name: "list_saved_prompts", body: "Zeigt die Prompts, die du gespeichert hast." },
-  { name: "get_saved_prompt", body: "Holt einen gespeicherten Prompt im vollen Wortlaut." },
+  { name: "list_saved_prompts", body: "Shows the prompts you saved." },
+  { name: "get_saved_prompt", body: "Fetches a saved prompt in full." },
 ] as const;
 
 export type McpSetup = { claudeCode: string; claudeDesktop: string };

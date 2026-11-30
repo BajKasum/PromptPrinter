@@ -1,6 +1,7 @@
-// Die Befehle des Hilfe-Artikels "Selbst betreiben" (/docs/selbst-betreiben), die Kurzfassung von docs/SETUP.md,
+// Die Befehle des Hilfe-Artikels "Self-hosting" (/docs/self-hosting), die Kurzfassung von docs/SETUP.md,
 // Abschnitt "Selbst betreiben". Jede Zeile hier steht dort wörtlich, self-hosting.test.ts vergleicht beide: ändert
-// sich die Anleitung, fällt der Artikel auf, statt still einen alten Befehl zu zeigen.
+// sich die Anleitung, fällt der Artikel auf, statt still einen alten Befehl zu zeigen. Ausnahme sind die Platzhalter
+// in spitzen Klammern: die Hilfe ist englisch, docs/SETUP.md deutsch, der Test übersetzt ihre Wörter vor dem Vergleich.
 
 /** Das freie Modell der Anleitung; Ollama hört danach auf http://localhost:11434. */
 export const SELF_HOSTING_MODEL_COMMAND = "ollama pull qwen3";
@@ -21,10 +22,10 @@ export const SELF_HOSTING_ENV_COPY = "cp .env.example .env.local";
 export const SELF_HOSTING_ENV_LINES = [
   "SELF_HOSTED=1",
   "NEXT_PUBLIC_SUPABASE_URL=http://127.0.0.1:54321",
-  "NEXT_PUBLIC_SUPABASE_ANON_KEY=<ANON_KEY aus supabase status>",
-  "SUPABASE_SERVICE_ROLE_KEY=<SERVICE_ROLE_KEY aus supabase status>",
+  "NEXT_PUBLIC_SUPABASE_ANON_KEY=<ANON_KEY from supabase status>",
+  "SUPABASE_SERVICE_ROLE_KEY=<SERVICE_ROLE_KEY from supabase status>",
   "NEXT_PUBLIC_APP_URL=http://localhost:3000",
-  `API_KEY_ENCRYPTION_SECRET=<Ausgabe von: node -e "console.log(require('crypto').randomBytes(32).toString('base64'))">`,
+  `API_KEY_ENCRYPTION_SECRET=<output of: node -e "console.log(require('crypto').randomBytes(32).toString('base64'))">`,
   "LLM_BASE_URL=http://localhost:11434/v1",
   "LLM_MODEL=qwen3",
 ] as const;

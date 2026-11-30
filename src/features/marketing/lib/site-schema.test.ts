@@ -30,7 +30,7 @@ function build() {
   const article = articleJsonLd({
     headline: "x",
     description: "y",
-    path: "/docs/erste-schritte",
+    path: "/docs/getting-started",
     published: "2026-07-25",
     updated: "2026-10-01",
   });
@@ -55,7 +55,7 @@ describe("entityIds", () => {
 
     for (const id of ids) expect(id.startsWith(`${ORIGIN}/`)).toBe(true);
     expect(new Set(ids).size).toBe(ids.length);
-    expect(entityIds().person).toBe(`${ORIGIN}/ueber#person`);
+    expect(entityIds().person).toBe(`${ORIGIN}/about#person`);
   });
 });
 
@@ -69,7 +69,7 @@ describe("Structured Data der öffentlichen Seiten", () => {
     expect(software["@id"]).toBe(ids.software);
   });
 
-  it("führt die Person von /ueber unter der @id, auf die Autor und Gründer zeigen", () => {
+  it("führt die Person von /about unter der @id, auf die Autor und Gründer zeigen", () => {
     const { profile, organization, article } = build();
     const personId = entityIds().person;
 
@@ -121,7 +121,7 @@ describe("Structured Data der öffentlichen Seiten", () => {
     expect(software.applicationCategory).toBe("DeveloperApplication");
     expect(software.offers).toHaveLength(1);
     expect(software.offers[0]).toMatchObject({ name: "Free", price: "0.00", priceCurrency: "EUR" });
-    expect(software.offers[0].description).toContain("Open Source");
+    expect(software.offers[0].description).toContain("open source");
   });
 
   // Structured Data darf nichts behaupten, was keine Seite zeigt: sameAs nennt nur das Repository, das der Footer

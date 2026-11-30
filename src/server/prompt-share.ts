@@ -6,7 +6,7 @@ import { orThrow } from "@/server/supabase/query";
 
 // Einen gespeicherten Prompt per Link teilen (Tabelle prompt_shares, Migration 0057). Das Token ist 24 Zufallsbytes in
 // base64url, 32 Zeichen, so wie es die Prüfung in der Datenbank verlangt. Geschrieben und gelesen wird nur hier, mit
-// der Service-Role: die öffentliche Seite /geteilt/<token> hat keine Sitzung, und `anon` hat keine Rechte auf der
+// der Service-Role: die öffentliche Seite /shared/<token> hat keine Sitzung, und `anon` hat keine Rechte auf der
 // Tabelle. Sie bekommt nur Titel und Text, nie etwas über die Person dahinter.
 
 const TOKEN_PATTERN = /^[A-Za-z0-9_-]{32}$/;

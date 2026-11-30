@@ -20,17 +20,17 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   const marketing: MetadataRoute.Sitemap = [
     { url: `${BASE}/`, changeFrequency: "weekly", priority: 1 },
-    // Kein /features: die Route leitet auf /#funktionen um (next.config.ts), und ein Redirect in der Sitemap ist
+    // Kein /features: die Route leitet auf /#features um (next.config.ts), und ein Redirect in der Sitemap ist
     // ein Crawl-Fehler.
     { url: `${BASE}/open-source`, changeFrequency: "monthly", priority: 0.8 },
     { url: `${BASE}/skill`, changeFrequency: "monthly", priority: 0.6 },
     { url: `${BASE}/terminal`, changeFrequency: "monthly", priority: 0.6 },
     { url: `${BASE}/mcp`, changeFrequency: "monthly", priority: 0.6 },
     { url: `${BASE}/docs`, lastModified: docsUpdated, changeFrequency: "monthly", priority: 0.7 },
-    { url: `${BASE}/vergleich`, lastModified: COMPARISONS_UPDATED, changeFrequency: "monthly", priority: 0.7 },
-    { url: `${BASE}/aufgaben`, lastModified: TASK_GUIDES_UPDATED, changeFrequency: "monthly", priority: 0.7 },
-    { url: `${BASE}/ueber`, changeFrequency: "yearly", priority: 0.5 },
-    { url: `${BASE}/kontakt`, changeFrequency: "yearly", priority: 0.5 },
+    { url: `${BASE}/compare`, lastModified: COMPARISONS_UPDATED, changeFrequency: "monthly", priority: 0.7 },
+    { url: `${BASE}/tasks`, lastModified: TASK_GUIDES_UPDATED, changeFrequency: "monthly", priority: 0.7 },
+    { url: `${BASE}/about`, changeFrequency: "yearly", priority: 0.5 },
+    { url: `${BASE}/contact`, changeFrequency: "yearly", priority: 0.5 },
   ];
 
   const docs: MetadataRoute.Sitemap = DOCS_ORDER.map((article) => ({
@@ -56,11 +56,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   // Rechtstexte: indexierbar, aber sie sollen das Produkt nie überholen.
   const legal: MetadataRoute.Sitemap = [
-    "/datenschutz",
+    "/privacy",
     "/cookies",
-    "/agb",
-    "/nutzungsrichtlinie",
-    "/impressum",
+    "/terms",
+    "/acceptable-use",
+    "/legal-notice",
   ].map((path) => ({
     url: `${BASE}${path}`,
     lastModified: legalUpdated,

@@ -45,7 +45,7 @@ describe("SharePrompt", () => {
     fetchMock.mockReturnValueOnce(answer(TOKEN));
     fireEvent.click(screen.getByRole("button", { name: de.share.confirm }));
     await waitFor(() => expect(fetchMock).toHaveBeenLastCalledWith("/api/prompts/p1/share", { method: "POST" }));
-    expect(await screen.findByText(`${window.location.origin}/geteilt/${TOKEN}`)).toBeInTheDocument();
+    expect(await screen.findByText(`${window.location.origin}/shared/${TOKEN}`)).toBeInTheDocument();
   });
 
   it("warnt im Dialog, wenn der Prompt wie ein Schlüssel aussieht", async () => {
@@ -77,7 +77,7 @@ describe("SharePrompt", () => {
 
     fetchMock.mockReturnValueOnce(answer(TOKEN));
     fireEvent.click(screen.getByRole("button", { name: de.share.retry }));
-    expect(await screen.findByText(`${window.location.origin}/geteilt/${TOKEN}`)).toBeInTheDocument();
+    expect(await screen.findByText(`${window.location.origin}/shared/${TOKEN}`)).toBeInTheDocument();
   });
 
   // Der Hook hätte seinen eigenen Fehlschlag-Toast: nach dem Teilen sagt es die Leiste allein, genau einmal.
@@ -122,7 +122,7 @@ describe("SharePrompt", () => {
   it("zeigt einen geteilten Prompt mit Link und widerruft ihn", async () => {
     fetchMock.mockReturnValueOnce(answer(TOKEN));
     render(<SharePromptCard content="x" />);
-    await screen.findByText(`${window.location.origin}/geteilt/${TOKEN}`);
+    await screen.findByText(`${window.location.origin}/shared/${TOKEN}`);
 
     fetchMock.mockReturnValueOnce(answer(null));
     fireEvent.click(screen.getByRole("button", { name: de.share.revoke }));

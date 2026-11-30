@@ -4,8 +4,8 @@ import { PASSWORD_RULE_HINT } from "@/shared/lib/password";
 // zwischen zwei Anfragen) und meldet das NICHT mit dem Wort "rate limit",
 // sondern als eigene, unbenannte Fehlerform: "For security purposes, you can
 // only request this after 51 seconds." Das lief bisher unerkannt durch
-// translateAuthError und leakte roh auf Englisch — in einer sonst
-// durchgängig deutschen App.
+// translateAuthError und erschien im rohen Wortlaut von GoTrue statt als
+// eigener Satz.
 const MAIL_COOLDOWN_PATTERN = /only request this after (\d+) seconds?/i;
 
 /** True für GoTrues Mail-Versand-Drosselung, in jeder ihrer beiden Formen. */
@@ -22,11 +22,11 @@ export function mailCooldownMessage(message: string): string {
   const match = message.match(MAIL_COOLDOWN_PATTERN);
   // Nachtrag zu M-10 (Audit 06.09.2026, zweiter Durchgang): `seconds ? ... :
   // ...` liess eine (theoretische) "after 0 seconds"-Meldung als falsy
-  // durchfallen und zeigte die generische Meldung statt "0 Sekunden".
+  // durchfallen und zeigte die generische Meldung statt "0 more seconds".
   const seconds = match ? Number(match[1]) : null;
   return seconds !== null
-    ? `Bitte warte noch ${seconds} Sekunden, bevor du eine weitere Mail anforderst.`
-    : "Zu viele Versuche, bitte kurz warten.";
+    ? `Please wait ${seconds} more seconds before you request another email.`
+    : "Too many attempts, please wait a moment.";
 }
 
 /** Falsche Zugangsdaten: der eine Fehlschlag, der gegen das Konto zählt (server/security/sign-in-throttle.ts). */
@@ -35,20 +35,20 @@ export function isInvalidCredentialsError(message: string): boolean {
 }
 
 /** Für alles, was unten nicht steht: fremder Wortlaut bleibt beim Server, er kann Internes nennen. */
-export const UNKNOWN_AUTH_ERROR = "Das hat gerade nicht geklappt, bitte versuch es erneut.";
+export const UNKNOWN_AUTH_ERROR = "That didn't work just now, please try again.";
 
-// Maps raw Supabase auth error messages to friendly German copy. Shared by the
+// Maps raw Supabase auth error messages to friendly English copy. Shared by the
 // styled login experience and the signup form so the wording stays consistent.
 export function translateAuthError(message: string): string {
   const m = message.toLowerCase();
-  if (isInvalidCredentialsError(message)) return "Email oder Passwort falsch";
+  if (isInvalidCredentialsError(message)) return "Wrong email or password";
   if (m.includes("email not confirmed"))
-    return "Email wurde noch nicht bestätigt, bitte Posteingang prüfen";
+    return "Email not confirmed yet, please check your inbox";
   if (m.includes("user already registered"))
-    return "Diese Email ist bereits registriert, bitte einloggen";
+    return "This email is already registered, please sign in";
   if (m.includes("email address") && m.includes("invalid"))
-    return "Diese Email-Adresse wird nicht akzeptiert";
-  if (m.includes("password should be")) return `Passwort zu schwach (${PASSWORD_RULE_HINT.toLowerCase()})`;
+    return "This email address isn't accepted";
+  if (m.includes("password should be")) return `Password too weak (${PASSWORD_RULE_HINT.toLowerCase()})`;
   if (isMailCooldownError(message)) return mailCooldownMessage(message);
   return UNKNOWN_AUTH_ERROR;
 }

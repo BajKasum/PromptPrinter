@@ -64,7 +64,7 @@ describe("MarketingLayout: Landmarken", () => {
   // vorhanden sein und auf denselben Anker zeigen.
   it("behält den Skip-Link zum Inhalt", () => {
     renderLayout();
-    expect(screen.getByRole("link", { name: "Zum Inhalt springen" })).toHaveAttribute(
+    expect(screen.getByRole("link", { name: "Skip to content" })).toHaveAttribute(
       "href",
       "#main-content"
     );

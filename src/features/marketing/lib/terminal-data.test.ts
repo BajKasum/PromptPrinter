@@ -31,11 +31,11 @@ describe("terminal-data", () => {
     expect(text).toContain("git clone --depth 1 https://github.com/BajKasum/PromptPrinter.git\ncd PromptPrinter/cli");
     expect(cliStartCommand(false)).toBe("node bin/promptprinter.mjs");
     expect(mcpSetup(false).claudeCode).toBe(
-      "claude mcp add promptprinter -- node /pfad/zu/PromptPrinter/cli/bin/promptprinter.mjs mcp"
+      "claude mcp add promptprinter -- node /path/to/PromptPrinter/cli/bin/promptprinter.mjs mcp"
     );
     expect(JSON.parse(mcpSetup(false).claudeDesktop)).toEqual({
       mcpServers: {
-        promptprinter: { command: "node", args: ["/pfad/zu/PromptPrinter/cli/bin/promptprinter.mjs", "mcp"] },
+        promptprinter: { command: "node", args: ["/path/to/PromptPrinter/cli/bin/promptprinter.mjs", "mcp"] },
       },
     });
   });
@@ -89,8 +89,8 @@ describe("terminal-data", () => {
 
   it("nennt die Befehle und Werkzeuge aus dem Vertrag mit der Terminal-App", () => {
     expect(CLI_COMMANDS.map((c) => c.command)).toEqual([
-      "/pp <Idee>",
-      "/pp --kontext <Idee>",
+      "/pp <idea>",
+      "/pp --kontext <idea>",
       "/copy",
       "/save",
       "/an claude",

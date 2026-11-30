@@ -62,10 +62,10 @@ describe("Auth-Mail-Vorlagen", () => {
       expect(html).not.toMatch(/<(img|script|iframe|link|style)\b/i);
     });
 
-    it("ist deutsch und trägt den Hinweis für den Fall, dass die Mail nicht angefordert war", () => {
-      expect(html).toMatch(/<html lang="de">/);
-      expect(html).toMatch(/ignoriere diese Mail/);
-      expect(html).toContain("{{ .SiteURL }}/impressum");
+    it("ist englisch und trägt den Hinweis für den Fall, dass die Mail nicht angefordert war", () => {
+      expect(html).toMatch(/<html lang="en">/);
+      expect(html).toMatch(/ignore this email/);
+      expect(html).toContain("{{ .SiteURL }}/legal-notice");
     });
 
     it("steht in supabase/config.toml mit Betreff und diesem Pfad", () => {

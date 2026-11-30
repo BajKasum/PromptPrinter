@@ -487,7 +487,7 @@ describe("SavedPromptList", () => {
       await startEditing(user, KEY_TEXT);
       await user.click(share);
       await user.click(screen.getByRole("button", { name: "Link erstellen" }));
-      expect(await screen.findByText(`${window.location.origin}/geteilt/${TOKEN}`)).toBeInTheDocument();
+      expect(await screen.findByText(`${window.location.origin}/shared/${TOKEN}`)).toBeInTheDocument();
       expect(screen.getByText("Dieser Prompt ist geteilt: die neue Fassung steht sofort unter dem Link.")).toBeInTheDocument();
 
       await user.click(saveButton());
@@ -504,7 +504,7 @@ describe("SavedPromptList", () => {
       render(<SavedPromptList userId="u1" prompts={[prompt]} />);
       const user = userEvent.setup();
       await openPrompt(user);
-      expect(await screen.findByText(`${window.location.origin}/geteilt/${TOKEN}`)).toBeInTheDocument();
+      expect(await screen.findByText(`${window.location.origin}/shared/${TOKEN}`)).toBeInTheDocument();
 
       await user.click(await screen.findByRole("button", { name: "Verlauf (2 Versionen)" }));
       // Den Text der alten Fassung lädt der Verlauf erst jetzt, erst danach gibt es etwas wiederherzustellen.
@@ -551,7 +551,7 @@ describe("SavedPromptList", () => {
       render(<SavedPromptList userId="u1" prompts={[prompt]} />);
       const user = userEvent.setup();
       await openPrompt(user);
-      expect(await screen.findByText(`${window.location.origin}/geteilt/${TOKEN}`)).toBeInTheDocument();
+      expect(await screen.findByText(`${window.location.origin}/shared/${TOKEN}`)).toBeInTheDocument();
 
       await typeTitle(user, KEY_TITLE);
       expect(update).not.toHaveBeenCalled();
@@ -607,7 +607,7 @@ describe("SavedPromptList", () => {
       render(<SavedPromptList userId="u1" prompts={[prompt]} />);
       const user = userEvent.setup();
       await openPrompt(user);
-      expect(await screen.findByText(`${window.location.origin}/geteilt/${TOKEN}`)).toBeInTheDocument();
+      expect(await screen.findByText(`${window.location.origin}/shared/${TOKEN}`)).toBeInTheDocument();
 
       await typeTitle(user, PERSONAL_TITLE);
       expect(screen.getByRole("alert")).toBeInTheDocument();

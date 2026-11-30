@@ -135,12 +135,12 @@ describe("thirdPartiesFor", () => {
     ["/login", { turnstile: true }],
     ["/signup", { turnstile: true }],
     ["/reset-password", { turnstile: true }],
-    ["/kontakt", { turnstile: true }],
+    ["/contact", { turnstile: true }],
   ])("%s -> %j", (path, expected) => {
     expect(thirdPartiesFor(path)).toEqual(expected);
   });
 
-  it.each(["/", "/docs", "/docs/chat-mit-finn", "/agb", "/datenschutz", "/chats/new", "/settings", "/usage", "/open-source"])(
+  it.each(["/", "/docs", "/docs/chat-with-finn", "/terms", "/privacy", "/chats/new", "/settings", "/usage", "/open-source"])(
     "%s bekommt nichts",
     (path) => {
       expect(thirdPartiesFor(path)).toEqual(none);
@@ -192,7 +192,7 @@ describe("buildStaticCsp", () => {
     expect(scriptSrc).toContain("'unsafe-inline'");
   });
 
-  it("allows Turnstile where a public route loads it (/login, /signup, /reset-password, /kontakt)", () => {
+  it("allows Turnstile where a public route loads it (/login, /signup, /reset-password, /contact)", () => {
     const csp = buildStaticCsp(TURNSTILE);
     expect(csp).toContain("https://challenges.cloudflare.com");
     expect(csp).toContain("frame-src https://challenges.cloudflare.com");

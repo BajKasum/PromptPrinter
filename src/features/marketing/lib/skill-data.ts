@@ -30,34 +30,34 @@ export const SKILL_ZIP_SHA256 = "25ee9101377a220e4548ae7ef97cf5cd8ad8280ba7c6560
 export const SKILL_CARDS = [
   {
     mascot: "researching",
-    title: "Er liest, was da ist",
-    body: "Das Gespräch, den Git-Stand, die Regeldateien deines Projekts und die Dateien, die für deine Aufgabe zählen. Dateien mit Geheimnissen wie .env liest er nicht.",
+    title: "It reads what's there",
+    body: "The conversation, the Git state, your project's rule files and the files that matter for your task. It doesn't read files with secrets such as .env.",
   },
   {
     mascot: "delivering",
-    title: "Er schreibt einen Auftrag",
-    body: "Einen fertigen Auftrag für deinen Agenten, mit den Stellen, die zählen, und den Tests dazu. Ist etwas wirklich unklar, stellt er höchstens eine Rückfrage, statt zu raten.",
+    title: "It writes a work order",
+    body: "A finished work order for your agent, with the places that matter and the tests that go with it. If something is really unclear, it asks one question at most instead of guessing.",
   },
   {
     mascot: "waiting",
-    title: "Er wartet auf dein Ja",
-    body: "Er ändert keine Datei und führt nichts aus. Du liest den Auftrag, und erst nach deinem Ja legt dein Agent los.",
+    title: "It waits for your yes",
+    body: "It changes no file and runs nothing. You read the work order, and only after your yes does your agent get going.",
   },
 ] as const;
 
 export const SKILL_INSTALL_STEPS = [
   {
-    title: "Herunterladen",
-    body: "Das ZIP laden, mit der Prüfsumme oben vergleichen und entpacken. Es ist eine feste Fassung: ein geklontes Repository hätte den aktuellen Stand, den die Prüfsumme nicht deckt.",
+    title: "Download",
+    body: "Download the ZIP, compare it with the checksum above and unpack it. It is a fixed version: a cloned repository would have the current state, which the checksum doesn't cover.",
   },
   {
-    title: "Installieren",
-    body: "Im entpackten Ordner den Installer starten (Node 22 oder neuer). Er legt den Skill nach ~/.claude/skills/pp. Von Hand geht es auch: den Ordner pp/ dorthin kopieren.",
+    title: "Install",
+    body: "Start the installer in the unpacked folder (Node 22 or newer). It puts the skill into ~/.claude/skills/pp. You can also do it by hand: copy the pp/ folder there.",
     code: "node install.mjs",
   },
   {
-    title: "Benutzen",
-    body: "In Claude Code schreibst du /pp und was als Nächstes passieren soll.",
-    code: "/pp Baue für die Anmeldung eine Sperre nach fünf Fehlversuchen",
+    title: "Use it",
+    body: "In Claude Code, type /pp and what should happen next.",
+    code: "/pp Lock sign-in after five failed attempts",
   },
 ] as const;

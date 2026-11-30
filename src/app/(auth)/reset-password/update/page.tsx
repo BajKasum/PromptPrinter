@@ -8,7 +8,7 @@ import { lacksSecondFactor } from "@/server/supabase/assurance";
 import { createClient } from "@/server/supabase/server";
 
 export const metadata = {
-  title: "Neues Passwort",
+  title: "New password",
   alternates: { canonical: "/reset-password/update" },
 };
 
@@ -30,7 +30,7 @@ export default async function UpdatePasswordPage() {
   // Mit eingerichtetem zweitem Faktor verlangt Supabase Auth für ein neues Passwort AAL2. Sonst sähe der Nutzer das Formular und
   // scheiterte erst beim Speichern. Der Rückweg ohne Gerät liegt auf derselben Seite.
   if (user && fromResetLink && (await lacksSecondFactor(supabase, user))) {
-    redirect(`/login/zweiter-faktor?next=${encodeURIComponent("/reset-password/update")}`);
+    redirect(`/login/second-factor?next=${encodeURIComponent("/reset-password/update")}`);
   }
 
   // Reached without a valid recovery session (link expired, opened directly,
@@ -42,15 +42,15 @@ export default async function UpdatePasswordPage() {
         <Mascot state="sad" size={128} priority className="mx-auto" />
         <div className="space-y-1.5">
           <h1 className="text-[2rem] font-bold leading-[1.1] tracking-tight text-foreground">
-            Link ungültig oder abgelaufen
+            Invalid or expired link
           </h1>
           <p className="text-[15px] font-light text-secondary">
-            Dieser Link funktioniert nicht mehr. Fordere bitte einen neuen an.
+            This link no longer works. Please request a new one.
           </p>
         </div>
         <p className="text-[13px] text-secondary">
           <Link href="/reset-password" className="text-foreground hover:underline">
-            Neuen Link anfordern
+            Request a new link
           </Link>
         </p>
       </AuthExperienceShell>

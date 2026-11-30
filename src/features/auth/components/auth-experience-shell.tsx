@@ -29,8 +29,8 @@ const PANEL_FLOATERS: FloaterSpec[] = [
 export function AuthExperienceShell({
   children,
   overlay,
-  panelTitle = "Schön, dass du da bist.",
-  panelSub = "Ich bin Finn. Erzähl mir deine Idee, ich mach einen fertigen Prompt draus.",
+  panelTitle = "Glad you're here.",
+  panelSub = "I'm Finn. Tell me your idea and I'll turn it into a finished prompt.",
 }: {
   children: React.ReactNode;
   overlay?: React.ReactNode;
@@ -63,7 +63,7 @@ export function AuthExperienceShell({
             motion="bob"
             size={240}
             priority
-            alt="Finn begrüßt dich"
+            alt="Finn greets you"
           />
           <div className="max-w-sm space-y-2.5">
             <h2 className="text-[28px] font-semibold leading-[1.15] tracking-[-0.02em] text-foreground">

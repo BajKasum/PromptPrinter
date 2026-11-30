@@ -16,7 +16,7 @@ vi.mock("@/features/auth/components/auth-experience-shell", () => ({
   AuthExperienceShell: ({ children }: { children: React.ReactNode }) => <div>{children}</div>,
 }));
 
-const form = () => screen.getByPlaceholderText("du@example.com").closest("form")!;
+const form = () => screen.getByPlaceholderText("you@example.com").closest("form")!;
 
 describe("RequestPasswordResetExperience", () => {
   beforeEach(() => {
@@ -26,18 +26,18 @@ describe("RequestPasswordResetExperience", () => {
 
   it("weist eine ungültige Adresse ab, ohne die Route zu rufen", async () => {
     render(<RequestPasswordResetExperience />);
-    await userEvent.setup().type(screen.getByPlaceholderText("du@example.com"), "keine-adresse");
+    await userEvent.setup().type(screen.getByPlaceholderText("you@example.com"), "keine-adresse");
     fireEvent.submit(form());
-    expect(screen.getByRole("alert")).toHaveTextContent("gültige Email");
+    expect(screen.getByRole("alert")).toHaveTextContent("valid email");
     expect(postAuthAction).not.toHaveBeenCalled();
   });
 
   it("schickt die Adresse und zeigt danach den Hinweis auf die Mail", async () => {
     render(<RequestPasswordResetExperience />);
-    await userEvent.setup().type(screen.getByPlaceholderText("du@example.com"), "user@example.com");
+    await userEvent.setup().type(screen.getByPlaceholderText("you@example.com"), "user@example.com");
     fireEvent.submit(form());
     expect(postAuthAction).toHaveBeenCalledWith({ action: "reset-password", email: "user@example.com" }, null);
-    expect(await screen.findByText("Email unterwegs")).toBeInTheDocument();
+    expect(await screen.findByText("Email on its way")).toBeInTheDocument();
   });
 
   // /reset-password ist statisch vorgerendert: das Formular steht im HTML, und was bis zum Hydrieren eingetragen
@@ -45,7 +45,7 @@ describe("RequestPasswordResetExperience", () => {
   describe("statisch vorgerendert", () => {
     it("liefert das Formular im Server-HTML", () => {
       const html = serverHtml(<RequestPasswordResetExperience />, "/reset-password");
-      expect(html).toContain("Passwort vergessen?");
+      expect(html).toContain("Forgot your password?");
       expect(html).toContain('id="reset-email"');
     });
 

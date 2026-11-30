@@ -3,7 +3,7 @@ import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { SharedPromptCopy } from "./shared-prompt-copy";
 
-// Der Kopieren-Knopf von /geteilt/<token>: ohne ToastProvider steht ein Fehlschlag neben dem Knopf (#421).
+// Der Kopieren-Knopf von /shared/<token>: ohne ToastProvider steht ein Fehlschlag neben dem Knopf (#421).
 
 const execCommand = vi.fn<(command: string) => boolean>();
 
@@ -16,15 +16,15 @@ afterEach(() => {
 });
 
 describe("SharedPromptCopy", () => {
-  it("kopiert den Prompt und sagt 'Kopiert', ohne Fehlermeldung", async () => {
+  it("kopiert den Prompt und sagt 'Copied', ohne Fehlermeldung", async () => {
     const user = userEvent.setup();
     const writeText = vi.spyOn(navigator.clipboard, "writeText").mockResolvedValue(undefined);
     render(<SharedPromptCopy content="Der Prompt" />);
 
-    await user.click(screen.getByRole("button", { name: "Prompt kopieren" }));
+    await user.click(screen.getByRole("button", { name: "Copy prompt" }));
 
     expect(writeText).toHaveBeenCalledWith("Der Prompt");
-    expect(await screen.findByRole("button", { name: "Kopiert" })).toBeInTheDocument();
+    expect(await screen.findByRole("button", { name: "Copied" })).toBeInTheDocument();
     expect(screen.getByRole("status")).toHaveTextContent("");
   });
 
@@ -33,9 +33,9 @@ describe("SharedPromptCopy", () => {
     vi.spyOn(navigator.clipboard, "writeText").mockRejectedValue(new Error("denied"));
     render(<SharedPromptCopy content="Der Prompt" />);
 
-    await user.click(screen.getByRole("button", { name: "Prompt kopieren" }));
+    await user.click(screen.getByRole("button", { name: "Copy prompt" }));
 
-    expect(await screen.findByText(/Kopieren ging nicht\. Markiere den Prompt oben/)).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: "Prompt kopieren" })).toBeInTheDocument();
+    expect(await screen.findByText(/Copying didn't work\. Select the prompt above/)).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Copy prompt" })).toBeInTheDocument();
   });
 });

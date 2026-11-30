@@ -10,7 +10,7 @@ export function buildSecurityTxt(now: Date): string {
     `Contact: mailto:${LEGAL.email}`,
     `Expires: ${expires.toISOString()}`,
     `Policy: ${POLICY_URL}`,
-    "Preferred-Languages: de, en",
+    "Preferred-Languages: en, de",
     "",
   ].join("\n");
 }

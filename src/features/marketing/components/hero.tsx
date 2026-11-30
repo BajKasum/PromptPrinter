@@ -76,17 +76,17 @@ export function Hero() {
                 JavaScript lief. Finn, die Buttons und die Demo blenden
                 weiterhin ein, sie sind nicht das, worauf man wartet. */}
             <h1 className="enter-rise text-balance text-[32px] md:text-[54px] leading-[1.08] md:leading-[1.05] tracking-[-0.04em] font-semibold text-foreground">
-              Sag mir, was du brauchst.{" "}
-              <span className="text-accent-text">Ich schreib dir den Prompt.</span>
+              Tell me what you need.{" "}
+              <span className="text-accent-text">I&apos;ll write the prompt.</span>
             </h1>
 
             <p
               className="enter-rise mt-4 text-balance text-[18px] md:text-[21px] leading-normal md:leading-[1.55] text-secondary"
               style={{ animationDelay: "0.1s" }}
             >
-              Ob Dokument, Webseite, Datenbank oder Sicherheitsprüfung: Ich
-              frag kurz nach, was fehlt, und gib dir den fertigen Prompt für
-              jede KI.
+              A document, a website, a database or a security review: I ask
+              what&apos;s missing, briefly, and give you the finished prompt for
+              any AI.
             </p>
 
         <m.div
@@ -97,12 +97,12 @@ export function Hero() {
         >
           <Button asChild size="lg" variant="primary">
             <Link href="/signup">
-              Leg mit Finn los
+              Start with Finn
               <ArrowRight className="h-4 w-4" />
             </Link>
           </Button>
           <Button asChild size="lg" variant="ghost">
-            <Link href="#produkt">Erst mal zuschauen</Link>
+            <Link href="#product">Take a look first</Link>
           </Button>
         </m.div>
           </div>
@@ -165,8 +165,8 @@ function BubbleDesktop() {
           style={{ borderRadius: "44% 56% 42% 58% / 60% 44% 62% 40%" }}
         >
           <p className="text-[13.5px] leading-snug text-foreground/90">
-            Schön, dass du da bist. Ich bin{" "}
-            <span className="font-semibold text-foreground">Finn</span>, dein Prompt-Buddy.
+            Good to see you. I&apos;m{" "}
+            <span className="font-semibold text-foreground">Finn</span>, your prompt buddy.
           </p>
         </div>
       </div>
@@ -209,8 +209,8 @@ function BubbleMobile() {
           style={{ borderRadius: "42% 58% 40% 60% / 58% 42% 64% 46%" }}
         >
           <p className="text-[13.5px] leading-snug text-foreground/90">
-            Schön, dass du da bist. Ich bin{" "}
-            <span className="font-semibold text-foreground">Finn</span>, dein Prompt-Buddy.
+            Good to see you. I&apos;m{" "}
+            <span className="font-semibold text-foreground">Finn</span>, your prompt buddy.
           </p>
         </div>
       </div>
@@ -222,8 +222,8 @@ function BubbleMobile() {
 
 type StageKey = "idea" | "clarify" | "prompt";
 const STAGES: { key: StageKey; label: string }[] = [
-  { key: "idea", label: "Idee" },
-  { key: "clarify", label: "Rückfrage" },
+  { key: "idea", label: "Idea" },
+  { key: "clarify", label: "Question" },
   { key: "prompt", label: "Prompt" },
 ];
 
@@ -236,51 +236,51 @@ const STAGES: { key: StageKey; label: string }[] = [
 // not an invented pipeline.
 const DEMOS = [
   {
-    idea: "Sicherheitsprüfung für meine Web-App",
-    question: "Soll ich nur den Code prüfen, oder auch Login und Datenbank?",
-    answer: "Vor allem Login und Datenbank.",
+    idea: "Security review for my web app",
+    question: "Should I check only the code, or the login and database too?",
+    answer: "Mainly the login and the database.",
     prompt: [
-      "Rolle: erfahrener Sicherheitsprüfer.",
-      "Prüfe meine Web-App auf Schwachstellen,",
-      "mit Fokus auf Login und Datenbank.",
-      "Ordne jeden Fund nach Risiko und",
-      "schlage eine konkrete Lösung vor.",
-      "Was du nicht prüfen kannst, nennst du",
-      "offen, statt es zu raten.",
+      "Role: experienced security reviewer.",
+      "Check my web app for vulnerabilities,",
+      "focusing on the login and the database.",
+      "Rank every finding by risk and",
+      "suggest a concrete fix.",
+      "Whatever you can't check, say so",
+      "openly instead of guessing.",
     ],
   },
   {
-    idea: "Bewerbung für ein Praktikum",
-    question: "Welche Stärke soll auffallen, und wie förmlich darf es klingen?",
-    answer: "Ich lerne schnell, gern direkt statt steif.",
+    idea: "Application for an internship",
+    question: "Which strength should stand out, and how formal should it sound?",
+    answer: "I learn fast. Direct rather than stiff.",
     prompt: [
-      "Rolle: Karriereberater, genau und ehrlich.",
-      "Schreibe ein Bewerbungsschreiben für ein",
-      "Praktikum als Entwickler, max. eine Seite.",
-      "Ton: direkt, nicht steif.",
-      "Stärke, die auffallen soll: lernt schnell.",
-      "Keine Floskeln, keine erfundenen Erfolge.",
+      "Role: career adviser, precise and honest.",
+      "Write a cover letter for a developer",
+      "internship, one page at most.",
+      "Tone: direct, not stiff.",
+      "Strength to stand out: learns fast.",
+      "No clichés, no invented achievements.",
     ],
   },
   {
-    idea: "Datenbank für einen Sportverein",
-    question: "Geht es nur um Mitglieder und Beiträge, oder auch um Trainingszeiten?",
-    answer: "Mitglieder, Beiträge und Trainingszeiten.",
+    idea: "Database for a sports club",
+    question: "Is it just members and fees, or training times too?",
+    answer: "Members, fees and training times.",
     prompt: [
-      "Rolle: erfahrener Datenbank-Architekt.",
-      "Entwirf die Datenbank für einen Sportverein:",
-      "Mitglieder, Beiträge und Trainingszeiten.",
-      "Gib Tabellen, Schlüssel und Beziehungen an",
-      "und erkläre kurz, warum du sie so wählst.",
-      "Nutze PostgreSQL.",
+      "Role: experienced database architect.",
+      "Design the database for a sports club:",
+      "members, fees and training times.",
+      "List tables, keys and relationships",
+      "and briefly explain why you chose them.",
+      "Use PostgreSQL.",
     ],
   },
 ];
 
 const NARRATION: Record<StageKey, { state: MascotState; line: string }> = {
-  idea: { state: "curious", line: "Erzähl mir, was du brauchst …" },
-  clarify: { state: "listening", line: "Nur kurz nachgefragt, damit's wirklich passt …" },
-  prompt: { state: "delivering", line: "Fertig, kopier ihn dir direkt …" },
+  idea: { state: "curious", line: "Tell me what you need …" },
+  clarify: { state: "listening", line: "Just one quick question, so it really fits …" },
+  prompt: { state: "delivering", line: "Done, copy it right away …" },
 };
 
 // ── Demo component ─────────────────────────────────────────────────────────
@@ -361,12 +361,12 @@ function HeroDemo() {
             {copied ? (
               <span className="inline-flex items-center gap-1.5 text-accent-text">
                 <Check className="h-3 w-3" strokeWidth={2.4} />
-                kopiert
+                copied
               </span>
             ) : (
               <span className="inline-flex items-center gap-1.5 text-tertiary">
                 <span className="h-1.5 w-1.5 rounded-full bg-accent animate-pulse" />
-                Schritt {stage + 1}/3
+                Step {stage + 1}/3
               </span>
             )}
           </span>
@@ -424,7 +424,7 @@ function HeroDemo() {
               state={NARRATION[stageKey].state}
               size={52}
               className="shrink-0"
-              alt="Finn arbeitet an deiner Idee"
+              alt="Finn working on your idea"
             />
             <div className="relative rounded-2xl rounded-bl-sm border border-border bg-surface px-3.5 py-2 text-[13px] leading-snug text-foreground/80">
               <AnimatePresence mode="wait" initial={false}>
@@ -444,7 +444,7 @@ function HeroDemo() {
 
           {/* The idea stays pinned at the top, it's the thread through every stage. */}
           <div className="font-mono text-[10px] uppercase tracking-[0.08em] text-tertiary mb-2">
-            Deine Idee
+            Your idea
           </div>
           <div className="flex select-none items-center gap-3 rounded-xl border border-border bg-surface px-4 py-3">
             <span className="text-[15px] md:text-[16px] text-foreground/90">
@@ -498,9 +498,9 @@ function StageHint() {
   return (
     <div className="flex h-[200px] flex-col items-center justify-center gap-2 rounded-xl border border-dashed border-border text-center">
       <span className="font-mono text-[11px] uppercase tracking-[0.12em] text-tertiary">
-        wird zu
+        becomes
       </span>
-      <span className="text-[13px] text-secondary">Eine Rückfrage → dein fertiger Prompt</span>
+      <span className="text-[13px] text-secondary">One question → your finished prompt</span>
     </div>
   );
 }
@@ -563,12 +563,12 @@ function PromptStage({
           {copied ? (
             <>
               <Check className="h-3 w-3" strokeWidth={2.6} />
-              Kopiert
+              Copied
             </>
           ) : (
             <>
               <Copy className="h-3 w-3" strokeWidth={2} />
-              Prompt kopieren
+              Copy prompt
             </>
           )}
         </span>

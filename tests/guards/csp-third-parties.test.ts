@@ -73,7 +73,7 @@ function reaches(entry: string, targets: Set<string>): boolean {
   return false;
 }
 
-/** `src/app/(marketing)/(legal)/agb/page.tsx` -> `/agb` (Routengruppen fallen weg). */
+/** `src/app/(marketing)/(legal)/terms/page.tsx` -> `/terms` (Routengruppen fallen weg). */
 function routeOf(file: string): string {
   const rel = relative(join(SRC, "app"), dirname(file)).replace(/\\/g, "/");
   const segments = rel.split("/").filter((s) => s && !/^\(.*\)$/.test(s));

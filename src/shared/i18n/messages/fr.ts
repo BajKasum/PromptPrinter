@@ -414,7 +414,7 @@ export const fr: Messages = {
     themeDark: "Sombre",
     themeSystem: "Système",
     language: "Langue",
-    languageHint: "La langue de l'appli. La page d'accueil et les textes juridiques restent en allemand.",
+    languageHint: "La langue de l'appli. Le site est en anglais, les textes juridiques sont en allemand.",
     apiKeys: "Tes propres clés API",
     apiKeysHint: "Après les prompts gratuits, tu discutes avec ta propre clé.",
     apiKeysNote: "Avec ta propre clé, les prompts gratuits ne comptent plus et ce sont les limites de ton fournisseur qui s'appliquent. Ta limite de projets reste.",

@@ -133,7 +133,7 @@ describe("Karten", () => {
     for (const hint of [
       "Wie du in deinem Workspace erscheinst.",
       "Dein Konto auf einen Blick.",
-      "Die Sprache der App. Die Landing Page und die Rechtstexte bleiben Deutsch.",
+      "Die Sprache der App. Die Website ist englisch, die Rechtstexte sind deutsch.",
       "Nach den Gratis-Prompts chattest du mit deinem eigenen Key.",
       "Ändere dein Passwort.",
       "Deine Zustimmung für Chats ohne eigenen Key (Gratis-Prompts).",
@@ -233,7 +233,7 @@ describe("Profil und Workspace", () => {
   it("zeigt neben der gesperrten E-Mail-Adresse den Weg zur Änderung über das Kontaktformular", () => {
     renderIt();
     const link = screen.getByRole("link", { name: "Schreib mir über das Kontaktformular." });
-    expect(link).toHaveAttribute("href", "/kontakt");
+    expect(link).toHaveAttribute("href", "/contact");
     expect(link.closest("p")).toHaveTextContent("Andere Adresse nötig?");
     // Ein Eingabefeld für die Adresse gibt es nicht: nur der Anzeigename ist ein Textfeld im Profil.
     expect(screen.queryByLabelText("Email")).not.toBeInTheDocument();

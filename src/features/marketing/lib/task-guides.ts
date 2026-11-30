@@ -1,4 +1,4 @@
-// Die Aufgabenseiten unter /aufgaben, an EINER Stelle: die Übersicht, jede einzelne Seite, die Sitemap und llms.txt
+// Die Aufgabenseiten unter /tasks, an EINER Stelle: die Übersicht, jede einzelne Seite, die Sitemap und llms.txt
 // lesen dieses Array (dasselbe Muster wie comparisons.ts).
 //
 // ─── Regeln für den Inhalt ─────────────────────────────────────────────────
@@ -9,9 +9,9 @@
 // 2. Das Beispiel ist ein Prompt, den der Autor nach genau diesen Regeln von Hand geschrieben hat: ein Gespräch in
 //    drei Schritten (Idee, Rückfrage, Antwort) und der fertige Prompt. Es ist als Beispiel gekennzeichnet und stammt
 //    nicht aus einem echten Gespräch. Keine Messwerte, keine Kundenstimmen, kein Versprechen über das Ergebnis.
-// 3. Jede Seite sagt, wann man das nicht braucht (dasselbe Versprechen wie in comparisons.ts und auf der Seite Über).
+// 3. Jede Seite sagt, wann man das nicht braucht (dasselbe Versprechen wie in comparisons.ts und auf /about).
 // 4. Keine fremden Werkzeuge als Versprechen, keine Gesetze und Paragrafen, keine Preise. Persönliche Daten stehen
-//    als Platzhalter wie [mein Name] im Prompt, nie als Angabe.
+//    als Platzhalter wie [my name] im Prompt, nie als Angabe.
 //
 // Alle Texte sind einfache Strings, kein JSX: dieselben Fragen und Antworten gehen als FAQPage-JSON-LD an
 // Suchmaschinen, und das muss wörtlich das sein, was auf der Seite steht.
@@ -48,291 +48,291 @@ export type TaskGuide = {
   answer: string;
   needs: TaskNeed[];
   example: TaskExample;
-  /** Wann man diesen Weg nicht braucht, als Absätze unter "Wann brauchst du das nicht?". */
+  /** Wann man diesen Weg nicht braucht, als Absätze unter "When don't you need this?". */
   notNeeded: string[];
   /** Passende Hilfe-Artikel und Seiten, am Ende verlinkt. */
   related: { href: string; label: string }[];
 };
 
 /** Wann die Aufgabenseiten zuletzt inhaltlich geprüft wurden. */
-export const TASK_GUIDES_UPDATED = "2026-11-14";
+export const TASK_GUIDES_UPDATED = "2026-11-30";
 
 export const TASK_GUIDES: TaskGuide[] = [
   {
-    slug: "brief-schreiben-lassen",
+    slug: "write-a-letter",
     published: "2026-11-01",
-    question: "Was muss eine KI wissen, um einen guten Brief zu schreiben?",
-    label: "Brief",
+    question: "What does an AI need to know to write a good letter?",
+    label: "Letter",
     summary:
-      "Wer den Brief liest, welchen Ton er braucht, wie lang er wird: die Angaben, ohne die ein KI-Brief nach Standard klingt, mit einem Beispiel-Prompt.",
+      "Who reads the letter, what tone it needs, how long it should be: the details without which an AI letter sounds generic, with an example prompt.",
     answer:
-      "Fünf Angaben entscheiden über einen Brief, den eine KI für dich schreibt: wer ihn liest, welchen Ton er hat, wie lang er wird, was danach passieren soll und in welcher Form du ihn brauchst. Persönliche Daten wie Name und Adresse gehören nicht in den Prompt, sondern als Platzhalter hinein, die du erst im fertigen Brief ausfüllst.",
+      "Five details make or break a letter that an AI writes for you: who reads it, what tone it takes, how long it is, what should happen next and what form you need it in. Personal details like your name and address don't belong in the prompt as such; put them in as placeholders that you only fill in on the finished letter.",
     needs: [
       {
-        question: "Wer liest den Brief?",
-        why: "Eine Hausverwaltung liest anders als eine Freundin. Ohne diese Angabe schreibt die KI für niemanden im Besonderen.",
+        question: "Who reads the letter?",
+        why: "A property manager reads differently from a friend. Without this, the AI writes for no one in particular.",
       },
       {
-        question: "Welchen Ton soll er haben?",
-        why: "Sachlich, freundlich oder bestimmt: Der Ton macht aus derselben Bitte eine Anfrage oder eine Forderung.",
+        question: "What tone should it have?",
+        why: "Businesslike, friendly or firm: the tone turns the same request into a polite enquiry or a demand.",
       },
       {
-        question: "Wie lang darf er sein?",
-        why: "Eine halbe Seite oder ein kurzer Absatz. Ohne Vorgabe liefert eine KI meist mehr, als du brauchst.",
+        question: "How long can it be?",
+        why: "Half a page or a short paragraph. Without a limit, an AI usually gives you more than you need.",
       },
       {
-        question: "Was soll danach passieren?",
-        why: "Eine Bestätigung, eine Antwort bis zu einem Datum, eine Korrektur. Ohne dieses Ziel bleibt der Brief eine Mitteilung.",
+        question: "What should happen next?",
+        why: "A confirmation, a reply by a certain date, a correction. Without that goal, the letter is just a notice.",
       },
       {
-        question: "In welcher Form brauchst du ihn?",
-        why: "Ein Brief mit Betreff und Anrede, eine E-Mail oder nur der Text zum Einfügen: Die Form bestimmt, was die KI mitliefert.",
+        question: "What form do you need it in?",
+        why: "A letter with a subject line and greeting, an email or just the text to paste in: the form decides what else the AI delivers.",
       },
     ],
     example: {
-      idea: "Ich möchte mein Fitnessstudio-Abo kündigen.",
+      idea: "I want to cancel my gym membership.",
       question:
-        "Wer soll den Brief bekommen, die Verwaltung des Studios oder eine bestimmte Person? Wie sachlich soll er klingen, und wie lang darf er sein? Soll er eine schriftliche Bestätigung der Kündigung verlangen? Persönliche Daten brauche ich nicht, die setze ich als Platzhalter ein.",
-      reply: "An die Verwaltung, sachlich, höchstens eine halbe Seite, mit Bitte um eine schriftliche Bestätigung.",
-      prompt: `Du bist erfahren im Schreiben sachlicher Briefe an Unternehmen. Schreibe eine Kündigung meines Fitnessstudio-Abos an die Verwaltung des Studios.
+        "Who should get the letter, the gym's management or a specific person? How businesslike should it sound, and how long can it be? Should it ask for written confirmation of the cancellation? I don't need any personal details, I'll put in placeholders for those.",
+      reply: "To the management, businesslike, half a page at most, asking for written confirmation.",
+      prompt: `You are experienced in writing businesslike letters to companies. Write a letter cancelling my gym membership, addressed to the gym's management.
 
-Ton: sachlich und höflich, ohne Vorwürfe.
-Länge: höchstens eine halbe Seite.
-Inhalt: Kündige das Abo zum nächstmöglichen Zeitpunkt und bitte um eine schriftliche Bestätigung mit dem Datum, zu dem das Abo endet.
-Angaben zu mir: Verwende die Platzhalter [mein Name], [meine Adresse], [Mitgliedsnummer] und [Datum]. Erfinde keine Angaben.
-Fristen: Nenne keine Gesetze und keine Fristen, die ich dir nicht genannt habe. Schreibe stattdessen [Kündigungsfrist laut Vertrag].
-Form: Brief mit Betreffzeile, Anrede und Grussformel. Gib nur den Brieftext aus.`,
+Tone: businesslike and polite, without accusations.
+Length: half a page at most.
+Content: Cancel the membership at the earliest possible date and ask for written confirmation stating the date on which the membership ends.
+Details about me: Use the placeholders [my name], [my address], [membership number] and [date]. Do not make up any details.
+Deadlines: Do not mention any laws or deadlines I haven't given you. Write [notice period under the contract] instead.
+Form: a letter with a subject line, greeting and sign-off. Output only the text of the letter.`,
     },
     notNeeded: [
-      "Für einen Standardbrief, den du schon oft geschrieben hast, brauchst du keine Rückfrage. Eine Vorlage oder ein kurzer Auftrag an die KI reicht, und die Fragen oben beantwortest du dir in Gedanken selbst.",
-      "Ein Brief mit rechtlichen Folgen, etwa zu einer Frist oder einem Vertrag, gehört vor dem Abschicken zu einer Fachperson. Ein Prompt macht aus der KI keine Rechtsberatung.",
+      "For a standard letter you've written many times, you don't need a question first. A template or a short instruction to the AI is enough, and you can answer the questions above in your head.",
+      "A letter with legal consequences, about a deadline or a contract for example, should go to a professional before you send it. A prompt doesn't turn the AI into legal advice.",
     ],
     related: [
-      { href: "/docs/chat-mit-finn", label: "Chat mit Finn" },
-      { href: "/docs/der-fertige-prompt", label: "Der fertige Prompt" },
-      { href: "/vergleich/prompt-vorlagen", label: "PromptPrinter oder Prompt-Vorlagen?" },
+      { href: "/docs/chat-with-finn", label: "Chat with Finn" },
+      { href: "/docs/the-finished-prompt", label: "The finished prompt" },
+      { href: "/compare/prompt-templates", label: "PromptPrinter or prompt templates?" },
     ],
   },
   {
-    slug: "webseite-bauen-lassen",
+    slug: "build-a-website",
     published: "2026-11-01",
-    question: "Was muss eine KI wissen, um eine Webseite zu bauen?",
-    label: "Webseite",
+    question: "What does an AI need to know to build a website?",
+    label: "Website",
     summary:
-      "Welche Seiten, welche Daten, ob mit Anmeldung, wie sie aussehen soll: die Angaben, die eine KI für eine Webseite braucht, mit einem Beispiel-Prompt.",
+      "Which pages, which data, whether it needs sign-in, how it should look: the details an AI needs for a website, with an example prompt.",
     answer:
-      "Eine KI baut eine Webseite so, wie du sie beschreibst, und rät den Rest. Vier Angaben nehmen ihr das Raten ab: welche Seiten oder Abläufe es gibt, welche Daten vorkommen, ob es eine Anmeldung braucht und wie die Seite aussehen soll. Eine Technik nennst du nur, wenn du eine Vorgabe hast.",
+      "An AI builds a website the way you describe it and guesses the rest. Four details take the guesswork away: which pages or flows there are, what data is involved, whether it needs sign-in and how the site should look. You only name a technology if you have a requirement.",
     needs: [
       {
-        question: "Welche Seiten oder Abläufe gibt es?",
-        why: "Start, Angebot, Kontakt, oder der Weg, den ein Besucher geht. Was nicht genannt ist, erfindet die KI oder lässt sie weg.",
+        question: "Which pages or flows are there?",
+        why: "Home, services, contact, or the path a visitor takes. Whatever isn't named, the AI makes up or leaves out.",
       },
       {
-        question: "Welche Daten kommen vor?",
-        why: "Feste Texte und Bilder sind einfach. Sobald etwas gespeichert oder geändert wird, etwa Anfragen oder Termine, ändert sich der ganze Aufbau.",
+        question: "What data is involved?",
+        why: "Fixed text and images are simple. As soon as something is stored or changed, such as enquiries or bookings, the whole structure changes.",
       },
       {
-        question: "Braucht es eine Anmeldung?",
-        why: "Ohne Konten ist eine Seite viel kleiner. Mit Konten braucht es Anmeldung, Rollen und Schutz der Daten, und die KI muss das wissen, bevor sie die Struktur wählt.",
+        question: "Does it need sign-in?",
+        why: "Without accounts, a site is much smaller. With accounts, it needs sign-in, roles and data protection, and the AI has to know that before it chooses the structure.",
       },
       {
-        question: "Wie soll sie aussehen?",
-        why: "Farben, Stimmung, Handy oder Desktop zuerst. Ohne Angabe bekommst du den Durchschnitt aller Webseiten.",
+        question: "How should it look?",
+        why: "Colours, mood, mobile or desktop first. Without this, you get the average of all websites.",
       },
       {
-        question: "Gibt es eine Vorgabe zur Technik?",
-        why: "Nur wenn du eine hast, zum Beispiel nur HTML und CSS. Sonst lass die KI die einfachste Lösung wählen und nenne das im Prompt.",
+        question: "Is there a technical requirement?",
+        why: "Only if you have one, for example plain HTML and CSS. Otherwise let the AI choose the simplest solution and say so in the prompt.",
       },
     ],
     example: {
-      idea: "Ich brauche eine Webseite für meine kleine Imkerei.",
+      idea: "I need a website for my small beekeeping business.",
       question:
-        "Welche Seiten sollen es sein, zum Beispiel Start, Honigsorten und Kontakt? Bleiben die Texte und Preise fest, oder soll sich etwas speichern lassen? Braucht es eine Anmeldung? Wie soll die Seite aussehen?",
-      reply: "Start, Honigsorten, Über uns und Kontakt. Texte und Preise fest, keine Anmeldung. Warm und natürlich, zuerst fürs Handy.",
-      prompt: `Du bist eine erfahrene Webentwicklerin. Baue eine Webseite für eine kleine Imkerei.
+        "Which pages should it have, for example Home, Honey and Contact? Do the texts and prices stay fixed, or should something be stored? Does it need sign-in? How should the site look?",
+      reply: "Home, Honey, About us and Contact. Fixed texts and prices, no sign-in. Warm and natural, mobile first.",
+      prompt: `You are an experienced web developer. Build a website for a small beekeeping business.
 
-Seiten: Start, Honigsorten, Über uns, Kontakt.
-Inhalt: Texte und Preise stehen fest in der Seite. Es gibt keine Datenbank und keine Anmeldung. Die Seite Kontakt enthält ein Formular mit Name, E-Mail-Adresse und Nachricht; es muss nur gebaut sein, es muss noch nichts verschicken.
-Aussehen: warm und natürlich, erdige Farben, viel Weissraum. Entwirf zuerst für das Handy, dann für den Desktop.
-Technik: Wähle die einfachste Lösung, die das trägt, und nenne sie zu Beginn in einem Satz.
-Platzhalter: Verwende [Name der Imkerei], [Honigsorte 1], [Honigsorte 2] und [Preis] statt erfundener Angaben.
-Ausgabe: Beschreibe zuerst in je einem Satz den Aufbau der vier Seiten, liefere dann alle Dateien vollständig mit ihrem Dateinamen.`,
+Pages: Home, Honey, About us, Contact.
+Content: Texts and prices are fixed in the pages. There is no database and no sign-in. The Contact page has a form with name, email address and message; it only needs to be built, it doesn't have to send anything yet.
+Look: warm and natural, earthy colours, plenty of white space. Design for mobile first, then for desktop.
+Technology: Choose the simplest solution that supports this, and name it in one sentence at the start.
+Placeholders: Use [business name], [honey variety 1], [honey variety 2] and [price] instead of made-up details.
+Output: First describe the structure of each of the four pages in one sentence, then deliver all files in full with their file names.`,
     },
     notNeeded: [
-      "Für eine einzelne Seite mit Kontaktdaten aus Standardbausteinen lohnt der Umweg selten. Ein Baukasten mit Vorlagen ist dann schneller als jeder Prompt.",
-      "Hast du schon ein Design oder eine Skizze, beschreibe sie direkt: Die Fragen nach dem Aussehen sind dann beantwortet, und es bleibt, was die Skizze nicht zeigt.",
+      "For a single page with contact details made from standard building blocks, the detour is rarely worth it. A website builder with templates is faster than any prompt then.",
+      "If you already have a design or a sketch, describe it directly: that answers the questions about the look, and what's left is whatever the sketch doesn't show.",
     ],
     related: [
-      { href: "/docs/chat-mit-finn", label: "Chat mit Finn" },
-      { href: "/docs/projekte", label: "Projekte als Arbeitsplatz" },
-      { href: "/vergleich/direkt-in-die-ki-tippen", label: "Direkt in die KI tippen, oder erst PromptPrinter?" },
+      { href: "/docs/chat-with-finn", label: "Chat with Finn" },
+      { href: "/docs/projects", label: "Projects as a workspace" },
+      { href: "/compare/type-straight-into-the-ai", label: "Type straight into the AI, or PromptPrinter first?" },
     ],
   },
   {
-    slug: "datenbank-entwerfen-lassen",
+    slug: "design-a-database",
     published: "2026-11-01",
-    question: "Was muss eine KI wissen, um eine Datenbank zu entwerfen?",
-    label: "Datenbank",
+    question: "What does an AI need to know to design a database?",
+    label: "Database",
     summary:
-      "Welches System, was gespeichert wird, woran du ein gutes Ergebnis erkennst: die Angaben, die eine KI für einen Datenbankentwurf braucht, mit einem Beispiel-Prompt.",
+      "Which system, what gets stored, how you'll recognise a good result: the details an AI needs to design a database, with an example prompt.",
     answer:
-      "Eine KI kann ein Datenbankschema entwerfen, aber sie muss wissen, in welchem System es laufen soll, was darin vorkommt und woran du ein gutes Ergebnis erkennst. Fünf Angaben decken das ab: System, Inhalt, Regeln, Umfang und die gewünschte Form des Ergebnisses.",
+      "An AI can design a database schema, but it needs to know which system it will run on, what goes into it and how you'll recognise a good result. Five details cover that: system, content, rules, size and the form you want the result in.",
     needs: [
       {
-        question: "Welches System und welche Technik?",
-        why: "Befehle und Datentypen unterscheiden sich zwischen den Systemen. Ohne Angabe wählt die KI eines, und dein Entwurf läuft vielleicht nicht bei dir.",
+        question: "Which system and which technology?",
+        why: "Commands and data types differ between systems. If you don't say, the AI picks one, and your design may not run on yours.",
       },
       {
-        question: "Was soll gespeichert werden?",
-        why: "Die Dinge und ihre Beziehungen in einfachen Worten, zum Beispiel Bücher, Mitglieder und Ausleihen. Daraus entstehen die Tabellen.",
+        question: "What should be stored?",
+        why: "The things and how they relate, in plain words, for example books, members and loans. The tables come from that.",
       },
       {
-        question: "Welche Regeln soll die Datenbank selbst erzwingen?",
-        why: "Etwa dass ein Buch nur an eine Person gleichzeitig ausgeliehen ist. Eine Regel, die nicht genannt ist, steckt später irgendwo im Programm statt in der Datenbank.",
+        question: "Which rules should the database enforce itself?",
+        why: "For example, that a book can only be on loan to one person at a time. A rule that isn't named ends up somewhere in the program later instead of in the database.",
       },
       {
-        question: "Wie gross wird sie?",
-        why: "Einige hundert Zeilen oder Millionen, ein Benutzer oder viele. Der Umfang entscheidet, wie viel Aufwand sich bei Indizes und Aufteilung lohnt.",
+        question: "How big will it get?",
+        why: "A few hundred rows or millions, one user or many. The size decides how much effort is worth spending on indexes and partitioning.",
       },
       {
-        question: "In welcher Form willst du das Ergebnis?",
-        why: "Eine Beschreibung der Tabellen, fertige Befehle zum Anlegen oder beides: Das bestimmt, ob du das Ergebnis lesen oder gleich ausführen kannst.",
+        question: "What form do you want the result in?",
+        why: "A description of the tables, ready-to-run commands to create them, or both: that decides whether you can read the result or run it straight away.",
       },
     ],
     example: {
-      idea: "Ich brauche eine Datenbank für eine kleine Vereinsbibliothek.",
+      idea: "I need a database for a small club library.",
       question:
-        "Welches Datenbanksystem verwendest du? Was soll gespeichert werden, und welche Regeln gelten? Wie gross wird die Bibliothek ungefähr? Willst du einen Tabellenentwurf, fertige SQL-Befehle oder beides?",
-      reply: "PostgreSQL. Bücher, Mitglieder und Ausleihen; ein Buch ist nur an ein Mitglied gleichzeitig ausgeliehen. Einige hundert Bücher. SQL-Befehle mit kurzer Erklärung.",
-      prompt: `Du bist eine erfahrene Datenbankentwicklerin. Entwirf eine relationale Datenbank für die Bibliothek eines kleinen Vereins.
+        "Which database system do you use? What should be stored, and which rules apply? Roughly how big will the library be? Do you want a table design, ready-made SQL commands or both?",
+      reply: "PostgreSQL. Books, members and loans; a book is on loan to only one member at a time. A few hundred books. SQL commands with a short explanation.",
+      prompt: `You are an experienced database developer. Design a relational database for the library of a small club.
 
 System: PostgreSQL.
-Gespeichert werden Bücher, Mitglieder und Ausleihen. Ein Buch ist zu einem Zeitpunkt an höchstens ein Mitglied ausgeliehen. Es gibt einige hundert Bücher.
-Ergebnis: 1. Eine kurze Beschreibung der Tabellen und ihrer Beziehungen. 2. Die vollständigen CREATE-TABLE-Befehle mit Primärschlüsseln, Fremdschlüsseln und den Regeln, die die Datenbank selbst erzwingt. 3. Zwei Beispielabfragen: alle derzeit ausgeliehenen Bücher und alle überfälligen Ausleihen.
-Regeln: Verwende sprechende Spaltennamen in Kleinbuchstaben. Schreibe in Beispieldaten keine echten Personendaten, sondern [Name] und [E-Mail]. Erfinde keine Anforderungen, die ich nicht genannt habe.`,
+It stores books, members and loans. At any one time, a book is on loan to at most one member. There are a few hundred books.
+Result: 1. A short description of the tables and how they relate. 2. The complete CREATE TABLE statements with primary keys, foreign keys and the rules the database enforces itself. 3. Two example queries: all books currently on loan and all overdue loans.
+Rules: Use descriptive column names in lower case. Do not put real personal data in example data; use [name] and [email] instead. Do not make up requirements I haven't mentioned.`,
     },
     notNeeded: [
-      "Für eine Tabelle mit ein paar Spalten, die du auch in einer Tabellenkalkulation führen könntest, brauchst du keinen Entwurf.",
-      "Hast du schon ein Schema und suchst nur eine Abfrage, schreibe die Frage samt Schema direkt in die KI. Die Fragen nach System und Umfang sind dann beantwortet, weil das Schema sie beantwortet.",
+      "For one table with a few columns that you could just as well keep in a spreadsheet, you don't need a design.",
+      "If you already have a schema and only need a query, write the question and the schema straight into the AI. The questions about system and size are then answered, because the schema answers them.",
     ],
     related: [
-      { href: "/docs/chat-mit-finn", label: "Chat mit Finn" },
-      { href: "/docs/dateien", label: "Dateien im Projekt" },
-      { href: "/vergleich/chatgpt-oder-claude-direkt-fragen", label: "PromptPrinter oder ChatGPT direkt fragen?" },
+      { href: "/docs/chat-with-finn", label: "Chat with Finn" },
+      { href: "/docs/files", label: "Files in a project" },
+      { href: "/compare/ask-chatgpt-or-claude-directly", label: "PromptPrinter or ask ChatGPT directly?" },
     ],
   },
   {
-    slug: "sicherheitspruefung-vorbereiten",
+    slug: "prepare-a-security-review",
     published: "2026-11-01",
-    question: "Was muss eine KI wissen, um Code auf Sicherheit zu prüfen?",
-    label: "Sicherheitsprüfung",
+    question: "What does an AI need to know to review code for security?",
+    label: "Security review",
     summary:
-      "Was geprüft wird, womit es gebaut ist, nach welchem Massstab und wie ein Befund aussehen soll: die Angaben für eine Sicherheitsprüfung durch eine KI, mit einem Beispiel-Prompt.",
+      "What gets reviewed, what it's built with, against which standard and what a finding should look like: the details for a security review by an AI, with an example prompt.",
     answer:
-      "Eine Sicherheitsprüfung durch eine KI ist nur so gut wie ihr Auftrag: Sie muss wissen, was sie prüfen soll, womit das System gebaut ist, was nicht zur Prüfung gehört und wie ein brauchbarer Befund aussieht. Prüfe nur Systeme, die dir gehören oder für die du den Auftrag hast.",
+      "A security review by an AI is only as good as the instructions it gets: it needs to know what to review, what the system is built with, what is out of scope and what a useful finding looks like. Only review systems that belong to you or that you've been asked to review.",
     needs: [
       {
-        question: "Was ist das System, und womit ist es gebaut?",
-        why: "Sprache, Framework und Datenbank bestimmen, welche Schwachstellen überhaupt in Frage kommen.",
+        question: "What is the system, and what is it built with?",
+        why: "Language, framework and database determine which vulnerabilities are even possible.",
       },
       {
-        question: "Was gehört zur Prüfung, was nicht?",
-        why: "Anmeldung und Dateiupload ja, Hosting nein: Ohne Umfang prüft die KI ein bisschen von allem und nichts gründlich.",
+        question: "What's in scope, and what isn't?",
+        why: "Sign-in and file upload yes, hosting no: without a scope, the AI checks a bit of everything and nothing thoroughly.",
       },
       {
-        question: "Nach welchem Massstab wird geprüft?",
-        why: "Eine bekannte Liste häufiger Schwachstellen, zum Beispiel die OWASP Top 10, gibt der Prüfung Struktur und macht sie vergleichbar.",
+        question: "Which standard is it checked against?",
+        why: "A well-known list of common vulnerabilities, for example the OWASP Top 10, gives the review structure and makes it comparable.",
       },
       {
-        question: "Wie soll ein Befund aussehen?",
-        why: "Fundstelle, Schwere, Erklärung und Behebung. Ohne diese Vorgabe bekommst du Fliesstext, in dem man die Stelle selbst suchen muss.",
+        question: "What should a finding look like?",
+        why: "Location, severity, explanation and fix. Without this, you get running text in which you have to find the spot yourself.",
       },
       {
-        question: "Was darf die KI nicht tun?",
-        why: "Nichts ausführen, nichts erfinden, nichts gegen fremde Systeme vorschlagen. Eine Grenze im Prompt ist verlässlicher als die Hoffnung, dass sie sich von selbst versteht.",
+        question: "What must the AI not do?",
+        why: "Run nothing, make nothing up, suggest nothing against other people's systems. A limit in the prompt is more reliable than hoping it goes without saying.",
       },
     ],
     example: {
-      idea: "Ich möchte meine selbst gebaute Webanwendung auf Sicherheitslücken prüfen lassen.",
+      idea: "I want to have the web app I built myself checked for security holes.",
       question:
-        "Womit ist die Anwendung gebaut? Was gehört zur Prüfung, nur der Code, die Anmeldung, der Dateiupload? Wie soll ein Befund aussehen? Hast du einen Massstab, etwa eine bekannte Liste häufiger Schwachstellen?",
-      reply: "Node.js mit Express und PostgreSQL. Geprüft werden Anmeldung, Sitzungen und Dateiupload. Befunde mit Schwere und Behebung, Massstab OWASP Top 10.",
-      prompt: `Du bist ein erfahrener Prüfer für Anwendungssicherheit. Prüfe den Quellcode meiner eigenen Webanwendung auf Sicherheitslücken.
+        "What is the app built with? What's in scope: just the code, the sign-in, the file upload? What should a finding look like? Do you have a standard, such as a well-known list of common vulnerabilities?",
+      reply: "Node.js with Express and PostgreSQL. Check sign-in, sessions and file upload. Findings with severity and fix, against the OWASP Top 10.",
+      prompt: `You are an experienced application security reviewer. Review the source code of my own web application for security vulnerabilities.
 
-System: Node.js mit Express und PostgreSQL. Den Code füge ich unten ein: [Code oder Dateiauszüge].
-Umfang: Anmeldung, Sitzungsverwaltung und Dateiupload. Nicht Teil der Prüfung: Hosting, Netzwerk und Abhängigkeiten.
-Massstab: die OWASP Top 10. Nenne nur Befunde, die du im eingefügten Code belegen kannst, und gib die Fundstelle an.
-Ergebnis: eine Liste, nach Schwere geordnet (hoch, mittel, niedrig). Je Befund: Fundstelle, was falsch ist, wie es ausgenutzt werden könnte (ein Satz) und wie ich es behebe.
-Grenzen: Führe nichts aus. Erfinde keine Schwachstellen; wenn der Code zu einem Punkt nichts hergibt, schreibe "nicht prüfbar mit diesem Code".`,
+System: Node.js with Express and PostgreSQL. I'll paste the code below: [code or file excerpts].
+Scope: sign-in, session management and file upload. Out of scope: hosting, network and dependencies.
+Standard: the OWASP Top 10. Only report findings you can back up in the pasted code, and give the location.
+Result: a list ordered by severity (high, medium, low). For each finding: location, what is wrong, how it could be exploited (one sentence) and how I fix it.
+Limits: Do not run anything. Do not make up vulnerabilities; if the code doesn't show enough on a point, write "cannot be checked with this code".`,
     },
     notNeeded: [
-      "Eine KI-Prüfung ersetzt weder einen Test durch Fachleute noch ein Audit, das jemand von dir verlangt. Sie ist eine zweite Meinung zu Code, den du selbst eingefügt hast.",
-      "Für eine einzelne Frage zu einer Funktion, etwa ob eine Datenbankabfrage Eingaben ungeprüft übernimmt, reicht die Frage samt Code direkt in der KI.",
+      "An AI review doesn't replace testing by professionals or an audit that someone requires of you. It's a second opinion on code you pasted in yourself.",
+      "For a single question about one function, such as whether a database query takes input without checking it, the question and the code straight in the AI are enough.",
     ],
     related: [
-      { href: "/docs/chat-mit-finn", label: "Chat mit Finn" },
-      { href: "/docs/der-fertige-prompt", label: "Der fertige Prompt" },
-      { href: "/vergleich/direkt-in-die-ki-tippen", label: "Direkt in die KI tippen, oder erst PromptPrinter?" },
+      { href: "/docs/chat-with-finn", label: "Chat with Finn" },
+      { href: "/docs/the-finished-prompt", label: "The finished prompt" },
+      { href: "/compare/type-straight-into-the-ai", label: "Type straight into the AI, or PromptPrinter first?" },
     ],
   },
   {
-    slug: "lernplan-erstellen-lassen",
+    slug: "create-a-study-plan",
     published: "2026-11-01",
-    question: "Was muss eine KI wissen, um einen Lernplan zu erstellen?",
-    label: "Lernplan",
+    question: "What does an AI need to know to make a study plan?",
+    label: "Study plan",
     summary:
-      "Stoff, Termin, verfügbare Zeit, Vorwissen und Form: die Angaben, die eine KI für einen Lernplan braucht, der zu deiner Woche passt, mit einem Beispiel-Prompt.",
+      "Material, exam date, available time, prior knowledge and format: the details an AI needs for a study plan that fits your week, with an example prompt.",
     answer:
-      "Ein Lernplan taugt nur, wenn er zu deiner Zeit passt. Eine KI braucht dafür den Stoff, den Termin der Prüfung, die Zeit, die du wirklich hast, und dein Vorwissen. Aus diesen Angaben kann sie rechnen, statt zu schätzen.",
+      "A study plan is only useful if it fits your time. For that, an AI needs the material, the exam date, the time you really have and what you already know. With these details it can calculate instead of guess.",
     needs: [
       {
-        question: "Was musst du lernen?",
-        why: "Fach, Themen und Umfang, zum Beispiel die Kapitel eins bis sechs. Ohne Stoff liefert die KI einen Plan für ein Fach im Allgemeinen.",
+        question: "What do you need to learn?",
+        why: "Subject, topics and scope, for example chapters one to six. Without the material, the AI gives you a plan for the subject in general.",
       },
       {
-        question: "Bis wann?",
-        why: "Das Datum der Prüfung oder die Zahl der Wochen. Es bestimmt, wie viel pro Tag nötig ist und ob ein Puffer am Ende bleibt.",
+        question: "By when?",
+        why: "The exam date or the number of weeks. It decides how much you need to do each day and whether there's a buffer left at the end.",
       },
       {
-        question: "Wie viel Zeit hast du wirklich?",
-        why: "Tage pro Woche und Minuten pro Tag, dazu Termine, die ausfallen. Ein Plan mit mehr Zeit, als du hast, scheitert in der zweiten Woche.",
+        question: "How much time do you really have?",
+        why: "Days per week and minutes per day, plus the days you can't study. A plan with more time than you have falls apart in the second week.",
       },
       {
-        question: "Was kannst du schon?",
-        why: "Was sitzt und wo Lücken sind. So verteilt die KI die Zeit auf das, was fehlt, statt alles gleich zu gewichten.",
+        question: "What do you already know?",
+        why: "What you've got down and where the gaps are. That way the AI spends the time on what's missing instead of weighting everything equally.",
       },
       {
-        question: "In welcher Form willst du den Plan?",
-        why: "Eine Tabelle pro Woche, eine Liste pro Tag oder ein Kalender: Die Form entscheidet, ob du ihn so benutzen kannst, wie er kommt.",
+        question: "What format do you want the plan in?",
+        why: "A table per week, a list per day or a calendar: the format decides whether you can use it as it comes.",
       },
     ],
     example: {
-      idea: "Ich brauche einen Lernplan für meine Mathematikprüfung.",
+      idea: "I need a study plan for my maths exam.",
       question:
-        "Wann ist die Prüfung, und welche Themen gehören dazu? Wie viele Tage pro Woche und wie lange pro Tag kannst du lernen? Welche Themen sitzen schon, welche machen dir Mühe? Wie möchtest du den Plan, als Wochentabelle oder als Liste pro Tag?",
-      reply: "In sechs Wochen. Gleichungen, Funktionen und Wahrscheinlichkeit. Fünf Tage pro Woche, 45 Minuten. Gleichungen sitzen, Wahrscheinlichkeit nicht. Eine Wochentabelle.",
-      prompt: `Du bist ein erfahrener Lerncoach. Erstelle mir einen Lernplan für meine Mathematikprüfung.
+        "When is the exam, and which topics does it cover? How many days a week and how long each day can you study? Which topics have you got down already, and which give you trouble? How would you like the plan, as a weekly table or as a daily list?",
+      reply: "In six weeks. Equations, functions and probability. Five days a week, 45 minutes. Equations are fine, probability isn't. A weekly table.",
+      prompt: `You are an experienced study coach. Make me a study plan for my maths exam.
 
-Zeitrahmen: Die Prüfung ist in sechs Wochen. Ich lerne fünf Tage pro Woche je 45 Minuten, am Wochenende nicht.
-Stoff: Gleichungen, Funktionen und Wahrscheinlichkeit. Gleichungen beherrsche ich gut, bei Wahrscheinlichkeit habe ich die grössten Lücken.
-Aufbau: Gib den Themen mit Lücken den meisten Raum, wiederhole Gleichungen nur kurz, und plane in der letzten Woche zwei Probeprüfungen und einen Puffertag ein.
-Form: eine Tabelle mit einer Zeile pro Woche und den Spalten Woche, Thema und Aufgabe pro Tag. Dazu zwei Sätze, woran ich erkenne, ob ich im Plan bin.
-Regeln: Rechne die Zeit nach und nenne die Gesamtstunden. Erfinde keine Prüfungsthemen, die ich nicht genannt habe.`,
+Timeframe: The exam is in six weeks. I study five days a week for 45 minutes each, not at weekends.
+Material: equations, functions and probability. I know equations well; probability is where my biggest gaps are.
+Structure: Give the topics with gaps the most room, revise equations only briefly, and schedule two practice exams and a buffer day in the last week.
+Format: a table with one row per week and the columns Week, Topic and Task for each day. Add two sentences on how I can tell whether I'm on track.
+Rules: Check that the time adds up and state the total hours. Do not make up exam topics I haven't mentioned.`,
     },
     notNeeded: [
-      "Hat deine Schule oder dein Kurs schon einen Plan, folge dem. Ein zweiter Plan neben dem ersten kostet nur Zeit.",
-      "Bleibt dir nur ein Abend bis zur Prüfung, hilft keine Verteilung über Wochen. Dann zählt eine kurze Liste der wichtigsten Themen, und die schreibst du schneller selbst.",
+      "If your school or course already has a plan, follow that. A second plan next to the first only costs time.",
+      "If you only have one evening left before the exam, spreading the work over weeks won't help. Then what counts is a short list of the most important topics, and you'll write that faster yourself.",
     ],
     related: [
-      { href: "/docs/chat-mit-finn", label: "Chat mit Finn" },
-      { href: "/docs/projekte", label: "Projekte als Arbeitsplatz" },
-      { href: "/vergleich/prompt-vorlagen", label: "PromptPrinter oder Prompt-Vorlagen?" },
+      { href: "/docs/chat-with-finn", label: "Chat with Finn" },
+      { href: "/docs/projects", label: "Projects as a workspace" },
+      { href: "/compare/prompt-templates", label: "PromptPrinter or prompt templates?" },
     ],
   },
 ];
 
 export function taskGuideHref(slug: string): string {
-  return `/aufgaben/${slug}`;
+  return `/tasks/${slug}`;
 }
 
 export function taskGuideBySlug(slug: string): TaskGuide | undefined {

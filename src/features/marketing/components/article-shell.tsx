@@ -103,19 +103,19 @@ export function ArticleShell({
           <FadeIn>
             <div className="mt-10 flex flex-wrap gap-3">
               <Button asChild variant="primary">
-                <Link href="/signup">Ausprobieren</Link>
+                <Link href="/signup">Try it</Link>
               </Button>
               <Button asChild variant="ghost">
-                <Link href="/open-source">Kostenlos und Open Source</Link>
+                <Link href="/open-source">Free and open source</Link>
               </Button>
             </div>
           </FadeIn>
 
           <nav
-            aria-label="Weiterlesen"
+            aria-label="Read on"
             className="mt-14 grid gap-8 border-t border-border pt-8 sm:grid-cols-2"
           >
-            <LinkColumn title="Aus der Hilfe" links={article.related} />
+            <LinkColumn title="From the help" links={article.related} />
             <LinkColumn title={more.title} links={more.links} />
           </nav>
         </div>

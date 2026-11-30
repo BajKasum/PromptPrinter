@@ -8,7 +8,7 @@ import { useCopyToClipboard } from "@/shared/lib/use-copy-to-clipboard";
 import { publicRisks, riskSummary, type ShareStatus } from "@/shared/lib/prompt-share-status";
 import { useT } from "@/shared/i18n/provider";
 
-// Teilen eines gespeicherten Prompts per Link (/geteilt/<token>, server/prompt-share.ts). Vor dem ersten Teilen
+// Teilen eines gespeicherten Prompts per Link (/shared/<token>, server/prompt-share.ts). Vor dem ersten Teilen
 // fragt ein Dialog nach: der Text wird öffentlich, jeder mit dem Link kann ihn lesen. Findet die Prompt-Prüfung
 // Schlüssel oder persönliche Angaben, steht das im selben Dialog; geprüft werden Titel und Text, denn die Seite unter
 // dem Link zeigt den Titel als Überschrift über dem Text. Ist er geteilt, zeigt die Leiste den Link zum
@@ -158,5 +158,5 @@ export function SharePrompt({
 }
 
 function linkFor(token: string): string {
-  return `${window.location.origin}/geteilt/${token}`;
+  return `${window.location.origin}/shared/${token}`;
 }

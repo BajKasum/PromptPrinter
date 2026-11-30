@@ -134,7 +134,7 @@ describe("weakPasswordReason", () => {
   it("liefert zu jedem Grund einen Satz, der den Grund auch nennt", () => {
     expect(weakPasswordMessage("common")).toBe(PASSWORD_COMMON_MESSAGE);
     expect(weakPasswordMessage("personal")).toBe(PASSWORD_PERSONAL_MESSAGE);
-    expect(PASSWORD_PERSONAL_MESSAGE).toMatch(/E-Mail/);
+    expect(PASSWORD_PERSONAL_MESSAGE).toMatch(/email/);
   });
 });
 

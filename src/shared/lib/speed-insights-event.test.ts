@@ -27,10 +27,10 @@ describe("scrubSpeedInsightsEvent", () => {
 
   it("ersetzt den Link-Code eines geteilten Prompts durch [token], absolut wie relativ", () => {
     const token = "AbCdEfGhIjKlMnOpQrStUvWx_-012345";
-    expect(scrubSpeedInsightsEvent(event(`https://promptprinter.app/geteilt/${token}`))?.url).toBe(
-      "https://promptprinter.app/geteilt/[token]"
+    expect(scrubSpeedInsightsEvent(event(`https://promptprinter.app/shared/${token}`))?.url).toBe(
+      "https://promptprinter.app/shared/[token]"
     );
-    expect(scrubSpeedInsightsEvent(event(`/geteilt/${token}?x=1#y`))?.url).toBe("/geteilt/[token]");
+    expect(scrubSpeedInsightsEvent(event(`/shared/${token}?x=1#y`))?.url).toBe("/shared/[token]");
   });
 
   it("ersetzt jede Kennung im Pfad, auch Projekt und Chat zusammen", () => {

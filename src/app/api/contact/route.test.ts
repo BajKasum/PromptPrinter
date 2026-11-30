@@ -43,8 +43,8 @@ function req(body: unknown) {
 const valid = {
   name: "Mira",
   email: "mira@example.com",
-  topic: "fehler",
-  message: "Beim Senden bleibt die Antwort hängen, seit gestern Abend.",
+  topic: "bug",
+  message: "The reply gets stuck when I send a message, since last night.",
   turnstileToken: "token-abc",
 };
 
@@ -68,9 +68,9 @@ describe("POST /api/contact", () => {
     const mail = sendMail.mock.calls[0][0] as { to: string; replyTo: string; subject: string; text: string };
     expect(mail.to).toBe("kasumbajrami7@gmail.com");
     expect(mail.replyTo).toBe("mira@example.com");
-    expect(mail.subject).toBe("Kontakt: Etwas ist kaputt");
+    expect(mail.subject).toBe("Contact: Something is broken");
     expect(mail.text).toContain("Mira <mira@example.com>");
-    expect(mail.text).toContain("Beim Senden bleibt die Antwort hängen");
+    expect(mail.text).toContain("The reply gets stuck when I send a message");
   });
 
   it("reicht dem Prüfdienst Token und Adresse des Absenders", async () => {
@@ -83,7 +83,7 @@ describe("POST /api/contact", () => {
     await POST(req(valid));
     const logged = JSON.stringify(logWarning.mock.calls);
     expect(logged).not.toContain("mira@example.com");
-    expect(logged).not.toContain("Beim Senden");
+    expect(logged).not.toContain("The reply gets stuck");
   });
 
   describe("was vor dem Versand durch sein muss", () => {
@@ -139,8 +139,8 @@ describe("POST /api/contact", () => {
       ["ungültige E-Mail", { ...valid, email: "keine-adresse" }],
       ["zu kurze Nachricht", { ...valid, message: "Hi" }],
       ["zu lange Nachricht", { ...valid, message: "x".repeat(4001) }],
-      ["unbekanntes Thema", { ...valid, topic: "werbung" }],
-      ["fehlende Nachricht", { email: valid.email, topic: "frage" }],
+      ["unbekanntes Thema", { ...valid, topic: "advertising" }],
+      ["fehlende Nachricht", { email: valid.email, topic: "question" }],
     ])("%s: 400, keine Mail", async (_label, body) => {
       const res = await POST(req(body));
       expect(res.status).toBe(400);
@@ -161,12 +161,12 @@ describe("POST /api/contact", () => {
     it("ohne Namen steht nur die Adresse als Absender in der Mail", async () => {
       await POST(req({ ...valid, name: "" }));
       const mail = sendMail.mock.calls[0][0] as { text: string };
-      expect(mail.text).toContain("Von: mira@example.com\n");
+      expect(mail.text).toContain("From: mira@example.com\n");
     });
   });
 
   describe("Meldung rechtswidriger Inhalte (Digital Services Act, Art. 16)", () => {
-    const report = { ...valid, topic: "melden", message: "Auf der Seite xyz steht ein rechtswidriger Text über mich." };
+    const report = { ...valid, topic: "report", message: "The page xyz shows an illegal text about me." };
 
     it("bestätigt den Eingang per Mail an den Absender, ohne seine Nachricht zu wiederholen", async () => {
       const res = await POST(req(report));
@@ -175,8 +175,8 @@ describe("POST /api/contact", () => {
       expect(sendMail).toHaveBeenCalledTimes(2);
       const ack = sendMail.mock.calls[1][0] as { to: string; subject: string; text: string; replyTo?: string };
       expect(ack.to).toBe("mira@example.com");
-      expect(ack.subject).toBe("Deine Meldung ist angekommen");
-      expect(ack.text).not.toContain("rechtswidriger Text");
+      expect(ack.subject).toBe("Your report has been received");
+      expect(ack.text).not.toContain("illegal text about me");
       expect(ack.replyTo).toBeUndefined();
     });
 
@@ -184,10 +184,10 @@ describe("POST /api/contact", () => {
       await POST(req(report));
       const first = sendMail.mock.calls[0][0] as { to: string; subject: string };
       expect(first.to).toBe("kasumbajrami7@gmail.com");
-      expect(first.subject).toBe("Kontakt: Rechtswidrigen Inhalt melden");
+      expect(first.subject).toBe("Contact: Report illegal content");
     });
 
-    it.each(["fehler", "frage", "idee", "daten"])("schickt bei %s keine Bestätigung an eine eingetippte Adresse", async (topic) => {
+    it.each(["bug", "question", "idea", "data"])("schickt bei %s keine Bestätigung an eine eingetippte Adresse", async (topic) => {
       await POST(req({ ...valid, topic }));
       expect(sendMail).toHaveBeenCalledTimes(1);
     });

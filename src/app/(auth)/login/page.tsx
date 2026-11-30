@@ -1,7 +1,7 @@
 import { SignInExperience } from "@/features/auth/components/sign-in-experience";
 
 export const metadata = {
-  title: "Einloggen",
+  title: "Sign in",
   alternates: { canonical: "/login" },
 };
 

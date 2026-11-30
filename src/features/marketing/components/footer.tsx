@@ -13,11 +13,11 @@ import { LINKEDIN_URL, PORTFOLIO_URL } from "@/features/marketing/lib/author-lin
 // footer.test.tsx prüft, dass es sie gibt.
 export const FOOTER_GROUPS = [
   {
-    title: "Produkt",
+    title: "Product",
     links: [
       // Ein Sprungziel auf der Landing Page, keine Route. Der führende "/" zählt: der Footer steht auf jeder
-      // öffentlichen Seite, ein blosses "#funktionen" spränge dort ins Leere.
-      { href: "/#funktionen", label: "Funktionen" },
+      // öffentlichen Seite, ein blosses "#features" spränge dort ins Leere.
+      { href: "/#features", label: "Features" },
       { href: "/open-source", label: "Open Source" },
       { href: "/skill", label: "Skill" },
       { href: "/terminal", label: "CLI" },
@@ -25,22 +25,22 @@ export const FOOTER_GROUPS = [
     ],
   },
   {
-    title: "Hilfe und Kontakt",
+    title: "Help and contact",
     links: [
-      { href: "/docs", label: "Hilfe" },
-      { href: "/vergleich", label: "Vergleiche" },
-      { href: "/ueber", label: "Über PromptPrinter" },
-      { href: "/kontakt", label: "Kontakt" },
+      { href: "/docs", label: "Help" },
+      { href: "/compare", label: "Comparisons" },
+      { href: "/about", label: "About PromptPrinter" },
+      { href: "/contact", label: "Contact" },
     ],
   },
   {
-    title: "Rechtliches",
+    title: "Legal",
     links: [
-      { href: "/impressum", label: "Impressum" },
-      { href: "/datenschutz", label: "Datenschutz" },
+      { href: "/legal-notice", label: "Legal notice" },
+      { href: "/privacy", label: "Privacy" },
       { href: "/cookies", label: "Cookies" },
-      { href: "/agb", label: "AGB" },
-      { href: "/nutzungsrichtlinie", label: "Nutzungsrichtlinie" },
+      { href: "/terms", label: "Terms" },
+      { href: "/acceptable-use", label: "Acceptable use" },
     ],
   },
 ] as const;
@@ -64,7 +64,7 @@ export function Footer() {
           <div>
             <Mascot size={48} state="idle" alt="Finn" />
             <p className="mt-4 max-w-xs text-[14px] leading-[1.6] text-secondary">
-              Ich mache aus deiner Idee den fertigen Prompt. Kostenlos und Open Source.
+              I turn your idea into the finished prompt. Free and open source.
             </p>
             <div className="mt-6 flex flex-wrap gap-2.5">
               {FOOTER_BUTTONS.map(({ href, label, Icon, iconOnMobile }) => (
@@ -83,7 +83,7 @@ export function Footer() {
             </div>
           </div>
 
-          <nav aria-label="Seiten" className="grid grid-cols-2 gap-x-6 gap-y-8 sm:grid-cols-3">
+          <nav aria-label="Pages" className="grid grid-cols-2 gap-x-6 gap-y-8 sm:grid-cols-3">
             {FOOTER_GROUPS.map((group) => (
               <div key={group.title}>
                 <h2 className="text-[13px] font-semibold tracking-[-0.01em] text-foreground">{group.title}</h2>
