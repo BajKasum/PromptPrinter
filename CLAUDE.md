@@ -168,7 +168,7 @@ npm run audit:gate && npm run typecheck && npm run lint && npm run test && npm r
   ausgelieferten Baum (`npm audit --omit=dev`) blockiert immer, **ohne Ausnahmen und ohne
   Fristen**. Ein Fund nur in einem Entwicklungswerkzeug blockiert, wenn es eine gepatchte
   Version gibt (dann anheben), und wird nur **gemeldet**, wenn keine gepatchte Version
-  existiert (der Bereich des Pakets im Bericht ist `*`). Aktuell (Lauf am 2026-11-19): nichts gemeldet, `npm audit` meldet 0
+  existiert (der Bereich des Pakets im Bericht ist `*`). Aktuell (Lauf am 2026-12-01): nichts gemeldet, `npm audit` meldet 0
   (`minimatch` 11 per Override, Falle im `//overrides` von `package.json`; den Dev-Fund `picomatch`, GHSA-fc5q-39xc-vjpf, hat GitHub am 2026-11-18 zurückgezogen). Es gibt keine Ausnahmeliste
   mehr, also auch kein Ablaufdatum, das jemand vergessen kann; die Bedingung prüft das Gate bei jedem
   Lauf selbst. Funde unter "high" blockieren nicht: dafür Dependabot-Alarme und `audit.yml` lesen.
