@@ -23,6 +23,22 @@ ESLint in den Baum, nie in den ausgelieferten.
 - **Geprüft, weil mehrere Versionen kurz nacheinander erschienen:** veröffentlicht vom bisherigen Maintainer, und die
   installierten Dateien sind dieselben wie im Tag `v7.1.2` seines Repos (Prüfsumme je Datei).
 
+## 2026-11-30: Startseite ohne Hydrierungswarnung bei reduzierter Bewegung (Branch `fix/startseite-hydrierung`)
+
+Mit `prefers-reduced-motion: reduce` meldete React auf `/` beim Hydrieren eine Abweichung zwischen Server und Browser
+und liess das Server-HTML stehen, am Desktop wie am Handy. Von 17 öffentlichen und Anmeldeseiten (beide
+Einstellungen) war nur die Startseite betroffen.
+
+- **Ursache:** die drei Kreise in "How it works" trugen `whileTap` nur ohne reduzierte Bewegung. framer-motion setzt bei
+  `whileTap` selbst `tabindex="0"`. Der Server kennt die Einstellung nicht und rendert es, der Browser mit der
+  Einstellung nicht.
+- **Behoben:** die Kreise sind Dekoration und tragen `tabIndex={-1}`: Server und Browser liefern dasselbe, Tab
+  überspringt sie (vorher stand jeder darin, ohne Namen und Funktion), Hover und Tippen skalieren wie vorher, die Linie
+  läuft weiter durch alle drei. Der Kreis ist dafür eine eigene Komponente (`StepNode`): `HowItWorks` lag über der
+  Grenze der Funktionslänge und durfte nicht wachsen, der Basiswert sank von 139 auf 129 Zeilen.
+- **Tests:** `how-it-works.test.tsx` (dasselbe Markup mit und ohne Einstellung, Hydrieren ohne Fehler, kein Kreis in der
+  Tab-Reihenfolge), drei Mutationen erkannt; im Browser (headless Chromium) keine Meldung mehr.
+
 ## 2026-11-30: Prompting-Anleitung und Footer nach Kasums Blick darauf (Branch `fix/guide-layout-footer`)
 
 Kasum hat die Anleitung nach dem Merge angesehen: der Kapitelkopf sei oben abgeschnitten und klebe am Kopf der Website,
