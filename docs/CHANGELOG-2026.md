@@ -11,6 +11,18 @@ verschobene Datei zeigt auf ihren neuen Ort (`src/server/llm.ts` → `src/server
 
 ---
 
+## 2026-12-01: `cross-spawn` auf 7.1.2 gehoben, kritische Lücke unter Windows (Branch `fix/cross-spawn-audit`)
+
+Das Gate und damit jeder CI-Lauf blieben am Audit hängen: GHSA-ghv9-86vm-4v8m (kritisch, am selben Tag
+veröffentlicht), Befehlseinschleusung beim Start von Batch-Dateien unter Windows. `cross-spawn` 7.0.6 kam nur über
+ESLint in den Baum, nie in den ausgelieferten.
+
+- **Nur `package-lock.json`:** ESLint verlangt `^7.0.6`, `npm update cross-spawn` genügte, ohne Override und ohne neue
+  Abhängigkeiten. 7.1.2 statt 7.1.0, weil 7.1.1 laut den Release-Notizen eine weitere Lücke dieser Art schliesst
+  (GHSA-w3gc-668g-rf8f) und 7.1.2 einen Fehler behebt, den 7.1.0 eingeführt hatte.
+- **Geprüft, weil mehrere Versionen kurz nacheinander erschienen:** veröffentlicht vom bisherigen Maintainer, und die
+  installierten Dateien sind dieselben wie im Tag `v7.1.2` seines Repos (Prüfsumme je Datei).
+
 ## 2026-11-30: Prompting-Anleitung und Footer nach Kasums Blick darauf (Branch `fix/guide-layout-footer`)
 
 Kasum hat die Anleitung nach dem Merge angesehen: der Kapitelkopf sei oben abgeschnitten und klebe am Kopf der Website,
