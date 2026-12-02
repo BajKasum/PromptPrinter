@@ -1,4 +1,4 @@
-import { act, fireEvent, render, screen } from "@testing-library/react";
+import { act, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { Dialog } from "@/shared/ui/dialog";
 import {
@@ -40,14 +40,18 @@ vi.mock("@/shell/components/account-menu", () => ({
     />
   ),
 }));
-vi.mock("@/shell/components/command-palette", () => ({
-  CommandPalette: ({ open, onClose }: { open: boolean; onClose: () => void }) =>
-    open ? (
-      <div role="dialog" aria-label="Befehlspalette">
+// Die Attrappe der Palette steht im echten Dialog: nur so zählt sie als offenes Fenster (isModalOpen) und gibt den
+// Fokus beim Schliessen zurück wie die echte Palette.
+vi.mock("@/shell/components/command-palette", async () => {
+  const { Dialog } = await import("@/shared/ui/dialog");
+  return {
+    CommandPalette: ({ open, onClose }: { open: boolean; onClose: () => void }) => (
+      <Dialog open={open} onClose={onClose} label="Befehlspalette">
         <button onClick={onClose}>schliessen</button>
-      </div>
-    ) : null,
-}));
+      </Dialog>
+    ),
+  };
+});
 vi.mock("@/shell/hooks/use-nav-shortcuts", () => ({ useNavShortcuts: () => {} }));
 
 const chats = [
@@ -188,14 +192,45 @@ describe("Befehlspalette (Strg/⌘ + K)", () => {
     expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
   });
 
-  it("schliesst sich wieder, wenn die Palette um Schliessen bittet", () => {
+  it("schliesst sich wieder, wenn die Palette um Schliessen bittet", async () => {
     renderSidebar();
     act(() => {
       fireEvent.keyDown(window, { key: "k", ctrlKey: true });
     });
     fireEvent.click(screen.getByRole("button", { name: "schliessen" }));
-    expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+    await waitFor(() => expect(screen.queryByRole("dialog")).not.toBeInTheDocument());
   });
+
+  it.each([
+    ["Strg+K", { ctrlKey: true }],
+    ["⌘+K", { metaKey: true }],
+  ])(
+    "schliesst die offene Palette mit %s, gibt den Fokus zurück und öffnet sie danach wieder (#482)",
+    async (_shortcut, modifier) => {
+      renderSidebar();
+      const before = screen.getByRole("button", { name: "Seitenleiste einklappen" });
+      act(() => before.focus());
+      // Die Taste geht dorthin, wo der Fokus gerade steht, wie im Browser.
+      const press = () => {
+        let proceeded = true;
+        act(() => {
+          proceeded = fireEvent.keyDown(document.activeElement ?? window, { key: "k", ...modifier });
+        });
+        return proceeded;
+      };
+
+      expect(press()).toBe(false);
+      // Der Fokus geht erst einen Moment nach dem Öffnen in die Palette.
+      await waitFor(() => expect(screen.getByRole("button", { name: "schliessen" })).toHaveFocus());
+
+      expect(press()).toBe(false); // auch beim Schliessen keine Aktion des Browsers
+      await waitFor(() => expect(screen.queryByRole("dialog")).not.toBeInTheDocument());
+      expect(before).toHaveFocus();
+
+      expect(press()).toBe(false);
+      expect(screen.getByRole("dialog", { name: "Befehlspalette" })).toBeInTheDocument();
+    }
+  );
 
   it("öffnet sich nicht unter einem offenen Dialog, hält aber die Browser-Aktion weiter auf (#368)", () => {
     render(
