@@ -1,12 +1,11 @@
+import { readJson, readProblem } from "@/shared/lib/read-problem";
+
 /**
- * Browser-side wrapper around POST /api/auth.
+ * Der Weg der Anmeldeseiten zu POST /api/auth: Anmelden, Registrieren, Bestätigung erneut senden, Passwort-Reset.
  *
- * The auth forms used to call Supabase directly and each carried its own copy
- * of the error handling. They now post here instead, so the Turnstile token is
- * redeemed server-side in the same request that performs the action (see
- * app/api/auth/route.ts for why that ordering is the whole point). Keeping the
- * fetch in one place stops three forms from drifting apart on how they read a
- * problem+json body.
+ * Die Formulare sprechen nicht selbst mit Supabase: die Route löst das Turnstile-Token in derselben Anfrage ein, die
+ * die Aktion ausführt (app/api/auth/route.ts sagt, warum genau diese Reihenfolge zählt). Der Aufruf steht an einer
+ * Stelle, damit die drei Formulare eine Antwort gleich lesen.
  */
 
 export type AuthActionRequest =
@@ -16,9 +15,11 @@ export type AuthActionRequest =
   | { action: "reset-password"; email: string };
 
 export type AuthActionResult =
-  /** `session` only means something for sign-up: false = confirmation mail sent. `mfaRequired`: nur beim Anmelden. */
+  /** `session` zählt nur beim Registrieren: false heisst, die Bestätigungsmail ist unterwegs. `mfaRequired`: nur beim Anmelden. */
   | { ok: true; session: boolean; mfaRequired?: boolean }
   | { ok: false; message: string; captchaFailed: boolean };
+
+const UNKNOWN_ERROR = "Unknown error. Please try again.";
 
 export async function postAuthAction(
   request: AuthActionRequest,
@@ -32,8 +33,8 @@ export async function postAuthAction(
       body: JSON.stringify({ ...request, turnstileToken: turnstileToken ?? undefined }),
     });
   } catch {
-    // Offline, DNS, connection reset — never a rejected credential, so it gets
-    // its own wording rather than being folded into the server's messages.
+    // Offline, DNS, abgebrochene Verbindung: nie ein abgelehntes Passwort, deshalb ein eigener Text statt einer
+    // Meldung des Servers.
     return {
       ok: false,
       message: "Can't reach the server. Please check your connection and try again.",
@@ -41,22 +42,16 @@ export async function postAuthAction(
     };
   }
 
-  const payload = (await res.json().catch(() => null)) as {
-    session?: boolean;
-    mfaRequired?: boolean;
-    detail?: string;
-    kind?: string;
-  } | null;
-
   if (!res.ok) {
-    return {
-      ok: false,
-      message: payload?.detail ?? "Unknown error. Please try again.",
-      captchaFailed: payload?.kind === "captcha",
-    };
+    const problem = await readProblem(res, UNKNOWN_ERROR);
+    return { ok: false, message: problem.message, captchaFailed: problem.kind === "captcha" };
   }
 
-  // Absent for every action except sign-up, where the server states it
-  // explicitly. Defaulting to true keeps "proceed" the meaning everywhere else.
-  return { ok: true, session: payload?.session ?? true, mfaRequired: payload?.mfaRequired === true };
+  // Erfolg meldet die Route als JSON mit `ok: true`. Ein Status 2xx allein reicht nicht: die Anmeldeseite eines WLANs
+  // oder ein Proxy antwortet auch mit 200, aber mit einer HTML-Seite, und die Aktion ist nie geschehen.
+  const payload = await readJson<{ ok?: unknown; session?: boolean; mfaRequired?: boolean }>(res);
+  if (payload?.ok !== true) return { ok: false, message: UNKNOWN_ERROR, captchaFailed: false };
+
+  // `session` nennt die Route nur beim Registrieren. Fehlt es, gilt true: für jede andere Aktion heisst das "weiter".
+  return { ok: true, session: payload.session ?? true, mfaRequired: payload.mfaRequired === true };
 }

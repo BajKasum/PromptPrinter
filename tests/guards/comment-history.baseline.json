@@ -109,7 +109,6 @@
   "src/shared/i18n/locales.ts": 4,
   "src/shared/lib/ai-marker.ts": 2,
   "src/shared/lib/app-routes.ts": 4,
-  "src/shared/lib/auth-client.ts": 1,
   "src/shared/lib/auth-errors.ts": 6,
   "src/shared/lib/byok-detect.ts": 1,
   "src/shared/lib/chat-stream.ts": 6,

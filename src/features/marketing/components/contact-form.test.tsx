@@ -21,9 +21,13 @@ vi.mock("@/shared/ui/turnstile-widget", async () => {
 });
 
 import { CAPTCHA_MISSING_MESSAGE } from "@/shared/ui/use-turnstile";
+import { LEGAL } from "@/shared/lib/legal";
 import { ContactForm } from "./contact-form";
 
 const fetchMock = vi.fn();
+// Wie die Route antwortet: Erfolg als JSON, eine Absage als problem+json.
+const reply = (body: unknown, status = 200, type = "application/json") =>
+  new Response(JSON.stringify(body), { status, headers: { "content-type": type } });
 
 function fill({ email = "mira@example.com", message = "How many free prompts do I get?" } = {}) {
   fireEvent.change(screen.getByLabelText("Email"), { target: { value: email } });
@@ -40,7 +44,7 @@ describe("ContactForm", () => {
     widget.siteKey = undefined;
     widget.autoToken = true;
     vi.stubGlobal("fetch", fetchMock);
-    fetchMock.mockResolvedValue(new Response(JSON.stringify({ ok: true }), { status: 200 }));
+    fetchMock.mockResolvedValue(reply({ ok: true }));
   });
 
   it("schickt Angaben, Thema und Token an /api/contact und zeigt danach die Bestätigung", async () => {
@@ -99,15 +103,32 @@ describe("ContactForm", () => {
 
   it("zeigt die Meldung des Servers samt Adresse und bleibt im Formular", async () => {
     widget.siteKey = "site-key";
-    fetchMock.mockResolvedValue(
-      new Response(JSON.stringify({ detail: "The form isn't available right now. Please write to me directly at kasumbajrami7@gmail.com." }), {
-        status: 503,
-      })
-    );
+    const detail = "The form isn't available right now. Please write to me directly at kasumbajrami7@gmail.com.";
+    fetchMock.mockResolvedValue(reply({ detail }, 503, "application/problem+json"));
     render(<ContactForm />);
     fill();
     submit();
-    await waitFor(() => expect(screen.getByRole("alert").textContent).toContain("kasumbajrami7@gmail.com"));
+    await waitFor(() => expect(screen.getByRole("alert").textContent).toBe(detail));
+    expect(screen.queryByText("Received, thank you.")).toBeNull();
+  });
+
+  // Gesendet ist nur, was die Route als JSON mit `ok: true` bestätigt (#484). Die Anmeldeseite eines WLANs oder ein
+  // Proxy antworten auch mit 200, aber mit einer HTML-Seite.
+  it.each([
+    [
+      "200 mit einer HTML-Seite",
+      () => new Response("<!doctype html><title>Wi-Fi</title>", { status: 200, headers: { "content-type": "text/html; charset=utf-8" } }),
+    ],
+    ["200 mit JSON ohne ok: true", () => reply({})],
+    ["200 mit ok: true, aber nicht als JSON gekennzeichnet", () => reply({ ok: true }, 200, "text/plain")],
+  ])("zeigt bei %s den Fehler statt der Bestätigung", async (_case, answer) => {
+    fetchMock.mockResolvedValue(answer());
+    render(<ContactForm />);
+    fill();
+    submit();
+    await waitFor(() =>
+      expect(screen.getByRole("alert").textContent).toBe(`That didn't work. Please write to me directly at ${LEGAL.email}.`)
+    );
     expect(screen.queryByText("Received, thank you.")).toBeNull();
   });
 
