@@ -1,5 +1,6 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
+import { latestCalendarDate } from "@tests/support/article-date";
 import { DOCS_GROUPS, DOCS_ORDER, DOCS_PUBLISHED, docBySlug, docNeighbours, docStep } from "./docs-nav";
 
 const ISO_DATE = /^\d{4}-\d{2}-\d{2}$/;
@@ -30,7 +31,7 @@ describe("docs-nav", () => {
   // Tippfehler ergäbe "Invalid Date" auf einer öffentlichen Seite, ein Datum
   // in der Zukunft eine Angabe, die nicht stimmen kann.
   it("datiert jeden Artikel gültig, nach der Veröffentlichung und nicht in der Zukunft", () => {
-    const today = new Date().toISOString().slice(0, 10);
+    const today = latestCalendarDate();
     expect(DOCS_PUBLISHED).toMatch(ISO_DATE);
 
     for (const article of DOCS_ORDER) {

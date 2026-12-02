@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { latestCalendarDate } from "@tests/support/article-date";
 import { TASK_GUIDES, TASK_GUIDES_UPDATED, taskGuideBySlug, taskGuideHref } from "./task-guides";
 
 describe("Aufgabenseiten", () => {
@@ -109,7 +110,7 @@ describe("Aufgabenseiten", () => {
   });
 
   it("trägt gültige Daten, die nicht in der Zukunft liegen", () => {
-    const today = new Date().toISOString().slice(0, 10);
+    const today = latestCalendarDate();
 
     expect(TASK_GUIDES_UPDATED).toMatch(/^\d{4}-\d{2}-\d{2}$/);
     expect(TASK_GUIDES_UPDATED <= today).toBe(true);

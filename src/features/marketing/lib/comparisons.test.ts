@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { latestCalendarDate } from "@tests/support/article-date";
 import {
   COMPARISONS,
   COMPARISONS_UPDATED,
@@ -72,7 +73,7 @@ describe("Vergleiche", () => {
   });
 
   it("trägt ein gültiges Datum, das nicht in der Zukunft liegt", () => {
-    const today = new Date().toISOString().slice(0, 10);
+    const today = latestCalendarDate();
 
     expect(COMPARISONS_UPDATED).toMatch(/^\d{4}-\d{2}-\d{2}$/);
     expect(Number.isNaN(Date.parse(COMPARISONS_UPDATED))).toBe(false);
