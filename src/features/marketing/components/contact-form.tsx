@@ -15,8 +15,10 @@ import {
   type ContactTopic,
 } from "@/shared/lib/contact";
 import { LEGAL } from "@/shared/lib/legal";
+import { UserError, failureText, readJson, readProblem } from "@/shared/lib/read-problem";
 
-const FALLBACK = `No connection to the server. Please write to me directly at ${LEGAL.email}.`;
+const NO_CONNECTION = `No connection to the server. Please write to me directly at ${LEGAL.email}.`;
+const FAILED = `That didn't work. Please write to me directly at ${LEGAL.email}.`;
 
 /**
  * Das Kontaktformular auf /contact, der zweite Weg neben der Mailadresse.
@@ -58,26 +60,20 @@ export function ContactForm() {
 
     setLoading(true);
     try {
-      let res: Response;
-      try {
-        res = await fetch("/api/contact", {
-          method: "POST",
-          headers: { "content-type": "application/json" },
-          body: JSON.stringify({ ...parsed.data, turnstileToken: captcha.token ?? undefined }),
-        });
-      } catch {
-        setError(FALLBACK);
-        // Auch ohne Antwort kann der Server die Anfrage gesehen und das Token eingelöst haben.
-        captcha.refresh();
-        return;
-      }
-      if (!res.ok) {
-        const payload = (await res.json().catch(() => null)) as { detail?: string } | null;
-        setError(payload?.detail ?? `That didn't work. Please write to me directly at ${LEGAL.email}.`);
-        captcha.refresh();
-        return;
-      }
+      const res = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({ ...parsed.data, turnstileToken: captcha.token ?? undefined }),
+      });
+      if (!res.ok) throw await readProblem(res, FAILED);
+      // Gesendet ist nur, was die Route als JSON mit `ok: true` bestätigt. Ein Status 2xx allein reicht nicht: die
+      // Anmeldeseite eines WLANs oder ein Proxy antwortet auch mit 200, aber mit einer HTML-Seite.
+      if ((await readJson<{ ok?: unknown }>(res))?.ok !== true) throw new UserError(FAILED);
       setSent(true);
+    } catch (err) {
+      setError(failureText(err, { network: NO_CONNECTION, fallback: FAILED }));
+      // Ein Token ist einmal einlösbar, und auch ohne brauchbare Antwort kann der Server es eingelöst haben.
+      captcha.refresh();
     } finally {
       setLoading(false);
     }

@@ -43,7 +43,14 @@ const sentTokens = () => fetchMock.mock.calls.map((call) => JSON.parse(call[1].b
 describe("Kontaktformular: Turnstile-Token", () => {
   it.each([
     ["ohne Verbindung", () => Promise.reject(new TypeError("Failed to fetch"))],
-    ["bei einer Absage", () => Promise.resolve(new Response("{}", { status: 503 }))],
+    [
+      "bei einer Absage",
+      () => Promise.resolve(new Response("{}", { status: 503, headers: { "content-type": "application/problem+json" } })),
+    ],
+    [
+      "bei 200 mit einer HTML-Seite",
+      () => Promise.resolve(new Response("<!doctype html>", { status: 200, headers: { "content-type": "text/html" } })),
+    ],
   ])("wird %s verworfen, bis das Widget ein neues liefert", async (_label, answer) => {
     fetchMock.mockImplementation(answer);
     render(<ContactForm />);
@@ -63,7 +70,9 @@ describe("Kontaktformular: Turnstile-Token", () => {
   });
 
   it("gilt nach dem Senden nicht für die nächste Nachricht", async () => {
-    fetchMock.mockResolvedValue(new Response("{}", { status: 200 }));
+    fetchMock.mockResolvedValue(
+      new Response(JSON.stringify({ ok: true }), { status: 200, headers: { "content-type": "application/json" } })
+    );
     render(<ContactForm />);
     fill();
     deliver("token-1");
