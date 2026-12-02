@@ -11,6 +11,30 @@ verschobene Datei zeigt auf ihren neuen Ort (`src/server/llm.ts` → `src/server
 
 ---
 
+## 2026-12-02: Drei Good-First-Issues: Dateigrössen, Strg/⌘+K, Erfolg nur mit `ok: true` (Branch `fix/gute-erste-issues-481-482-484`)
+
+- **#481, `formatBytes` (`shared/lib/utils.ts`):** knapp unter 1 MB stand "1024 KB" da (ab 1'048'064 Byte), weil die
+  Einheit erst am Rohwert 1024 KB wechselte. Die nächste Einheit gilt, sobald die gerundete Zahl 1024 erreichen würde,
+  an jeder Grenze. Dafür kam GB dazu (MB zeigte ab 1 GiB "1024 MB"); keine Grösse in der App erreicht 1 GB, die
+  grösste angezeigte Grenze sind 100 MB. Die Zahl vor MB und GB steht ohne Tausendertrennzeichen wie bei B und KB.
+  Test: die Grenzen B/KB, KB/MB und MB/GB in allen fünf Sprachen; drei Mutationen erkannt (Wechsel am Rohwert bei KB
+  und bei MB, Trennzeichen wieder an).
+- **#482, Strg/⌘+K (`shell/components/sidebar.tsx`):** das Kürzel öffnete die Palette nur, wenn kein Dialog offen war,
+  und die Palette ist selbst einer: ein zweites Strg/⌘+K tat nichts. Es schliesst jetzt die offene Palette, der Dialog
+  gibt den Fokus an das Element davor zurück; über einem anderen Dialog öffnet sie weiterhin nicht, und die Aktion des
+  Browsers bleibt unterdrückt. Test: die Attrappe der Palette in `sidebar.behavior.test.tsx` steht im echten `Dialog`,
+  ein neuer Fall je Strg und ⌘ (öffnen, mit dem Kürzel schliessen, Fokus zurück, wieder öffnen); drei Mutationen
+  erkannt (nur öffnen, andere Dialoge übergangen, `preventDefault` entfernt).
+- **#484, Erfolg nur mit `ok: true` (`shared/lib/auth-client.ts`, `contact-form.tsx`):** Anmelden, Registrieren,
+  Passwort-Reset und das Kontaktformular nahmen jede 2xx-Antwort als Erfolg, auch die HTML-Seite einer WLAN-Anmeldung
+  oder eines Proxys. Es zählt nur JSON mit `"ok": true`, wie `/api/auth` und `/api/contact` jeden Erfolg melden
+  (`readJson`); alles andere zeigt die vorhandene Meldung des Formulars, das Kontaktformular verwirft dabei das
+  Turnstile-Token. Absagen lesen beide über `readProblem`. Die Kommentare in `auth-client.ts` sind deutsch und ohne
+  Verlauf; gesenkt sind die Ratschen für Verlaufskommentare (`auth-client.ts` 1 → 0) und Funktionslänge
+  (`ContactForm` 202 → 194 Zeilen). Test: neue `auth-client.test.ts` (200 mit HTML, JSON ohne `ok`, `ok` als
+  `text/plain`, 204, Absage mit `captcha`, Fehlerseite, keine Verbindung), das Kontaktformular mit denselben Fällen
+  und dem Content-Type der Route in den Mock-Antworten; sieben Mutationen erkannt.
+
 ## 2026-12-01: `cross-spawn` auf 7.1.2 gehoben, kritische Lücke unter Windows (Branch `fix/cross-spawn-audit`)
 
 Das Gate und damit jeder CI-Lauf blieben am Audit hängen: GHSA-ghv9-86vm-4v8m (kritisch, am selben Tag
