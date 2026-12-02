@@ -53,12 +53,23 @@ export function downloadFile(filename: string, content: string, mime = "text/pla
  * "900 B", "820 KB", "1,4 MB". `intlTag` ist der BCP-47-Tag der App-Sprache
  * (LOCALE_TAGS[locale].intl), damit das Dezimalzeichen zur Sprache passt. Ohne
  * Vorgabe: wer eine Grösse anzeigt, nennt die Sprache.
+ *
+ * Die nächste Einheit gilt, sobald die gerundete Zahl 1024 erreichen würde, nicht
+ * erst ab 1024 der kleineren Einheit: 1'048'064 Byte sind 1023,5 KB und stehen
+ * als "1 MB" da, nie als "1024 KB".
  */
 export function formatBytes(bytes: number, intlTag: string): string {
   if (bytes < 1024) return `${bytes} B`;
-  if (bytes < 1024 * 1024) return `${Math.round(bytes / 1024)} KB`;
-  const mb = bytes / (1024 * 1024);
-  return `${mb.toLocaleString(intlTag, { maximumFractionDigits: mb >= 10 ? 0 : 1 })} MB`;
+  const kb = bytes / 1024;
+  if (Math.round(kb) < 1024) return `${Math.round(kb)} KB`;
+  const mb = kb / 1024;
+  if (Math.round(mb) < 1024) return `${sizeNumber(mb, intlTag)} MB`;
+  return `${sizeNumber(mb / 1024, intlTag)} GB`;
+}
+
+/** Die Zahl vor MB und GB: unter 10 mit einer Nachkommastelle, ab 10 ganz, ohne Tausendertrennzeichen wie bei B und KB. */
+function sizeNumber(value: number, intlTag: string): string {
+  return value.toLocaleString(intlTag, { maximumFractionDigits: value >= 10 ? 0 : 1, useGrouping: false });
 }
 
 /**
