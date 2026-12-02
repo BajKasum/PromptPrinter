@@ -91,16 +91,16 @@ export function Sidebar({
 
   const [cmdOpen, setCmdOpen] = useState(false);
 
-  // Global ⌘K / Ctrl+K opens the command palette from anywhere in the app
-  // (desktop-only in practice: this component only renders visibly at md+,
-  // but the listener itself doesn't need to be gated on that).
+  // Strg/⌘ + K öffnet die Befehlspalette von überall in der App und schliesst die offene wieder, wie in anderen
+  // Programmen mit Palette. Sichtbar ist die Leiste erst ab md, der Lauscher braucht diese Grenze trotzdem nicht.
   useEffect(() => {
     function onKey(e: KeyboardEvent) {
-      if (matchesShortcut(e, { key: "k", shift: false })) {
-        e.preventDefault();
-        // Unter einem offenen Dialog ginge die Palette verdeckt auf und nähme ihm die Tastatur.
-        if (!isModalOpen()) setCmdOpen(true);
-      }
+      if (!matchesShortcut(e, { key: "k", shift: false })) return;
+      e.preventDefault();
+      // Unter einem anderen offenen Dialog ginge die Palette verdeckt auf und nähme ihm die Tastatur. Die offene
+      // Palette zählt selbst als Dialog, deshalb entscheidet zuerst ihr eigener Zustand.
+      const modalOpen = isModalOpen();
+      setCmdOpen((open) => (open ? false : !modalOpen));
     }
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
