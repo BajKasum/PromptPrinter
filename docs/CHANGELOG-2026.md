@@ -11,6 +11,15 @@ verschobene Datei zeigt auf ihren neuen Ort (`src/server/llm.ts` → `src/server
 
 ---
 
+## 2026-12-03: Datumsprüfungen der Artikeltests gelten bis UTC+14 (#483, PR #517 von gabbyb-cloud)
+
+- **#483, `tests/support/article-date.ts`:** die Tests, die kein Artikeldatum in der Zukunft zulassen (`docs-nav`,
+  Vergleiche, Aufgabenseiten), nahmen "heute" aus dem UTC-Datum. Östlich von UTC ist das lokale Datum nach
+  Mitternacht schon einen Tag weiter (in der Schweiz bis 1 Uhr im Winter, 2 Uhr im Sommer), ein auf heute datierter
+  Artikel machte sie rot. "Heute" ist jetzt das späteste Datum irgendwo auf der Erde (UTC+14), ein Datum zwei
+  oder mehr Tage voraus fällt weiterhin durch. Beitrag von gabbyb-cloud, unverändert gemergt. Nachgeprüft auf `main`: die vier
+  Testdateien grün (39 Tests), zwei Mutationen erkannt (zurück auf UTC: 7 Fälle rot, +38 Stunden: alle 9 rot).
+
 ## 2026-12-02: Drei Good-First-Issues: Dateigrössen, Strg/⌘+K, Erfolg nur mit `ok: true` (Branch `fix/gute-erste-issues-481-482-484`)
 
 - **#481, `formatBytes` (`shared/lib/utils.ts`):** knapp unter 1 MB stand "1024 KB" da (ab 1'048'064 Byte), weil die
