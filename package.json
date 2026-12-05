@@ -30,10 +30,14 @@
     "11.0.1 and ESLint with its plugins still ask for 3 and 10. Version 11 has no callable",
     "default export, so a rule calling `minimatch(...)` crashes the lint (exit 2). Active",
     "today: none. Before enabling jsx-a11y/label-has-associated-control or the glob options",
-    "of eslint-plugin-import and eslint-plugin-react, re-check this entry."
+    "of eslint-plugin-import and eslint-plugin-react, re-check this entry.",
+    "dompurify is an optional dependency of jspdf (which asks for ^3.3.1). jsPDF loads it only",
+    "inside its `.html()`, which this app does not call. The floor 3.5.0 is the first version",
+    "without GHSA-hrxw-jjj6-2g2j (SAFE_FOR_TEMPLATES bypass)."
   ],
   "overrides": {
     "brace-expansion": "^5.0.12",
+    "dompurify": "^3.5.0",
     "minimatch": "^11.0.10",
     "js-yaml": "^4.3.0",
     "postcss": "$postcss",

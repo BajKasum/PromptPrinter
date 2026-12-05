@@ -11,6 +11,20 @@ verschobene Datei zeigt auf ihren neuen Ort (`src/server/llm.ts` → `src/server
 
 ---
 
+## 2026-12-04: DOMPurify 3.5.1 gegen GHSA-hrxw-jjj6-2g2j (#519, Branch `fix/dompurify-519`)
+
+- **Befund:** der tägliche Audit meldete DOMPurify unter 3.5.0 (high, Umgehung von `SAFE_FOR_TEMPLATES` durch
+  verschachtelte `<form>`) im ausgelieferten Baum, wo das Gate keine Ausnahmen kennt. DOMPurify kommt allein über
+  jsPDF (optional, `^3.3.1`), im Lockfile stand 3.4.17. Neu unter `overrides`: `"dompurify": "^3.5.0"`, im Lockfile
+  3.5.1; sonst ändert sich dort nichts. 3.5.1 war zwei Tage alt, deshalb nachgesehen: die vier `dist`-Dateien sind
+  byte-gleich mit dem Tag `3.5.1` des Repos, kein Skript beim Installieren, keine neue Abhängigkeit.
+- **Läuft nicht in der App:** jsPDF lädt DOMPurify nur in `.html()`, der PDF-Export (`features/prompts/lib/pdf-export.ts`)
+  setzt Text und ruft `.html()` nicht auf. Im Build liegt es als eigener Chunk, den erst `.html()` nachladen würde.
+  jsPDF ruft `sanitize()` zudem ohne `SAFE_FOR_TEMPLATES`.
+- **Nachgeprüft** (jsdom): der Fall aus dem Advisory ergibt mit 3.4.17 nach erneutem Parsen wieder `{{…}}`, `${…}` und
+  `<%…%>`, mit 3.5.1 keines davon; `sanitize()` ohne Optionen liefert an vier Beispielen dasselbe wie zuvor.
+  `npm audit --omit=dev` und `npm run audit:gate` mit Exit 0.
+
 ## 2026-12-03: Datumsprüfungen der Artikeltests gelten bis UTC+14 (#483, PR #517 von gabbyb-cloud)
 
 - **#483, `tests/support/article-date.ts`:** die Tests, die kein Artikeldatum in der Zukunft zulassen (`docs-nav`,
