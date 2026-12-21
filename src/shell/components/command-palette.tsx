@@ -18,6 +18,7 @@ import { formatShortcut, isMacPlatform, type Shortcut } from "@/shell/lib/shortc
 import { LIST_LOAD_LIMIT } from "@/shared/lib/chat-limits";
 import { useT } from "@/shared/i18n/provider";
 import { fmt } from "@/shared/i18n/format";
+import { isConfirmKey } from "@/shared/lib/confirm-key";
 
 type Cmd = {
   id: string;
@@ -171,7 +172,7 @@ export function CommandPalette({ open, onClose }: { open: boolean; onClose: () =
     } else if (e.key === "ArrowUp") {
       e.preventDefault();
       move(-1);
-    } else if (e.key === "Enter") {
+    } else if (isConfirmKey(e)) {
       e.preventDefault();
       results[activeIndex]?.perform();
     }

@@ -11,6 +11,7 @@ import { useToast } from "@/shared/ui/toast";
 import { useT } from "@/shared/i18n/provider";
 import { fmt } from "@/shared/i18n/format";
 import { UserError, failureText, readJson, readProblem } from "@/shared/lib/read-problem";
+import { isConfirmKey } from "@/shared/lib/confirm-key";
 
 // Direct workspace creation (REDESIGN.md, Phase 3): "Neues Projekt" ist ein
 // echter Projektstart, ein Name genügt, kein Umweg über einen Chat.
@@ -112,7 +113,7 @@ export function NewProjectButton({
             placeholder={t.projects.namePlaceholder}
             onChange={(e) => setName(e.target.value)}
             onKeyDown={(e) => {
-              if (e.key === "Enter") {
+              if (isConfirmKey(e)) {
                 e.preventDefault();
                 void create();
               }

@@ -5,6 +5,7 @@ import { Check, X } from "lucide-react";
 import { risksBeforeWriting, type ShareStatus } from "@/shared/lib/prompt-share-status";
 import { useT } from "@/shared/i18n/provider";
 import { PublicRiskAlert } from "@/features/prompts/components/public-risk-alert";
+import { isConfirmKey } from "@/shared/lib/confirm-key";
 
 /** So lang darf ein Titel werden, im Feld und beim Speichern. */
 const TITLE_MAX = 80;
@@ -71,7 +72,7 @@ export function PromptRenameField({
             setConfirming(false);
           }}
           onKeyDown={(e) => {
-            if (e.key === "Enter") {
+            if (isConfirmKey(e)) {
               e.preventDefault();
               submit(false);
             } else if (e.key === "Escape") {
