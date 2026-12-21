@@ -38,9 +38,10 @@ describe("readEnvFile", () => {
   });
 
   it("reads a quoted value containing a hash and one followed by a comment", () => {
-    expect(readEnvFile(envFile('A_KEY="a#b"\nB_KEY="abc" # note\n'))).toEqual({
+    expect(readEnvFile(envFile('A_KEY="a#b"\nB_KEY="abc" # note\nC_KEY=\'def\' # note\n'))).toEqual({
       A_KEY: "a#b",
       B_KEY: "abc",
+      C_KEY: "def",
     });
   });
 
