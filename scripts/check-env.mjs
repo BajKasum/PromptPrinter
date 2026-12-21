@@ -34,8 +34,8 @@
  */
 
 import { existsSync, readFileSync } from "fs";
-import { join, dirname } from "path";
-import { fileURLToPath } from "url";
+import { resolve, dirname } from "path";
+import { fileURLToPath, pathToFileURL } from "url";
 
 const ROOT = dirname(fileURLToPath(import.meta.url)) + "/..";
 
@@ -73,8 +73,30 @@ const BUILD_ARGS_REQUIRED = [
   "NEXT_PUBLIC_SUPABASE_ANON_KEY",
 ];
 
-function readEnvFile(relativePath) {
-  const path = join(ROOT, relativePath);
+export function parseEnvValue(raw) {
+  const value = raw.trim();
+  let quote = null;
+  let end = value.length;
+  for (let i = 0; i < value.length; i += 1) {
+    const ch = value[i];
+    if (quote) {
+      if (ch === quote) quote = null;
+      continue;
+    }
+    if (ch === '"' || ch === "'") {
+      quote = ch;
+      continue;
+    }
+    if (ch === "#" && (i === 0 || /\s/.test(value[i - 1]))) {
+      end = i;
+      break;
+    }
+  }
+  return value.slice(0, end).trim().replace(/^["']|["']$/g, "");
+}
+
+export function readEnvFile(relativePath) {
+  const path = resolve(ROOT, relativePath);
   if (!existsSync(path)) return null;
   const vars = {};
   for (const line of readFileSync(path, "utf8").split("\n")) {
@@ -82,11 +104,7 @@ function readEnvFile(relativePath) {
     if (!trimmed || trimmed.startsWith("#") || !trimmed.includes("=")) continue;
     const eq = trimmed.indexOf("=");
     const key = trimmed.slice(0, eq).trim();
-    const value = trimmed
-      .slice(eq + 1)
-      .trim()
-      .replace(/^["']|["']$/g, "");
-    vars[key] = value;
+    vars[key] = parseEnvValue(trimmed.slice(eq + 1));
   }
   return vars;
 }
@@ -100,55 +118,60 @@ function fail(message) {
   process.exitCode = 1;
 }
 
-const mode = process.argv[2];
-if (mode !== "dev" && mode !== "prod") {
-  console.error("Usage: node scripts/check-env.mjs dev|prod");
-  process.exit(2);
-}
-
-if (mode === "dev") {
-  const vars = readEnvFile(".env.local");
-  if (!vars) {
-    fail(".env.local fehlt. docker-compose.yml (der Dev-Stack) liest Runtime-Variablen von dort.");
-  } else {
-    const gaps = missing(vars, DEV_RUNTIME_REQUIRED);
-    if (gaps.length > 0) {
-      fail(`.env.local: ${gaps.length} Variable(n) fehlen oder sind leer:\n  - ${gaps.join("\n  - ")}`);
+function check(mode) {
+  if (mode === "dev") {
+    const vars = readEnvFile(".env.local");
+    if (!vars) {
+      fail(".env.local fehlt. docker-compose.yml (der Dev-Stack) liest Runtime-Variablen von dort.");
+    } else {
+      const gaps = missing(vars, DEV_RUNTIME_REQUIRED);
+      if (gaps.length > 0) {
+        fail(`.env.local: ${gaps.length} Variable(n) fehlen oder sind leer:\n  - ${gaps.join("\n  - ")}`);
+      }
     }
-  }
-} else {
-  // docker-compose.prod.yml's two files, checked against what each is
-  // actually used for — see the module comment above.
-  const runtimeVars = readEnvFile(".env");
-  if (!runtimeVars) {
-    fail(".env fehlt. docker-compose.prod.yml liest die Container-Runtime-Variablen von dort (env_file).");
   } else {
-    const selfHosted = runtimeVars.SELF_HOSTED?.trim() === "1";
-    const required = selfHosted
-      ? PROD_RUNTIME_REQUIRED.filter((key) => !OPTIONAL_WHEN_SELF_HOSTED.includes(key))
-      : PROD_RUNTIME_REQUIRED;
-    const gaps = missing(runtimeVars, required);
-    if (gaps.length > 0) {
-      fail(`.env: ${gaps.length} Runtime-Variable(n) fehlen oder sind leer:\n  - ${gaps.join("\n  - ")}`);
+    // docker-compose.prod.yml's two files, checked against what each is
+    // actually used for — see the module comment above.
+    const runtimeVars = readEnvFile(".env");
+    if (!runtimeVars) {
+      fail(".env fehlt. docker-compose.prod.yml liest die Container-Runtime-Variablen von dort (env_file).");
+    } else {
+      const selfHosted = runtimeVars.SELF_HOSTED?.trim() === "1";
+      const required = selfHosted
+        ? PROD_RUNTIME_REQUIRED.filter((key) => !OPTIONAL_WHEN_SELF_HOSTED.includes(key))
+        : PROD_RUNTIME_REQUIRED;
+      const gaps = missing(runtimeVars, required);
+      if (gaps.length > 0) {
+        fail(`.env: ${gaps.length} Runtime-Variable(n) fehlen oder sind leer:\n  - ${gaps.join("\n  - ")}`);
+      }
     }
-  }
 
-  const buildVars = readEnvFile(".env.local");
-  if (!buildVars) {
-    fail(
-      ".env.local fehlt. Das Prod-Compose-Kommando braucht --env-file .env.local " +
-        "fuer die NEXT_PUBLIC_*-Build-Args, das ist eine ANDERE Datei als die Runtime-Variablen oben."
-    );
-  } else {
-    const gaps = missing(buildVars, BUILD_ARGS_REQUIRED);
-    if (gaps.length > 0) {
+    const buildVars = readEnvFile(".env.local");
+    if (!buildVars) {
       fail(
-        `.env.local: ${gaps.length} Build-Variable(n) fuer die NEXT_PUBLIC_*-Args fehlen:\n  - ${gaps.join("\n  - ")}`
+        ".env.local fehlt. Das Prod-Compose-Kommando braucht --env-file .env.local " +
+          "fuer die NEXT_PUBLIC_*-Build-Args, das ist eine ANDERE Datei als die Runtime-Variablen oben."
       );
+    } else {
+      const gaps = missing(buildVars, BUILD_ARGS_REQUIRED);
+      if (gaps.length > 0) {
+        fail(
+          `.env.local: ${gaps.length} Build-Variable(n) fuer die NEXT_PUBLIC_*-Args fehlen:\n  - ${gaps.join("\n  - ")}`
+        );
+      }
     }
+  }
+
+  if (process.exitCode !== 1) {
+    console.log(`✓ Env-Dateien fuer '${mode}' sehen vollstaendig aus.`);
   }
 }
 
-if (process.exitCode !== 1) {
-  console.log(`✓ Env-Dateien fuer '${mode}' sehen vollstaendig aus.`);
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+  const mode = process.argv[2];
+  if (mode !== "dev" && mode !== "prod") {
+    console.error("Usage: node scripts/check-env.mjs dev|prod");
+    process.exit(2);
+  }
+  check(mode);
 }
