@@ -64,6 +64,7 @@ export const PUBLIC_PREFIXES = [
   "/compare",
   "/tasks", // Was eine KI für eine Aufgabe wissen muss, je Aufgabe eine Seite (features/marketing/lib/task-guides.ts)
   "/prompt-engineering", // die Prompting-Anleitung (features/marketing/lib/guide-nav.ts)
+  "/fonts", // the PDF export's font (features/prompts/lib/pdf-export.ts); the proxy's matcher only skips images
 ] as const;
 
 // Metadata routes Next serves from the app directory. Exact matches only, so
