@@ -51,7 +51,8 @@ test.describe("Befehlspalette", () => {
     await expect(page).toHaveURL(`${E2E_ORIGIN}/projects/${projectId}`);
 
     // ── A saved prompt: its card is open, and a second time after it was closed ───
-    const card = page.getByRole("main").getByRole("button", { name: promptTitle });
+    // `exact`: on the open card the buttons for renaming and editing carry the title in their names too.
+    const card = page.getByRole("main").getByRole("button", { name: promptTitle, exact: true });
     for (const from of ["project", "the list itself"]) {
       await test.step(`gespeicherter Prompt, from ${from}`, async () => {
         await page.keyboard.press("Control+k");

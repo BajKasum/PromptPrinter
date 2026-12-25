@@ -11,6 +11,25 @@ verschobene Datei zeigt auf ihren neuen Ort (`src/server/llm.ts` → `src/server
 
 ---
 
+## 2026-12-25: Warum so viele Läufe rot waren
+
+Ausgewertet: 400 Läufe vom 2026-12-03 bis 2026-12-25, davon 41 rot, 21 davon E2E.
+
+- **Belegte Ports (4 Läufe, behoben):** `supabase start` scheiterte mit "address already in use" auf 54322 oder 54324, auch im
+  zweiten Versuch. Die Ports liegen in dem Bereich, aus dem Linux ausgehenden Verbindungen einen Port gibt; ein Download von npm oder
+  eines Images konnte einen davon halten. `e2e.yml` und `e2e-prod.yml` reservieren 54320 bis 54329 jetzt im ersten Schritt
+  (`workflows.test.ts` hält es fest, auch gegen `supabase/config.toml`).
+- **Veraltete oder ungenaue Browser-Tests (die übrigen E2E-Läufe mit Protokoll):** Fehlerfenster von Next 16.5 über dem Kontomenü,
+  Testkonto mit "senden" im Namen, deutsche Meldung nach der Umstellung auf Englisch: alle drei schon früher behoben. Offen war die
+  Befehlspalette: Der Name des Prompts traf an der offenen Karte auch "Umbenennen" und "Bearbeiten", jetzt mit `exact`.
+- **Wackliger Test (behoben):** `projects.spec.ts` setzte die Datei direkt in `input[type="file"]`. Während die Seite noch gestreamt
+  wird, hält React den Inhalt in einem versteckten Block, der CSS-Selektor findet ihn dort mit. Hochgeladen wird jetzt über den Knopf
+  (`e2e/support/project-files.ts`).
+- **Kein Fehler im Code:** Läufe fremder Beiträge, die auf die Freigabe warten, werden rot, sobald der PR zugeht (11 Läufe, kein Job
+  gestartet). Der Audit meldete echte Lücken in `dompurify` und `vite`, beide angehoben. TypeScript 7 passte nicht, PR geschlossen.
+- **Warum Rot nach `main` kommt:** Pflicht ist nur „Typecheck · Lint · Test · Build“. Auto-Merge wartet nicht auf E2E, ein roter
+  Browser-Test wird mitgemergt und macht danach `main` und jeden weiteren PR rot.
+
 ## 2026-12-25: Befehlspalette findet gespeicherte Prompts und kann mehr (#551, #550)
 
 - **#551, gespeicherte Prompts:** eigene Gruppe in der Palette, gesucht wird im Titel. Gelesen werden nur `id` und `outputs->>title`,

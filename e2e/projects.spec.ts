@@ -1,4 +1,5 @@
 import { test, expect, adminClient, makeAdmin } from "./support/fixtures";
+import { uploadProjectFile } from "./support/project-files";
 
 // A project is the workspace: create, instructions and files in one place, a chat in it, and on deletion everything disappears
 // along with the files in storage. Deleting is the part a unit test can't prove: whether really nothing stays in the bucket only the real storage shows.
@@ -41,7 +42,7 @@ test.describe("Projekte", () => {
 
     // ── Upload file: row AND object in storage ────────────────────────────
     const fileText = "# Notizen\n\nKunden buchen Termine per Handy.";
-    await page.locator('input[type="file"]').setInputFiles({
+    await uploadProjectFile(page, {
       name: "notizen.md",
       mimeType: "text/markdown",
       buffer: Buffer.from(fileText, "utf8"),

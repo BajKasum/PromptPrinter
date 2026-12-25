@@ -2,6 +2,7 @@ import { test, expect, adminClient } from "./support/fixtures";
 import { E2E_ORIGIN } from "./support/env";
 import { FILE_MARKER, MISSING_REPO_URL, OPENAI_KEY, REPO } from "./support/fakes.cjs";
 import { outboundRequests } from "./support/outbound";
+import { uploadProjectFile } from "./support/project-files";
 
 // The project memory against the local stack: an uploaded file and a GitHub repo, analysed with the account's own key. GitHub and
 // OpenAI are the stand-ins (support/fakes.cjs): their answer names the state of the repo and the file only if both arrived at the "model".
@@ -45,7 +46,7 @@ test.describe("Projekt-Gedächtnis", () => {
     expect(await brainRow()).toMatchObject({ status: "failed", error_code: "repo_not_found" });
 
     // ── Upload file, then analyse repo and file together ──────────────────────
-    await page.locator('input[type="file"]').setInputFiles({
+    await uploadProjectFile(page, {
       name: "kuechenplan.md",
       mimeType: "text/markdown",
       buffer: Buffer.from(`# Küchenplan\n\n${FILE_MARKER}: montags wird eingekauft.\n`, "utf8"),
