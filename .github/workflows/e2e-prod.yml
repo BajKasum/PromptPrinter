@@ -53,6 +53,11 @@ jobs:
     # Stack, build and twelve pages together take no longer than the run in e2e.yml; the limit is the same.
     timeout-minutes: 30
     steps:
+      # The stack's ports (supabase/config.toml) lie in the range from which Linux picks ports for outgoing connections. Without the
+      # reservation npm or an image download can hold one of them, and Docker then fails with "address already in use", on the second attempt too.
+      - name: Ports des Supabase-Stacks reservieren
+        run: sudo sysctl -w net.ipv4.ip_local_reserved_ports=54320-54329
+
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
 
@@ -71,7 +76,7 @@ jobs:
 
       # The app page needs an account, so a database and the sign-in. The stack starts in the background while npm and Chromium are
       # installed; "Auf den Supabase-Stack warten" picks up the result. It applies supabase/roles.sql (default rights as in production)
-      # and all migrations, if one fails, the run ends at the waiting. A second attempt only after a failed start: on the runner Docker occasionally gets no port for a container.
+      # and all migrations, if one fails, the run ends at the waiting. A second attempt only after a failed start, for example when a registry does not answer.
       - name: Supabase-Stack im Hintergrund starten
         run: |
           (

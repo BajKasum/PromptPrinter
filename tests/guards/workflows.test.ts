@@ -90,6 +90,28 @@ describe("Workflows", () => {
     expect(geprueft, "kein Workflow mit push und pull_request gefunden: prüft der Test noch etwas?").toBeGreaterThan(0);
   });
 
+  // The stack's ports lie in Linux's range for outgoing connections (32768 to 60999): a download that happens to hold one of them
+  // lets `supabase start` fail. The reservation must come before anything that opens connections, so it is the first step.
+  it("reservieren die Ports des Supabase-Stacks, bevor irgendetwas anderes läuft", () => {
+    const config = readFileSync(join(__dirname, "..", "..", "supabase", "config.toml"), "utf8");
+    const ports = [...config.matchAll(/^(?:shadow_)?port = (\d+)/gm)].map((m) => Number(m[1]));
+    expect(ports.length, "keine Ports in supabase/config.toml gefunden").toBeGreaterThan(2);
+    const jobs = workflows.flatMap(({ file, text }) =>
+      jobsOf(text)
+        .filter(({ body }) => /\bsupabase start\b/.test(body))
+        .map(({ name, body }) => ({ where: `${file}, Job ${name}`, body }))
+    );
+    expect(jobs.length, "kein Job mit `supabase start` gefunden: prüft der Test noch etwas?").toBeGreaterThan(1);
+    for (const { where, body } of jobs) {
+      const first = body.split(/^ {4}steps:\n/m)[1]?.split(/^ {6}- /m)[1] ?? "";
+      const range = first.match(/sysctl -w net\.ipv4\.ip_local_reserved_ports=(\d+)-(\d+)/);
+      expect(range, `${where}: der erste Schritt reserviert die Ports nicht`).not.toBeNull();
+      for (const port of ports) {
+        expect(port >= Number(range![1]) && port <= Number(range![2]), `${where}: Port ${port} fehlt`).toBe(true);
+      }
+    }
+  });
+
   it("setzt für jeden Job eine Zeitgrenze, damit ein hängender Lauf nicht bis zur Standardgrenze von 360 Minuten läuft", () => {
     for (const { file, text } of workflows) {
       const jobs = jobsOf(text);

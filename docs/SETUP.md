@@ -1122,6 +1122,10 @@ npm run test:e2e        # starts its own dev server on port 3100
 supabase stop           # afterwards (optional, --no-backup discards the data)
 ```
 
+On Linux, `address already in use` on a port from 54320 to 54329 means an outgoing connection happens to hold it: the
+range belongs to those Linux hands out. The workflows reserve it first
+(`sudo sysctl -w net.ipv4.ip_local_reserved_ports=54320-54329`).
+
 Without an installed CLI it also works like this (Windows, Git Bash):
 
 ```bash
