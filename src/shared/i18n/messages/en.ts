@@ -90,6 +90,32 @@ export const en: Messages = {
     close: "close",
   },
 
+  shortcuts: {
+    title: "Keyboard shortcuts",
+    actions: {
+      commandPalette: "Open the command palette",
+      sidebar: "Collapse and expand the sidebar",
+      settings: "Open settings",
+      usage: "Open usage",
+      savedPrompts: "Open saved prompts",
+      shortcutsDialog: "Show this list",
+      sendMessage: "Send message",
+      lineBreak: "Line break",
+      close: "Close",
+    },
+    details: {
+      commandPalette: "Searches your chats, projects and pages and jumps straight there.",
+      sidebar: "It stays that way, even on your next visit.",
+      settings: "Your account settings.",
+      usage: "What you have used this month.",
+      savedPrompts: "Your saved prompts in one place.",
+      shortcutsDialog: "Every keyboard shortcut at a glance, without leaving the app.",
+      sendMessage: "In the chat's input field.",
+      lineBreak: "For longer descriptions, without sending the message.",
+      close: "Closes the command palette, menus and this list.",
+    },
+  },
+
   chat: {
     emptyHeading: "What are we working on?",
     emptyHeadingNamed: "What are we working on, {name}?",

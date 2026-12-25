@@ -29,12 +29,14 @@ vi.mock("@/shared/supabase/client", () => ({
   }),
 }));
 
+const showShortcuts = vi.fn();
+
 function Harness() {
   const [open, setOpen] = useState(false);
   return (
     <>
       <button onClick={() => setOpen(true)}>Auslöser</button>
-      <CommandPalette open={open} onClose={() => setOpen(false)} />
+      <CommandPalette open={open} onClose={() => setOpen(false)} onShowShortcuts={showShortcuts} />
     </>
   );
 }
@@ -63,7 +65,7 @@ async function run(query: string, label: string) {
 
 beforeEach(() => {
   resolvedTheme = "dark";
-  for (const mock of [push, setTheme, changeLocale]) mock.mockClear();
+  for (const mock of [push, setTheme, changeLocale, showShortcuts]) mock.mockClear();
 });
 
 describe("CommandPalette: Aktionen (#550)", () => {
@@ -122,6 +124,12 @@ describe("CommandPalette: Aktionen (#550)", () => {
       screen.queryByRole("button", { name: fmt(en.palette.changeLanguage, { name: LOCALE_NAMES[locale] }) })
     );
     expect(offered).toEqual(["de", "fr", "it", "es"]);
+  });
+
+  it("öffnet die Tastaturkürzel-Liste, für alle ohne ?-Taste am erwarteten Ort", async () => {
+    await run("tastaturkürzel", de.shortcuts.title);
+    expect(showShortcuts).toHaveBeenCalledOnce();
+    expect(push).not.toHaveBeenCalled();
   });
 
   it("öffnet die Hilfe in einem eigenen Tab, die Seite bleibt", async () => {

@@ -94,6 +94,32 @@ export const de = {
     close: "schliessen",
   },
 
+  shortcuts: {
+    title: "Tastaturkürzel",
+    actions: {
+      commandPalette: "Befehlsleiste öffnen",
+      sidebar: "Seitenleiste ein- und ausklappen",
+      settings: "Einstellungen öffnen",
+      usage: "Nutzung öffnen",
+      savedPrompts: "Gespeicherte Prompts öffnen",
+      shortcutsDialog: "Diese Liste zeigen",
+      sendMessage: "Nachricht senden",
+      lineBreak: "Zeilenumbruch",
+      close: "Schliessen",
+    },
+    details: {
+      commandPalette: "Durchsucht deine Chats, Projekte und Seiten und springt direkt dorthin.",
+      sidebar: "Bleibt so, auch beim nächsten Besuch.",
+      settings: "Die Einstellungen deines Kontos.",
+      usage: "Was du diesen Monat verbraucht hast.",
+      savedPrompts: "Deine gespeicherten Prompts an einem Ort.",
+      shortcutsDialog: "Alle Tastaturkürzel auf einen Blick, ohne die App zu verlassen.",
+      sendMessage: "Im Eingabefeld des Chats.",
+      lineBreak: "Für längere Beschreibungen, ohne die Nachricht zu senden.",
+      close: "Schliesst die Befehlsleiste, Menüs und diese Liste.",
+    },
+  },
+
   chat: {
     emptyHeading: "Woran arbeiten wir?",
     emptyHeadingNamed: "Woran arbeiten wir, {name}?",

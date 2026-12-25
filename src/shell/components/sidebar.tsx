@@ -8,6 +8,7 @@ import { Plus, PanelLeftClose, PanelLeftOpen } from "lucide-react";
 import { Logo, LogoMark } from "@/shared/brand/logo";
 import { NewProjectButton } from "@/features/projects/components/new-project";
 import { CommandPalette } from "@/shell/components/command-palette";
+import { ShortcutsDialog } from "@/shell/components/shortcuts-dialog";
 import { AccountMenu, type AccountProps } from "@/shell/components/account-menu";
 import { Rail } from "@/shell/components/sidebar-rail";
 import { TabSwitcher } from "@/shell/components/tab-switcher";
@@ -24,6 +25,7 @@ import { cn } from "@/shared/lib/utils";
 import { isModalOpen } from "@/shared/ui/dialog";
 import { useSidebarCollapse, SIDEBAR_COOKIE } from "@/shell/hooks/use-sidebar-collapse";
 import { useNavShortcuts } from "@/shell/hooks/use-nav-shortcuts";
+import { useShortcutsDialog } from "@/shell/hooks/use-shortcuts-dialog";
 import { matchesShortcut } from "@/shell/lib/shortcuts";
 import {
   useSidebarResize,
@@ -108,6 +110,7 @@ export function Sidebar({
   // Ctrl/⌘ + comma and co. for the account menu destinations. Registered here and only here: the sidebar is mounted exactly once in
   // every (app) layout (hidden by CSS on mobile, but mounted), a second listener in the mobile drawer would trigger every navigation twice.
   useNavShortcuts();
+  const { open: shortcutsOpen, setOpen: setShortcutsOpen } = useShortcutsDialog();
 
   const t = useT();
   const accountProps = { email, isAdmin, displayName };
@@ -115,11 +118,8 @@ export function Sidebar({
   return (
     <aside
       style={{ width: collapsed ? COLLAPSED_WIDTH : width }}
-      className={cn(
-        "sidebar-glow sticky top-0 hidden h-screen shrink-0 flex-col overflow-hidden border-r border-border md:flex",
-        !dragging &&
-          "transition-[width] duration-300 ease-[cubic-bezier(0.32,0.72,0,1)] motion-reduce:transition-none"
-      )}
+      className={cn("sidebar-glow sticky top-0 hidden h-screen shrink-0 flex-col overflow-hidden border-r border-border md:flex",
+        !dragging && "transition-[width] duration-300 ease-[cubic-bezier(0.32,0.72,0,1)] motion-reduce:transition-none")}
     >
       <div
         className={cn(
@@ -203,7 +203,8 @@ export function Sidebar({
         </div>
       )}
 
-      <CommandPalette open={cmdOpen} onClose={() => setCmdOpen(false)} />
+      <CommandPalette open={cmdOpen} onClose={() => setCmdOpen(false)} onShowShortcuts={() => setShortcutsOpen(true)} />
+      <ShortcutsDialog open={shortcutsOpen} onClose={() => setShortcutsOpen(false)} />
     </aside>
   );
 }

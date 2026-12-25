@@ -90,6 +90,32 @@ export const es: Messages = {
     close: "cerrar",
   },
 
+  shortcuts: {
+    title: "Atajos de teclado",
+    actions: {
+      commandPalette: "Abrir la paleta de comandos",
+      sidebar: "Contraer y expandir la barra lateral",
+      settings: "Abrir los ajustes",
+      usage: "Abrir el uso",
+      savedPrompts: "Abrir los prompts guardados",
+      shortcutsDialog: "Mostrar esta lista",
+      sendMessage: "Enviar el mensaje",
+      lineBreak: "Salto de línea",
+      close: "Cerrar",
+    },
+    details: {
+      commandPalette: "Busca en tus chats, proyectos y páginas y va directamente allí.",
+      sidebar: "Se queda así, incluso en tu próxima visita.",
+      settings: "Los ajustes de tu cuenta.",
+      usage: "Lo que has usado este mes.",
+      savedPrompts: "Tus prompts guardados en un solo lugar.",
+      shortcutsDialog: "Todos los atajos de teclado de un vistazo, sin salir de la app.",
+      sendMessage: "En el campo de entrada del chat.",
+      lineBreak: "Para descripciones más largas, sin enviar el mensaje.",
+      close: "Cierra la paleta de comandos, los menús y esta lista.",
+    },
+  },
+
   chat: {
     emptyHeading: "¿En qué trabajamos?",
     emptyHeadingNamed: "¿En qué trabajamos, {name}?",
