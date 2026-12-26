@@ -11,6 +11,21 @@ verschobene Datei zeigt auf ihren neuen Ort (`src/server/llm.ts` → `src/server
 
 ---
 
+## 2026-12-26: PromptPrinter lässt sich als App installieren (#549, PR #611)
+
+Beitrag von AnkitPorwal04, geprüft und gemergt.
+
+- **Manifest:** `src/app/manifest.ts`, ausgeliefert als `/manifest.webmanifest`: Start auf `/chats/new`, eigenes Fenster ohne
+  Adresszeile. Drei Icons aus dem vorhandenen Finn in `public/icons/` (192, 512 und 512 maskierbar mit deckendem Hintergrund).
+- **Ohne Anmeldung abrufbar:** Der Pfad steht in `PUBLIC_EXACT`, sonst bekäme ein Browser ohne Sitzung statt des Manifests die
+  404-Seite. Die App-Seiten bleiben geschützt, `/chats/new` leitet weiter zur Anmeldung.
+- **Eine Quelle für die Farben:** `shared/lib/theme-colors.ts`, gelesen von `viewport` im Root-Layout und vom Manifest. Ein Manifest
+  kennt nur eine Farbe, deshalb gilt dort die helle, auch im dunklen Erscheinungsbild.
+- **Bewusst nicht dabei:** kein Service Worker und kein Offline-Betrieb (Anmeldung und Chat brauchen das Netz), kein eigener
+  Installationshinweis, kein neuer Cookie oder Speicher-Schlüssel.
+- **Geprüft** am Produktionsaufbau mit Chromium 158: keine Fehler im Manifest, bei der Installierbarkeit oder in der CSP. **Nicht
+  geprüft:** die Installation auf einem echten Handy und Safari.
+
 ## 2026-12-25: Warum so viele Läufe rot waren
 
 Ausgewertet: 400 Läufe vom 2026-12-03 bis 2026-12-25, davon 41 rot, 21 davon E2E.
