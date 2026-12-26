@@ -1,9 +1,11 @@
 import { describe, expect, it, vi } from "vitest";
-import { render, screen } from "@testing-library/react";
+import { fireEvent, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { ACTIVE_ROW, ChatNavList, INACTIVE_ROW, ProjectNavList, navTab } from "./nav-lists";
 
 // #369: the row rules for sidebar and mobile drawer.
+
+vi.mock("@/shared/ui/toast", () => ({ useToast: () => ({ toast: vi.fn() }) }));
 
 const chats = [
   { id: "c1", title: "Erste Idee" },
@@ -63,6 +65,21 @@ describe("ChatNavList", () => {
     render(<ChatNavList items={chats} pathname="/chats" rowClassName={ROW} onNavigate={onNavigate} />);
     await userEvent.setup().click(link(/Erste/));
     expect(onNavigate).toHaveBeenCalledTimes(1);
+  });
+
+  it("öffnet das Menü einer Zeile per Rechtsklick und per Knopf, ohne zu navigieren", async () => {
+    const onNavigate = vi.fn();
+    render(<ChatNavList items={chats} pathname="/chats" rowClassName={ROW} onNavigate={onNavigate} />);
+    const menu = () => screen.queryByRole("dialog", { name: "Optionen für Chat „Zweite Idee“" });
+
+    fireEvent.contextMenu(link(/Zweite/));
+    expect(menu()).toBeInTheDocument();
+    fireEvent.keyDown(window, { key: "Escape" });
+    expect(menu()).not.toBeInTheDocument();
+
+    await userEvent.setup().click(screen.getByRole("button", { name: "Optionen für Chat „Zweite Idee“" }));
+    expect(menu()).toBeInTheDocument();
+    expect(onNavigate).not.toHaveBeenCalled();
   });
 });
 

@@ -260,6 +260,13 @@ export const fr: Messages = {
     cancelRename: "Annuler le renommage",
     confirmDelete: "Supprimer « {title} » définitivement ?",
     renameLabel: "Renommer la conversation « {title} »",
+    menuLabel: "Options de la conversation « {title} »",
+    downloadMarkdown: "Télécharger en .md",
+    downloadFailed: "Impossible de télécharger la conversation",
+    downloadEmpty: "Cette conversation ne contient aucun message.",
+    downloadYou: "Toi",
+    downloadAttachment: "Pièce jointe : {name}",
+    downloadUntitled: "Conversation",
     deleteLabel: "Supprimer la conversation « {title} »",
   },
 

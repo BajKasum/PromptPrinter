@@ -104,7 +104,7 @@
     "ChatComposer": {"lines":[185],"complexity":[18]}
   },
   "src/features/chat/components/chat-list.tsx": {
-    "ChatRow": {"lines":[174]}
+    "ChatRow": {"lines":[141]}
   },
   "src/features/chat/components/chat-result-panel.tsx": {
     "ChatResultPanel": {"complexity":[21]}

@@ -259,6 +259,13 @@ export const it: Messages = {
     cancelRename: "Annulla la rinomina",
     confirmDelete: "Eliminare «{title}» definitivamente?",
     renameLabel: "Rinomina la chat «{title}»",
+    menuLabel: "Opzioni per la chat «{title}»",
+    downloadMarkdown: "Scarica come .md",
+    downloadFailed: "Impossibile scaricare la chat",
+    downloadEmpty: "In questa chat non ci sono messaggi.",
+    downloadYou: "Tu",
+    downloadAttachment: "Allegato: {name}",
+    downloadUntitled: "Chat",
     deleteLabel: "Elimina la chat «{title}»",
   },
 
