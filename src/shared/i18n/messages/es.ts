@@ -706,9 +706,9 @@ export const es: Messages = {
     },
     savedPrompts: {
       title: "Prompts guardados",
-      subtitle: "Cada prompt que has guardado desde un chat, en un solo lugar.",
+      subtitle: "Cada prompt que has guardado desde un chat o importado desde un archivo, en un solo lugar.",
       noneBody:
-        "Cuando Finn te escribe un prompt en un chat, lo guardas aquí con «Guardar». El nombre lo saco del propio prompt, puedes cambiarlo cuando quieras.",
+        "Cuando Finn te escribe un prompt en un chat, lo guardas aquí con «Guardar». El nombre lo saco del propio prompt, puedes cambiarlo cuando quieras. Si ya tienes un prompt en un archivo, impórtalo arriba.",
     },
     settings: {
       title: "Configuración",
@@ -907,6 +907,27 @@ export const es: Messages = {
     startFrom: "Usar como punto de partida",
     startFromLabel: "Empezar un chat nuevo a partir de «{title}»",
     startFromPrefix: "Adapta este prompt:",
+    import: {
+      open: "Importar un prompt",
+      fileLabel: "Elegir un archivo con un prompt",
+      hint: "Así se guardará el prompt. Todavía puedes cambiar el título.",
+      titleField: "Título",
+      preview: "Vista previa del prompt",
+      saving: "Guardando…",
+      saveFailed: "El prompt no se ha guardado. Inténtalo de nuevo, por favor.",
+      full: "No queda espacio para más prompts. Elimina prompts guardados que ya no necesites e inténtalo de nuevo.",
+      failedTitle: "Este archivo no sirve",
+      otherFile: "Elegir otro archivo",
+      failures: {
+        type: "Leo archivos que terminan en .prompt.md, .md o .txt.",
+        fileSize: "El archivo es demasiado grande, {size} como máximo.",
+        notText: "El archivo no contiene texto legible. Guárdalo como texto en UTF-8.",
+        empty: "No hay ningún prompt en el archivo.",
+        header: "La cabecera del archivo está dañada. Empieza y termina con una línea de tres guiones (---), con datos como title en medio.",
+        tooLong: "El prompt es demasiado largo, {chars} caracteres como máximo.",
+        unreadable: "No se ha podido leer el archivo. Inténtalo de nuevo, por favor.",
+      },
+    },
     edit: {
       open: "Editar texto",
       label: "Editar el texto de «{title}»",

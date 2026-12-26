@@ -704,9 +704,9 @@ export const en: Messages = {
     },
     savedPrompts: {
       title: "Saved prompts",
-      subtitle: "Every prompt you've saved from a chat, in one place.",
+      subtitle: "Every prompt you've saved from a chat or imported from a file, in one place.",
       noneBody:
-        "When Finn writes you a prompt in a chat, save it here with “Save”. I take the name from the prompt itself, you can change it any time.",
+        "When Finn writes you a prompt in a chat, save it here with “Save”. I take the name from the prompt itself, you can change it any time. If you already have a prompt in a file, import it above.",
     },
     settings: {
       title: "Settings",
@@ -905,6 +905,27 @@ export const en: Messages = {
     startFrom: "Use as starting point",
     startFromLabel: "Start a new chat from “{title}”",
     startFromPrefix: "Adapt this prompt:",
+    import: {
+      open: "Import prompt",
+      fileLabel: "Choose a prompt file",
+      hint: "This is how the prompt will be saved. You can still change the title.",
+      titleField: "Title",
+      preview: "Preview of the prompt",
+      saving: "Saving…",
+      saveFailed: "The prompt wasn't saved. Please try again.",
+      full: "There's no room for more prompts. Delete saved prompts you no longer need, then try again.",
+      failedTitle: "This file doesn't work",
+      otherFile: "Choose another file",
+      failures: {
+        type: "I read files ending in .prompt.md, .md or .txt.",
+        fileSize: "The file is too large, {size} at most.",
+        notText: "The file has no readable text. Save it as text in UTF-8.",
+        empty: "There's no prompt in the file.",
+        header: "The file's header is broken. It starts and ends with a line of three dashes (---), with entries such as title in between.",
+        tooLong: "The prompt is too long, {chars} characters at most.",
+        unreadable: "The file couldn't be read. Please try again.",
+      },
+    },
     edit: {
       open: "Edit text",
       label: "Edit the text of “{title}”",

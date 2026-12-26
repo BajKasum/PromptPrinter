@@ -705,9 +705,9 @@ export const it: Messages = {
     },
     savedPrompts: {
       title: "Prompt salvati",
-      subtitle: "Ogni prompt che hai salvato da una chat, in un unico posto.",
+      subtitle: "Ogni prompt che hai salvato da una chat o importato da un file, in un unico posto.",
       noneBody:
-        "Quando Finn ti scrive un prompt in una chat, lo salvi qui con «Salva». Il nome lo prendo dal prompt stesso, puoi cambiarlo quando vuoi.",
+        "Quando Finn ti scrive un prompt in una chat, lo salvi qui con «Salva». Il nome lo prendo dal prompt stesso, puoi cambiarlo quando vuoi. Se hai già un prompt in un file, importalo qui sopra.",
     },
     settings: {
       title: "Impostazioni",
@@ -906,6 +906,27 @@ export const it: Messages = {
     startFrom: "Usa come punto di partenza",
     startFromLabel: "Inizia una nuova chat a partire da «{title}»",
     startFromPrefix: "Adatta questo prompt:",
+    import: {
+      open: "Importa un prompt",
+      fileLabel: "Scegli un file con un prompt",
+      hint: "Il prompt verrà salvato così. Puoi ancora cambiare il titolo.",
+      titleField: "Titolo",
+      preview: "Anteprima del prompt",
+      saving: "Salvataggio…",
+      saveFailed: "Il prompt non è stato salvato. Riprova, per favore.",
+      full: "Non c'è più spazio per altri prompt. Elimina i prompt salvati che non ti servono più, poi riprova.",
+      failedTitle: "Questo file non va bene",
+      otherFile: "Scegli un altro file",
+      failures: {
+        type: "Leggo i file che finiscono in .prompt.md, .md o .txt.",
+        fileSize: "Il file è troppo grande, al massimo {size}.",
+        notText: "Il file non contiene testo leggibile. Salvalo come testo in UTF-8.",
+        empty: "Nel file non c'è nessun prompt.",
+        header: "L'intestazione del file è danneggiata. Inizia e finisce con una riga di tre trattini (---), con in mezzo voci come title.",
+        tooLong: "Il prompt è troppo lungo, al massimo {chars} caratteri.",
+        unreadable: "Non è stato possibile leggere il file. Riprova, per favore.",
+      },
+    },
     edit: {
       open: "Modifica testo",
       label: "Modifica il testo di «{title}»",

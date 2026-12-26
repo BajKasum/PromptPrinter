@@ -84,6 +84,47 @@ test.describe("Gespeicherten Prompt wiederverwenden", () => {
     }
   });
 
+  test("Eine exportierte Datei importieren: erst nach dem Speichern, dann aufgeklappt", async ({ signedIn: { page, account } }) => {
+    const exported = exportPromptFile({
+      prompt: PROMPT,
+      title: TITLE,
+      fill: { values: {}, skipped: new Set<string>() },
+      systemFromFirstParagraph: true,
+    });
+    const file = { name: "brief.prompt.md", mimeType: "text/markdown", buffer: Buffer.from(exported) };
+    const rows = async () => {
+      const { data, error } = await adminClient().from("saved_prompts").select("user_id, project_id, outputs").eq("user_id", account.id);
+      expect(error).toBeNull();
+      return data;
+    };
+    const choose = async () => {
+      const [chooser] = await Promise.all([
+        page.waitForEvent("filechooser"),
+        page.getByRole("button", { name: "Prompt importieren", exact: true }).click(),
+      ]);
+      await chooser.setFiles(file);
+    };
+    const dialog = page.getByRole("dialog", { name: "Prompt importieren", exact: true });
+
+    await page.goto("/prompts");
+    await choose();
+    await expect(dialog.getByLabel("Titel", { exact: true })).toHaveValue(TITLE);
+    await dialog.getByRole("button", { name: "Abbrechen", exact: true }).click();
+    await expect(dialog).toHaveCount(0);
+    expect(await rows()).toEqual([]);
+
+    await choose();
+    expect(await dialog.getByLabel("Vorschau des Prompts", { exact: true }).textContent()).toBe(PROMPT);
+    await dialog.getByLabel("Titel", { exact: true }).fill("Importierter Brief");
+    await dialog.getByRole("button", { name: "Speichern", exact: true }).click();
+
+    await expect(page.getByRole("button", { name: "Importierter Brief", exact: true })).toHaveAttribute("aria-expanded", "true");
+    await expect(page.getByRole("button", { name: "Platzhalter ausfüllen (2)", exact: true })).toBeVisible();
+    expect(await rows()).toEqual([
+      { user_id: account.id, project_id: null, outputs: { prompt: PROMPT, title: "Importierter Brief" } },
+    ]);
+  });
+
   test("Als Ausgangspunkt im globalen Chat: nur ins Eingabefeld, nichts gesendet", async ({ signedIn: { page, account } }) => {
     // For the counter-check at the end: a sent turn without limit on the server key (stub mode).
     await makeAdmin(account);

@@ -137,6 +137,8 @@ How good the prompts get depends on the model you pick. Small local models have 
   API (Ollama, LM Studio, vLLM, OpenRouter and others), Anthropic or Gemini, a ready call in curl, Python or
   JavaScript, or a `.prompt.md` file with a YAML header. Empty placeholders become `{{variables}}`, the API key
   stays in an environment variable, and the first paragraph can become the system message.
+- **Import.** Bring a prompt in from a `.prompt.md`, `.md` or `.txt` file: a preview first, saved only when you
+  confirm. An exported file comes back with its title and placeholders.
 - **About me.** A few lines about you that Finn takes into every conversation.
 - **Voice mode.** Speak your idea instead of typing it.
 - **Your own key.** Anthropic, OpenAI, Gemini (recognised by the key format) or any OpenAI-compatible endpoint.

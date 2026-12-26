@@ -709,9 +709,9 @@ export const fr: Messages = {
     },
     savedPrompts: {
       title: "Prompts enregistrés",
-      subtitle: "Chaque prompt que tu as enregistré depuis une conversation, au même endroit.",
+      subtitle: "Chaque prompt que tu as enregistré depuis une conversation ou importé depuis un fichier, au même endroit.",
       noneBody:
-        "Quand Finn t'écrit un prompt dans une conversation, tu l'enregistres ici avec « Enregistrer ». Je prends le nom dans le prompt lui-même, tu peux le changer à tout moment.",
+        "Quand Finn t'écrit un prompt dans une conversation, tu l'enregistres ici avec « Enregistrer ». Je prends le nom dans le prompt lui-même, tu peux le changer à tout moment. Si tu as déjà un prompt dans un fichier, importe-le ci-dessus.",
     },
     settings: {
       title: "Paramètres",
@@ -910,6 +910,27 @@ export const fr: Messages = {
     startFrom: "Utiliser comme point de départ",
     startFromLabel: "Démarrer un nouveau chat à partir de « {title} »",
     startFromPrefix: "Adapte ce prompt :",
+    import: {
+      open: "Importer un prompt",
+      fileLabel: "Choisir un fichier de prompt",
+      hint: "Le prompt sera enregistré ainsi. Tu peux encore changer le titre.",
+      titleField: "Titre",
+      preview: "Aperçu du prompt",
+      saving: "Enregistrement…",
+      saveFailed: "Le prompt n'a pas été enregistré. Réessaie, s'il te plaît.",
+      full: "Il n'y a plus de place pour d'autres prompts. Supprime des prompts enregistrés dont tu n'as plus besoin, puis réessaie.",
+      failedTitle: "Ce fichier ne convient pas",
+      otherFile: "Choisir un autre fichier",
+      failures: {
+        type: "Je lis les fichiers qui se terminent par .prompt.md, .md ou .txt.",
+        fileSize: "Le fichier est trop volumineux, {size} au maximum.",
+        notText: "Le fichier ne contient pas de texte lisible. Enregistre-le comme texte en UTF-8.",
+        empty: "Il n'y a pas de prompt dans le fichier.",
+        header: "L'en-tête du fichier est abîmé. Il commence et se termine par une ligne de trois tirets (---), avec entre les deux des champs comme title.",
+        tooLong: "Le prompt est trop long, {chars} caractères au maximum.",
+        unreadable: "Le fichier n'a pas pu être lu. Réessaie, s'il te plaît.",
+      },
+    },
     edit: {
       open: "Modifier le texte",
       label: "Modifier le texte de « {title} »",
