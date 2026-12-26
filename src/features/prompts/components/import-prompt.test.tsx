@@ -112,6 +112,13 @@ describe("ImportPrompt", () => {
     expect(insert.mock.lastCall![0].outputs.title).toHaveLength(TITLE_MAX);
   });
 
+  it("speichert im Titel kein halbes Emoji, das die Datenbank ablehnt", async () => {
+    await choose(file("Mein Prompt", "notiz.md"));
+    fireEvent.change(titleField(), { target: { value: "Brief \ud83d" } });
+    await user.click(saveButton());
+    expect(insert.mock.lastCall![0].outputs.title).toBe("Brief");
+  });
+
   const failures: [string, () => File, string][] = [
     ["eine andere Endung", () => file("Text", "brief.pdf"), t.failures.type],
     ["eine leere Datei", () => file("", "leer.md"), t.failures.empty],
@@ -174,6 +181,26 @@ describe("ImportPrompt", () => {
     expect(replace).toHaveBeenCalledOnce();
   });
 
+  it("nimmt die Meldung beim nächsten Versuch und bei der nächsten Datei weg", async () => {
+    const failed = { data: null, error: { code: "42501", message: "denied" } };
+    answer.mockResolvedValueOnce(failed);
+    await choose(file("Mein Prompt", "notiz.md"));
+    await user.click(saveButton());
+    expect(screen.getByRole("alert")).toBeInTheDocument();
+
+    let finish!: (result: unknown) => void;
+    answer.mockReturnValueOnce(new Promise((resolve) => (finish = resolve)));
+    await user.click(saveButton());
+    expect(screen.queryByRole("alert")).toBeNull();
+    await act(async () => finish(failed));
+    expect(screen.getByRole("alert")).toBeInTheDocument();
+
+    await user.click(screen.getByRole("button", { name: de.common.cancel }));
+    await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
+    await choose(file("Anderer Prompt", "zwei.md"));
+    expect(screen.queryByRole("alert")).toBeNull();
+  });
+
   it("schreibt nur einmal und schliesst nicht, solange gespeichert wird", async () => {
     let finish!: (result: unknown) => void;
     answer.mockReturnValueOnce(new Promise((resolve) => (finish = resolve)));
@@ -181,6 +208,8 @@ describe("ImportPrompt", () => {
     const form = titleField().closest("form")!;
     await user.click(saveButton());
     expect(screen.getByRole("button", { name: t.saving })).toBeDisabled();
+    expect(screen.getByRole("button", { name: de.common.cancel })).toBeDisabled();
+    expect(titleField()).toHaveAttribute("readonly");
     fireEvent.submit(form);
     await user.keyboard("{Escape}");
     expect(titleField()).toBeInTheDocument();
