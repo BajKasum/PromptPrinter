@@ -13,7 +13,10 @@ import { useT } from "@/shared/i18n/provider";
 import { fmt } from "@/shared/i18n/format";
 import { isConfirmKey } from "@/shared/lib/confirm-key";
 
-export function CommandPalette({ open, onClose }: { open: boolean; onClose: () => void }) {
+/** `onShowShortcuts` opens the shortcuts dialog; the palette closes first, as with the new-project dialog. */
+export function CommandPalette({ open, onClose, onShowShortcuts }: {
+  open: boolean; onClose: () => void; onShowShortcuts?: () => void;
+}) {
   const t = useT();
   const router = useRouter();
   const inputRef = useRef<HTMLInputElement>(null);
@@ -34,7 +37,8 @@ export function CommandPalette({ open, onClose }: { open: boolean; onClose: () =
   );
 
   const newProject = useCallback(() => setCreatingProject(true), []);
-  const { results, searching, searchFailed } = usePaletteCommands({ open, query, go, close: onClose, newProject });
+  const showShortcuts = useCallback(() => onShowShortcuts?.(), [onShowShortcuts]);
+  const { results, searching, searchFailed } = usePaletteCommands({ open, query, go, close: onClose, newProject, showShortcuts });
 
   const { markedIndex: activeIndex, choose } = useMarkedRow(results, query);
 
@@ -155,26 +159,33 @@ export function CommandPalette({ open, onClose }: { open: boolean; onClose: () =
           )}
         </div>
 
-        <div className="flex items-center justify-between gap-3 border-t border-border px-4 py-2.5 text-[12px] text-muted-foreground">
-          <span className="flex items-center gap-3">
-            <span className="flex items-center gap-1">
-              <kbd className="rounded border border-border bg-surface px-1.5 py-0.5">↑</kbd>
-              <kbd className="rounded border border-border bg-surface px-1.5 py-0.5">↓</kbd>
-              {t.palette.navigate}
-            </span>
-            <span className="flex items-center gap-1">
-              <kbd className="rounded border border-border bg-surface px-1.5 py-0.5">↵</kbd>
-              {t.palette.open}
-            </span>
-          </span>
-          <span className="flex items-center gap-1">
-            <kbd className="rounded border border-border bg-surface px-1.5 py-0.5">esc</kbd>
-            {t.palette.close}
-          </span>
-        </div>
+        <PaletteFooter labels={t.palette} />
       </Dialog>
 
       <NewProjectDialog open={creatingProject} onClose={() => setCreatingProject(false)} />
     </>
+  );
+}
+
+/** The key hints under the list: arrows move, Enter opens, Escape closes. */
+function PaletteFooter({ labels }: { labels: { navigate: string; open: string; close: string } }) {
+  return (
+  <div className="flex items-center justify-between gap-3 border-t border-border px-4 py-2.5 text-[12px] text-muted-foreground">
+    <span className="flex items-center gap-3">
+      <span className="flex items-center gap-1">
+        <kbd className="rounded border border-border bg-surface px-1.5 py-0.5">↑</kbd>
+        <kbd className="rounded border border-border bg-surface px-1.5 py-0.5">↓</kbd>
+        {labels.navigate}
+      </span>
+      <span className="flex items-center gap-1">
+        <kbd className="rounded border border-border bg-surface px-1.5 py-0.5">↵</kbd>
+        {labels.open}
+      </span>
+    </span>
+    <span className="flex items-center gap-1">
+      <kbd className="rounded border border-border bg-surface px-1.5 py-0.5">esc</kbd>
+      {labels.close}
+    </span>
+  </div>
   );
 }

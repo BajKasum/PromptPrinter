@@ -2,45 +2,23 @@ import type { Metadata } from "next";
 import { DocsShell } from "@/features/marketing/components/docs-shell";
 import { docBySlug } from "@/shared/lib/docs-nav";
 import { docMetadata } from "@/features/marketing/lib/article-metadata";
+import { KEYBOARD_SHORTCUTS, helpEntryKeys } from "@/shared/lib/keyboard-shortcuts";
+import { messagesFor } from "@/server/i18n";
 
 const doc = docBySlug("keyboard-shortcuts")!;
 
-export const metadata: Metadata = docMetadata(doc);
+// The list itself lives in shared/lib/keyboard-shortcuts.ts, the same one the dialog in the app reads; the texts come
+// from the English dictionary, because this page is English only.
+const en = messagesFor("en");
 
-const SHORTCUTS = [
-  {
-    keys: "⌘ K / Ctrl + K",
-    what: "Open the command palette",
-    detail: "Searches your chats, projects and pages and jumps straight there.",
-  },
-  {
-    keys: "⌘ B / Ctrl + B",
-    what: "Collapse and expand the sidebar",
-    detail: "It stays that way, even on your next visit.",
-  },
-  {
-    keys: "Enter",
-    what: "Send message",
-    detail: "In the chat's input field.",
-  },
-  {
-    keys: "Shift + Enter",
-    what: "Line break",
-    detail: "For longer descriptions, without sending the message.",
-  },
-  {
-    keys: "Esc",
-    what: "Close",
-    detail: "Closes the command palette, menus and the mobile menu.",
-  },
-];
+export const metadata: Metadata = docMetadata(doc);
 
 export default function Page() {
   return (
     <DocsShell
       slug={doc.slug}
       title="Keyboard shortcuts"
-      intro="A short list, on purpose. Five shortcuts are enough to get around without a mouse."
+      intro="A short list, on purpose. These shortcuts are enough to get around without a mouse, and pressing ? in the app shows the same list."
     >
       <div className="overflow-hidden rounded-xl border border-border">
         <table className="w-full text-left">
@@ -55,19 +33,19 @@ export default function Page() {
             </tr>
           </thead>
           <tbody>
-            {SHORTCUTS.map((s) => (
-              <tr key={s.keys} className="border-b border-border last:border-0">
+            {KEYBOARD_SHORTCUTS.map((s) => (
+              <tr key={s.id} className="border-b border-border last:border-0">
                 <td className="whitespace-nowrap px-4 py-3.5 align-top">
                   <span className="rounded-md border border-border bg-surface px-2 py-1 text-[12.5px] font-mono text-foreground/80">
-                    {s.keys}
+                    {helpEntryKeys(s)}
                   </span>
                 </td>
                 <td className="px-4 py-3.5">
                   <span className="block text-[14px] font-medium text-foreground">
-                    {s.what}
+                    {en.shortcuts.actions[s.id]}
                   </span>
                   <span className="mt-0.5 block text-[13px] leading-[1.55] text-secondary">
-                    {s.detail}
+                    {en.shortcuts.details[s.id]}
                   </span>
                 </td>
               </tr>
