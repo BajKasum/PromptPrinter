@@ -11,6 +11,25 @@ verschobene Datei zeigt auf ihren neuen Ort (`src/server/llm.ts` → `src/server
 
 ---
 
+## 2026-12-26: Prompts aus einer Datei importieren (#558)
+
+Der Export als `.prompt.md` hatte keinen Rückweg. "Prompt importieren" auf `/prompts` liest `.prompt.md`, `.md` und `.txt`, zeigt Titel
+(änderbar) und Text und speichert erst nach dem Klick auf "Speichern". Danach klappt die Liste den neuen Prompt auf.
+
+- **Parser** `shared/lib/prompt-import.ts`, die Umkehrung von `prompt-export.ts`, ohne YAML-Paket: Er braucht nur `title`, `system` und
+  `variables`. Was er nicht sicher lesen kann, gilt als kaputter Kopf und wird gemeldet, nie als leer übergangen.
+- **`system` kommt als erster Absatz vor den Prompt,** von dort hat es der Export genommen. `ai_generated` wird gelesen und ignoriert,
+  jeder Export setzt es neu.
+- **`{{name}}` wird wieder zum ursprünglichen Wortlaut in eckigen Klammern,** er steht als Beschreibung im Kopf. Mit Variablenliste gilt
+  das nur für die genannten, ohne Liste für alle; eine Datei ohne Kopf bleibt wörtlich.
+- **Grenzen:** 256 KB, geprüft vor dem Lesen, nur UTF-8, 40 000 Zeichen. Ein zu langer Text wird abgelehnt, nie still gekürzt. Der Titel
+  hat höchstens 72 Zeichen; ein längerer (Umbenennen erlaubt 80) ist schon in der Vorschau gekürzt.
+- **Fehlgeschlagenes Speichern** steht im offenen Dialog, Titel und Text bleiben. `readProblem` passt hier nicht, der Browser schreibt direkt
+  über Supabase. Ein volles Konto (`P0001` aus 0051 und 0062) hat einen eigenen Text, weil ein neuer Versuch nichts hilft.
+- **Bewusst nicht dabei:** kein Import auf der Ergebnisseite eines Projekts, kein Import mehrerer Dateien.
+- **Geprüft:** 28 Mutationen an Dialog, Speichern und Seite, dazu der ganze Ablauf headless gegen ein nachgestelltes Supabase in Hell und
+  Dunkel, 1280 und 375 px. **Nicht geprüft:** fr, it und es von Muttersprachlern.
+
 ## 2026-12-26: Ganzer Chat als Markdown (#555)
 
 Bisher liess sich nur eine einzelne Antwort herunterladen. Jede Chat-Zeile (Sidebar, Handy-Drawer, `/chats`, Chats eines Projekts) hat
