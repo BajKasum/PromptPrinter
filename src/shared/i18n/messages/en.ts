@@ -259,6 +259,13 @@ export const en: Messages = {
     cancelRename: "Cancel renaming",
     confirmDelete: "Delete “{title}” for good?",
     renameLabel: "Rename chat “{title}”",
+    menuLabel: "Options for chat “{title}”",
+    downloadMarkdown: "Download as .md",
+    downloadFailed: "The chat couldn't be downloaded",
+    downloadEmpty: "There are no messages in this chat.",
+    downloadYou: "You",
+    downloadAttachment: "Attachment: {name}",
+    downloadUntitled: "Chat",
     deleteLabel: "Delete chat “{title}”",
   },
 

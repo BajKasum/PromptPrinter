@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import { render, screen, waitFor } from "@testing-library/react";
+import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { okWrite, failedWrite } from "@tests/support/supabase-query";
 import { ChatList, type ChatListItem } from "./chat-list";
@@ -67,6 +67,20 @@ describe("ChatList", () => {
     expect(
       screen.queryByRole("button", { name: `Chat „${chat.title}“ in ein Projekt verschieben` })
     ).not.toBeInTheDocument();
+  });
+
+  it.each(["/chats", "/projects/p1/chats"])("offers the download in the row menu under %s", async (basePath) => {
+    render(<ChatList userId="u1" chats={[chat]} basePath={basePath} />);
+    const menu = () => screen.queryByRole("dialog", { name: `Optionen für Chat „${chat.title}“` });
+
+    fireEvent.contextMenu(screen.getByRole("link"));
+    expect(menu()).toBeInTheDocument();
+    fireEvent.keyDown(window, { key: "Escape" });
+    expect(menu()).not.toBeInTheDocument();
+
+    await userEvent.setup().click(screen.getByRole("button", { name: `Optionen für Chat „${chat.title}“` }));
+    expect(menu()).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Als .md herunterladen" })).toBeInTheDocument();
   });
 
   it("renames a chat, returns to view mode, and refreshes", async () => {

@@ -12,6 +12,7 @@ import {
   removeAttachmentObjects,
 } from "@/shared/lib/attachment-storage";
 import { relativeTime } from "@/shared/lib/utils";
+import { ChatRowMenu, useChatRowMenu } from "@/features/chat/components/chat-row-menu";
 import { MoveToProjectButton } from "@/features/chat/components/move-to-project";
 import { useLocale, useT } from "@/shared/i18n/provider";
 import { fmt, plural, rich } from "@/shared/i18n/format";
@@ -78,7 +79,6 @@ function ChatRow({
   onDeleted,
 }: ChatRowProps) {
   const t = useT();
-  const locale = useLocale();
   const router = useRouter();
   const { toast } = useToast();
   const [mode, setMode] = useState<RowMode>("view");
@@ -150,15 +150,6 @@ function ChatRow({
     router.refresh();
   }
 
-  const meta = [
-    fmt(t.chat.lastActive, {
-      time: relativeTime(chat.updatedAt, LOCALE_TAGS[locale].intl, t.time.justNow),
-    }),
-    plural(t.chat.messageCount, chat.messageCount, locale),
-  ]
-    .filter(Boolean)
-    .join(" · ");
-
   if (mode === "rename") {
     return (
       <div className="flex items-center gap-2 border-b border-border px-4 py-2.5 last:border-0">
@@ -222,7 +213,41 @@ function ChatRow({
   }
 
   return (
-    <div className="group flex items-center gap-3 border-b border-border px-4 py-3 transition-colors last:border-0 hover:bg-surface-hover">
+    <ChatRowView
+      chat={chat}
+      userId={userId}
+      basePath={basePath}
+      onRename={() => setMode("rename")}
+      onDelete={() => setMode("confirm-delete")}
+    />
+  );
+}
+
+function ChatRowView({
+  chat,
+  userId,
+  basePath,
+  onRename,
+  onDelete,
+}: Pick<ChatRowProps, "chat" | "userId" | "basePath"> & { onRename: () => void; onDelete: () => void }) {
+  const t = useT();
+  const locale = useLocale();
+  const menu = useChatRowMenu();
+
+  const meta = [
+    fmt(t.chat.lastActive, {
+      time: relativeTime(chat.updatedAt, LOCALE_TAGS[locale].intl, t.time.justNow),
+    }),
+    plural(t.chat.messageCount, chat.messageCount, locale),
+  ]
+    .filter(Boolean)
+    .join(" · ");
+
+  return (
+    <div
+      onContextMenu={menu.onContextMenu}
+      className="group flex items-center gap-3 border-b border-border px-4 py-3 transition-colors last:border-0 hover:bg-surface-hover"
+    >
       <HoverPrefetchLink href={`${basePath}/${chat.id}`} className="min-w-0 flex-1">
         <p className="truncate text-[13.5px] font-medium text-foreground">{chat.title}</p>
         <p className="mt-0.5 truncate text-[12px] text-secondary">{meta}</p>
@@ -239,7 +264,7 @@ function ChatRow({
         )}
         <button
           type="button"
-          onClick={() => setMode("rename")}
+          onClick={onRename}
           aria-label={fmt(t.chat.renameLabel, { title: chat.title })}
           className="touch-hit-y relative flex h-8 w-8 items-center justify-center rounded-lg text-muted-foreground transition-colors hover:bg-surface hover:text-foreground"
         >
@@ -247,13 +272,14 @@ function ChatRow({
         </button>
         <button
           type="button"
-          onClick={() => setMode("confirm-delete")}
+          onClick={onDelete}
           aria-label={fmt(t.chat.deleteLabel, { title: chat.title })}
           className="touch-hit-y relative flex h-8 w-8 items-center justify-center rounded-lg text-muted-foreground transition-colors hover:bg-destructive/8 hover:text-destructive"
         >
           <Trash2 className="h-3.5 w-3.5" />
         </button>
       </div>
+      <ChatRowMenu chat={chat} menu={menu} className="-ml-2 h-8 w-8" />
     </div>
   );
 }

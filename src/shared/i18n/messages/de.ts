@@ -263,6 +263,13 @@ export const de = {
     cancelRename: "Umbenennen abbrechen",
     confirmDelete: "„{title}“ endgültig löschen?",
     renameLabel: "Chat „{title}“ umbenennen",
+    menuLabel: "Optionen für Chat „{title}“",
+    downloadMarkdown: "Als .md herunterladen",
+    downloadFailed: "Der Chat konnte nicht heruntergeladen werden",
+    downloadEmpty: "In diesem Chat stehen keine Nachrichten.",
+    downloadYou: "Du",
+    downloadAttachment: "Anhang: {name}",
+    downloadUntitled: "Chat",
     deleteLabel: "Chat „{title}“ löschen",
   },
 
