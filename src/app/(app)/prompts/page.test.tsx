@@ -12,7 +12,11 @@ import SavedPromptsPage from "./page";
 let client = tablesClient();
 const list = vi.fn();
 
-vi.mock("next/navigation", () => ({ redirect: vi.fn(), useSearchParams: () => new URLSearchParams() }));
+vi.mock("next/navigation", () => ({
+  redirect: vi.fn(),
+  useRouter: () => ({ replace: vi.fn() }),
+  useSearchParams: () => new URLSearchParams(),
+}));
 vi.mock("next/link", () => ({
   default: ({ href, children }: { href: string; children: ReactNode }) => <a href={href}>{children}</a>,
 }));
@@ -89,6 +93,15 @@ describe("SavedPromptsPage", () => {
     expect(screen.getByText(plural(de.pages.results.count, total, "de"))).toBeInTheDocument();
     expect(list.mock.lastCall?.[0]).toMatchObject({ older: { hasMore: capped, rowsRead: SAVED_PROMPTS_LOAD_LIMIT } });
     expect(client.reads[0].range).toEqual([0, SAVED_PROMPTS_LOAD_LIMIT]);
+  });
+
+  it.each([
+    ["ohne Prompts", []],
+    ["mit Prompts", [saved(1)]],
+  ])("bietet %s den Import einer Datei an", async (_case, rows) => {
+    client = tablesClient({ tables: { saved_prompts: rows } });
+    render(await openPage());
+    expect(screen.getByRole("button", { name: de.prompts.import.open })).toBeInTheDocument();
   });
 
   it("wirft bei einem Lesefehler, statt 'noch nichts gespeichert' zu zeigen", async () => {

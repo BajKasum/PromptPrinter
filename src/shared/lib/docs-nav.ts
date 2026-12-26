@@ -82,8 +82,8 @@ export const DOCS_GROUPS: DocGroup[] = [
         slug: "saved-prompts",
         title: "Saving prompts",
         summary:
-          "One click puts a good prompt in Saved prompts: find it again, fill it in, develop it in versions, export it.",
-        updated: "2026-12-25",
+          "One click puts a good prompt in Saved prompts: find it again, fill it in, develop it in versions, export and import it.",
+        updated: "2026-12-26",
       },
     ],
   },

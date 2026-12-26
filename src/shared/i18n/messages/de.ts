@@ -715,9 +715,9 @@ export const de = {
     },
     savedPrompts: {
       title: "Gespeicherte Prompts",
-      subtitle: "Jeder Prompt, den du aus einem Chat gesichert hast, an einem Ort.",
+      subtitle: "Jeder Prompt, den du aus einem Chat gesichert oder aus einer Datei importiert hast, an einem Ort.",
       noneBody:
-        "Wenn Finn dir im Chat einen Prompt schreibt, sicherst du ihn mit „Speichern“ hierher. Den Namen nehme ich aus dem Prompt selbst, ändern kannst du ihn jederzeit.",
+        "Wenn Finn dir im Chat einen Prompt schreibt, sicherst du ihn mit „Speichern“ hierher. Den Namen nehme ich aus dem Prompt selbst, ändern kannst du ihn jederzeit. Einen Prompt, den du schon als Datei hast, importierst du oben.",
     },
     settings: {
       title: "Einstellungen",
@@ -921,6 +921,27 @@ export const de = {
     startFrom: "Als Ausgangspunkt nutzen",
     startFromLabel: "Neuen Chat mit „{title}“ als Ausgangspunkt beginnen",
     startFromPrefix: "Pass diesen Prompt an:",
+    import: {
+      open: "Prompt importieren",
+      fileLabel: "Prompt-Datei wählen",
+      hint: "So wird der Prompt gespeichert. Den Titel kannst du noch ändern.",
+      titleField: "Titel",
+      preview: "Vorschau des Prompts",
+      saving: "Wird gespeichert…",
+      saveFailed: "Der Prompt wurde nicht gespeichert. Bitte versuch es erneut.",
+      full: "Für weitere Prompts ist kein Platz mehr. Lösch gespeicherte Prompts, die du nicht mehr brauchst, und versuch es dann erneut.",
+      failedTitle: "Diese Datei geht nicht",
+      otherFile: "Andere Datei wählen",
+      failures: {
+        type: "Ich lese Dateien mit der Endung .prompt.md, .md oder .txt.",
+        fileSize: "Die Datei ist zu gross, höchstens {size}.",
+        notText: "Die Datei enthält keinen lesbaren Text. Speichere sie als Text in UTF-8.",
+        empty: "In der Datei steht kein Prompt.",
+        header: "Der Kopf der Datei ist beschädigt. Er beginnt und endet mit einer Zeile aus drei Strichen (---), dazwischen stehen Angaben wie title.",
+        tooLong: "Der Prompt ist zu lang, höchstens {chars} Zeichen.",
+        unreadable: "Die Datei liess sich nicht lesen. Bitte versuch es erneut.",
+      },
+    },
     edit: {
       open: "Text bearbeiten",
       label: "Text von „{title}“ bearbeiten",

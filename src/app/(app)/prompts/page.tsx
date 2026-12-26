@@ -4,6 +4,7 @@ import { MessageSquare } from "lucide-react";
 import { Button } from "@/shared/ui/button";
 import { AnimatedMascot } from "@/shared/brand/animated-mascot";
 import { FadeIn } from "@/shared/motion/fade-in";
+import { ImportPrompt } from "@/features/prompts/components/import-prompt";
 import { SavedPromptLibrary } from "@/features/prompts/components/saved-prompt-library";
 import { createClient } from "@/server/supabase/server";
 import { getSessionUser } from "@/server/session";
@@ -19,6 +20,19 @@ export const dynamic = "force-dynamic";
 
 export async function generateMetadata() {
   return { title: (await getT()).meta.savedPrompts };
+}
+
+/** Heading with the import beside it, on a phone below it. */
+function PageHeader({ title, line, userId }: { title: string; line: string; userId: string }) {
+  return (
+    <div className="mb-8 flex flex-col items-start gap-4 sm:flex-row sm:items-end sm:justify-between">
+      <div>
+        <h1 className="text-[32px] md:text-[40px] leading-[1.05] tracking-[-0.03em] font-semibold text-foreground">{title}</h1>
+        <p className="mt-1.5 text-[14px] text-secondary">{line}</p>
+      </div>
+      <ImportPrompt userId={userId} />
+    </div>
+  );
 }
 
 // The project-independent saved-prompt library (QA finding N-1, built per
@@ -83,12 +97,7 @@ export default async function SavedPromptsPage({
     return (
       <div className="mx-auto max-w-[900px]">
         <FadeIn>
-          <div className="mb-8">
-            <h1 className="text-[32px] md:text-[40px] leading-[1.05] tracking-[-0.03em] font-semibold text-foreground">
-              {t.pages.savedPrompts.title}
-            </h1>
-            <p className="mt-1.5 text-[14px] text-secondary">{t.pages.savedPrompts.subtitle}</p>
-          </div>
+          <PageHeader title={t.pages.savedPrompts.title} line={t.pages.savedPrompts.subtitle} userId={user.id} />
           <div className="card-surface p-8 text-center">
             <AnimatedMascot state="waiting" size={72} priority className="mx-auto mb-3" />
             <p className="text-[14px] font-semibold text-foreground">
@@ -112,14 +121,11 @@ export default async function SavedPromptsPage({
   return (
     <div className="mx-auto max-w-[900px]">
       <FadeIn>
-        <div className="mb-8">
-          <h1 className="text-[32px] md:text-[40px] leading-[1.05] tracking-[-0.03em] font-semibold text-foreground">
-            {t.pages.savedPrompts.title}
-          </h1>
-          <p className="mt-1.5 text-[14px] text-secondary">
-            {plural(t.pages.results.count, hasMore ? (count ?? prompts.length) : prompts.length, locale)}
-          </p>
-        </div>
+        <PageHeader
+          title={t.pages.savedPrompts.title}
+          line={plural(t.pages.results.count, hasMore ? (count ?? prompts.length) : prompts.length, locale)}
+          userId={user.id}
+        />
       </FadeIn>
 
       <FadeIn delay={0.06}>

@@ -114,6 +114,8 @@ export default function Page() {
         system message; otherwise the whole prompt is in one message, just as Finn wrote it.
       </p>
 
+      <ImportSection />
+
       <h2>Can I export a prompt as a PDF?</h2>
       <p>
         Yes, a saved prompt can be exported as a PDF, handy for passing it on or
@@ -122,11 +124,10 @@ export default function Page() {
 
       <h2>Does saving create other documents automatically?</h2>
       <p>
-        Saving creates no package of several documents, no product plan and no
-        automatically generated collection. PromptPrinter doesn&apos;t generate
-        anything in the background or without you doing something. There&apos;s
-        exactly one way to a saved prompt, and you take it deliberately: you
-        see the prompt, you like it, you save it.
+        Saving creates no package of several documents, no product plan and no automatically generated
+        collection. PromptPrinter doesn&apos;t generate anything in the background or without you doing
+        something. Every saved prompt is one you chose yourself: you see it in the chat or in the preview of a
+        file, you like it, you save it.
       </p>
 
       <h2>Does Finn know my saved prompts?</h2>
@@ -146,5 +147,26 @@ export default function Page() {
         also download any answer as a Markdown file.
       </p>
     </DocsShell>
+  );
+}
+
+function ImportSection() {
+  return (
+    <>
+      <h2>Can I import a prompt from a file?</h2>
+      <p>
+        Yes, with <strong>Import prompt</strong> at the top of your saved prompts. Choose a{" "}
+        <code>.prompt.md</code>, <code>.md</code> or <code>.txt</code> file and you see a preview first: the
+        title, which you can still change, and the text. Nothing is saved until you click{" "}
+        <strong>Save</strong>. The file is read in your browser and isn&apos;t sent to a model.
+      </p>
+      <p>
+        From a <code>.prompt.md</code> file, PromptPrinter takes the title from the header, turns variables
+        such as <code>{"{{your_name}}"}</code> back into placeholders in square brackets, and puts a system
+        message in front of the prompt as its first paragraph. Without a header, the whole file is the
+        prompt and the title comes from its first line. The file can be up to 256 KB, the prompt up to
+        40,000 characters.
+      </p>
+    </>
   );
 }
