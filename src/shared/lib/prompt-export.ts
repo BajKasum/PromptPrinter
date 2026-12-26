@@ -1,5 +1,5 @@
 import { filledValue, findPlaceholders, mapPlaceholders, type PlaceholderFill } from "@/shared/lib/placeholders";
-import { cutText } from "@/shared/lib/storable-text";
+import { fileBaseName, slug } from "@/shared/lib/file-name";
 
 // Export of a saved prompt for developers: as a request to a model interface (JSON, curl, Python, JavaScript) or as a `.prompt.md`
 // file with a YAML header. Pure, without network: the functions only build text.
@@ -51,18 +51,6 @@ export type PromptExportInput = {
 };
 
 export type TemplateVariable = { name: string; label: string };
-
-const GERMAN_LETTERS: Record<string, string> = { ä: "ae", ö: "oe", ü: "ue", ß: "ss", Ä: "Ae", Ö: "Oe", Ü: "Ue" };
-
-function slug(text: string, separator: string): string {
-  return text
-    .replace(/[äöüßÄÖÜ]/g, (c) => GERMAN_LETTERS[c])
-    .normalize("NFKD")
-    .replace(/\p{M}/gu, "")
-    .toLowerCase()
-    .replace(/[^\p{L}\p{N}]+/gu, separator)
-    .replace(new RegExp(`^${separator}+|${separator}+$`, "g"), "");
-}
 
 /** A placeholder's variable name: "[Name des Vermieters]" becomes `name_des_vermieters`. */
 export function variableName(label: string): string {
@@ -286,6 +274,5 @@ export function exportPromptFile(input: PromptExportInput): string {
 
 /** File name from the title: "Brief an den Vermieter" becomes `brief-an-den-vermieter.prompt.md`. */
 export function promptFileName(title: string): string {
-  const base = cutText(slug(title, "-"), 60).replace(/-+$/, "");
-  return `${base || "prompt"}.prompt.md`;
+  return `${fileBaseName(title, "prompt")}.prompt.md`;
 }

@@ -4,6 +4,7 @@ import { Star } from "lucide-react";
 import { HoverPrefetchLink } from "@/shared/ui/hover-prefetch-link";
 import { cn } from "@/shared/lib/utils";
 import { useT } from "@/shared/i18n/provider";
+import { ChatRowMenu, useChatRowMenu } from "@/features/chat/components/chat-row-menu";
 
 // The chat and project lists of the app navigation, once for sidebar and mobile drawer. Here stands when a row counts as active
 // and how it looks; the two views give only row height, font size and the closing.
@@ -38,25 +39,43 @@ export function ChatNavList({ items, pathname, rowClassName, onNavigate }: ListP
   const t = useT();
   if (items.length === 0) return <EmptyHint>{t.shell.firstChatHint}</EmptyHint>;
 
-  return items.map((c) => {
-    const active = pathname === `/chats/${c.id}`;
-    return (
+  return items.map((c) => (
+    <ChatNavRow
+      key={c.id}
+      chat={c}
+      active={pathname === `/chats/${c.id}`}
+      rowClassName={rowClassName}
+      onNavigate={onNavigate}
+    />
+  ));
+}
+
+function ChatNavRow({
+  chat,
+  active,
+  rowClassName,
+  onNavigate,
+}: Pick<ListProps, "rowClassName" | "onNavigate"> & { chat: SidebarChat; active: boolean }) {
+  const menu = useChatRowMenu();
+  return (
+    <div className="group relative" onContextMenu={menu.onContextMenu}>
       <HoverPrefetchLink
-        key={c.id}
-        href={`/chats/${c.id}`}
+        href={`/chats/${chat.id}`}
         onClick={onNavigate}
-        title={c.title}
+        title={chat.title}
         aria-current={active ? "page" : undefined}
         className={cn(
-          "block truncate rounded-md pl-3.5 pr-3 transition-colors",
+          // On the right there is room for the menu button wherever it is visible.
+          "block truncate rounded-md pl-3.5 pr-9 transition-colors md:pointer-fine:pr-3 md:pointer-fine:group-focus-within:pr-9 md:pointer-fine:group-hover:pr-9",
           rowClassName,
           active ? ACTIVE_ROW : INACTIVE_ROW
         )}
       >
-        {c.title}
+        {chat.title}
       </HoverPrefetchLink>
-    );
-  });
+      <ChatRowMenu chat={chat} menu={menu} className="absolute inset-y-0 right-1 my-auto h-7 w-7" />
+    </div>
+  );
 }
 
 export function ProjectNavList({

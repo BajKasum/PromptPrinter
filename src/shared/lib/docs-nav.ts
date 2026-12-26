@@ -57,7 +57,7 @@ export const DOCS_GROUPS: DocGroup[] = [
         title: "The finished prompt",
         summary:
           "Copy, export, refine: what the prompt contains and how to change it without starting over.",
-        updated: "2026-11-30",
+        updated: "2026-12-26",
       },
     ],
   },
@@ -114,7 +114,7 @@ export const DOCS_GROUPS: DocGroup[] = [
         title: "Account and data",
         summary:
           "Changing your password or email address, the second factor, ways to sign in, what is stored, how to download your data and how to delete your account completely.",
-        updated: "2026-12-20",
+        updated: "2026-12-26",
       },
       {
         slug: "terminal-and-mcp",
