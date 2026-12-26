@@ -11,6 +11,23 @@ verschobene Datei zeigt auf ihren neuen Ort (`src/server/llm.ts` → `src/server
 
 ---
 
+## 2026-12-26: Ganzer Chat als Markdown (#555)
+
+Bisher liess sich nur eine einzelne Antwort herunterladen. Jede Chat-Zeile (Sidebar, Handy-Drawer, `/chats`, Chats eines Projekts) hat
+jetzt ein Menü mit "Als .md herunterladen", per Rechtsklick und per "…"-Knopf (`chat-row-menu.tsx`).
+
+- **Vollständig oder gar nicht:** Die Chat-Seite liest höchstens 300 Nachrichten, der Export alle, in Seiten zu 1000
+  (`read-whole-chat.ts`). Das Ende bestimmt die Anzahl aus der Datenbank, nicht eine kurze Seite: Ein Server mit kleinerer Zeilengrenze
+  hätte den Chat sonst unbemerkt gekürzt. Scheitert eine Seite, gibt es eine Meldung und keine halbe Datei, ebenso bei einem Chat ohne
+  Nachrichten.
+- **Inhalt:** KI-Kennzeichnung, Titel, jede Nachricht unter "Du" oder "Finn", Anhänge mit Namen. Ein offener Codeblock einer gekürzten
+  Antwort wird geschlossen, er verschluckte sonst alles danach.
+- **Menü:** Kein ARIA-Menü, sondern ein kleines Fenster mit gewöhnlichen Knöpfen wie im Konto-Menü, über `useModal`: So gehören Escape
+  und Tab im Drawer nur dem Menü. Es bleibt offen, bis die Datei da ist; der zweite Klick eines Doppelklicks öffnete sonst den Chat darunter.
+- **"…" ist nur versteckt, wo eine Maus ihn hervorholt** (`pointer-fine`): Ein Tablet zeigt die Sidebar, kennt aber kein Hover, und iOS
+  meldet langes Drücken nicht als Rechtsklick.
+- `slug` liegt jetzt in `shared/lib/file-name.ts`, gemeinsam mit dem Export gespeicherter Prompts.
+
 ## 2026-12-26: PromptPrinter lässt sich als App installieren (#549, PR #611)
 
 Beitrag von AnkitPorwal04, geprüft und gemergt.

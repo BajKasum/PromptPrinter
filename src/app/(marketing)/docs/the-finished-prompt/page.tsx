@@ -43,6 +43,12 @@ export default function Page() {
         with your notes or next to the code in your repo.
       </p>
       <p>
+        To keep a whole chat, right-click it in the sidebar or in the chat list,
+        or tap the <strong>…</strong> next to it, and choose{" "}
+        <strong>Download as .md</strong>. The file holds every message in order;
+        attachments are listed by name.
+      </p>
+      <p>
         You can also keep the prompt in your{" "}
         <Link href="/docs/saved-prompts">saved prompts</Link> and find it again
         later.

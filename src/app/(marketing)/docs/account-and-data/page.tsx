@@ -168,8 +168,8 @@ export default function Page() {
       </p>
       <p>
         This is final and can&apos;t be undone. If you want to keep something,
-        download your data first (see above); you can also download any single
-        answer as Markdown.
+        download your data first (see above); you can also download a whole
+        chat or any single answer as Markdown.
       </p>
 
       <h2>Who do I contact with questions about my data?</h2>

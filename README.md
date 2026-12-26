@@ -128,7 +128,7 @@ How good the prompts get depends on the model you pick. Small local models have 
   then knows the framework, database, design system and conventions.
 - **Saved prompts as templates.** Keep good prompts, in a project or on their own, and share one by link. Fill in
   a saved prompt's placeholders right there (also on a shared link), or start a new chat from it to adapt it. Any
-  prompt in the chat also downloads as a Markdown file.
+  prompt in the chat also downloads as a Markdown file, and so does a whole chat from the chat list.
 - **Versions.** Saving again from the same chat, or from a chat started from a saved prompt, asks whether the text
   becomes a new version or a new prompt. You can also edit a saved prompt's text directly. Every version is kept:
   compare two of them word by word and restore an old one, which comes back as the newest version. The database
