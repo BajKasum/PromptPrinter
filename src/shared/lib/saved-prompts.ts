@@ -101,7 +101,13 @@ export function mapSavedPromptRows(
     .filter((p) => p.content.trim().length > 0);
 }
 
-const TITLE_MAX = 72;
+/** This long a title taken from a text may become. */
+export const TITLE_MAX = 72;
+
+/** A title in at most TITLE_MAX characters, a cut one ends in an ellipsis. */
+export function shortTitle(title: string): string {
+  return title.length > TITLE_MAX ? `${cutText(title, TITLE_MAX - 1).trimEnd()}…` : title;
+}
 
 /**
  * A short, human title from the prompt's first meaningful line, stripped of a
@@ -119,5 +125,5 @@ export function derivePromptTitle(content: string, fallbackTitle = "Gespeicherte
     .replace(/^[-*]\s+/, "")
     .trim();
   if (clean.length === 0) return fallbackTitle;
-  return clean.length > TITLE_MAX ? `${cutText(clean, TITLE_MAX - 1).trimEnd()}…` : clean;
+  return shortTitle(clean);
 }
