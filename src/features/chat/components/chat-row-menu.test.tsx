@@ -129,6 +129,13 @@ describe("ChatRowMenu", () => {
     expect(range).not.toHaveBeenCalled();
   });
 
+  it("closes on a right-click beside it, instead of opening again there", async () => {
+    render(<Row />);
+    rightClick(screen.getByRole("link"));
+    expect(rightClick(dialog()!.parentElement!)).toBe(true);
+    expect(dialog()).not.toBeInTheDocument();
+  });
+
   it("starts one download on a double click and stays open until it is done", async () => {
     let answer: (value: unknown) => void = () => {};
     range.mockReturnValue(new Promise((resolve) => (answer = resolve)));
