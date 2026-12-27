@@ -5,6 +5,7 @@ import { AnimatedMascot } from "@/shared/brand/animated-mascot";
 import { Button } from "@/shared/ui/button";
 import { GithubIcon } from "@/shared/ui/github-icon";
 import { AgentSetup } from "@/features/marketing/components/agent-setup";
+import { ClosingInvite } from "@/features/marketing/components/closing-invite";
 import { PageHeader } from "@/features/marketing/components/page-header";
 import { Step, StepBody, StepCode, StepList } from "@/features/marketing/components/step-list";
 import { TerminalWindow } from "@/features/marketing/components/terminal-window";
@@ -158,24 +159,14 @@ export default function McpPage() {
         </div>
       </section>
 
-      <section className="container-x pb-24 md:pb-32">
-        <FadeIn>
-          <div className="mx-auto flex max-w-3xl flex-col items-center gap-5 text-center">
-            <AnimatedMascot state="helping" motion="float" size={96} alt="" />
-            <h2 className="text-balance text-[26px] font-semibold leading-[1.15] tracking-[-0.02em] text-foreground md:text-[32px]">
-              No account yet? Create one and off you go.
-            </h2>
-            <div className="flex flex-wrap justify-center gap-3">
-              <Button asChild variant="primary">
-                <Link href="/signup">Create account</Link>
-              </Button>
-              <Button asChild variant="ghost">
-                <Link href="/skill">Rather the /pp skill</Link>
-              </Button>
-            </div>
-          </div>
-        </FadeIn>
-      </section>
+      <ClosingInvite mascot="helping" motion="float" title="No account yet? Create one and off you go.">
+        <Button asChild variant="primary">
+          <Link href="/signup">Create account</Link>
+        </Button>
+        <Button asChild variant="ghost">
+          <Link href="/skill">Rather the /pp skill</Link>
+        </Button>
+      </ClosingInvite>
     </>
   );
 }

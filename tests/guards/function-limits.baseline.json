@@ -62,16 +62,16 @@
     "Page": {"lines":[175]}
   },
   "src/app/(marketing)/mcp/page.tsx": {
-    "McpPage": {"lines":[140]}
+    "McpPage": {"lines":[131]}
   },
   "src/app/(marketing)/open-source/page.tsx": {
     "OpenSourcePage": {"lines":[123]}
   },
   "src/app/(marketing)/skill/page.tsx": {
-    "SkillPage": {"lines":[114]}
+    "SkillPage": {"lines":[105]}
   },
   "src/app/(marketing)/terminal/page.tsx": {
-    "TerminalPage": {"lines":[149]}
+    "TerminalPage": {"lines":[140]}
   },
   "src/app/api/cli/me/route.ts": {
     "GET": {"complexity":[21]}
