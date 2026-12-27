@@ -5,6 +5,7 @@ import { FadeIn } from "@/shared/motion/fade-in";
 import { AnimatedMascot } from "@/shared/brand/animated-mascot";
 import { Button } from "@/shared/ui/button";
 import { GithubIcon } from "@/shared/ui/github-icon";
+import { AgentSetup } from "@/features/marketing/components/agent-setup";
 import { PageHeader } from "@/features/marketing/components/page-header";
 import { InstallSteps } from "@/features/marketing/components/step-list";
 import {
@@ -16,6 +17,7 @@ import {
   SKILL_ZIP_SHA256,
   SKILL_ZIP_URL,
 } from "@/features/marketing/lib/skill-data";
+import { skillSetupPrompt } from "@/features/marketing/lib/agent-setup-prompts";
 import { pageMetadata } from "@/shared/lib/page-metadata";
 
 export const metadata: Metadata = pageMetadata({
@@ -40,6 +42,8 @@ export default function SkillPage() {
           </>
         }
       />
+
+      <AgentSetup prompt={skillSetupPrompt()} hint="Paste it into Claude Code, and it installs the skill for you." />
 
       <div className="container-x pb-16 md:pb-20">
         <FadeIn>

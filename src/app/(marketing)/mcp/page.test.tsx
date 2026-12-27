@@ -1,6 +1,7 @@
 import { render, screen, within } from "@testing-library/react";
 import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
 import McpPage from "./page";
+import { mcpSetupPrompt } from "@/features/marketing/lib/agent-setup-prompts";
 import { cliStartCommand, mcpSetup } from "@/features/marketing/lib/terminal-data";
 
 describe("Seite /mcp", () => {
@@ -37,5 +38,14 @@ describe("Seite /mcp", () => {
       setup.claudeCode,
       setup.claudeDesktop,
     ]);
+  });
+
+  it("zeigt den Knopf 'Copy prompt' zwischen Überschrift und Kasten, mit dem Prompt dieser Seite zum Lesen", () => {
+    const { container } = render(<McpPage />);
+    const button = screen.getByRole("button", { name: "Copy prompt" });
+    const follows = (a: Element, b: Element) => Boolean(a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING);
+    expect(follows(screen.getByRole("heading", { level: 1 }), button)).toBe(true);
+    expect(follows(button, screen.getByRole("region", { name: "How to set it up" }))).toBe(true);
+    expect([...container.querySelectorAll("details pre")].map((pre) => pre.textContent)).toEqual([mcpSetupPrompt()]);
   });
 });

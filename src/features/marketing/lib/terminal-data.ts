@@ -15,6 +15,8 @@ export const CLI_REPO_URL = "https://github.com/BajKasum/PromptPrinter";
 export const CLI_SOURCE_URL = `${CLI_REPO_URL}/tree/main/cli`;
 export const CLI_PACKAGE = "promptprinter";
 export const CLI_NODE_MIN = 22;
+/** The program without installing it, only while the package is on npm. */
+export const CLI_NPX_COMMAND = `npx ${CLI_PACKAGE}`;
 
 /** The placeholder for the program's folder in the cloned repo. */
 export const CLI_PATH_PLACEHOLDER = "/path/to/PromptPrinter/cli";
@@ -26,7 +28,7 @@ export function cliInstallSteps(published: boolean = NPM_PUBLISHED): InstallStep
     return [
       {
         title: "Install",
-        body: `Node ${CLI_NODE_MIN} or newer, then install it once, globally. Without installing, npx ${CLI_PACKAGE} works too.`,
+        body: `Node ${CLI_NODE_MIN} or newer, then install it once, globally. Without installing, ${CLI_NPX_COMMAND} works too.`,
         code: `npm install -g ${CLI_PACKAGE}`,
       },
       {

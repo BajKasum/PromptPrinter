@@ -25,6 +25,13 @@ export const SKILL_ZIP_URL = `/skill/${SKILL_ZIP_FILENAME}`;
  */
 export const SKILL_ZIP_SHA256 = "25ee9101377a220e4548ae7ef97cf5cd8ad8280ba7c65608e66d92b4dbc01b52";
 
+/** What the installer needs, and the command that starts it in the unpacked folder. */
+export const SKILL_NODE_MIN = 22;
+export const SKILL_INSTALL_COMMAND = "node install.mjs";
+/** Where Claude Code finds the skill afterwards. */
+export const SKILL_FOLDER = "~/.claude/skills/pp";
+export const SKILL_EXAMPLE = "/pp Lock sign-in after five failed attempts";
+
 export const SKILL_CARDS = [
   {
     mascot: "researching",
@@ -50,12 +57,12 @@ export const SKILL_INSTALL_STEPS = [
   },
   {
     title: "Install",
-    body: "Start the installer in the unpacked folder (Node 22 or newer). It puts the skill into ~/.claude/skills/pp. You can also do it by hand: copy the pp/ folder there.",
-    code: "node install.mjs",
+    body: `Start the installer in the unpacked folder (Node ${SKILL_NODE_MIN} or newer). It puts the skill into ${SKILL_FOLDER}. You can also do it by hand: copy the pp/ folder there.`,
+    code: SKILL_INSTALL_COMMAND,
   },
   {
     title: "Use it",
     body: "In Claude Code, type /pp and what should happen next.",
-    code: "/pp Lock sign-in after five failed attempts",
+    code: SKILL_EXAMPLE,
   },
 ] as const;

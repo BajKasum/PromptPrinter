@@ -1,6 +1,7 @@
 import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
 import { render, screen, within } from "@testing-library/react";
 import SkillPage from "./page";
+import { skillSetupPrompt } from "@/features/marketing/lib/agent-setup-prompts";
 import {
   SKILL_SOURCE_URL,
   SKILL_ZIP_FILENAME,
@@ -99,5 +100,14 @@ describe("Seite /skill", () => {
     const text = container.textContent ?? "";
     expect(text).not.toMatch(/Lovable|Cursor|\bv0\b|Vibe/i);
     expect(text).not.toMatch(/€|\bEUR\b|\bCHF\b|\bUSD\b/);
+  });
+
+  it("zeigt den Knopf 'Copy prompt' zwischen Überschrift und Kasten, mit dem Prompt dieser Seite zum Lesen", () => {
+    const { container } = render(<SkillPage />);
+    const button = screen.getByRole("button", { name: "Copy prompt" });
+    const follows = (a: Element, b: Element) => Boolean(a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING);
+    expect(follows(screen.getByRole("heading", { level: 1 }), button)).toBe(true);
+    expect(follows(button, screen.getByRole("region", { name: "How to get it" }))).toBe(true);
+    expect([...container.querySelectorAll("details pre")].map((pre) => pre.textContent)).toEqual([skillSetupPrompt()]);
   });
 });
