@@ -110,7 +110,7 @@ export default function TerminalPage() {
               Without an account, with a free model
             </h2>
             <p className="mt-3 text-[15px] leading-[1.65] text-secondary">
-              Mit <code className="rounded border border-border bg-surface px-1.5 py-0.5 text-[14px] text-foreground">--local</code>{" "}
+              With <code className="rounded border border-border bg-surface px-1.5 py-0.5 text-[14px] text-foreground">--local</code>{" "}
               you don&apos;t need an account with me. I then run on a model on your own computer, and what you
               type only goes to the server you choose, not to PromptPrinter. How good the prompts get depends on
               the model. The MCP server needs an account.
