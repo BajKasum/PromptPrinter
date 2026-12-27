@@ -6,6 +6,7 @@ import { fmt } from "@/shared/i18n/format";
 import { I18nProvider } from "@/shared/i18n/provider";
 import { LOCALES, LOCALE_NAMES } from "@/shared/i18n/locales";
 import { de } from "@/shared/i18n/messages/de";
+import { onNewChat } from "@/shared/lib/new-chat-signal";
 import { en } from "@/shared/i18n/messages/en";
 import { CommandPalette } from "./command-palette";
 
@@ -67,9 +68,13 @@ beforeEach(() => {
 });
 
 describe("CommandPalette: Aktionen (#550)", () => {
-  it("Neuer Chat führt auf seine Seite", async () => {
+  it("Neuer Chat führt auf seine Seite und meldet sich beim offenen Chat, der privat sein kann (#560)", async () => {
+    const heard = vi.fn();
+    const stop = onNewChat(heard);
     await run("neuer chat", de.nav.newChat);
+    stop();
     expect(push).toHaveBeenCalledWith("/chats/new");
+    expect(heard).toHaveBeenCalledTimes(1);
   });
 
   it("Neues Projekt öffnet den Dialog mit dem Namensfeld, Abbrechen gibt den Fokus zurück", async () => {
