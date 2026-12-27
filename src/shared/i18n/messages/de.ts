@@ -115,6 +115,16 @@ export const de = {
       "Diese Antwort ist da, konnte aber gerade nicht gespeichert werden, bei einem Neuladen geht sie verloren.",
     connectionDropped:
       "Die Verbindung ist mitten in der Antwort abgebrochen. Lade die Seite neu, die Antwort ist eventuell schon gespeichert.",
+    private: {
+      button: "Privater Chat",
+      hint: "Chatten, ohne dass etwas gespeichert wird",
+      notice:
+        "Dieser Chat ist privat: PromptPrinter speichert ihn nicht. Er ist weg, sobald du die Seite neu lädst oder verlässt.",
+      stays:
+        "Deine Nachrichten gehen trotzdem an den KI-Anbieter, zusammen mit dem, was unter „Über mich“ steht. Limits und Gratis-Prompts zählen wie sonst.",
+      connectionDropped:
+        "Die Verbindung ist mitten in der Antwort abgebrochen. Ein privater Chat wird nicht gespeichert, lade die Seite also nicht neu. Erzeuge die Antwort noch einmal.",
+    },
     streamEnded: "Die Verbindung ist abgebrochen, bevor eine Antwort kam. Bitte versuch es noch einmal.",
     truncated: "Gekürzt: Diese Antwort ist nicht zu Ende geschrieben.",
     truncatedAdvice: "Erzeuge sie neu oder bitte mich um eine kürzere Fassung.",

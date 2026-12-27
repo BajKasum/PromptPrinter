@@ -111,6 +111,16 @@ export const es: Messages = {
       "Esta respuesta está aquí, pero ahora mismo no se ha podido guardar. Si recargas la página, se perderá.",
     connectionDropped:
       "La conexión se cortó en mitad de la respuesta. Recarga la página, puede que la respuesta ya esté guardada.",
+    private: {
+      button: "Chat privado",
+      hint: "Chatear sin guardar nada",
+      notice:
+        "Este chat es privado: PromptPrinter no lo guarda. Desaparece en cuanto recargas o abandonas la página.",
+      stays:
+        "Tus mensajes se envían igualmente al proveedor de IA, junto con lo que escribiste en «Sobre mí». Los límites y los prompts gratis cuentan como siempre.",
+      connectionDropped:
+        "La conexión se cortó en mitad de la respuesta. Un chat privado no se guarda, así que no recargues la página. Genera la respuesta de nuevo.",
+    },
     streamEnded: "La conexión se cortó antes de que llegara una respuesta. Inténtalo de nuevo.",
     truncated: "Respuesta cortada: no está terminada.",
     truncatedAdvice: "Regénerala o pídeme una versión más corta.",

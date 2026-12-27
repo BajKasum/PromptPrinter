@@ -7,6 +7,7 @@ import { useTheme } from "next-themes";
 import { CircleHelp, FolderPlus, Globe, MessageSquare, Moon, Sun, type LucideIcon } from "lucide-react";
 import type { Shortcut } from "@/shell/lib/shortcuts";
 import { useLocale, useT } from "@/shared/i18n/provider";
+import { announceNewChat } from "@/shared/lib/new-chat-signal";
 import { fmt } from "@/shared/i18n/format";
 import { LOCALES, LOCALE_NAMES } from "@/shared/i18n/locales";
 import { useChangeLocale } from "@/shared/i18n/use-change-locale";
@@ -45,9 +46,13 @@ export function usePaletteActions({
       close();
       act();
     };
+    const startNewChat = () => {
+      go("/chats/new");
+      announceNewChat();
+    };
     const actions: Omit<PaletteCommand, "group">[] = [
       // One entry point, not two: there is only one chat (REDESIGN.md, Phase 2).
-      { id: "new-chat", label: t.nav.newChat, Icon: MessageSquare, perform: () => go("/chats/new") },
+      { id: "new-chat", label: t.nav.newChat, Icon: MessageSquare, perform: startNewChat },
       { id: "new-project", label: t.projects.newProject, Icon: FolderPlus, perform: stay(newProject) },
       {
         id: "switch-theme",

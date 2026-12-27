@@ -23,6 +23,8 @@ export type Msg = {
   content: string;
   /** Photos and files a user message brought along. */
   attachments?: AttachmentView[];
+  /** Private chat only: the files themselves, in memory. No server has a copy, so every turn sends them again (private-chat.ts). */
+  files?: DraftAttachment[];
   /** A reply that is not complete (`done.truncated`). Only in the running view (truncated-replies.ts). */
   truncated?: boolean;
 };

@@ -1,4 +1,5 @@
 import type { Msg } from "@/features/chat/lib/chat-wire";
+import type { Privacy } from "@/features/chat/lib/private-chat";
 
 // A chat turn's state as a reducer. runChatTurn reports events ("started", "delta", "failed", …), and what follows from them for the
 // interface is in one place and runs without React (turn-state.test.ts).
@@ -10,6 +11,7 @@ export type TurnState = {
   messages: Msg[];
   input: string;
   conversationId: string | undefined;
+  privacy: Privacy;
   /** The request is running. A finished turn whose text is still being written holds `pending`. */
   loading: boolean;
   error: string | null;
@@ -48,6 +50,7 @@ export type FailurePresentation =
 
 export type TurnAction =
   | { type: "inputChanged"; value: string }
+  | { type: "privacySwitched"; on: boolean }
   | { type: "keyNoticeDismissed" }
   | { type: "consentNoticeDismissed" }
   /** A turn begins: `next` is the history as it should look after the turn. */
@@ -84,6 +87,7 @@ export function initialTurnState(args: {
     messages: args.messages ?? [],
     input: args.input ?? "",
     conversationId: args.conversationId,
+    privacy: "off",
     loading: false,
     error: null,
     retryAfter: null,
@@ -102,7 +106,14 @@ export function initialTurnState(args: {
 type Reducers = { [A in TurnAction as A["type"]]: (state: TurnState, action: A) => TurnState };
 
 const reducers: Reducers = {
-  inputChanged: (s, a) => ({ ...s, input: a.value }),
+  inputChanged: (s, a) => ({ ...s, input: a.value, privacy: s.privacy === "leftover" && !a.value ? "off" : s.privacy }),
+  // Only while the chat is empty: what a normal chat has stored stays stored, and a private one would be stored with its next turn. The
+  // id of a failed first turn goes, a prompt saved in private must not point to a chat.
+  privacySwitched: (s, a) => {
+    if (s.messages.length > 0 || s.loading) return s;
+    if (a.on) return { ...s, privacy: "on", conversationId: undefined };
+    return { ...s, privacy: s.privacy !== "off" && s.input ? "leftover" : "off" };
+  },
   keyNoticeDismissed: (s) => ({ ...s, keyRequired: false, keyNoticeReason: null, freePromptsLeft: null }),
   consentNoticeDismissed: (s) => ({ ...s, consentRequired: false }),
   started: (s, a) => ({
