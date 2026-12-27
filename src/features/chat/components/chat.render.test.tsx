@@ -112,7 +112,8 @@ describe("fertige Nachrichten bleiben stehen (#418)", () => {
   });
 
   it("beim Tippen im Eingabefeld: der Verlauf bleibt stehen", async () => {
-    render(<Chat initialMessages={history} initialConversationId="c" />);
+    // With an account, so that saving the draft runs along.
+    render(<Chat userId="u1" initialMessages={history} initialConversationId="c" />);
     reset();
 
     await userEvent.setup().type(screen.getByRole("textbox"), "Noch etwas");

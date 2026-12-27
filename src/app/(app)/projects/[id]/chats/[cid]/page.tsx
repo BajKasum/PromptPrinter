@@ -93,6 +93,7 @@ export default async function ProjectChatPage({ params }: { params: Params }) {
         </div>
       </FadeIn>
       <Chat
+        userId={project.userId}
         projectId={project.id}
         initialMessages={initialMessages}
         initialConversationId={convo.id as string}

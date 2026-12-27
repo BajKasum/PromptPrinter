@@ -88,6 +88,7 @@ export default async function ChatDetailPage({ params }: { params: Params }) {
         </div>
       </FadeIn>
       <Chat
+        userId={user.id}
         initialMessages={initialMessages}
         initialConversationId={convo.id as string}
         savedPrompts={savedPrompts}

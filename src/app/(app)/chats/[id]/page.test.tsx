@@ -41,8 +41,8 @@ vi.mock("@/server/i18n", async () => {
 });
 vi.mock("@/shared/motion/fade-in", () => ({ FadeIn: ({ children }: { children: ReactNode }) => <div>{children}</div> }));
 vi.mock("@/features/chat/components/chat", () => ({
-  Chat: ({ initialConversationId }: { initialConversationId: string }) => (
-    <section aria-label="Chat" data-conversation={initialConversationId} />
+  Chat: ({ userId, initialConversationId }: { userId?: string; initialConversationId: string }) => (
+    <section aria-label="Chat" data-conversation={initialConversationId} data-user={userId ?? ""} />
   ),
 }));
 
@@ -59,6 +59,8 @@ describe("ChatDetailPage", () => {
     render(await page(OWN));
     expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("Eigener Chat");
     expect(screen.getByRole("region", { name: "Chat" })).toHaveAttribute("data-conversation", OWN);
+    // Without the account the chat keeps no unsent text (use-chat-draft.ts).
+    expect(screen.getByRole("region", { name: "Chat" })).toHaveAttribute("data-user", "user-1");
   });
 
   it("öffnet einen fremden Chat nicht, auch wenn RLS die Zeile durchliesse", async () => {

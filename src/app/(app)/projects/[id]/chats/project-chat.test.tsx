@@ -107,6 +107,8 @@ describe("ProjectChatPage", () => {
     expect(loadConversationMessages).toHaveBeenCalledWith(client, "user-1", CHAT);
     expect(loadVersionTarget).toHaveBeenCalledWith(client, "user-1", { conversationId: CHAT });
     expect(chat.mock.lastCall?.[0]).toMatchObject({
+      // Without the account the chat keeps no unsent text (use-chat-draft.ts).
+      userId: "user-1",
       projectId: PROJECT,
       initialConversationId: CHAT,
       needsKey: true,
@@ -171,7 +173,7 @@ describe("NewProjectChatPage", () => {
 
     expect(screen.getAllByRole("heading", { level: 1 })).toHaveLength(1);
     expect(screen.getByRole("link")).toHaveAttribute("href", `/projects/${PROJECT}`);
-    expect(chat.mock.lastCall?.[0]).toMatchObject({ projectId: PROJECT, hasResults: false });
+    expect(chat.mock.lastCall?.[0]).toMatchObject({ userId: "user-1", projectId: PROJECT, hasResults: false });
     expect(chat.mock.lastCall?.[0]).toMatchObject({ initialInput: undefined, fromPromptId: undefined });
   });
 
