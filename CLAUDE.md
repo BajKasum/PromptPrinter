@@ -22,7 +22,7 @@ Zielmodell des Workspace-Umbaus bleibt [REDESIGN.md](docs/REDESIGN.md).
   (Text: Leser, Ton, Länge; Software: Screens, Daten, Login), dann ein fertiger Prompt im Codeblock,
   der in jeder KI läuft. Systemprompt: `src/server/system-prompt.ts` (mit Test; die Regeln nutzt auch der
   Skill `/pp` in `skill/`, wörtlich kopiert die CLI in `cli/`, `cli-contract.test.ts`; Änderungen dort mitprüfen). Streaming per SSE, Antwort neu erzeugen,
-  eigene Frage bearbeiten, Sprachmodus (Web Speech API), Fotos und Dateien als Anhänge (dauerhaft gespeichert). "Über mich" (Einstellungen, `profiles.about_me`, `shared/lib/about-me.ts`) geht als gekennzeichneter Block in jeden Zug (`api/chat/turn.ts`). Am fertigen Prompt: In ChatGPT/Claude öffnen (kopieren, Seite leer öffnen) und Probelauf (`api/test-run`, ohne Finns Systemprompt, nicht gespeichert).
+  eigene Frage bearbeiten, Sprachmodus (Web Speech API), Fotos und Dateien als Anhänge (dauerhaft gespeichert). Ungesendeter Text bleibt je Chat als Entwurf im Browser (`shared/lib/chat-drafts.ts`, 20 Stück, 7 Tage, nie an den Server); jeder Weg, der abmeldet, löscht sie (`clearAllDrafts`). "Über mich" (Einstellungen, `profiles.about_me`, `shared/lib/about-me.ts`) geht als gekennzeichneter Block in jeden Zug (`api/chat/turn.ts`). Am fertigen Prompt: In ChatGPT/Claude öffnen (kopieren, Seite leer öffnen) und Probelauf (`api/test-run`, ohne Finns Systemprompt, nicht gespeichert).
 - **Projekte sind Workspaces:** Anweisungen, Struktur (je nach `projects.type`
   allgemein oder Software, `shared/lib/project-kind.ts`), Dateien, mehrere Chats, das **Gedächtnis**
   (einmalige Analyse von Dateien, bei Software auch eines öffentlichen GitHub-Repos, Tabelle

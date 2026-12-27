@@ -25,5 +25,5 @@ export const LEGAL = {
    * Last update of the legal texts (applies to all five together, incl. /cookies and /acceptable-use), written British-style like the
    * pages. The sitemap reads the date through `isoFromEnglishDate` (shared/lib/english-date.ts), another format breaks the sitemap's test.
    */
-  lastUpdated: "30 November 2026",
+  lastUpdated: "27 December 2026",
 } as const;
