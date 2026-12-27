@@ -6,6 +6,7 @@ import {
   type LlmMessage,
 } from "@/server/llm";
 import { attemptsOf } from "@/server/llm-retry";
+import { textlessError } from "@/server/textless-error";
 import { captureError, logEvent } from "@/shared/lib/observability";
 import {
   completeTurn,
@@ -78,7 +79,8 @@ type ReplyStreamArgs = {
   m: Messages["api"];
   input: ChatRequest;
   uploads: ValidatedAttachment[];
-  opened: OpenedTurn;
+  /** The turn in the database, or null in a private chat: then nothing is stored, replaced or rolled back. */
+  opened: OpenedTurn | null;
   override: Allowance["override"];
   /** The place in the free allowance, or null (own key, admin, single operation). */
   freeTrial?: Allowance["freeTrial"];
@@ -155,7 +157,7 @@ async function finishAborted(args: ReplyStreamArgs, reply: string): Promise<void
   const hasReply = reply.trim().length > 0;
   try {
     if (hasReply) {
-      await completeTurn(supabase, userId, opened.conversationId, reply);
+      if (opened) await completeTurn(supabase, userId, opened.conversationId, reply);
       // If the prompt was already completely there, it is delivered and counts in the free allowance as in finishCompleted. Otherwise a
       // stop shortly after the code block would let every prompt through without being counted.
       const prompt = args.freeTrial ? extractPrompt(reply) : null;
@@ -163,7 +165,7 @@ async function finishAborted(args: ReplyStreamArgs, reply: string): Promise<void
     } else {
       await releaseReservations();
     }
-    if (hasReply || input.supersededMessageIds?.length) {
+    if (opened && (hasReply || input.supersededMessageIds?.length)) {
       await dropOldVersion({
         supabase,
         userId,
@@ -199,8 +201,8 @@ async function finishFailed(
   await releaseReservations();
   // And take the question away again: on a provider error the interface rolls it back and restores the input. If the row stayed, it
   // would stand there again after a reload and a chat consisting only of it would hang in the sidebar. This expressly does NOT apply to an abort.
-  await rollbackTurn(supabase, userId, opened);
-  captureError("chat.turn_failed", err, {
+  if (opened) await rollbackTurn(supabase, userId, opened);
+  captureError("chat.turn_failed", opened ? err : textlessError(err), {
     userId,
     byok: Boolean(override),
     provider: progress.usedProvider,
@@ -215,15 +217,13 @@ async function finishFailed(
 
 // Attach the reply to the already opened turn. The conversation and the question stand since openTurn, only the result is missing
 // here. Persistence failures are surfaced but never block the reply the user is waiting on.
-async function finishCompleted(
+async function storeReply(
   args: ReplyStreamArgs,
-  send: SseWriter["send"],
-  progress: ReplyProgress,
-  telemetry: { startedAt: number; promptChars: number }
-): Promise<void> {
-  const { supabase, userId, input, uploads, opened, override, verifiedProjectId, inheritFrom, attachmentStats } = args;
-  const { reply, mode, usedProvider } = progress;
-  const conversationId: string = opened.conversationId;
+  opened: OpenedTurn,
+  reply: string
+): Promise<{ assistantMessageId: string | null; persistError: string | null }> {
+  const { supabase, userId, input, verifiedProjectId, inheritFrom } = args;
+  const { conversationId } = opened;
   // A stable CODE, never the underlying message (Security-Audit finding
   // M-1). This used to carry err.message straight to the browser, i.e.
   // PostgREST/Postgres text naming constraints, columns and policies —
@@ -250,6 +250,21 @@ async function finishCompleted(
     persistError = "persist_failed";
     captureError("chat.persist_failed", err, { userId, projectId: verifiedProjectId });
   }
+  return { assistantMessageId, persistError };
+}
+
+// The reply is complete: store it (never in a private chat), count it, log it, send `done`.
+async function finishCompleted(
+  args: ReplyStreamArgs,
+  send: SseWriter["send"],
+  progress: ReplyProgress,
+  telemetry: { startedAt: number; promptChars: number }
+): Promise<void> {
+  const { userId, input, uploads, opened, override, verifiedProjectId, attachmentStats } = args;
+  const { reply, mode, usedProvider } = progress;
+  const { assistantMessageId, persistError } = opened
+    ? await storeReply(args, opened, reply)
+    : { assistantMessageId: null, persistError: null };
 
   // In the free allowance only a turn with a finished prompt counts; a follow-up question is a turn, but not a prompt.
   let freePromptsLeft: number | undefined;
@@ -276,13 +291,14 @@ async function finishCompleted(
     promptChars: telemetry.promptChars,
     replyChars: reply.length,
     latencyMs: Date.now() - telemetry.startedAt,
-    persisted: !persistError,
+    temporary: !opened,
+    persisted: Boolean(opened) && !persistError,
     truncated: progress.truncated,
   });
 
   send("done", {
     mode,
-    conversationId,
+    ...(opened ? { conversationId: opened.conversationId } : {}),
     ...(assistantMessageId ? { assistantMessageId } : {}),
     ...(persistError ? { persistError } : {}),
     ...(freePromptsLeft === undefined ? {} : { freePromptsLeft }),
@@ -302,8 +318,8 @@ export function replyStream(args: ReplyStreamArgs): ReadableStream<Uint8Array> {
 
       // First, before the first token: the client thus knows the conversation before anything can go wrong.
       send("meta", {
-        conversationId: opened.conversationId,
-        ...(opened.userMessageId ? { userMessageId: opened.userMessageId } : {}),
+        ...(opened ? { conversationId: opened.conversationId } : {}),
+        ...(opened?.userMessageId ? { userMessageId: opened.userMessageId } : {}),
       });
 
       // Cost/latency telemetry. Character counts stand in for

@@ -1,5 +1,5 @@
 {
-  "src/shared/lib/chat-stream.ts": "e727393a3d2498449ea3f79b93d87aa6eafb179293c5c4e20ef3d62054c019a7",
+  "src/shared/lib/chat-stream.ts": "7531816db7977bd960d5cb86fa5391f3fcfd8f8cdc89031fc4f89581514f54d0",
   "src/shared/lib/chat-limits.ts": "ef93d94a82413a25eb39526b7bf4b02619a67348440bd47b06aecd42b973b841",
   "src/shared/lib/saved-prompts.ts": "b25ed158d1a071449f5d7dd5e78f1a1cf77af54a67221ecafec1a3e3befea4dd",
   "src/shared/lib/ai-marker.ts": "902750c549b3f12e5d913a85a3d431ec9d0504c86d358f24c01a2efdc9198d55",

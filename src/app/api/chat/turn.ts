@@ -1,4 +1,5 @@
 import { llmConfig, type LlmMessage } from "@/server/llm";
+import { textlessError } from "@/server/textless-error";
 import { problem } from "@/server/http/api-problem";
 import { captureError } from "@/shared/lib/observability";
 import { DatabaseReadError } from "@/server/supabase/query";
@@ -7,7 +8,7 @@ import { buildProjectContext } from "@/features/projects/lib/project-context";
 import { aboutMeBlock } from "@/shared/lib/about-me";
 import { openTurn, type OpenedTurn } from "@/features/chat/lib/chat-persistence";
 import type { ValidatedAttachment } from "@/features/chat/lib/attachment-store";
-import { buildModelHistory } from "@/features/chat/lib/model-history";
+import { buildModelHistory, buildPrivateHistory } from "@/features/chat/lib/model-history";
 import { collapseConsecutiveRoles, trimHistory } from "@/features/chat/lib/turn-transcript";
 import type { ChatMessage, ChatRequest } from "@/shared/lib/schemas";
 import type { Messages } from "@/shared/i18n/messages/de";
@@ -156,6 +157,27 @@ export async function buildModelMessages(args: {
     }
   }
   return { inheritFrom, modelWindow, modelMessages, attachmentStats };
+}
+
+/** Steps 6 and 6b in a private chat: nothing is opened, and the attachments come from the request (one list per message). */
+export async function buildPrivateMessages(
+  userId: string,
+  input: ChatRequest,
+  uploads: ValidatedAttachment[][],
+  override: Allowance["override"]
+): Promise<Awaited<ReturnType<typeof buildModelMessages>>> {
+  const modelWindow = trimHistory(input.messages);
+  const none = { inheritFrom: undefined, modelWindow, modelMessages: [], attachmentStats: { images: 0, files: 0 } };
+  if (!llmConfig() && !override) return none;
+  try {
+    // The window is the end of the history, so the lists are cut at the same place.
+    const history = await buildPrivateHistory(modelWindow, uploads.slice(input.messages.length - modelWindow.length));
+    return { ...none, modelMessages: collapseConsecutiveRoles(history.messages), attachmentStats: history.stats };
+  } catch (err) {
+    captureError("chat.model_history_failed", textlessError(err), { userId });
+    const plain = modelWindow.map((msg) => ({ role: msg.role, content: msg.content }));
+    return { ...none, modelMessages: collapseConsecutiveRoles(plain) };
+  }
 }
 
 /** The person's "About me" block, or null (no details, or the profile wasn't readable). */

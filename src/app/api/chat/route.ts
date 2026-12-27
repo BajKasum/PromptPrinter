@@ -1,7 +1,7 @@
 import { requestT } from "@/server/i18n";
-import { authenticate, checkAttachments, readTranscript } from "./gate";
+import { authenticate, checkAttachments, checkPrivateAttachments, readTranscript } from "./gate";
 import { reserveAllowance } from "./allowance";
-import { buildModelMessages, buildSystemInstruction, openChatTurn } from "./turn";
+import { buildModelMessages, buildPrivateMessages, buildSystemInstruction, openChatTurn } from "./turn";
 import { replyStream } from "./reply-stream";
 
 export const runtime = "nodejs";
@@ -14,6 +14,7 @@ export const maxDuration = 300;
 //   reply-stream.ts  7 produce reply, store it, deliver as an SSE stream
 // A step returns EITHER a response (the route answers with it at once) OR its value. The order is contract, and every exit after
 // the first reservation returns it: route.exits.test.ts pins both.
+// A private chat (`temporary`) takes the same steps except step 6: no turn is opened, `opened` is null, and nothing after it writes.
 export async function POST(req: Request) {
   // For the turn's overall deadline: what the steps before the model take counts against maxDuration.
   const requestStartedAt = Date.now();
@@ -28,7 +29,9 @@ export async function POST(req: Request) {
   const input = await readTranscript(req, m, locale);
   if (input instanceof Response) return input;
 
-  const uploads = await checkAttachments({ supabase, userId, input, m, locale });
+  const privateUploads = input.temporary ? checkPrivateAttachments(input, m) : null;
+  if (privateUploads instanceof Response) return privateUploads;
+  const uploads = privateUploads?.at(-1) ?? (await checkAttachments({ supabase, userId, input, m, locale }));
   if (uploads instanceof Response) return uploads;
 
   const allowance = await reserveAllowance({ req, supabase, userId, appMetadata, m });
@@ -39,25 +42,14 @@ export async function POST(req: Request) {
   if (system instanceof Response) return system;
   const { systemInstruction, verifiedProjectId } = system;
 
-  const opened = await openChatTurn({
-    supabase,
-    userId,
-    input,
-    verifiedProjectId,
-    uploads,
-    releaseReservations,
-    m,
-  });
+  const opened = privateUploads
+    ? null
+    : await openChatTurn({ supabase, userId, input, verifiedProjectId, uploads, releaseReservations, m });
   if (opened instanceof Response) return opened;
 
-  const { inheritFrom, modelWindow, modelMessages, attachmentStats } = await buildModelMessages({
-    supabase,
-    userId,
-    input,
-    uploads,
-    opened,
-    override,
-  });
+  const { inheritFrom, modelWindow, modelMessages, attachmentStats } = opened
+    ? await buildModelMessages({ supabase, userId, input, uploads, opened, override })
+    : await buildPrivateMessages(userId, input, privateUploads ?? [], override);
 
   const stream = replyStream({
     req,

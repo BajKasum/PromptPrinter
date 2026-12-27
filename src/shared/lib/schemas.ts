@@ -38,7 +38,10 @@ export const chatMessageSchema = z.discriminatedUnion("role", [
     // briefly carry a client-side ID, see randomId()).
     id: z.guid().optional().catch(undefined),
     // Evaluated only on the LAST message of a request, older ones carry nothing (the route ignores them there).
+    // Exception: in a private chat (`temporary`) nothing is stored, so earlier messages bring their files along again.
     attachments: z.array(attachmentUploadSchema).max(MAX_ATTACHMENTS_PER_MESSAGE).optional(),
+    // Private chat only: the names of files for which the request has no room. Finn learns that they were there.
+    omittedAttachments: z.array(attachmentUploadSchema.shape.name).max(MAX_ATTACHMENTS_PER_MESSAGE).optional(),
   }),
   z.object({
     role: z.literal("assistant"),
@@ -46,7 +49,12 @@ export const chatMessageSchema = z.discriminatedUnion("role", [
   }),
 ]);
 
-export const chatRequestSchema = z.object({
+const chatRequestFields = z.object({
+  /**
+   * A private chat: the route answers, but stores nothing (no conversation, no message, no title, no attachment). Limits, consent and
+   * the free allowance apply as for every turn. Never together with an id, see namesStoredRow.
+   */
+  temporary: z.boolean().optional(),
   // Set once the conversation has been persisted; the client echoes it back on
   // every following turn so the route appends to the same row instead of
   // creating a new chat each time. Absent on the very first turn.
@@ -92,6 +100,25 @@ export const chatRequestSchema = z.object({
    * old message stays untouched with its attachments.
    */
   inheritAttachmentsFrom: z.guid().optional(),
+});
+
+/** Does the request point to something stored: a project, a chat, a saved prompt or a message? */
+function namesStoredRow(request: z.infer<typeof chatRequestFields>): boolean {
+  return Boolean(
+    request.conversationId ||
+      request.projectId ||
+      request.fromPromptId ||
+      request.replaceMessageId ||
+      request.supersededMessageIds?.length ||
+      request.inheritAttachmentsFrom ||
+      request.messages.some((message) => message.role === "user" && message.id)
+  );
+}
+
+// A private turn that names a stored row contradicts itself: answering it would either touch that row or silently ignore the id.
+export const chatRequestSchema = chatRequestFields.refine((request) => !request.temporary || !namesStoredRow(request), {
+  path: ["temporary"],
+  message: "A private chat has no stored ids.",
 });
 
 export type ChatRequest = z.infer<typeof chatRequestSchema>;

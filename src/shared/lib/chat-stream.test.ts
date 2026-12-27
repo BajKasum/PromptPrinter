@@ -66,8 +66,10 @@ describe("chatStreamSchemas (was der Server sendet)", () => {
     expect(done.safeParse({ mode: "andere", conversationId: "c" }).success).toBe(true);
   });
 
-  it("status verlangt Versuch und Obergrenze, meta die Konversation", () => {
+  it("status verlangt Versuch und Obergrenze; meta und done kommen ohne Konversation aus (privater Chat)", () => {
     expect(chatStreamSchemas.status.safeParse({ phase: "retrying" }).success).toBe(false);
-    expect(chatStreamSchemas.meta.safeParse({}).success).toBe(false);
+    expect(chatStreamSchemas.meta.safeParse({}).success).toBe(true);
+    expect(chatStreamSchemas.done.safeParse({ mode: "generated" }).success).toBe(true);
+    expect(chatStreamSchemas.done.safeParse({}).success).toBe(false);
   });
 });
