@@ -4,6 +4,7 @@ import { FadeIn } from "@/shared/motion/fade-in";
 import { AnimatedMascot } from "@/shared/brand/animated-mascot";
 import { Button } from "@/shared/ui/button";
 import { GithubIcon } from "@/shared/ui/github-icon";
+import { AgentSetup } from "@/features/marketing/components/agent-setup";
 import { PageHeader } from "@/features/marketing/components/page-header";
 import { InstallSteps } from "@/features/marketing/components/step-list";
 import { TerminalWindow } from "@/features/marketing/components/terminal-window";
@@ -17,6 +18,7 @@ import {
   cliStartCommand,
 } from "@/features/marketing/lib/terminal-data";
 import { SELF_HOSTING_DOC_PATH } from "@/features/marketing/lib/open-source";
+import { cliSetupPrompt } from "@/features/marketing/lib/agent-setup-prompts";
 import { pageMetadata } from "@/shared/lib/page-metadata";
 
 export const metadata: Metadata = pageMetadata({
@@ -62,6 +64,8 @@ export default function TerminalPage() {
           </>
         }
       />
+
+      <AgentSetup prompt={cliSetupPrompt()} hint="Paste it into your AI agent, and it installs the terminal app for you." />
 
       <div className="container-x pb-16 md:pb-20">
         <FadeIn>
