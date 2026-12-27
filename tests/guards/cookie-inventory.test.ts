@@ -47,7 +47,8 @@ function writtenStorageKeys(): string[] {
   const keys: string[] = [];
   for (const { text } of files) {
     for (const m of text.matchAll(/(?:local|session)Storage\.setItem\(\s*["'`]([^"'`]+)["'`]/g)) {
-      keys.push(m[1]);
+      // A changing part of the name is documented as an ellipsis, like the Supabase cookies.
+      keys.push(m[1].replace(/\$\{[^}]*\}/g, "…"));
     }
   }
   return keys;

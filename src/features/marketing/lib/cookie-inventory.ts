@@ -83,6 +83,17 @@ export const FIRST_PARTY_STORAGE: StorageEntry[] = [
     duration: "Until you withdraw your consent in voice mode or delete the entry in your browser.",
   },
   {
+    // shared/lib/chat-drafts.ts. The name ends in the account's id, so that another account in the same browser never sees the drafts.
+    name: "pp-chat-drafts:…",
+    kind: "Local storage (localStorage)",
+    setBy: "PromptPrinter",
+    purpose:
+      "Keeps text you have typed in a chat but not sent yet, so that it is still there when you come back. Contains only the text, the time and which chat it belongs to, at most 20 drafts. Never sent to us until you send the message.",
+    when: "Only once you type in a chat in the app.",
+    duration:
+      "Until you send the message, empty the input box, delete the chat or sign out. Drafts older than 7 days are removed the next time you open the app.",
+  },
+  {
     // next-themes' default storageKey, (app)/layout.tsx sets none of its own.
     name: "theme",
     kind: "Local storage (localStorage)",

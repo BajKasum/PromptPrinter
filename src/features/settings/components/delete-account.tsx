@@ -6,7 +6,8 @@ import { Button } from "@/shared/ui/button";
 import { Dialog } from "@/shared/ui/dialog";
 import { useToast } from "@/shared/ui/toast";
 import { useT } from "@/shared/i18n/provider";
-import { createClient } from "@/shared/supabase/client";
+import { clearAllDrafts } from "@/shared/lib/chat-drafts";
+import { signOutHere } from "@/shared/supabase/sign-out-here";
 import { failureText, readProblem } from "@/shared/lib/read-problem";
 import { isConfirmKey } from "@/shared/lib/confirm-key";
 
@@ -57,6 +58,7 @@ export function DeleteAccount({ email }: { email: string }) {
         }
         throw problem;
       }
+      clearAllDrafts();
       // Account + session are gone, hard navigate to a clean public page.
       // eslint-disable-next-line @next/next/no-location-assign-relative-destination -- intended: full reload, account and session are gone
       window.location.href = "/";
@@ -74,11 +76,8 @@ export function DeleteAccount({ email }: { email: string }) {
   // the settings. The new session carries a fresh sign-in.
   async function reauthenticate() {
     setLeaving(true);
-    try {
-      await createClient().auth.signOut({ scope: "local" });
-    } catch {
-      // If signing out fails, the proxy redirects from /login to /chats/new; the way can be repeated.
-    }
+    // If signing out fails, the proxy redirects from /login to /chats/new; the way can be repeated.
+    await signOutHere();
     // eslint-disable-next-line @next/next/no-location-assign-relative-destination -- intended: full reload with a fresh session
     window.location.href = `/login?next=${encodeURIComponent("/settings")}`;
   }

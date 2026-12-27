@@ -7,6 +7,7 @@ import { Pencil, Trash2, Check, X, Loader2 } from "lucide-react";
 import { Button } from "@/shared/ui/button";
 import { useToast } from "@/shared/ui/toast";
 import { createClient } from "@/shared/supabase/client";
+import { removeDraft } from "@/shared/lib/chat-drafts";
 import {
   attachmentPathsOfConversation,
   removeAttachmentObjects,
@@ -71,6 +72,12 @@ type ChatRowProps = {
   onDeleted?: (id: string) => void;
 };
 
+/** What does not cascade with a deleted chat: its attachments' objects and the unsent draft in this browser. */
+async function removeLeftovers(supabase: ReturnType<typeof createClient>, userId: string, chatId: string, paths: string[]) {
+  removeDraft(userId, chatId);
+  await removeAttachmentObjects(supabase, paths);
+}
+
 function ChatRow({
   chat,
   userId,
@@ -131,7 +138,7 @@ function ChatRow({
       .eq("id", chat.id)
       .eq("user_id", userId);
     // Remove the objects only when the rows are really gone: on an error they are still there and point to these files.
-    if (!error) await removeAttachmentObjects(supabase, attachmentPaths);
+    if (!error) await removeLeftovers(supabase, userId, chat.id, attachmentPaths);
     setBusy(false);
     if (error) {
       toast({

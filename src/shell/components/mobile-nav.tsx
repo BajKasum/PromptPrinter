@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import Link from "next/link";
-import { usePathname, useRouter } from "next/navigation";
+import { usePathname } from "next/navigation";
 import { m, AnimatePresence } from "framer-motion";
 import {
   Menu,
@@ -30,7 +30,7 @@ import {
 } from "@/shell/components/nav-lists";
 import { TabSwitcher } from "@/shell/components/tab-switcher";
 import { learnMoreLinks, secondaryNav } from "@/shell/lib/nav";
-import { createClient } from "@/shared/supabase/client";
+import { useSignOut } from "@/shell/hooks/use-sign-out";
 import { cn } from "@/shared/lib/utils";
 import { useModal } from "@/shared/ui/dialog";
 import { useLocale, useT } from "@/shared/i18n/provider";
@@ -53,9 +53,8 @@ export function MobileNav({
   const locale = useLocale();
   const { change: changeLocale, pending: localePending } = useChangeLocale();
   const pathname = usePathname();
-  const router = useRouter();
   const [open, setOpen] = useState(false);
-  const [signingOut, setSigningOut] = useState(false);
+  const { signingOut, signOut } = useSignOut();
   // "Learn more" unfolds here in the list instead of at the side as on desktop: in the narrow drawer there is no room beside the menu.
   const [learnMoreOpen, setLearnMoreOpen] = useState(false);
   const [languageOpen, setLanguageOpen] = useState(false);
@@ -68,18 +67,6 @@ export function MobileNav({
   const drawerRef = useRef<HTMLDivElement>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
   useModal({ open, containerRef: drawerRef, initialFocusRef: closeRef, onClose: () => setOpen(false) });
-
-  async function handleSignOut() {
-    setSigningOut(true);
-    try {
-      const supabase = createClient();
-      await supabase.auth.signOut();
-      router.push("/login");
-      router.refresh();
-    } catch {
-      setSigningOut(false);
-    }
-  }
 
   const tab = navTab(pathname);
 
@@ -310,7 +297,7 @@ export function MobileNav({
                   )}
                   <button
                     type="button"
-                    onClick={() => void handleSignOut()}
+                    onClick={() => void signOut()}
                     disabled={signingOut}
                     className="flex h-10 w-full items-center gap-3 rounded-md px-3 text-[14px] text-destructive transition-colors hover:bg-destructive/10 disabled:opacity-60"
                   >
