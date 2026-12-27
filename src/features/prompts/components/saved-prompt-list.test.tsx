@@ -266,6 +266,35 @@ describe("SavedPromptList", () => {
   // QA finding N-1: naming is the point of a saved-prompt library
   // ("sessionStartPrompt"), so a saved prompt must be renameable.
   describe("renaming", () => {
+    it("limits a pasted title to the 72 characters kept on import", async () => {
+      update.mockReturnValue(writtenRow());
+      const user = userEvent.setup();
+      render(<SavedPromptList userId="u1" prompts={[prompt]} />);
+
+      await openPrompt(user);
+      await user.click(screen.getByRole("button", { name: "„Alter Name“ umbenennen" }));
+      const input = screen.getByLabelText("Neuer Name für den Prompt");
+      await user.clear(input);
+      await user.paste("a".repeat(73));
+      expect(input).toHaveValue("a".repeat(72));
+      await user.keyboard("{Enter}");
+
+      expect(update).toHaveBeenCalledWith({ outputs: { prompt: prompt.content, title: "a".repeat(72) } });
+    });
+
+    it("keeps an unchanged legacy title longer than 72 characters", async () => {
+      const title = "a".repeat(80);
+      const user = userEvent.setup();
+      render(<SavedPromptList userId="u1" prompts={[{ ...prompt, title }]} />);
+
+      await openPrompt(user, title);
+      await user.click(screen.getByRole("button", { name: `„${title}“ umbenennen` }));
+      await user.keyboard("{Enter}");
+
+      expect(update).not.toHaveBeenCalled();
+      expect(screen.getByRole("button", { name: title })).toBeInTheDocument();
+    });
+
     it("renames the prompt, keeping the rest of the outputs JSONB, and refreshes", async () => {
       const chain = writtenRow();
       update.mockReturnValue(chain);

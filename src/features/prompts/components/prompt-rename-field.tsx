@@ -6,9 +6,8 @@ import { risksBeforeWriting, type ShareStatus } from "@/shared/lib/prompt-share-
 import { useT } from "@/shared/i18n/provider";
 import { PublicRiskAlert } from "@/features/prompts/components/public-risk-alert";
 import { isConfirmKey } from "@/shared/lib/confirm-key";
-
-/** This long a title may become, in the field and when saving. */
-const TITLE_MAX = 80;
+import { TITLE_MAX } from "@/shared/lib/saved-prompts";
+import { cutText } from "@/shared/lib/storable-text";
 
 /**
  * The field for renaming a saved prompt on the card. The page under the link (/shared/<token>) shows the title as a heading: if the
@@ -37,7 +36,8 @@ export function PromptRenameField({
   const t = useT();
   const [confirming, setConfirming] = useState(false);
 
-  const next = value.trim().slice(0, TITLE_MAX);
+  // An unchanged title can be longer than the limit for new names.
+  const next = value === current ? current : cutText(value.trim(), TITLE_MAX);
   // While the confirmation stands, "anyway" applies only to what it shows: if the prompt is reported as private meanwhile, it
   // disappears, and the tick renames again without a question.
   const risks = confirming ? risksBeforeWriting(share, next) : [];
