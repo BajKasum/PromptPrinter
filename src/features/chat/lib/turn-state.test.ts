@@ -24,6 +24,40 @@ describe("initialTurnState", () => {
   });
 });
 
+describe("privater Chat (#560)", () => {
+  const empty = () => initialTurnState({ conversationId: "c", needsKey: false });
+  const on: TurnAction = { type: "privacySwitched", on: true };
+  const off: TurnAction = { type: "privacySwitched", on: false };
+  const typed = (value: string): TurnAction => ({ type: "inputChanged", value });
+
+  it("nimmt beim Einschalten die ID eines gescheiterten ersten Zugs weg", () => {
+    expect(run(empty(), on)).toMatchObject({ privacy: "on", conversationId: undefined });
+  });
+
+  it("wechselt nicht mehr, sobald eine Nachricht dasteht, in keine Richtung", () => {
+    expect(run(start(), on)).toMatchObject({ privacy: "off", conversationId: "c" });
+    const asked = run(empty(), on, { type: "started", next: [u("u1")] }, { type: "finished" });
+    expect(run(asked, off).privacy).toBe("on");
+  });
+
+  it("wechselt nicht, solange eine Anfrage läuft", () => {
+    expect(run(empty(), { type: "started", next: [] }, on).privacy).toBe("off");
+  });
+
+  it("behält beim Ausschalten im Blick, dass der Text im Feld privat getippt ist, bis das Feld leer war", () => {
+    const left = run(empty(), on, typed("geheim"), off);
+    expect(left).toMatchObject({ privacy: "leftover", input: "geheim" });
+    expect(run(left, typed("geheim, länger")).privacy).toBe("leftover");
+    expect(run(left, off).privacy).toBe("leftover");
+    expect(run(left, typed("")).privacy).toBe("off");
+    expect(run(empty(), on, off).privacy).toBe("off");
+  });
+
+  it("bleibt privat, auch wenn das Feld leer wird", () => {
+    expect(run(empty(), on, typed("x"), typed("")).privacy).toBe("on");
+  });
+});
+
 describe("Beginn und Ende eines Zugs", () => {
   it("started setzt den neuen Verlauf und räumt alles vom letzten Zug weg", () => {
     const dirty: TurnState = {
