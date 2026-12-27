@@ -43,9 +43,11 @@ test.describe("Barrierefreiheit", () => {
   for (const path of [
     "/",
     "/terminal",
+    "/docs",
     "/docs/self-hosting",
     "/compare/ask-chatgpt-or-claude-directly",
     "/prompt-engineering/anatomy",
+    "/prompt-engineering/sources",
     "/contact",
     "/login",
     "/signup",

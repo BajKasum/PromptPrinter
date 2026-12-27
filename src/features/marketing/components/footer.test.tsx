@@ -47,6 +47,9 @@ describe("Footer", () => {
     // The navbar items are all here too.
     const hrefs = FOOTER_GROUPS.flatMap((group) => group.links.map((link) => link.href));
     for (const item of MARKETING_NAV) expect(hrefs).toContain(item.href);
+    // The same page has the same name above and below.
+    const labels = new Map<string, string>(FOOTER_GROUPS.flatMap((group) => group.links.map((link) => [link.href, link.label])));
+    for (const item of MARKETING_NAV) expect(labels.get(item.href), item.href).toBe(item.label);
   });
 
   it("hat drei blaue Knöpfe nach draussen: GitHub, LinkedIn, Portfolio, je in einem neuen Tab", () => {

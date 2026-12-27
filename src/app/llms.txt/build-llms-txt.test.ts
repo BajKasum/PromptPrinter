@@ -64,6 +64,11 @@ describe("llms.txt", () => {
     expect(text).not.toContain("## English");
   });
 
+  it("nennt den Docs-Bereich", () => {
+    vi.stubEnv("NEXT_PUBLIC_APP_URL", "https://staging.example.com");
+    expect(buildLlmsTxt()).toContain("[Docs](https://staging.example.com/docs)");
+  });
+
   it("lists the task pages with their question", () => {
     vi.stubEnv("NEXT_PUBLIC_APP_URL", "https://staging.example.com");
     const text = buildLlmsTxt();

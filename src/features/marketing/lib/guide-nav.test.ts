@@ -4,6 +4,7 @@ import { describe, expect, it } from "vitest";
 import {
   chaptersCiting,
   GUIDE_CHAPTERS,
+  GUIDE_INDEX,
   GUIDE_PARTS,
   GUIDE_PATH,
   GUIDE_SOURCES_SLUG,
@@ -83,6 +84,11 @@ describe("Inhaltsverzeichnis der Prompting-Anleitung", () => {
 
   it("datiert kein Kapitel vor seine Veröffentlichung", () => {
     for (const chapter of GUIDE_CHAPTERS) expect(chapter.updated >= guidePublished(chapter), chapter.slug).toBe(true);
+  });
+
+  it("gibt einem später erschienenen Kapitel sein eigenes Datum, den anderen das der Anleitung", () => {
+    expect(guidePublished(guideChapter(GUIDE_SOURCES_SLUG))).toBe("2026-12-27");
+    expect(guidePublished(guideChapter("anatomy"))).toBe(GUIDE_INDEX.published);
   });
 
   it("zählt die Kapitel über alle Teile", () => {

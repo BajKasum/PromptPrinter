@@ -199,6 +199,15 @@ describe("Balken am Handy", () => {
     view.rerender(page());
     expect(mobileBar().open).toBe(false);
   });
+
+  it("steht auch nach dem Wechsel von der Übersicht zur Anleitung wieder zu", () => {
+    route.segments = ["docs"];
+    const view = render(page());
+    mobileBar().open = true;
+    route.segments = ["prompt-engineering"];
+    view.rerender(page());
+    expect(mobileBar().open).toBe(false);
+  });
 });
 
 describe("Ohne JavaScript", () => {

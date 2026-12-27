@@ -1,7 +1,14 @@
 import type { ComponentType } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
-import { chaptersCiting, GUIDE_CHAPTERS, GUIDE_SOURCES_SLUG, guideHref } from "@/features/marketing/lib/guide-nav";
+import { guideMetadata } from "@/features/marketing/lib/article-metadata";
+import {
+  chaptersCiting,
+  GUIDE_CHAPTERS,
+  GUIDE_SOURCES_SLUG,
+  guideHref,
+  guidePublished,
+} from "@/features/marketing/lib/guide-nav";
 import { GUIDE_SOURCES, type GuideSourceId } from "@/features/marketing/lib/guide-sources";
 import { I18nProvider } from "@/shared/i18n/provider";
 import { en } from "@/shared/i18n/messages/en";
@@ -89,6 +96,15 @@ describe("Seiten der Prompting-Anleitung", () => {
     // next/image encodes the path in src and srcset; per image there is exactly one alt with the scene's text.
     expect(html.split(`alt="${chapter.art.alt}"`)).toHaveLength(2);
     expect(html).toContain(encodeURIComponent(`/guide/${file}`));
+  });
+
+  it.each(pages)("$chapter.slug: nennt Suchmaschinen den Weg über Docs und das Datum des Kapitels", ({ chapter, html }) => {
+    const scripts = new DOMParser().parseFromString(html, "text/html").querySelectorAll('script[type="application/ld+json"]');
+    const [breadcrumbs, article] = [...scripts].map((script) => JSON.parse(script.textContent!));
+    const trail = breadcrumbs.itemListElement.map((entry: { item: string }) => new URL(entry.item).pathname);
+    expect(trail).toEqual(["/", "/docs", "/prompt-engineering", guideHref(chapter.slug)]);
+    expect(article.datePublished).toContain(guidePublished(chapter));
+    expect(guideMetadata(chapter).openGraph).toMatchObject({ publishedTime: guidePublished(chapter) });
   });
 
   it("jedes andere Kapitel führt unter seinen Quellen zur vollständigen Liste", () => {

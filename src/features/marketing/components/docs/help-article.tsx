@@ -108,7 +108,7 @@ export function HelpArticle({
 
       {/* Code blocks (`pre`) scroll inside themselves: a long command line should not widen the whole page on a phone. The code inside then carries no border of its own, the block has it. */}
       <Rise delay={0.1}>
-        <div className="guide-prose mt-10 [&_code]:rounded [&_code]:border [&_code]:border-border [&_code]:bg-surface [&_code]:px-1.5 [&_code]:py-0.5 [&_code]:text-[0.87em] [&_pre]:my-3 [&_pre]:overflow-x-auto [&_pre]:rounded-xl [&_pre]:border [&_pre]:border-border [&_pre]:bg-surface [&_pre]:px-4 [&_pre]:py-3 [&_pre]:leading-[1.6] [&_pre_code]:border-0 [&_pre_code]:bg-transparent [&_pre_code]:p-0">
+        <div className="guide-prose mt-10 [&_code]:rounded [&_code]:box-decoration-clone [&_code]:border [&_code]:border-border [&_code]:bg-surface [&_code]:px-1.5 [&_code]:py-0.5 [&_code]:text-[0.87em] [&_pre]:my-3 [&_pre]:overflow-x-auto [&_pre]:rounded-xl [&_pre]:border [&_pre]:border-border [&_pre]:bg-surface [&_pre]:px-4 [&_pre]:py-3 [&_pre]:leading-[1.6] [&_pre_code]:border-0 [&_pre_code]:bg-transparent [&_pre_code]:p-0">
           {children}
         </div>
       </Rise>
