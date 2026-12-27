@@ -215,7 +215,9 @@ export default function DatenschutzPage() {
         personal data, and one that remembers the language you have chosen for the app{" "}
         (<code>pp-locale</code>) and contains only a language code. Your theme setting (light/dark)
         and your consent to voice mode are kept in your browser&apos;s local storage and are not
-        sent to us.{" "}
+        sent to us. Text you have typed in a chat but not sent yet is kept as a draft in your
+        browser&apos;s local storage. It is not sent to us until you send the message. Drafts are
+        removed when you sign out, and drafts older than 7 days the next time you open the app.{" "}
         <strong>No tracking, analytics or advertising cookies</strong> are used, and we do not use
         any third-party tracking; the measurement of loading speed described above works without
         cookies. Because all the cookies we use are strictly necessary, no consent is required for

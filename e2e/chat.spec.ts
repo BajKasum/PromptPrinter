@@ -35,6 +35,34 @@ test.describe("Chat", () => {
     expect(messages?.[0].content).toBe(QUESTION);
   });
 
+  test("Ungesendeter Text ist nach dem Neuladen noch da, nach dem Abmelden ist nichts davon im Browser", async ({
+    signedIn: { page },
+  }) => {
+    const composer = page.getByLabel("Nachricht an Finn");
+    const drafts = () =>
+      page.evaluate(() =>
+        Object.entries(window.localStorage)
+          .filter(([key]) => key.startsWith("pp-chat-drafts:"))
+          .map(([, value]) => value as string)
+      );
+
+    await page.goto("/chats/new");
+    // Text typed before hydration is not in the page's state yet, so it is typed again until the draft is stored.
+    await expect(async () => {
+      await composer.fill("");
+      await composer.fill(QUESTION);
+      await expect.poll(async () => (await drafts()).join(), { timeout: 2_000 }).toContain(QUESTION);
+    }).toPass({ timeout: 30_000 });
+
+    await page.reload();
+    await expect(composer).toHaveValue(QUESTION);
+
+    await page.getByRole("button", { name: "Kontomenü" }).click();
+    await page.getByRole("button", { name: "Abmelden" }).click();
+    await expect(page).toHaveURL(/\/($|login)/, { timeout: 20_000 });
+    expect(await drafts()).toEqual([]);
+  });
+
   test("Neu erzeugen ersetzt die letzte Antwort, die Frage bleibt einmal stehen", async ({
     signedIn: { page, account },
   }) => {
