@@ -57,6 +57,7 @@ export default async function NewChatPage({ searchParams }: { searchParams: Prom
       <h1 className="sr-only">{t.nav.newChat}</h1>
       <FadeIn>
         <Chat
+          userId={user.id}
           name={name}
           savedPrompts={savedPrompts}
           needsKey={needsKey}

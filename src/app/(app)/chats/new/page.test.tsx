@@ -30,17 +30,20 @@ vi.mock("@/shared/motion/fade-in", () => ({
 }));
 vi.mock("@/features/chat/components/chat", () => ({
   Chat: ({
+    userId,
     name,
     initialInput,
     fromPromptId,
     versionTarget,
   }: {
+    userId?: string;
     name: string | null;
     initialInput?: string;
     fromPromptId?: string;
     versionTarget?: { id: string } | null;
   }) => (
     <h2
+      data-user={userId ?? ""}
       data-initial-input={initialInput ?? ""}
       data-from-prompt={fromPromptId ?? ""}
       data-version-target={versionTarget?.id ?? ""}
@@ -68,6 +71,8 @@ describe("NewChatPage", () => {
     expect(h1s[0]).toHaveTextContent("Neuer Chat");
     expect(h1s[0]).toHaveClass("sr-only");
     expect(screen.getByRole("heading", { level: 2 })).toHaveTextContent("Woran arbeiten wir, Anna?");
+    // Without the account the chat keeps no unsent text (use-chat-draft.ts).
+    expect(screen.getByRole("heading", { level: 2 })).toHaveAttribute("data-user", "user-1");
   });
 
   it("legt mit ?from= den eigenen gespeicherten Prompt ins Eingabefeld, mit der Zeile für die Änderung", async () => {

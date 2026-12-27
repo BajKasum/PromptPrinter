@@ -1,7 +1,7 @@
 "use client";
 
 import type { VersionTarget } from "@/shared/lib/prompt-versions";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useState } from "react";
 import { ChatNotices } from "@/features/chat/components/chat-notices";
 import { ChatThread } from "@/features/chat/components/chat-thread";
 import { ChatComposer } from "@/features/chat/components/chat-composer";
@@ -9,14 +9,15 @@ import { VoiceBar } from "@/features/chat/components/voice-bar";
 import { VoiceConsentDialog } from "@/features/chat/components/voice-consent-dialog";
 import { useVoiceConsent } from "@/features/chat/hooks/use-voice-consent";
 import { useAttachNotice } from "@/features/chat/hooks/use-attach-notice";
+import { useChatDraft } from "@/features/chat/hooks/use-chat-draft";
 import { useChatScroll } from "@/features/chat/hooks/use-chat-scroll";
 import { useChatTurn } from "@/features/chat/hooks/use-chat-turn";
+import { useComposerFocus } from "@/features/chat/hooks/use-composer-focus";
 import { useStableCallback } from "@/features/chat/hooks/use-stable-callback";
 import { resolveVariant, resolveEmptyState } from "@/features/chat/lib/chat-variants";
 import type { Msg } from "@/features/chat/lib/chat-wire";
 import { useLocale, useT } from "@/shared/i18n/provider";
 import { plural } from "@/shared/i18n/format";
-import { startFromCaret } from "@/shared/lib/start-from-prompt";
 
 // Orchestrator only, every UI role that used to live inline here now has its
 // own file (chat-empty-state, chat-result-panel, chat-transcript,
@@ -26,6 +27,7 @@ import { startFromCaret } from "@/shared/lib/start-from-prompt";
 // the composer no longer risks touching markdown rendering or the
 // empty-state copy along the way.
 export function Chat({
+  userId,
   projectId,
   initialMessages,
   initialConversationId,
@@ -38,6 +40,8 @@ export function Chat({
   needsKey = false,
   freePromptsLeft = null,
 }: {
+  /** The signed-in account: unsent text is kept as its draft in this browser. Without it there are no drafts. */
+  userId?: string;
   projectId?: string;
   initialMessages?: Msg[];
   initialConversationId?: string;
@@ -65,7 +69,6 @@ export function Chat({
   const variant = resolveVariant(projectId);
   const { heading, placeholder } = resolveEmptyState(variant, hasResults, name, t.chat);
 
-
   const { attachments, attachNotice, clearAttachNotice, addFiles } = useAttachNotice();
   const turn = useChatTurn({
     projectId,
@@ -78,24 +81,14 @@ export function Chat({
     attachments,
     clearAttachNotice,
   });
+  useChatDraft({ userId, projectId, initialConversationId, initialInput, turn });
   const { messages, input, setInput, loading, busy, pending, justFinished, send, stop } = turn;
   const { endRef, resultRef } = useChatScroll({
     messages,
     busy,
     streamedChars: pending?.text.length ?? 0,
   });
-  // Starting ideas in the empty standalone chat (#156): a tap fills the field and puts the cursor at the end, sending only when the
-  // user wants it.
-  const composerRef = useRef<HTMLTextAreaElement>(null);
-  const pickSuggestion = (text: string) => {
-    setInput(text);
-    requestAnimationFrame(() => {
-      const el = composerRef.current;
-      if (!el) return;
-      el.focus();
-      el.setSelectionRange(text.length, text.length);
-    });
-  };
+  const { composerRef, pickSuggestion, focusComposer } = useComposerFocus(initialInput, setInput);
   // The callbacks to the history keep their identity: a new one per render would redraw all finished messages on every piece of text
   // and every keystroke (chat.render.test.tsx).
   const editMessage = useStableCallback(turn.editMessage);
@@ -106,16 +99,6 @@ export function Chat({
     void send(message);
     if (draft) setInput(draft);
   });
-  const focusComposer = useCallback(() => composerRef.current?.focus(), []);
-  // A starting text: cursor at the end of the first line, where the person writes what should change about the prompt.
-  useEffect(() => {
-    const el = composerRef.current;
-    if (!initialInput || !el) return;
-    const caret = startFromCaret(initialInput);
-    el.focus();
-    el.setSelectionRange(caret, caret);
-    el.scrollTop = 0;
-  }, [initialInput]);
   const [voiceOpen, setVoiceOpen] = useState(false);
   // Before the first dictation we ask: Chrome and Edge send the recording to Google or Microsoft. The consent applies per browser.
   const voiceConsent = useVoiceConsent();

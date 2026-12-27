@@ -2,6 +2,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { Chat } from "./chat";
+import { loadDraft } from "@/shared/lib/chat-drafts";
 
 // Refining by tap (#245), through the whole interface: what a tap really sends over the wire and what it does in the input.
 
@@ -108,7 +109,7 @@ describe("Verfeinern per Tipp (#245)", () => {
 
   it("lässt einen angefangenen Text im Eingabefeld stehen", async () => {
     vi.stubGlobal("fetch", okFetch("Neuer Prompt"));
-    render(<Chat initialMessages={withPrompt} initialConversationId="c" />);
+    const { unmount } = render(<Chat userId="u1" initialMessages={withPrompt} initialConversationId="c" />);
     const user = userEvent.setup();
     await user.type(screen.getByRole("textbox"), "Noch etwas dazu");
 
@@ -116,6 +117,9 @@ describe("Verfeinern per Tipp (#245)", () => {
 
     await waitFor(() => expect(calls()).toHaveLength(1));
     expect(screen.getByRole("textbox")).toHaveValue("Noch etwas dazu");
+    // Refining sends its own message, the unsent text stays a draft.
+    unmount();
+    expect(loadDraft("u1", "c")).toBe("Noch etwas dazu");
   });
 
   it("'Anderes' schickt nichts und setzt den Cursor ins Eingabefeld", async () => {

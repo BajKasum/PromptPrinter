@@ -81,6 +81,7 @@ export default async function NewProjectChatPage({
         </Link>
       </FadeIn>
       <Chat
+        userId={project.userId}
         projectId={project.id}
         hasResults={(count ?? 0) > 0}
         savedPrompts={savedPrompts}

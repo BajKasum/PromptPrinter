@@ -113,7 +113,7 @@
     "ChatThread": {"lines":[126]}
   },
   "src/features/chat/components/chat.tsx": {
-    "Chat": {"lines":[174],"complexity":[18]}
+    "Chat": {"lines":[159],"complexity":[18]}
   },
   "src/features/chat/components/move-to-project.tsx": {
     "MoveToProjectButton": {"lines":[143]}
