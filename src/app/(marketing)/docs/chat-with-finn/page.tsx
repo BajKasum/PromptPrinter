@@ -19,6 +19,54 @@ const doc = docBySlug("chat-with-finn")!;
 
 export const metadata: Metadata = docMetadata(doc);
 
+function AttachmentStorage() {
+  return (
+    <>
+      <h2>Where are my attachments kept, and how do I get rid of them?</h2>
+      <p>
+        In private storage that only your account can access. Together they
+        can take up at most {MAX_STORAGE_MB} MB. They disappear when you delete
+        the chat, the project or your{" "}
+        <Link href="/docs/account-and-data">account</Link>. If you edit a
+        message, its attachments stay with it. In a{" "}
+        <a href="#private-chat">private chat</a> they aren&apos;t stored at all.
+        More on this in the{" "}
+        <Link href="/privacy">privacy policy</Link>.
+      </p>
+    </>
+  );
+}
+
+function PrivateChat() {
+  return (
+    <>
+      <h2 id="private-chat">Can I chat without the chat being saved?</h2>
+      <p>
+        Yes. Open a new chat and switch on <strong>Private chat</strong> at the
+        top right before you send your first message. PromptPrinter then
+        doesn&apos;t save your messages, your attachments or a title, and the
+        chat doesn&apos;t appear in the sidebar. It exists only on the open page
+        and is gone when you reload or leave it. Nobody can bring it back,
+        neither you nor I.
+      </p>
+      <p>
+        Private means not saved, not invisible: your messages still go to the
+        AI provider so that it can answer, together with what you wrote under{" "}
+        <strong>About me</strong>. The requests are still counted and logged,
+        without their text, and{" "}
+        <Link href="/docs/plans-and-limits">limits and free prompts</Link> count
+        as usual.
+      </p>
+      <p>
+        If the finished prompt is worth keeping, click <strong>Save</strong>.
+        Then only this prompt ends up in your{" "}
+        <Link href="/docs/saved-prompts">saved prompts</Link>, not the chat.
+        Private chats only exist outside projects.
+      </p>
+    </>
+  );
+}
+
 export default function Page() {
   return (
     <DocsShell
@@ -132,15 +180,7 @@ export default function Page() {
         is only read, never followed.
       </p>
 
-      <h2>Where are my attachments kept, and how do I get rid of them?</h2>
-      <p>
-        In private storage that only your account can access. Together they
-        can take up at most {MAX_STORAGE_MB} MB. They disappear when you delete
-        the chat, the project or your{" "}
-        <Link href="/docs/account-and-data">account</Link>. If you edit a
-        message, its attachments stay with it. More on this in the{" "}
-        <Link href="/privacy">privacy policy</Link>.
-      </p>
+      <AttachmentStorage />
 
       <h2>Can I change the prompt in the same chat?</h2>
       <p>
@@ -151,10 +191,12 @@ export default function Page() {
         excerpt, so you always have one piece of text you can copy in one go.
       </p>
       <p>
-        All chats stay in the sidebar and can be continued later. You can
-        rename them and, if one grows into something bigger,{" "}
-        <Link href="/docs/projects">move it into a project</Link>.
+        All chats stay in the sidebar and can be continued later, except
+        private ones. You can rename them and, if one grows into something
+        bigger, <Link href="/docs/projects">move it into a project</Link>.
       </p>
+
+      <PrivateChat />
 
       <h2>What tasks is Finn meant for?</h2>
       <p>
