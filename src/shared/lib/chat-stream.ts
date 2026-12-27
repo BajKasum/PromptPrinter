@@ -26,7 +26,8 @@ import * as z from "@/shared/lib/zod";
 
 export const chatStreamSchemas = {
   meta: z.object({
-    conversationId: z.string(),
+    /** Missing in a private chat: nothing is stored, so there is no conversation. */
+    conversationId: z.string().optional(),
     userMessageId: z.string().optional(),
   }),
   status: z.object({
@@ -39,7 +40,8 @@ export const chatStreamSchemas = {
   done: z.object({
     // A string, not a fixed list: a new value from the server shouldn't break an older browser.
     mode: z.string(),
-    conversationId: z.string(),
+    /** Missing in a private chat, as in `meta`. */
+    conversationId: z.string().optional(),
     assistantMessageId: z.string().optional(),
     persistError: z.string().optional(),
     /** Only in the free allowance (server/free-trial.ts): how many free prompts remain after this turn. */

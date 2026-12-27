@@ -18,6 +18,7 @@ import {
   validateUploads,
   type ValidatedAttachment,
 } from "@/features/chat/lib/attachment-store";
+import { validatePrivateUploads } from "@/features/chat/lib/attachment-validation";
 import { clampStoredReplies, normalizeTranscript } from "@/features/chat/lib/turn-transcript";
 import {
   describeAttachmentError,
@@ -156,6 +157,28 @@ export async function readTranscript(
   return input;
 }
 
+/** The answer to an attachment that fails the check; anything else is thrown on. */
+function attachmentProblem(err: unknown, m: ApiMessages): Response {
+  if (!(err instanceof AttachmentError)) throw err;
+  const tooLarge = err.code === "tooLarge" || err.code === "tooLargeTotal";
+  return problem(tooLarge ? 413 : 400, describeAttachmentError(err.code, m), {
+    kind: "attachment",
+    reason: err.code,
+  });
+}
+
+/**
+ * Step 2b in a private chat: the attachments of ALL messages, one list per message of the request. They exist only in this request, so
+ * the account's storage space doesn't matter.
+ */
+export function checkPrivateAttachments(input: ChatRequest, m: ApiMessages): ValidatedAttachment[][] | Response {
+  try {
+    return validatePrivateUploads(input.messages.map((msg) => (msg.role === "user" ? (msg.attachments ?? []) : [])));
+  } catch (err) {
+    return attachmentProblem(err, m);
+  }
+}
+
 /** Step 2b: check the new message's attachments before anything is reserved. */
 export async function checkAttachments(args: {
   supabase: SupabaseClient;
@@ -176,14 +199,7 @@ export async function checkAttachments(args: {
     try {
       uploads = validateUploads(rawUploads);
     } catch (err) {
-      if (err instanceof AttachmentError) {
-        const tooLarge = err.code === "tooLarge" || err.code === "tooLargeTotal";
-        return problem(tooLarge ? 413 : 400, describeAttachmentError(err.code, m), {
-          kind: "attachment",
-          reason: err.code,
-        });
-      }
-      throw err;
+      return attachmentProblem(err, m);
     }
 
     // The account's storage space. The bucket belongs to the operator, without this limit it would be unlimited per account. Like the

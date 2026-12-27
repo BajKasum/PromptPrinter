@@ -14,7 +14,10 @@ import {
   resolveModelAttachments,
   withAttachmentBlocks,
   type AttachmentRecord,
+  type ModelAttachments,
 } from "@/features/chat/lib/attachment-model";
+import type { ValidatedAttachment } from "@/features/chat/lib/attachment-validation";
+import { attachmentKindOf, sanitizeAttachmentName } from "@/shared/lib/chat-attachments";
 
 // Turns a request's history into what the model sees: the same text as before, except that user messages bring their attachments.
 //
@@ -88,8 +91,61 @@ export async function buildModelHistory(opts: {
     load: async (record) => opts.preloaded?.get(record.id) ?? downloadAttachment(record.storagePath),
   });
 
+  return withAttachments(opts.window, keys, resolved);
+}
+
+/**
+ * The same for a private chat: nothing is stored, so the attachments come from the request itself, already checked
+ * (validatePrivateUploads). No database, no bucket. `uploads` holds one list per message of `window`.
+ */
+export async function buildPrivateHistory(
+  window: readonly ChatMessage[],
+  uploads: readonly (readonly ValidatedAttachment[])[]
+): Promise<{ messages: LlmMessage[]; stats: HistoryStats }> {
+  const bytes = new Map(uploads.flat().map((u) => [u.id, u.bytes]));
+  const keys = window.map((message, index) => (message.role === "user" ? String(index) : null));
+  const recordsByMessage = new Map(
+    window.map((message, index): [string, AttachmentRecord[]] => {
+      const messageId = String(index);
+      const sent = (uploads[index] ?? []).map((u) => ({
+        id: u.id,
+        messageId,
+        name: u.name,
+        kind: u.kind,
+        mediaType: u.mediaType,
+        sizeBytes: u.bytes.length,
+        storagePath: "",
+      }));
+      return [messageId, [...sent, ...omittedRecords(message, messageId)]];
+    })
+  );
+  const resolved = await resolveModelAttachments({
+    recordsByMessage,
+    newestFirst: keys.filter((k): k is string => k !== null).reverse(),
+    load: async (record) => bytes.get(record.id) ?? null,
+  });
+  return withAttachments(window, keys, resolved);
+}
+
+/** Files the browser only names. They have no bytes, so the model gets the line that they were there. */
+function omittedRecords(message: ChatMessage, messageId: string): AttachmentRecord[] {
+  if (message.role !== "user") return [];
+  return (message.omittedAttachments ?? []).flatMap((raw, index) => {
+    const name = sanitizeAttachmentName(raw);
+    const kind = attachmentKindOf(name);
+    if (!kind) return [];
+    return [{ id: `omitted-${messageId}-${index}`, messageId, name, kind, mediaType: "", sizeBytes: 0, storagePath: "" }];
+  });
+}
+
+/** Appends each message's attachments to its text; `keys` names the message under which they were resolved. */
+function withAttachments(
+  window: readonly ChatMessage[],
+  keys: readonly (string | null)[],
+  resolved: ReadonlyMap<string, ModelAttachments>
+): { messages: LlmMessage[]; stats: HistoryStats } {
   const stats: HistoryStats = { images: 0, files: 0 };
-  const messages = opts.window.map((message, index): LlmMessage => {
+  const messages = window.map((message, index): LlmMessage => {
     const key = keys[index];
     const extra = key ? resolved.get(key) : undefined;
     if (!extra) return { role: message.role, content: message.content };

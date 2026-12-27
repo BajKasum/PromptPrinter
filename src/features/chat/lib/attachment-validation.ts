@@ -108,3 +108,13 @@ export function validateUploads(uploads: readonly AttachmentUpload[]): Validated
   }
   return out;
 }
+
+/**
+ * Checks the attachments of a private chat, one list per message. Every message is checked like a new one, and the limit per request
+ * applies to all of them together.
+ */
+export function validatePrivateUploads(messages: readonly (readonly AttachmentUpload[])[]): ValidatedAttachment[][] {
+  const declaredTotal = messages.flat().reduce((sum, u) => sum + base64DecodedLength(u.data), 0);
+  if (declaredTotal > MAX_ATTACHMENTS_REQUEST_BYTES) throw new AttachmentError("tooLargeTotal");
+  return messages.map((uploads) => validateUploads(uploads));
+}
