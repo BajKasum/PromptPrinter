@@ -111,6 +111,16 @@ export const en: Messages = {
       "This reply is here, but it couldn't be saved just now. It will be lost if you reload.",
     connectionDropped:
       "The connection dropped in the middle of the reply. Reload the page, the reply may already be saved.",
+    private: {
+      button: "Private chat",
+      hint: "Chat without saving it",
+      notice:
+        "This chat is private: PromptPrinter does not save it. It is gone when you reload or leave the page.",
+      stays:
+        "Your messages still go to the AI provider, together with what you wrote under “About me”. Limits and free prompts count as usual.",
+      connectionDropped:
+        "The connection dropped in the middle of the reply. A private chat is not saved, so don't reload the page. Generate the reply again.",
+    },
     streamEnded: "The connection dropped before a reply arrived. Please try again.",
     truncated: "Cut off: this reply isn't finished.",
     truncatedAdvice: "Regenerate it, or ask me for a shorter version.",

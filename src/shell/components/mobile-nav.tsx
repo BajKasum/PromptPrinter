@@ -28,6 +28,7 @@ import {
   type SidebarChat,
   type SidebarProject,
 } from "@/shell/components/nav-lists";
+import { NewChatLink } from "@/shell/components/new-chat-link";
 import { TabSwitcher } from "@/shell/components/tab-switcher";
 import { learnMoreLinks, secondaryNav } from "@/shell/lib/nav";
 import { useSignOut } from "@/shell/hooks/use-sign-out";
@@ -154,14 +155,13 @@ export function MobileNav({
 
                 {tab === "chats" ? (
                   <>
-                    <Link
-                      href="/chats/new"
+                    <NewChatLink
                       onClick={() => setOpen(false)}
                       className="flex items-center justify-center gap-2 mb-4 mx-1 h-10 rounded-lg bg-accent text-[13px] font-medium text-accent-foreground hover:bg-accent/90 active:scale-[0.97] transition-all duration-200"
                     >
                       <Plus className="h-4 w-4" strokeWidth={2} />
                       {t.nav.newChat}
-                    </Link>
+                    </NewChatLink>
                     <nav aria-label={t.nav.chats} className="space-y-0.5">
                       <ChatNavList
                         items={chats}

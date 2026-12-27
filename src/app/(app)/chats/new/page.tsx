@@ -1,5 +1,5 @@
 import { redirect } from "next/navigation";
-import { Chat } from "@/features/chat/components/chat";
+import { NewChat } from "@/features/chat/components/new-chat";
 import { FadeIn } from "@/shared/motion/fade-in";
 import { createClient } from "@/server/supabase/server";
 import { getFreePromptsLeft, getNeedsOwnKey, getSessionProfile, getSessionUser } from "@/server/session";
@@ -56,7 +56,7 @@ export default async function NewChatPage({ searchParams }: { searchParams: Prom
     <div className="mx-auto max-w-[900px]">
       <h1 className="sr-only">{t.nav.newChat}</h1>
       <FadeIn>
-        <Chat
+        <NewChat
           userId={user.id}
           name={name}
           savedPrompts={savedPrompts}

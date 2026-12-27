@@ -51,6 +51,7 @@ export function useChatTurn({
     })
   );
   const { messages, conversationId, input, loading, pending } = state;
+  const temporary = state.privacy === "on";
   const setInput = useCallback((value: string) => dispatch({ type: "inputChanged", value }), []);
   // Mirrors `pending` for event handlers (stop()) and for the commit guard;
   // synced in an effect rather than assigned during render.
@@ -159,7 +160,7 @@ export function useChatTurn({
         id: randomId(),
         role: "user",
         content: text,
-        ...(drafts.length > 0 ? { attachments: drafts.map(viewOf) } : {}),
+        ...(drafts.length > 0 ? { attachments: drafts.map(viewOf), ...(temporary ? { files: drafts } : {}) } : {}),
       },
     ];
     setInput("");
@@ -208,7 +209,7 @@ export function useChatTurn({
       id: randomId(),
       role: "user",
       content: text,
-      ...(kept.length > 0 ? { attachments: kept } : {}),
+      ...(kept.length > 0 ? { attachments: kept, files: messages[index].files } : {}),
     };
     const superseded = messages.slice(index).map((m) => m.id);
     return run([...base, edited], text, undefined, superseded, {
@@ -227,7 +228,7 @@ export function useChatTurn({
   ): Promise<string | null> {
     return runChatTurn(
       {
-        snapshot: { messages, conversationId, projectId, initialConversationId, fromPromptId },
+        snapshot: { messages, conversationId, projectId, initialConversationId, fromPromptId, temporary },
         t,
         router,
         refs: {
@@ -253,15 +254,14 @@ export function useChatTurn({
   // every turn returns the updated, finished version, so "newest assistant
   // message" is always the thing to read. It gets promoted to a first-class
   // result panel; earlier turns stay a light conversation thread above it.
-  const lastAssistantIndex = messages.reduce(
-    (acc, m, i) => (m.role === "assistant" ? i : acc),
-    -1
-  );
+  const lastAssistantIndex = messages.map((m) => m.role).lastIndexOf("assistant");
 
   return {
     messages,
     /** The chat's id as soon as the first turn has created it; saving records it on the prompt. */
     conversationId,
+    privacy: state.privacy,
+    switchPrivacy: (on: boolean) => dispatch({ type: "privacySwitched", on }),
     input,
     setInput,
     loading,

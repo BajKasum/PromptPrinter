@@ -112,6 +112,16 @@ export const fr: Messages = {
       "Cette réponse est là, mais elle n'a pas pu être enregistrée pour l'instant. Elle sera perdue si tu recharges la page.",
     connectionDropped:
       "La connexion a été coupée au milieu de la réponse. Recharge la page, la réponse est peut-être déjà enregistrée.",
+    private: {
+      button: "Chat privé",
+      hint: "Discuter sans rien enregistrer",
+      notice:
+        "Ce chat est privé : PromptPrinter ne l'enregistre pas. Il disparaît dès que tu recharges ou quittes la page.",
+      stays:
+        "Tes messages sont quand même envoyés au fournisseur d'IA, avec ce que tu as écrit dans « À propos de moi ». Les limites et les prompts gratuits comptent comme d'habitude.",
+      connectionDropped:
+        "La connexion a été coupée au milieu de la réponse. Un chat privé n'est pas enregistré, ne recharge donc pas la page. Génère la réponse à nouveau.",
+    },
     streamEnded: "La connexion a été coupée avant qu'une réponse n'arrive. Réessaie.",
     truncated: "Réponse tronquée : elle n'est pas terminée.",
     truncatedAdvice: "Régénère-la ou demande-moi une version plus courte.",

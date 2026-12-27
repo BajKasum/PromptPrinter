@@ -113,7 +113,7 @@
     "ChatThread": {"lines":[126]}
   },
   "src/features/chat/components/chat.tsx": {
-    "Chat": {"lines":[159],"complexity":[18]}
+    "Chat": {"lines":[157]}
   },
   "src/features/chat/components/move-to-project.tsx": {
     "MoveToProjectButton": {"lines":[143]}
@@ -230,7 +230,7 @@
     "CommandPalette": {"lines":[145]}
   },
   "src/shell/components/mobile-nav.tsx": {
-    "MobileNav": {"lines":[259]}
+    "MobileNav": {"lines":[258]}
   },
   "src/shell/components/sidebar.tsx": {
     "Sidebar": {"lines":[132]}

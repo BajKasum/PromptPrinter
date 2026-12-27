@@ -11,7 +11,8 @@ const SAVE_DELAY_MS = 500;
 
 /**
  * Keeps the unsent text of this chat in the browser (chat-drafts.ts) and puts it back after a reload or on returning. It only ever
- * fills the input, it never sends. Without `userId` nothing is stored or restored.
+ * fills the input, it never sends. Without `userId` nothing is stored or restored, and in a private chat nothing is stored: switching it
+ * on removes the draft of the text already typed, and text typed in private stays out after switching it off (Privacy).
  */
 export function useChatDraft({
   userId,
@@ -25,14 +26,15 @@ export function useChatDraft({
   initialConversationId?: string;
   /** "Use as starting point" filled the input: that text wins, and the draft of "new chat" stays as it is. */
   initialInput?: string;
-  turn: Pick<ReturnType<typeof useChatTurn>, "conversationId" | "lastAssistantIndex" | "pending" | "input" | "setInput">;
+  turn: Pick<ReturnType<typeof useChatTurn>, "conversationId" | "privacy" | "lastAssistantIndex" | "pending" | "input" | "setInput">;
 }) {
   const { input, setInput } = turn;
   // A new chat counts under its id only from its first complete reply on: a failed first turn deletes the conversation again
   // (rollbackTurn), and a draft under that id would never be found. `pending.complete` comes before the navigation to /chats/[id].
   const answered = turn.lastAssistantIndex >= 0 || turn.pending?.complete;
   const chatId = initialConversationId ?? (answered ? turn.conversationId : undefined);
-  const slot = userId && (chatId || !initialInput) ? draftSlot({ conversationId: chatId, projectId }) : null;
+  const paused = turn.privacy !== "off";
+  const slot = userId && !paused && (chatId || !initialInput) ? draftSlot({ conversationId: chatId, projectId }) : null;
   // What the storage was last told. Starts with the first render, so nothing is written before the stored draft has been read.
   const written = useRef({ slot, input });
   const restored = useRef("");
@@ -71,8 +73,8 @@ export function useChatDraft({
 
   useEffect(() => {
     // Sending and emptying the input remove the draft at once. A restored text is noted at once, so that this also holds right after.
-    if (!input || input === restored.current) return write();
+    if (!input || paused || input === restored.current) return write();
     const timer = setTimeout(write, SAVE_DELAY_MS);
     return () => clearTimeout(timer);
-  }, [slot, input, write]);
+  }, [slot, input, paused, write]);
 }

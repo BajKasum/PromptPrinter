@@ -111,6 +111,16 @@ export const it: Messages = {
       "Questa risposta è qui, ma al momento non è stato possibile salvarla. Se ricarichi la pagina andrà persa.",
     connectionDropped:
       "La connessione si è interrotta a metà della risposta. Ricarica la pagina, la risposta potrebbe essere già salvata.",
+    private: {
+      button: "Chat privata",
+      hint: "Chattare senza salvare nulla",
+      notice:
+        "Questa chat è privata: PromptPrinter non la salva. Sparisce appena ricarichi o lasci la pagina.",
+      stays:
+        "I tuoi messaggi vengono comunque inviati al fornitore di IA, insieme a quello che hai scritto in «Su di me». Limiti e prompt gratuiti contano come sempre.",
+      connectionDropped:
+        "La connessione si è interrotta a metà della risposta. Una chat privata non viene salvata, quindi non ricaricare la pagina. Genera di nuovo la risposta.",
+    },
     streamEnded: "La connessione si è interrotta prima che arrivasse una risposta. Riprova.",
     truncated: "Risposta troncata: non è completa.",
     truncatedAdvice: "Rigenerala o chiedimi una versione più breve.",

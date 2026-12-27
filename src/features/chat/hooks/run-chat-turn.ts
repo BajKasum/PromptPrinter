@@ -6,6 +6,7 @@ import type { Dispatch, MutableRefObject } from "react";
 import type { useRouter } from "next/navigation";
 import { StreamProtocolError, type Msg } from "@/features/chat/lib/chat-wire";
 import type { DraftAttachment } from "@/features/chat/lib/prepare-attachment";
+import { buildPrivateChatBody } from "@/features/chat/lib/private-chat";
 import { parseSseEvents } from "@/features/chat/lib/sse-stream";
 import { createTurnEventHandler } from "@/features/chat/lib/turn-events";
 import {
@@ -40,6 +41,8 @@ export type ChatTurnContext = {
     initialConversationId: string | undefined;
     /** The saved prompt from "Use as starting point", only for the first turn. */
     fromPromptId?: string;
+    /** A private chat: nothing is stored, the request names no ids. */
+    temporary?: boolean;
   };
   t: ReturnType<typeof useT>;
   router: ReturnType<typeof useRouter>;
@@ -93,15 +96,17 @@ export async function runChatTurn(
       method: "POST",
       headers: { "content-type": "application/json" },
       body: JSON.stringify(
-        buildChatBody({
-          next,
-          conversationId: snapshot.conversationId,
-          projectId: snapshot.projectId,
-          fromPromptId: snapshot.fromPromptId,
-          replaceMessageId,
-          supersededMessageIds,
-          attach,
-        })
+        snapshot.temporary
+          ? buildPrivateChatBody(next)
+          : buildChatBody({
+              next,
+              conversationId: snapshot.conversationId,
+              projectId: snapshot.projectId,
+              fromPromptId: snapshot.fromPromptId,
+              replaceMessageId,
+              supersededMessageIds,
+              attach,
+            })
       ),
       signal: controller.signal,
     });
@@ -166,7 +171,11 @@ function settleTurn(
       // `pending` would keep the turn open forever.
       refs.pending.current = { text: accumulated, complete: true };
       commitReply(accumulated, false);
-      dispatch({ type: "persistWarned", message: t.chat.connectionDropped });
+      // A private chat is stored nowhere: reloading, the advice of the normal text, would delete all of it.
+      dispatch({
+        type: "persistWarned",
+        message: ctx.snapshot.temporary ? t.chat.private.connectionDropped : t.chat.connectionDropped,
+      });
       return accumulated;
     case "failed":
       refs.pending.current = null;

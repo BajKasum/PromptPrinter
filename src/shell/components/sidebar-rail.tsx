@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { Plus } from "lucide-react";
 import { AccountMenu, type AccountProps } from "@/shell/components/account-menu";
+import { NewChatLink } from "@/shell/components/new-chat-link";
 import { primaryNav, type NavItem } from "@/shell/lib/nav";
 import { cn } from "@/shared/lib/utils";
 import { useT } from "@/shared/i18n/provider";
@@ -14,14 +15,13 @@ export function Rail({ pathname, ...account }: { pathname: string } & AccountPro
   return (
     <>
       <div className="flex flex-1 flex-col items-center gap-1.5 px-2">
-        <Link
-          href="/chats/new"
+        <NewChatLink
           aria-label={t.nav.newChat}
           title={t.nav.newChat}
           className="mb-4 flex h-10 w-10 items-center justify-center rounded-lg border border-border bg-transparent text-foreground/80 transition-colors duration-200 hover:border-border-strong hover:bg-surface-hover active:scale-[0.97]"
         >
           <Plus className="h-4 w-4" strokeWidth={2} />
-        </Link>
+        </NewChatLink>
         {primaryNav.map((item) => (
           <RailLink key={item.href} nav={item} pathname={pathname} />
         ))}

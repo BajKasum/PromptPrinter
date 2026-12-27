@@ -10,6 +10,7 @@ import { NewProjectButton } from "@/features/projects/components/new-project";
 import { CommandPalette } from "@/shell/components/command-palette";
 import { AccountMenu, type AccountProps } from "@/shell/components/account-menu";
 import { Rail } from "@/shell/components/sidebar-rail";
+import { NewChatLink } from "@/shell/components/new-chat-link";
 import { TabSwitcher } from "@/shell/components/tab-switcher";
 import {
   ACTIVE_ROW,
@@ -232,13 +233,12 @@ function Full({
         <div>
           {tab === "chats" ? (
             <>
-              <Link
-                href="/chats/new"
+              <NewChatLink
                 className="mx-1 mb-5 flex h-9 items-center justify-center gap-2 rounded-lg border border-border bg-transparent text-[13px] font-medium text-foreground/90 transition-colors duration-200 hover:border-border-strong hover:bg-surface-hover active:scale-[0.98]"
               >
                 <Plus className="h-[15px] w-[15px]" strokeWidth={2} />
                 {t.nav.newChat}
-              </Link>
+              </NewChatLink>
               <div className="space-y-0.5">
                 <ChatNavList items={chats} pathname={pathname} rowClassName="py-[7px] text-[13px]" />
               </div>

@@ -5,6 +5,7 @@ import { useState } from "react";
 import { ChatNotices } from "@/features/chat/components/chat-notices";
 import { ChatThread } from "@/features/chat/components/chat-thread";
 import { ChatComposer } from "@/features/chat/components/chat-composer";
+import { PrivateChatBar } from "@/features/chat/components/private-chat-bar";
 import { VoiceBar } from "@/features/chat/components/voice-bar";
 import { VoiceConsentDialog } from "@/features/chat/components/voice-consent-dialog";
 import { useVoiceConsent } from "@/features/chat/hooks/use-voice-consent";
@@ -13,11 +14,27 @@ import { useChatDraft } from "@/features/chat/hooks/use-chat-draft";
 import { useChatScroll } from "@/features/chat/hooks/use-chat-scroll";
 import { useChatTurn } from "@/features/chat/hooks/use-chat-turn";
 import { useComposerFocus } from "@/features/chat/hooks/use-composer-focus";
+import { usePrivateChatEnd, type ChatLeftover } from "@/features/chat/hooks/use-private-chat-end";
 import { useStableCallback } from "@/features/chat/hooks/use-stable-callback";
 import { resolveVariant, resolveEmptyState } from "@/features/chat/lib/chat-variants";
 import type { Msg } from "@/features/chat/lib/chat-wire";
 import { useLocale, useT } from "@/shared/i18n/provider";
 import { plural } from "@/shared/i18n/format";
+import type { Messages } from "@/shared/i18n/messages/de";
+
+// The "taking a little longer" hint is NOT repeated here: its bubble (DolphinLoader) is already a role="status" region, so it is
+// announced from there, and a second announcement of the same sentence would read it twice.
+//
+// What a screen reader actually needs to hear: that a reply started, and that it finished: two discrete events, not the reply
+// streaming in character by character. The text itself stays readable at the user's own pace in the log above.
+// A cut-off reply announces itself with its notice instead of "finished". Exactly ONE live region carries the status: every further
+// one with the same text announces it twice.
+function liveStatus({ loading, pending, justFinished, messages }: ReturnType<typeof useChatTurn>, m: Messages["chat"]) {
+  if (loading) return m.statusWriting;
+  if (pending !== null) return m.statusRevealing;
+  if (justFinished) return m.statusDone;
+  return messages.at(-1)?.truncated ? m.truncated : "";
+}
 
 // Orchestrator only, every UI role that used to live inline here now has its
 // own file (chat-empty-state, chat-result-panel, chat-transcript,
@@ -39,6 +56,7 @@ export function Chat({
   name,
   needsKey = false,
   freePromptsLeft = null,
+  onLeavePrivate,
 }: {
   /** The signed-in account: unsent text is kept as its draft in this browser. Without it there are no drafts. */
   userId?: string;
@@ -61,6 +79,8 @@ export function Chat({
   needsKey?: boolean;
   /** Free without a key in the free allowance: how many prompts are left (server/free-trial.ts). */
   freePromptsLeft?: number | null;
+  /** Offers the private mode (new-chat.tsx); called when "New chat" ends a private chat. */
+  onLeavePrivate?: (left: ChatLeftover) => void;
 }) {
   // A project chat is its own context; every standalone chat is the one
   // unified chat. See lib/chat-variants.ts for what each variant means.
@@ -82,6 +102,8 @@ export function Chat({
     clearAttachNotice,
   });
   useChatDraft({ userId, projectId, initialConversationId, initialInput, turn });
+  usePrivateChatEnd(turn, onLeavePrivate);
+  const isPrivate = turn.privacy === "on";
   const { messages, input, setInput, loading, busy, pending, justFinished, send, stop } = turn;
   const { endRef, resultRef } = useChatScroll({
     messages,
@@ -104,28 +126,14 @@ export function Chat({
   const voiceConsent = useVoiceConsent();
   const [consentOpen, setConsentOpen] = useState(false);
 
-  // The "taking a little longer" hint is NOT repeated here: its bubble (DolphinLoader) is already a role="status" region, so it is
-  // announced from there, and a second announcement of the same sentence would read it twice.
-  //
-  // What a screen reader actually needs to hear: that a reply started, and that it finished: two discrete events, not the reply
-  // streaming in character by character. The text itself stays readable at the user's own pace in the log above.
-  // A cut-off reply announces itself with its notice instead of "finished". Exactly ONE live region carries the status: every further
-  // one with the same text announces it twice.
-  const liveStatus = loading
-    ? t.chat.statusWriting
-    : pending !== null
-      ? t.chat.statusRevealing
-      : justFinished
-        ? t.chat.statusDone
-        : messages.at(-1)?.truncated
-          ? t.chat.truncated
-          : "";
-
   return (
     <div className="flex flex-col gap-5">
       <div aria-live="polite" aria-atomic="true" className="sr-only">
-        {liveStatus}
+        {liveStatus(turn, t.chat)}
       </div>
+      {onLeavePrivate && (
+        <PrivateChatBar on={isPrivate} canSwitch={messages.length === 0} onSwitch={turn.switchPrivacy} />
+      )}
       <ChatThread
         messages={messages}
         heading={heading}
@@ -138,7 +146,8 @@ export function Chat({
         projectId={projectId}
         savedPrompts={savedPrompts}
         conversationId={turn.conversationId}
-        versionTarget={versionTarget}
+        // A new version would write the private prompt into the history of a stored one.
+        versionTarget={isPrivate ? null : versionTarget}
         resultRef={resultRef}
         endRef={endRef}
         onEdit={editMessage}
