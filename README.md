@@ -140,6 +140,8 @@ How good the prompts get depends on the model you pick. Small local models have 
 - **Import.** Bring a prompt in from a `.prompt.md`, `.md` or `.txt` file: a preview first, saved only when you
   confirm. An exported file comes back with its title and placeholders.
 - **About me.** A few lines about you that Finn takes into every conversation.
+- **Private chat.** A chat that isn't saved: no messages, no attachments, no title, gone when you reload. Your text
+  still goes to the AI provider, and you can save the finished prompt with a click.
 - **Voice mode.** Speak your idea instead of typing it.
 - **Your own key.** Anthropic, OpenAI, Gemini (recognised by the key format) or any OpenAI-compatible endpoint.
   Keys are stored encrypted and only the server reads them.

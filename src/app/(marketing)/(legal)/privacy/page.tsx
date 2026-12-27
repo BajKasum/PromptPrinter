@@ -86,6 +86,11 @@ export default function DatenschutzPage() {
         {MAX_FILES_PER_PROJECT} files and {MAX_PROJECT_MB} MB per project). This content is stored
         in your workspace so that you can open it again.
       </p>
+      <p>
+        If you start a private chat, we do not save its messages, attachments or title. Your
+        messages are still sent to the AI provider so that it can answer (section 4), and we still
+        count and log the requests, without their text.
+      </p>
       <h3>Shared prompts (optional)</h3>
       <p>
         You can <strong>share a saved prompt by link</strong>. For this, we store a random,

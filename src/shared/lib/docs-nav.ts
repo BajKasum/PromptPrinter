@@ -50,7 +50,7 @@ export const DOCS_GROUPS: DocGroup[] = [
         title: "Chat with Finn",
         summary:
           "Why Finn asks first instead of delivering straight away, and the quickest way to answer his question.",
-        updated: "2026-11-30",
+        updated: "2026-12-27",
       },
       {
         slug: "the-finished-prompt",
@@ -114,7 +114,7 @@ export const DOCS_GROUPS: DocGroup[] = [
         title: "Account and data",
         summary:
           "Changing your password or email address, the second factor, ways to sign in, what is stored, how to download your data and how to delete your account completely.",
-        updated: "2026-12-26",
+        updated: "2026-12-27",
       },
       {
         slug: "terminal-and-mcp",

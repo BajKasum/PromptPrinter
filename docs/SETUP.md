@@ -1467,6 +1467,25 @@ four. The attachments stay in the chat and go along again with later replies as 
 - Orphaned objects in the bucket (a cleanup step that failed after deleting):
   `node scripts/reconcile-project-files-storage.mjs --bucket=chat-attachments`, see "Orphaned files in storage".
 
+## Private chat
+
+The switch "Private chat" on `/chats/new` starts a chat that is stored nowhere. It exists only outside projects.
+
+- **Request.** `temporary: true` plus the messages, and no ID at all: any ID next to it is a 400
+  ([`schemas.ts`](../src/shared/lib/schemas.ts)). The server has no copy of the files, so the browser sends them again
+  with every turn, newest question first, up to 2 MB together; what no longer fits goes along as a name only
+  ([`private-chat.ts`](../src/features/chat/lib/private-chat.ts)).
+- **Server.** The same steps as every turn (consent, limits, free trial, daily budget), but no turn is opened: nothing is
+  written to `conversations`, `messages`, `message_attachments` or storage, and the reply carries no IDs.
+- **What remains.** The log line `chat.turn` with counters and `temporary`, the counters in Redis, and in the free trial
+  the hash of a delivered prompt, which the test run checks. No text: providers sometimes quote the request in their error
+  message, so a failed private turn and every failed test run log only the kind of failure
+  ([`textless-error.ts`](../src/server/textless-error.ts)).
+- **Browser.** Messages and files live in the memory of the page. No draft is kept, and text typed before switching off
+  stays in the field without becoming a draft until the field was empty or sent once. "New chat" out of a running private
+  chat empties it ([`new-chat-signal.ts`](../src/shared/lib/new-chat-signal.ts)).
+- **Saving.** Only by click and only the prompt; `saved_prompts.conversation_id` stays empty.
+
 ## Orphaned files in storage
 
 Storage objects do not cascade with their row. Whoever deletes rows (a chat, a project, an account, replaced

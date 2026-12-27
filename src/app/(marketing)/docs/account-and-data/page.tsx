@@ -93,13 +93,13 @@ export default function Page() {
       <ul>
         <li>your account: email, display name</li>
         <li>
-          your chats in full, meaning your messages and Finn&apos;s answers
+          your chats in full, meaning your messages and Finn&apos;s answers, except{" "}
+          <Link href="/docs/chat-with-finn#private-chat">private chats</Link>, which aren&apos;t stored
         </li>
         <li>your projects, including instructions, structure and saved prompts</li>
         <li>
           uploaded <Link href="/docs/files">files</Link> and{" "}
-          <Link href="/docs/chat-with-finn">attachments in your chats</Link>,
-          in private storage
+          <Link href="/docs/chat-with-finn">attachments in your chats</Link>, in private storage
         </li>
         <li>
           if you&apos;ve added one, your{" "}
