@@ -81,6 +81,12 @@ describe("chat drafts", () => {
     expect(JSON.stringify(window.localStorage)).not.toContain("expired secret");
   });
 
+  it("does not count a draft dated in the future: with a corrected clock it would never expire", () => {
+    saveDraft(ANNA, "new", "from tomorrow");
+    vi.setSystemTime(Date.now() - 1);
+    expect(loadDraft(ANNA, "new")).toBeNull();
+  });
+
   it("never shows another account's draft and erases it when someone else signs in", () => {
     saveDraft(ANNA, "new", "Anna's text");
     expect(loadDraft(BEN, "new")).toBeNull();
@@ -125,6 +131,14 @@ describe("chat drafts", () => {
     expect(loadDraft(ANNA, "new")).toBeNull();
     saveDraft(ANNA, "new", "text");
     expect(loadDraft(ANNA, "new")).toBe("text");
+  });
+
+  it("stops writing when another tab clears the whole storage", () => {
+    const stop = watchSignOut();
+    window.dispatchEvent(new StorageEvent("storage", { key: null, newValue: null }));
+    saveDraft(ANNA, "new", "late write");
+    expect(window.localStorage.getItem(`pp-chat-drafts:${ANNA}`)).toBeNull();
+    stop();
   });
 
   it("does nothing and throws nothing when storage is blocked", () => {

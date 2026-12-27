@@ -191,6 +191,20 @@ describe("der erste Zug eines neuen Chats", () => {
     expect(box()).toHaveValue("schon die nächste");
   });
 
+  it("lässt beim Umzug den Entwurf in Ruhe, den inzwischen ein anderer Tab beim neuen Chat hat", async () => {
+    const { event, close } = openReply();
+    render(<Chat userId={ANNA} />);
+    type("Frage");
+    clickSend();
+    await event("meta", { conversationId: CHAT_A });
+    saveDraft(ANNA, "new", "aus dem anderen Tab");
+    await event("delta", { text: "Antwort" });
+    await event("done", { conversationId: CHAT_A });
+    await close();
+    expect(replace).toHaveBeenCalledWith(`/chats/${CHAT_A}`, { scroll: false });
+    expect(loadDraft(ANNA, "new")).toBe("aus dem anderen Tab");
+  });
+
   it("behält den Text beim neuen Chat, wenn der Zug scheitert: seine Unterhaltung gibt es dann nicht mehr", async () => {
     const { event } = openReply();
     const { unmount } = render(<Chat userId={ANNA} />);
@@ -208,6 +222,12 @@ describe("der erste Zug eines neuen Chats", () => {
 });
 
 describe("Als Ausgangspunkt nutzen (?from=)", () => {
+  it("überschreibt kein schon gefülltes Feld, auch nicht in einem Chat mit Kennung", () => {
+    saveDraft(ANNA, CHAT_A, "alter Entwurf");
+    render(<Chat userId={ANNA} initialConversationId={CHAT_A} initialInput="Starttext" />);
+    expect(box()).toHaveValue("Starttext");
+  });
+
   it("der Starttext gewinnt, der Entwurf des neuen Chats bleibt liegen", () => {
     saveDraft(ANNA, "new", "mein Entwurf");
     const { unmount } = render(<Chat userId={ANNA} initialInput="Starttext" />);
