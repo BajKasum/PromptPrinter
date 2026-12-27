@@ -51,6 +51,7 @@ describe("privater Chat (#560)", () => {
     expect(run(left, off).privacy).toBe("leftover");
     expect(run(left, typed("")).privacy).toBe("off");
     expect(run(empty(), on, off).privacy).toBe("off");
+    expect(run(empty(), typed("x"), off).privacy).toBe("off");
   });
 
   it("bleibt privat, auch wenn das Feld leer wird", () => {
