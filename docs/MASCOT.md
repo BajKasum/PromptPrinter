@@ -361,7 +361,7 @@ export type MascotState =
 
 Unter `public/guide/`, zusätzlich zu den 14 Zuständen und nicht Teil der Registry: je Kapitel der Anleitung
 (`/prompt-engineering`) und für ihre Startseite eine Szene, die zum Inhalt passt (Karte, Lesebrille, Puzzle, Beispielkarten, Glühbirne, Treppe,
-Dokumentenstapel, Fahne auf der Pyramide, Detektiv, Labor, Training, Werkzeugkiste). Zuordnung und Alternativtext
+Dokumentenstapel, Fahne auf der Pyramide, Detektiv, Labor, Training, Werkzeugkiste, Lupe). Zuordnung und Alternativtext
 stehen in `src/features/marketing/lib/guide-nav.ts`, `guide-art.test.ts` hält Grösse und Gewicht fest.
 
 **Erzeugt** am 2026-11-30 mit Figma (`generate_image`, Modell `gpt-image-2.5-sunburst`, 2 Credits je Bild). Der
@@ -382,3 +382,6 @@ verwenden und nur `Scene:` ändern:
 **Nachbearbeitet:** Hintergrund entfernt (liefert das Modell Transparenz, gilt dessen Alpha; sonst vom Rand her das
 Weiss), auf den Inhalt beschnitten, quadratisch und unten bündig auf 560 × 560 px, WebP mit Alpha, höchstens 80 KB.
 Wie die Mascot-Bilder nicht unter der MIT-Lizenz (README, "License").
+
+**Ausnahme:** Die Lupe (`finn-sources.webp`, Kapitel "Sources") ist nicht mit Figma erzeugt, sondern aus
+`public/mascot/dolphin-researching.png` verkleinert und im Blau an die anderen Szenen angeglichen.
