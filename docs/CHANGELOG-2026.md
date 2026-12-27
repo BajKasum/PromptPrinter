@@ -11,6 +11,28 @@ verschobene Datei zeigt auf ihren neuen Ort (`src/server/llm.ts` → `src/server
 
 ---
 
+## 2026-12-27: Ungesendeter Text bleibt als Entwurf (#596)
+
+Wer im Chat tippte und den Chat wechselte oder neu lud, verlor den Text. Jetzt bleibt er je Chat im Browser und steht beim Zurückkommen
+wieder im Feld. Gesendet wird er nie von selbst.
+
+- **Nur im Browser:** `shared/lib/chat-drafts.ts`, ein Eintrag `pp-chat-drafts:<Konto>` im localStorage, nur Text, Zeit, Chat und Projekt,
+  nie Anhänge. Höchstens 20 Entwürfe, 7 Tage, 8000 Zeichen (Kasums Entscheid). Ist der Speicher gesperrt oder voll, läuft der Chat wie vorher.
+- **Jeder Weg, der abmeldet, löscht alle:** Kontomenü, Handy-Menü, Konto löschen, zweiter Faktor, erneutes Anmelden. Danach ist das Schreiben
+  gesperrt, sonst brächte ein noch offener Chat oder ein zweiter Tab den Text zurück. Nach einer abgelaufenen Sitzung räumt `DraftOwner` im
+  App-Layout die Entwürfe fremder Konten weg, sobald jemand die App öffnet.
+- **Ein neuer Chat zählt erst ab der ersten vollständigen Antwort unter seiner ID.** Scheitert der erste Zug, löscht der Server die
+  Unterhaltung wieder, ein Entwurf unter dieser ID wäre unauffindbar.
+- **"Als Ausgangspunkt nutzen":** Der Starttext gewinnt, der Entwurf von "Neuer Chat" bleibt liegen. Änderungen am Starttext sind vor dem
+  ersten Senden nicht gesichert.
+- **Bekannte Lücke:** Wird ein Chat in ein Projekt verschoben und dieses gelöscht, bleibt sein Entwurf bis zum Ablauf oder zur Abmeldung.
+- **Rechtstexte:** ein Satz in Datenschutz Ziffer 2 (Wortlaut von Kasum freigegeben), Stand 27. Dezember 2026; `/cookies` aus dem Inventar.
+- **Mutationen und der Cache von Vitest:** Vitest 5 merkt sich umgewandelte Module in `node_modules/.vitest-cache`. Ein Plugin, das den
+  Quelltext nur im Lauf verändert, bekam so die alte Fassung, und Ergebnisse waren falsch, in beide Richtungen. Für solche Läufe
+  `fsModuleCache: false` setzen und prüfen, dass die Änderung ankommt. Danach: 56 von 56 erkannt, fünf Tests kamen dazu.
+- **Geprüft:** headless gegen ein nachgestelltes Supabase in Hell, Dunkel und 375 px. **Nicht geprüft:** der neue Browser-Test in
+  `e2e/chat.spec.ts` lief lokal nicht (kein Docker), nur die CI fährt ihn.
+
 ## 2026-12-26: Prompts aus einer Datei importieren (#558)
 
 Der Export als `.prompt.md` hatte keinen Rückweg. "Prompt importieren" auf `/prompts` liest `.prompt.md`, `.md` und `.txt`, zeigt Titel
