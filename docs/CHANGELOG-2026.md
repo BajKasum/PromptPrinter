@@ -26,7 +26,8 @@ Prompt in seinen KI-Agenten einfügt, bekommt die Einrichtung von ihm gemacht. D
 - **MCP unter Windows:** Der Prompt lässt den Eintrag nach `cmd /c` nachlesen, weil Git Bash `/c` zu `C:/` umschreibt und der Server
   dann nicht startet (nachgestellt).
 - **Scheitert das Kopieren,** klappt der Prompt auf und lässt sich von Hand markieren.
-- **Nebenbei:** Auf `/terminal` begann ein Satz mit dem deutschen "Mit".
+- **Nebenbei:** Auf `/terminal` begann ein Satz mit dem deutschen "Mit". Der gleiche Schlussabschnitt der drei Seiten
+  steht jetzt einmal in `closing-invite.tsx`: Mit dem Knopf wären die Seiten über ihre Grenze in `function-limits.baseline.json` gewachsen.
 - **Geprüft:** 17 von 17 Mutationen erkannt; die Befehle unter Windows 11 mit Node 24 in Wegwerf-Ordnern ausgeführt (ZIP und Prüfsumme,
   Installer, `npm install -g`, `claude mcp add` bis "Connected", die drei Werkzeuge des Servers); Bilder am Desktop und bei 375 px.
   **Nicht geprüft:** ein ganzer Durchlauf mit einem echten Agenten, die Anmeldung mit echtem Konto, Ollama und `--local`, Claude Desktop,
