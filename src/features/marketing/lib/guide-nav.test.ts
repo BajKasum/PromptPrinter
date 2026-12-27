@@ -2,17 +2,21 @@ import { existsSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import {
+  chaptersCiting,
   GUIDE_CHAPTERS,
+  GUIDE_PARTS,
   GUIDE_PATH,
+  GUIDE_SOURCES_SLUG,
   guideChapter,
   guideEyebrow,
   guideHref,
   guideNeighbours,
+  guidePublished,
   guideSection,
 } from "./guide-nav";
 import { GUIDE_SOURCES } from "./guide-sources";
 
-const guideDir = join(process.cwd(), "src", "app", "(marketing)", GUIDE_PATH.slice(1));
+const guideDir = join(process.cwd(), "src", "app", "(marketing)", "(docs)", GUIDE_PATH.slice(1));
 
 describe("Inhaltsverzeichnis der Prompting-Anleitung", () => {
   it("vergibt jeden Slug und je Kapitel jede Abschnitts-id nur einmal", () => {
@@ -59,6 +63,26 @@ describe("Inhaltsverzeichnis der Prompting-Anleitung", () => {
     expect(() => guideChapter("gibt-es-nicht")).toThrow(/Unbekanntes Kapitel/);
     expect(() => guideSection(chapter, "gibt-es-nicht")).toThrow(/keinen Abschnitt/);
     expect(guideSection(chapter, chapter.sections[0].id)).toBe(chapter.sections[0]);
+  });
+
+  it("schliesst die Gruppe Practice mit den Quellen ab, als zwölftes Kapitel", () => {
+    const practice = GUIDE_PARTS.at(-1)!;
+    expect(practice.title).toBe("Practice");
+    expect(practice.chapters.at(-1)!.slug).toBe(GUIDE_SOURCES_SLUG);
+    expect(guideEyebrow(GUIDE_SOURCES_SLUG)).toBe("Practice · Chapter 12 of 12");
+    expect([...guideChapter(GUIDE_SOURCES_SLUG).sources].sort()).toEqual(Object.keys(GUIDE_SOURCES).sort());
+  });
+
+  it("nennt zu einer Quelle die Kapitel, die sie zitieren, nie die Quellenliste selbst", () => {
+    expect(chaptersCiting("anthropic-overview").map((chapter) => chapter.slug)).toEqual(["meta-prompting"]);
+    for (const id of Object.keys(GUIDE_SOURCES) as (keyof typeof GUIDE_SOURCES)[]) {
+      expect(chaptersCiting(id).length, id).toBeGreaterThan(0);
+      expect(chaptersCiting(id).map((chapter) => chapter.slug), id).not.toContain(GUIDE_SOURCES_SLUG);
+    }
+  });
+
+  it("datiert kein Kapitel vor seine Veröffentlichung", () => {
+    for (const chapter of GUIDE_CHAPTERS) expect(chapter.updated >= guidePublished(chapter), chapter.slug).toBe(true);
   });
 
   it("zählt die Kapitel über alle Teile", () => {

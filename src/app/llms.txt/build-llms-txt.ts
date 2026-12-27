@@ -1,6 +1,7 @@
 import { COMPARISONS, comparisonHref } from "@/features/marketing/lib/comparisons";
 import { TASK_GUIDES, taskGuideHref } from "@/features/marketing/lib/task-guides";
 import { GUIDE_CHAPTERS, GUIDE_PATH, guideHref } from "@/features/marketing/lib/guide-nav";
+import { DOCS_PATH } from "@/features/marketing/lib/docs-area";
 import { DOCS_ORDER, docHref } from "@/shared/lib/docs-nav";
 import { FREE_TRIAL } from "@/shared/lib/plans";
 import { LEGAL } from "@/shared/lib/legal";
@@ -58,6 +59,7 @@ PromptPrinter is free and open source; there is no paid plan. In the browser, th
 - [Skill](${base}/skill): The /pp skill for coding agents, to download
 - [CLI](${base}/terminal): Finn in the terminal, with the same account as in the browser or without an account on a free model (\`--local\`)
 - [MCP](${base}/mcp): The MCP server an agent uses to get a prompt from Finn
+- [Docs](${base}${DOCS_PATH}): The prompting guide and the help for PromptPrinter in one place
 - [About](${base}/about): Who is behind it and what is promised
 - [Contact](${base}/contact): Report a bug, ask a question
 

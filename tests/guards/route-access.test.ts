@@ -40,6 +40,7 @@ describe("Routenlisten des Proxys", () => {
     const publicRoutes = [
       ...routeSegments("(marketing)"),
       ...routeSegments("(marketing)", "(legal)"),
+      ...routeSegments("(marketing)", "(docs)"),
       ...routeSegments("(auth)"),
     ];
     expect(publicRoutes.length).toBeGreaterThan(0);

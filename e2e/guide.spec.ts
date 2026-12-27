@@ -40,7 +40,7 @@ const scrollTo = (page: Page, y: number) =>
 
 test("der Kapitelkopf liegt immer unter dem Kopf der Website, die Seitenleiste am linken Rand", async ({ page }) => {
   await page.goto("/prompt-engineering/how-models-read");
-  const sidebar = page.getByRole("complementary", { name: "Guide contents" });
+  const sidebar = page.getByRole("complementary", { name: "Docs contents" });
   expect((await sidebar.boundingBox())?.x).toBe(0);
   expect(await headTop(page)).toBeGreaterThanOrEqual(HEADER_AND_WATER + AIR);
 
@@ -68,7 +68,7 @@ test("ein Ankersprung landet unter dem Kopf, auch in ein anderes Kapitel", async
   await settle(page);
   expect(await top(page, "h2#gaps")).toBeGreaterThanOrEqual(HEADER_AND_WATER + AIR);
 
-  const sidebar = page.getByRole("complementary", { name: "Guide contents" });
+  const sidebar = page.getByRole("complementary", { name: "Docs contents" });
   await sidebar.getByLabel("Sections of Anatomy of a prompt").click();
   await sidebar.getByRole("link", { name: "Limits", exact: true }).click();
   await page.waitForURL("**/prompt-engineering/anatomy#limits");
@@ -78,11 +78,11 @@ test("ein Ankersprung landet unter dem Kopf, auch in ein anderes Kapitel", async
 
 test("die Seitenleiste klappt zu, der Text rückt mittig, und sie bleibt beim Wechsel zu", async ({ page }) => {
   await page.goto("/prompt-engineering/how-models-read");
-  const sidebar = page.getByRole("complementary", { name: "Guide contents" });
+  const sidebar = page.getByRole("complementary", { name: "Docs contents" });
   const toggle = sidebar.getByRole("button", { name: "Contents" });
   await toggle.click();
   await expect(toggle).toHaveAttribute("aria-expanded", "false");
-  await expect(sidebar.getByRole("navigation", { name: "Prompting guide" })).toBeHidden();
+  await expect(sidebar.getByRole("navigation", { name: "Docs" })).toBeHidden();
   expect((await sidebar.boundingBox())?.width).toBeLessThan(80);
 
   await scrollTo(page, 100_000);

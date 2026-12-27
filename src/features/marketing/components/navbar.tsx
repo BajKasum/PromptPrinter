@@ -20,15 +20,26 @@ import { cn } from "@/shared/lib/utils";
 // otherwise be marked although the section hasn't been reached.
 //
 // CLI points to /terminal because /cli is the confirmation page of the device sign-in (app/(app)/cli/).
-export const MARKETING_NAV = [
+//
+// `within` names further addresses that belong to an item: Docs holds the help and the prompting guide (lib/docs-area.ts).
+type NavItem = { label: string; href: string; route: string | null; within?: readonly string[] };
+
+export const MARKETING_NAV: readonly NavItem[] = [
   { label: "Features", href: "/#features", route: null },
   { label: "Open Source", href: "/open-source", route: "/open-source" },
   { label: "Skill", href: "/skill", route: "/skill" },
   { label: "CLI", href: "/terminal", route: "/terminal" },
   { label: "MCP", href: "/mcp", route: "/mcp" },
-] as const;
+  { label: "Docs", href: "/docs", route: "/docs", within: ["/docs", "/prompt-engineering"] },
+];
 
-// From this width links and buttons stand in the bar, below it the menu button opens the sheet. Five items plus logo and two buttons
+/** Marks an item: "page" on its own page, "true" on a page below it. */
+function currentState(item: NavItem, pathname: string): "page" | "true" | undefined {
+  if (item.route !== null && pathname === item.route) return "page";
+  return item.within?.some((path) => pathname === path || pathname.startsWith(`${path}/`)) ? "true" : undefined;
+}
+
+// From this width links and buttons stand in the bar, below it the menu button opens the sheet. Six items plus logo and two buttons
 // fit only from lg.
 const DESKTOP_QUERY = "(min-width: 1024px)";
 
@@ -80,7 +91,7 @@ export function Navbar() {
         aria-label="Main navigation"
         className="relative mx-auto flex h-16 w-full max-w-container items-center justify-between gap-4 px-6 md:px-8 lg:grid lg:grid-cols-[1fr_auto_1fr]"
       >
-        {/* Three columns from lg: logo left, the five items truly centred, the buttons right. The outer columns are equally wide so the middle is the page's middle and not that of the remaining space. */}
+        {/* Three columns from lg: logo left, the six items truly centred, the buttons right. The outer columns are equally wide so the middle is the page's middle and not that of the remaining space. */}
         <Link
           href="/"
           onClick={close}
@@ -88,35 +99,7 @@ export function Navbar() {
         >
           <Logo accentWordmark />
         </Link>
-        {/* Every link carries the water pill and the wave (globals.css, .nav-pill / .nav-wave), the current page keeps both. */}
-        <div className="hidden items-center gap-2 lg:flex xl:gap-4">
-          {MARKETING_NAV.map((item) => {
-            const active = item.route !== null && pathname === item.route;
-            // The anchor is deliberately a native <a>, the pages are <Link>.
-            const Tag = item.route === null ? "a" : Link;
-            return (
-              <Tag
-                key={item.label}
-                href={item.href}
-                aria-current={active ? "page" : undefined}
-                className={cn(
-                  "group focus-glow relative isolate rounded-full px-4 py-2 text-[14px] transition-colors duration-200",
-                  active
-                    ? "font-medium text-accent-text"
-                    : "text-secondary hover:text-accent-text",
-                )}
-              >
-                <span
-                  aria-hidden
-                  data-active={active}
-                  className="nav-pill absolute inset-0 -z-10 rounded-full bg-accent-subtle"
-                />
-                {item.label}
-                <NavWave active={active} />
-              </Tag>
-            );
-          })}
-        </div>
+        <DesktopLinks pathname={pathname} />
 
         {/* No theme switch: the public site stays light, the choice lies in the app's settings. */}
         <div className="flex items-center gap-2 justify-self-end">
@@ -157,6 +140,41 @@ export function Navbar() {
   );
 }
 
+/** Every link carries the water pill and the wave (globals.css, .nav-pill / .nav-wave), the current page keeps both. */
+function DesktopLinks({ pathname }: { pathname: string }) {
+  return (
+    <div className="hidden items-center gap-2 lg:flex xl:gap-4">
+      {MARKETING_NAV.map((item) => {
+        const current = currentState(item, pathname);
+        const active = current !== undefined;
+        // The anchor is deliberately a native <a>, the pages are <Link>.
+        const Tag = item.route === null ? "a" : Link;
+        return (
+          <Tag
+            key={item.label}
+            href={item.href}
+            aria-current={current}
+            className={cn(
+              "group focus-glow relative isolate rounded-full px-4 py-2 text-[14px] transition-colors duration-200",
+              active
+                ? "font-medium text-accent-text"
+                : "text-secondary hover:text-accent-text",
+            )}
+          >
+            <span
+              aria-hidden
+              data-active={active}
+              className="nav-pill absolute inset-0 -z-10 rounded-full bg-accent-subtle"
+            />
+            {item.label}
+            <NavWave active={active} />
+          </Tag>
+        );
+      })}
+    </div>
+  );
+}
+
 /** The sheet below the bar, full height. Closed it is gone for screen readers too (display:none). */
 function MobileMenu({
   ref,
@@ -182,14 +200,15 @@ function MobileMenu({
         {/* Like the desktop links, carried over to a full row: the tint lies on the whole row, an arrow appears instead of the wave. Opacity only, so nothing that reduced-motion has to intercept. */}
         <nav aria-label="Mobile navigation" className="grid gap-y-1">
           {MARKETING_NAV.map((item) => {
-            const active = item.route !== null && pathname === item.route;
+            const current = currentState(item, pathname);
+            const active = current !== undefined;
             const Tag = item.route === null ? "a" : Link;
             return (
               <Tag
                 key={item.label}
                 href={item.href}
                 onClick={onClose}
-                aria-current={active ? "page" : undefined}
+                aria-current={current}
                 className={cn(
                   "group flex items-center rounded-lg px-3 py-3 text-base transition-colors duration-200",
                   active

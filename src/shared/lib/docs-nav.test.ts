@@ -51,7 +51,7 @@ describe("docs-nav", () => {
 describe("docs-nav: Namen", () => {
   it("jeder Artikel heißt in der Navigation wie auf seiner Seite", () => {
     for (const article of DOCS_ORDER) {
-      const source = readFileSync(`src/app/(marketing)/docs/${article.slug}/page.tsx`, "utf8");
+      const source = readFileSync(`src/app/(marketing)/(docs)/docs/${article.slug}/page.tsx`, "utf8");
       expect(source, article.slug).toContain(`title="${article.title}"`);
     }
   });

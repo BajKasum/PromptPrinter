@@ -29,7 +29,7 @@ login), and then writes a prompt that stands on its own. Copy it into whichever 
 stays in the prompt as a visible gap instead of being made up.
 
 If you would rather write prompts yourself, the [prompt engineering guide](https://promptprinter.app/prompt-engineering)
-teaches it in eleven short chapters with exercises and templates, backed by the guides of Anthropic, OpenAI and Google.
+teaches it in twelve short chapters with exercises and templates, backed by the guides of Anthropic, OpenAI and Google.
 
 PromptPrinter ran as a paid service until November 2026 and is now an open-source project.
 [promptprinter.app](https://promptprinter.app) stays online as a demo.
