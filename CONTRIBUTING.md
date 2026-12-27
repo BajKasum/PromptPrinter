@@ -6,6 +6,8 @@ Everyone taking part is expected to follow the [Code of Conduct](CODE_OF_CONDUCT
 
 ## Before you start
 
+- New to the codebase? [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) is the map: folder layout, layer
+  rules, the path of a chat request, the data model and where to test what.
 - A small fix (a bug, a typo, a missing test) can go straight into a pull request.
 - For anything bigger, open an issue first and describe the change. That saves you work on something that doesn't fit.
 - Looking for a first task? Try the issues labelled
@@ -18,7 +20,8 @@ Everyone taking part is expected to follow the [Code of Conduct](CODE_OF_CONDUCT
 ## Language
 
 The documentation for users and contributors is in English: the README, this file, [docs/SETUP.md](docs/SETUP.md),
-[docs/DOCKER.md](docs/DOCKER.md) and the terminal app's [README](cli/README.md). Code comments are English too,
+[docs/ARCHITECTURE.md](docs/ARCHITECTURE.md), [docs/DOCKER.md](docs/DOCKER.md) and the terminal app's
+[README](cli/README.md). Code comments are English too,
 and a guard ([`tests/guards/comment-history.test.ts`](tests/guards/comment-history.test.ts)) fails the build on a
 German one. Still in German are the design notes and the changelog in `docs/`, because that is how the project grew.
 
