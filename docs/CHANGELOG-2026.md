@@ -11,6 +11,27 @@ verschobene Datei zeigt auf ihren neuen Ort (`src/server/llm.ts` → `src/server
 
 ---
 
+## 2026-12-27: "Copy prompt" auf Skill, CLI und MCP
+
+Auf `/skill`, `/terminal` und `/mcp` steht mittig zwischen Überschrift und Kasten ein Knopf "Copy prompt" (Kasums Wunsch). Wer den
+Prompt in seinen KI-Agenten einfügt, bekommt die Einrichtung von ihm gemacht. Darunter lässt sich der Prompt vor dem Kopieren lesen.
+
+- **Eine Quelle:** `features/marketing/lib/agent-setup-prompts.ts` baut die Prompts aus `skill-data.ts` und `terminal-data.ts`. Befehle,
+  Version, Ordner und Prüfsumme können darum nicht von den Schritten daneben abweichen, und `NPM_PUBLISHED = false` schaltet auch sie um.
+- **Schutzregeln in jedem Prompt:** vorher sagen, was passiert, Bestehendes nie überschreiben, nie nach Passwort, Key oder Token fragen, am
+  Ende ehrlich sagen, ob es geklappt hat. Anmelden und den Code bestätigen macht immer der Mensch selbst.
+- **Feste Adresse:** Der Prompt nennt immer `https://promptprinter.app`, auch auf einer selbst betriebenen Kopie.
+- **Skill mit `--target claude`:** Ohne den Schalter schreibt der Installer auch nach `~/.agents/skills/pp`, und das nennt die Seite nicht.
+  Das ZIP wird erst ausgepackt, wenn die Prüfsumme stimmt.
+- **MCP unter Windows:** Der Prompt lässt den Eintrag nach `cmd /c` nachlesen, weil Git Bash `/c` zu `C:/` umschreibt und der Server
+  dann nicht startet (nachgestellt).
+- **Scheitert das Kopieren,** klappt der Prompt auf und lässt sich von Hand markieren.
+- **Nebenbei:** Auf `/terminal` begann ein Satz mit dem deutschen "Mit".
+- **Geprüft:** 17 von 17 Mutationen erkannt; die Befehle unter Windows 11 mit Node 24 in Wegwerf-Ordnern ausgeführt (ZIP und Prüfsumme,
+  Installer, `npm install -g`, `claude mcp add` bis "Connected", die drei Werkzeuge des Servers); Bilder am Desktop und bei 375 px.
+  **Nicht geprüft:** ein ganzer Durchlauf mit einem echten Agenten, die Anmeldung mit echtem Konto, Ollama und `--local`, Claude Desktop,
+  der Weg über `cmd /c` mit richtigem `/c`, macOS und Linux.
+
 ## 2026-12-27: Privater Chat, der nirgends gespeichert wird (#560)
 
 Wer etwas Heikles fragen will, schaltet auf `/chats/new` oben rechts "Privater Chat" ein. Der Chat lebt nur auf der offenen Seite und ist
