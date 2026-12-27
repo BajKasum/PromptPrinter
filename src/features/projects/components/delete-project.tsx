@@ -7,6 +7,7 @@ import { Button } from "@/shared/ui/button";
 import { ConfirmDialog } from "@/shared/ui/confirm-dialog";
 import { useToast } from "@/shared/ui/toast";
 import { createClient } from "@/shared/supabase/client";
+import { removeProjectDrafts } from "@/shared/lib/chat-drafts";
 import {
   attachmentPathsOfProject,
   removeAttachmentObjects,
@@ -84,6 +85,7 @@ export function DeleteProjectButton({
     }
     if (filePaths.length > 0) await supabase.storage.from("project-files").remove(filePaths);
     await removeAttachmentObjects(supabase, attachmentPaths);
+    removeProjectDrafts(user.id, projectId);
     toast({
       title: t.projects.deleted,
       description: fmt(t.projects.deletedBody, { name: projectName }),

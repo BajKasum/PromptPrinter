@@ -6,7 +6,7 @@ import { useRouter } from "next/navigation";
 import { ArrowRight, Loader2 } from "lucide-react";
 import { AuthExperienceShell } from "@/features/auth/components/auth-experience-shell";
 import { FormError } from "@/shared/ui/form-error";
-import { createClient } from "@/shared/supabase/client";
+import { signOutHere } from "@/shared/supabase/sign-out-here";
 import { Input } from "@/shared/ui/input";
 import { nextPathFromLocation } from "@/features/auth/lib/location-search";
 import { adoptPrefilledValue } from "@/features/auth/lib/prefilled-input";
@@ -91,11 +91,8 @@ export function SecondFactorExperience() {
   }
 
   async function signOut() {
-    try {
-      await createClient().auth.signOut({ scope: "local" });
-    } catch {
-      // If signing out fails, the sign-in page shows the way here again.
-    }
+    // If signing out fails, the sign-in page shows the way here again.
+    await signOutHere();
     // eslint-disable-next-line @next/next/no-location-assign-relative-destination -- intended: full reload without a session
     window.location.href = "/login";
   }

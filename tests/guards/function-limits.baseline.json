@@ -89,7 +89,7 @@
     "RequestPasswordResetExperience": {"lines":[119]}
   },
   "src/features/auth/components/second-factor-experience.tsx": {
-    "SecondFactorExperience": {"lines":[169]}
+    "SecondFactorExperience": {"lines":[166]}
   },
   "src/features/auth/components/sign-in-experience.tsx": {
     "SignInExperience": {"lines":[134]}
@@ -193,7 +193,7 @@
     "CustomProviderForm": {"lines":[125]}
   },
   "src/features/settings/components/delete-account.tsx": {
-    "DeleteAccount": {"lines":[147]}
+    "DeleteAccount": {"lines":[145]}
   },
   "src/features/settings/components/settings-workspace.tsx": {
     "SettingsWorkspace": {"lines":[276],"complexity":[16]}
@@ -221,7 +221,7 @@
     "PlaceholderForm": {"lines":[106]}
   },
   "src/shell/components/account-menu.tsx": {
-    "AccountMenu": {"lines":[224]}
+    "AccountMenu": {"lines":[212]}
   },
   "src/shell/components/account-submenu.tsx": {
     "AccountSubmenu": {"lines":[130]}
@@ -230,7 +230,7 @@
     "CommandPalette": {"lines":[145]}
   },
   "src/shell/components/mobile-nav.tsx": {
-    "MobileNav": {"lines":[271]}
+    "MobileNav": {"lines":[259]}
   },
   "src/shell/components/sidebar.tsx": {
     "Sidebar": {"lines":[132]}

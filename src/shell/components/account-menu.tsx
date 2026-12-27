@@ -2,13 +2,12 @@
 
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
 import { ArrowUpRight, Check, ChevronDown, Globe, Info, LogOut, Loader2 } from "lucide-react";
 import { AdminBadge } from "@/shared/ui/admin-badge";
 import { learnMoreLinks, secondaryNav } from "@/shell/lib/nav";
 import { ariaShortcut, formatShortcut, isMacPlatform } from "@/shell/lib/shortcuts";
 import { AccountSubmenu, SUBMENU_ROW } from "@/shell/components/account-submenu";
-import { createClient } from "@/shared/supabase/client";
+import { useSignOut } from "@/shell/hooks/use-sign-out";
 import { cn } from "@/shared/lib/utils";
 import { useLocale, useT } from "@/shared/i18n/provider";
 import { LOCALES, LOCALE_NAMES } from "@/shared/i18n/locales";
@@ -71,10 +70,9 @@ export function AccountMenu({
   const t = useT();
   const locale = useLocale();
   const { change: changeLocale, pending: localePending } = useChangeLocale();
-  const router = useRouter();
   const [open, setOpen] = useState(false);
   const [submenu, setSubmenu] = useState<Submenu>(null);
-  const [signingOut, setSigningOut] = useState(false);
+  const { signingOut, signOut } = useSignOut();
   const triggerRef = useRef<HTMLButtonElement | null>(null);
   // Viewport coordinates for the open panel; null until measured, so it never
   // paints for a frame in the top-left corner before being positioned.
@@ -133,18 +131,6 @@ export function AccountMenu({
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
   }, [open, submenu]);
-
-  async function handleSignOut() {
-    setSigningOut(true);
-    try {
-      const supabase = createClient();
-      await supabase.auth.signOut();
-      router.push("/login");
-      router.refresh();
-    } catch {
-      setSigningOut(false);
-    }
-  }
 
   // If the mouse moves over an ordinary entry, an open submenu closes, as in every desktop menu.
   const closeSubmenuOnHover = {
@@ -283,7 +269,7 @@ export function AccountMenu({
             </div>
             <div className="border-t border-border p-1.5">
               <button
-                onClick={() => void handleSignOut()}
+                onClick={() => void signOut()}
                 {...closeSubmenuOnHover}
                 disabled={signingOut}
                 className="flex w-full items-center gap-2.5 rounded-md px-3 py-2 text-[13px] text-destructive transition-colors hover:bg-destructive/10 disabled:opacity-60"

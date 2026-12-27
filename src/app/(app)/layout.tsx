@@ -2,6 +2,7 @@ import { redirect } from "next/navigation";
 import { cookies, headers } from "next/headers";
 import { Sidebar, type SidebarChat, type SidebarProject } from "@/shell/components/sidebar";
 import { MobileNav } from "@/shell/components/mobile-nav";
+import { DraftOwner } from "@/shell/components/draft-owner";
 import { ToastProvider } from "@/shared/ui/toast";
 import { ThemeProvider } from "@/shared/providers/theme-provider";
 import { createClient } from "@/server/supabase/server";
@@ -94,6 +95,8 @@ export default async function AppLayout({ children }: { children: React.ReactNod
         messages={t}
         persistCookie={!cookieLocale && locale !== DEFAULT_LOCALE}
       >
+        {/* Before the page: its effect runs first, so a chat never restores a draft that is about to be cleared. */}
+        <DraftOwner userId={user.id} />
         <ToastProvider>
           <a
             href="#main-content"
