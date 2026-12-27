@@ -126,6 +126,21 @@ describe("POST /api/test-run", () => {
     expect(JSON.stringify(await res.json())).not.toContain("secret");
   });
 
+  it("schreibt den Prompt nicht ins Log, auch wenn der Anbieter ihn in seiner Meldung zitiert (#560)", async () => {
+    const log = vi.spyOn(console, "error").mockImplementation(() => {});
+    chatCompleteStream.mockImplementation(async function* () {
+      throw new Error("invalid request: \"Brief an die Klinik\"");
+    });
+
+    await POST(req({ prompt: "Brief an die Klinik" }));
+
+    const lines = JSON.stringify(log.mock.calls);
+    log.mockRestore();
+    expect(lines).toContain("test_run.failed");
+    expect(lines).toContain("model call failed: ");
+    expect(lines).not.toContain("Klinik");
+  });
+
   it("bricht der Browser ab, nachdem schon Text kam, bleiben die Reservierungen stehen", async () => {
     const controller = new AbortController();
     chatCompleteStream.mockImplementation(async function* () {

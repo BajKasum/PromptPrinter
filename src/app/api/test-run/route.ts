@@ -7,6 +7,7 @@ import { denied } from "@/server/security/security-log";
 import { reserveModelCall } from "@/server/model-call";
 import { chatCompleteStream, classifyLlmFailure, llmConfig, LlmEmptyReplyError } from "@/server/llm";
 import { requestT } from "@/server/i18n";
+import { textlessError } from "@/server/textless-error";
 import { describeLlmFailure } from "@/features/chat/lib/turn-failures";
 import { isFilledFrom } from "@/shared/lib/placeholders";
 import { deliveredPromptHash } from "@/server/free-trial";
@@ -113,7 +114,7 @@ export async function POST(req: Request): Promise<Response> {
       return new Response(null, { status: 499 });
     }
     await releaseReservations();
-    captureError("test_run.failed", err, { userId: user.id, byok: Boolean(override) });
+    captureError("test_run.failed", textlessError(err), { userId: user.id, byok: Boolean(override) });
     return problem(502, describeLlmFailure(classifyLlmFailure(err), m));
   }
 
