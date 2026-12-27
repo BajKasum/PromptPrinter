@@ -11,7 +11,7 @@ import { JsonLd } from "@/shared/ui/json-ld";
 // <div className="relative">: it carries the positioning that <main> used to carry (absolutely placed parts of pages and footer
 // refer to the same rectangle).
 // The skip link stands in the navbar and points to #main-content. Every page sets this target itself on its first content section
-// (hero, PageHeader, LegalShell, DocsShell), not on <main>: that way it also skips what stands in <main> before the actual text (the
+// (hero, PageHeader, LegalShell, DocsPage), not on <main>: that way it also skips what stands in <main> before the actual text (the
 // help's sidebar).
 // Sitewide identity for search engines (knowledge panel candidate) and for generative engines, which look for basic facts about a
 // brand first when answering a question. Only at this layout level, not in the root layout: it wraps exactly the indexable pages,

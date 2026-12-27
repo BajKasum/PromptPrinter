@@ -12,12 +12,12 @@ import { MARKETING_NAV } from "./navbar";
 
 const MARKETING = join(process.cwd(), "src", "app", "(marketing)");
 
-/** Does the public address have a page under (marketing) or (marketing)/(legal)? */
+/** Does the public address have a page under (marketing) or one of its route groups? */
 function hasPage(href: string): boolean {
   const path = href.split("#")[0];
   if (path === "/") return existsSync(join(MARKETING, "page.tsx"));
   const segment = path.slice(1);
-  return [join(MARKETING, segment), join(MARKETING, "(legal)", segment)].some((dir) =>
+  return [join(MARKETING, segment), join(MARKETING, "(legal)", segment), join(MARKETING, "(docs)", segment)].some((dir) =>
     existsSync(join(dir, "page.tsx"))
   );
 }
@@ -107,8 +107,8 @@ describe("Footer", () => {
 });
 
 describe("Navbar", () => {
-  it("führt die fünf Punkte, Open Source statt einer Preisseite", () => {
-    expect(MARKETING_NAV.map((item) => item.label)).toEqual(["Features", "Open Source", "Skill", "CLI", "MCP"]);
+  it("führt die sechs Punkte, Docs direkt rechts von MCP", () => {
+    expect(MARKETING_NAV.map((item) => item.label)).toEqual(["Features", "Open Source", "Skill", "CLI", "MCP", "Docs"]);
     expect(MARKETING_NAV.find((item) => item.label === "Open Source")).toMatchObject({
       href: "/open-source",
       route: "/open-source",

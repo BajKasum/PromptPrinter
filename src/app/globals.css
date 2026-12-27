@@ -397,7 +397,7 @@
 
   /*
    *   /*
-   * Running text of the prompting guide (/prompt-engineering). In the components layer and with :where() without specificity of its
+   * Running text of the docs area (/prompt-engineering and /docs). In the components layer and with :where() without specificity of its
    * own: every utility class on a building block (figure, prompt block, exercise) wins.
    */
   .guide-prose {

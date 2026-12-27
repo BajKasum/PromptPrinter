@@ -16,7 +16,7 @@ const HOW_IT_WORKS = "src/features/marketing/components/how-it-works.tsx";
 const FINAL_CTA = "src/features/marketing/components/final-cta.tsx";
 const ABOUT = "src/app/(marketing)/about/page.tsx";
 const TERMINAL = "src/app/(marketing)/terminal/page.tsx";
-const ARTICLE = "src/app/(marketing)/docs/self-hosting/page.tsx";
+const ARTICLE = "src/app/(marketing)/(docs)/docs/self-hosting/page.tsx";
 
 afterEach(() => {
   vi.unstubAllEnvs();

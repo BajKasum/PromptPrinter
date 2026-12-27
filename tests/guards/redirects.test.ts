@@ -85,7 +85,7 @@ describe("Umleitungen der deutschen Adressen", () => {
       } else if (destination.startsWith(TASK_PREFIX)) {
         expect(tasks.has(destination.slice(TASK_PREFIX.length)), destination).toBe(true);
       } else if (destination.startsWith("/docs/")) {
-        expect(pageExists(`(marketing)${destination}`), destination).toBe(true);
+        expect(pageExists(`(marketing)/(docs)${destination}`), destination).toBe(true);
       } else {
         expect(PAGE_DIRS[destination], destination).toBeDefined();
         expect(pageExists(PAGE_DIRS[destination]), destination).toBe(true);
@@ -96,7 +96,7 @@ describe("Umleitungen der deutschen Adressen", () => {
   it("lässt keine deutsche Adresse als Ordner stehen", () => {
     for (const [source] of GERMAN_PATHS) {
       const segments = source.replace(":token", "[token]");
-      for (const group of ["(marketing)", "(marketing)/(legal)", "(auth)", "(app)"]) {
+      for (const group of ["(marketing)", "(marketing)/(legal)", "(marketing)/(docs)", "(auth)", "(app)"]) {
         expect(existsSync(join(process.cwd(), "src", "app", group, segments)), `${group}${segments}`).toBe(false);
       }
     }

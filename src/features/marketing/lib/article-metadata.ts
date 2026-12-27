@@ -6,7 +6,7 @@ import { AUTHOR_PATH } from "./entity-ids";
 import { COMPARISONS_UPDATED, comparisonHref, type Comparison } from "./comparisons";
 import { socialImageUrl } from "./social-card";
 import { TASK_GUIDES_UPDATED, taskGuideHref, type TaskGuide } from "./task-guides";
-import { GUIDE_INDEX, GUIDE_PATH, guideHref, type GuideChapter } from "./guide-nav";
+import { GUIDE_INDEX, GUIDE_PATH, guideHref, guidePublished, type GuideChapter } from "./guide-nav";
 
 // The metadata of the pages with a byline (help articles, comparisons, task pages, chapters of the prompting guide): own preview
 // card with the page's title and `og:type` "article" with the same data the byline and the JSON-LD (article-schema.ts) state.
@@ -50,7 +50,7 @@ export function guideMetadata(chapter: GuideChapter): Metadata {
     path: guideHref(chapter.slug),
     image: { url: socialImageUrl("guide", chapter.slug), alt: `${chapter.title}, PromptPrinter prompting guide` },
     article: {
-      publishedTime: GUIDE_INDEX.published,
+      publishedTime: guidePublished(chapter),
       modifiedTime: chapter.updated,
       authors: [siteUrl(AUTHOR_PATH)],
     },

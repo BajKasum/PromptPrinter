@@ -39,7 +39,7 @@ describe("Startseite nennt Gratis-Prompts und Key vor der Registrierung", () => 
   });
 
   it("die verlinkte Anleitung existiert", () => {
-    expect(existsSync(join(ROOT, "src/app/(marketing)/docs/api-keys/page.tsx"))).toBe(true);
+    expect(existsSync(join(ROOT, "src/app/(marketing)/(docs)/docs/api-keys/page.tsx"))).toBe(true);
   });
 
   it("die Registrierung und der Abschluss der Startseite nennen den Key ebenfalls", () => {

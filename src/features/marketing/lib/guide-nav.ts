@@ -18,6 +18,8 @@ export type GuideChapter = {
   summary: string;
   /** ISO date of the last change in content, like `updated` in docs-nav.ts. */
   updated: string;
+  /** Publication date if the chapter came later than the guide; otherwise GUIDE_INDEX.published. */
+  published?: string;
   art: GuideArt;
   sections: GuideSection[];
   /** The official sources under the chapter; every citation in the text (Cite) also stands here. */
@@ -32,7 +34,7 @@ export const GUIDE_INDEX = {
   summary:
     "Learn to write good prompts yourself: how models read, the parts of a prompt, the techniques that matter, common mistakes and exercises.",
   published: "2026-11-30",
-  updated: "2026-11-30",
+  updated: "2026-12-27",
   art: { src: "/guide/finn-map.webp", alt: "Finn the dolphin unrolling a map" },
 } as const;
 
@@ -145,7 +147,7 @@ export const GUIDE_PARTS: GuidePart[] = [
         title: "Meta-prompting",
         summary:
           "Ask a model to write, critique or repair a prompt, without handing over your judgement: the pyramid, two templates and a check.",
-        updated: TODAY,
+        updated: "2026-12-27",
         art: { src: "/guide/finn-flag.webp", alt: "Finn the dolphin planting a flag on top of the pyramid" },
         sections: [
           { id: "what", title: "What it is" },
@@ -230,6 +232,33 @@ export const GUIDE_PARTS: GuidePart[] = [
         ],
         sources: ["anthropic-best", "google-strategies", "anthropic-hallucinations"],
       },
+      {
+        slug: "sources",
+        title: "Sources",
+        summary:
+          "Where the techniques in this guide come from: the official prompting guides of Anthropic, OpenAI and Google, and the chapters that use them.",
+        updated: "2026-12-27",
+        published: "2026-12-27",
+        art: { src: "/guide/finn-sources.webp", alt: "Finn looking through a magnifying glass" },
+        sections: [
+          { id: "how", title: "How this guide uses its sources" },
+          { id: "anthropic", title: "Anthropic, for Claude" },
+          { id: "openai", title: "OpenAI, for ChatGPT" },
+          { id: "google", title: "Google, for Gemini" },
+          { id: "own-work", title: "What was made for this guide" },
+        ],
+        sources: [
+          "anthropic-overview",
+          "anthropic-best",
+          "anthropic-success",
+          "anthropic-hallucinations",
+          "openai-guide",
+          "openai-reasoning",
+          "openai-gpt5",
+          "openai-optimizer",
+          "google-strategies",
+        ],
+      },
     ],
   },
 ];
@@ -258,11 +287,26 @@ export function guideSection(chapter: GuideChapter, id: string): GuideSection {
   return section;
 }
 
-/** "Techniques · Chapter 7 of 11": part and position in the reading order. */
+/** When this chapter appeared: its own date or that of the guide. */
+export const guidePublished = (chapter: GuideChapter) => chapter.published ?? GUIDE_INDEX.published;
+
+/** 1-based position in the reading order. */
+export function guidePosition(slug: string): number {
+  return GUIDE_CHAPTERS.findIndex((chapter) => chapter.slug === slug) + 1;
+}
+
+/** The chapter that lists every source, with the address the other chapters point to. */
+export const GUIDE_SOURCES_SLUG = "sources";
+
+/** The chapters whose text cites a source, in reading order; the list of sources itself doesn't count. */
+export function chaptersCiting(id: GuideSourceId): GuideChapter[] {
+  return GUIDE_CHAPTERS.filter((chapter) => chapter.slug !== GUIDE_SOURCES_SLUG && chapter.sources.includes(id));
+}
+
+/** "Techniques · Chapter 7 of 12": part and position in the reading order. */
 export function guideEyebrow(slug: string): string {
   const part = GUIDE_PARTS.find((candidate) => candidate.chapters.some((chapter) => chapter.slug === slug));
-  const position = GUIDE_CHAPTERS.findIndex((chapter) => chapter.slug === slug) + 1;
-  return `${part?.title ?? "Guide"} · Chapter ${position} of ${GUIDE_CHAPTERS.length}`;
+  return `${part?.title ?? "Guide"} · Chapter ${guidePosition(slug)} of ${GUIDE_CHAPTERS.length}`;
 }
 
 /** The chapter before and after; null at the ends. */

@@ -1,0 +1,14 @@
+import { messagesFor } from "@/server/i18n";
+import { I18nProvider } from "@/shared/i18n/provider";
+
+// The prompting guide is English like the whole website. The provider serves the copy buttons: their hook takes its error message
+// from the app's dictionary, without a provider that would be German. The help needs none, so it stands here and not around both.
+const en = messagesFor("en");
+
+export default function PromptingGuideLayout({ children }: { children: React.ReactNode }) {
+  return (
+    <I18nProvider locale="en" messages={en}>
+      {children}
+    </I18nProvider>
+  );
+}

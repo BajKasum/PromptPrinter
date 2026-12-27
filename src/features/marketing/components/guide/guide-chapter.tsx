@@ -3,14 +3,17 @@ import Link from "next/link";
 import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
 import { Byline } from "@/features/marketing/components/byline";
 import { GuideScene } from "@/features/marketing/components/guide/guide-art";
-import { GuideArticle } from "@/features/marketing/components/guide/guide-article";
+import { DocsPage } from "@/features/marketing/components/docs/docs-page";
+import { DOCS_PATH } from "@/features/marketing/lib/docs-area";
 import { articleJsonLd } from "@/features/marketing/lib/article-schema";
 import {
   GUIDE_INDEX,
   GUIDE_PATH,
+  GUIDE_SOURCES_SLUG,
   guideEyebrow,
   guideHref,
   guideNeighbours,
+  guidePublished,
   type GuideChapter,
 } from "@/features/marketing/lib/guide-nav";
 import { GUIDE_SOURCES, type GuideSourceId } from "@/features/marketing/lib/guide-sources";
@@ -29,8 +32,9 @@ function chapterJsonLd(chapter: GuideChapter) {
       "@type": "BreadcrumbList",
       itemListElement: [
         { "@type": "ListItem", position: 1, name: "PromptPrinter", item: base },
-        { "@type": "ListItem", position: 2, name: GUIDE_INDEX.title, item: `${base}${GUIDE_PATH}` },
-        { "@type": "ListItem", position: 3, name: chapter.title, item: `${base}${path}` },
+        { "@type": "ListItem", position: 2, name: "Docs", item: `${base}${DOCS_PATH}` },
+        { "@type": "ListItem", position: 3, name: GUIDE_INDEX.title, item: `${base}${GUIDE_PATH}` },
+        { "@type": "ListItem", position: 4, name: chapter.title, item: `${base}${path}` },
       ],
     },
     articleJsonLd({
@@ -38,7 +42,7 @@ function chapterJsonLd(chapter: GuideChapter) {
       headline: chapter.title,
       description: chapter.summary,
       path,
-      published: GUIDE_INDEX.published,
+      published: guidePublished(chapter),
       updated: chapter.updated,
     }),
   ];
@@ -52,7 +56,10 @@ function Sources({ ids }: { ids: GuideSourceId[] }) {
         Sources
       </h2>
       <p className="mb-4 text-[14px] text-tertiary">
-        Official guides by the model providers. They change as models change, so check them for your model.
+        Official guides by the model providers. They change as models change, so check them for your model.{" "}
+        <Link href={guideHref(GUIDE_SOURCES_SLUG)} className="focus-glow rounded-sm underline underline-offset-2 hover:text-foreground">
+          All sources of this guide
+        </Link>
       </p>
       <ul className="space-y-2">
         {ids.map((id) => {
@@ -118,7 +125,7 @@ export function GuideChapterPage({
   const [breadcrumbs, article] = chapterJsonLd(chapter);
 
   return (
-    <GuideArticle>
+    <DocsPage>
       <JsonLd data={breadcrumbs} />
       <JsonLd data={article} />
       <Rise>
@@ -142,8 +149,9 @@ export function GuideChapterPage({
         </header>
       </Rise>
       <div className="guide-prose mt-10">{children}</div>
-      <Sources ids={chapter.sources} />
+      {/* The chapter about the sources is that list. */}
+      {chapter.slug !== GUIDE_SOURCES_SLUG && <Sources ids={chapter.sources} />}
       <Neighbours slug={chapter.slug} />
-    </GuideArticle>
+    </DocsPage>
   );
 }
