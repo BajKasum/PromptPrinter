@@ -21,6 +21,7 @@ const reserveFreeTrialTurn = vi.fn();
 const budgetRelease = vi.fn();
 const trialRelease = vi.fn();
 const promptDelivered = vi.fn();
+const buildPrivateHistory = vi.hoisted(() => vi.fn());
 const profile = { data: { plan: "free", is_admin: false, about_me: null as string | null }, error: null };
 
 function recordingClient(who: string) {
@@ -73,6 +74,11 @@ vi.mock("@/server/security/rate-limit", async (importOriginal) => ({
   rateLimitKey: () => "u:user-1",
   reserveServerKeyCall: (...a: unknown[]) => reserveServerKeyCall(...a),
 }));
+vi.mock("@/features/chat/lib/model-history", async (importOriginal) => {
+  const actual = await importOriginal<typeof import("@/features/chat/lib/model-history")>();
+  buildPrivateHistory.mockImplementation(actual.buildPrivateHistory);
+  return { ...actual, buildPrivateHistory };
+});
 vi.mock("@/server/byok", () => ({ getUserOverride: async () => null }));
 vi.mock("@/server/free-trial", () => ({
   freePromptsLeft: async () => 2,
@@ -209,6 +215,15 @@ describe("privater Chat: nichts wird gespeichert", () => {
     expect(budgetRelease).toHaveBeenCalledTimes(1);
     const line = logged.find((l) => l.includes("chat.turn_failed"));
     expect(line).toContain("rate_limited");
+    expectNoTrace();
+  });
+
+  it("scheitert das Aufbereiten der Dateien, geht nur der Text ans Modell, und das Log nennt nur die Art", async () => {
+    buildPrivateHistory.mockRejectedValueOnce(new Error(`cannot read "${SECRET}"`));
+    const got = await events(await post());
+    expect(got.at(-1)?.event).toBe("done");
+    expect(modelMessages()[0].content).toContain(SECRET);
+    expect(logged.some((l) => l.includes("chat.model_history_failed"))).toBe(true);
     expectNoTrace();
   });
 

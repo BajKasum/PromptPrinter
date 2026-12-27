@@ -30,6 +30,8 @@ vi.mock("@/shared/supabase/client", () => ({
 }));
 
 const ANNA = "user-anna";
+const FROM = "22222222-2222-4222-8222-222222222222";
+const target = { id: "prompt-7", title: "Brief an Anna", prompt: "Alte Fassung." };
 const box = () => screen.getByRole("textbox");
 const type = (value: string) => fireEvent.change(box(), { target: { value } });
 const send = () => fireEvent.click(screen.getByRole("button", { name: /Senden/ }));
@@ -163,8 +165,6 @@ describe("die Anfrage", () => {
 });
 
 describe("Prompt speichern", () => {
-  const target = { id: "prompt-7", title: "Brief an Anna", prompt: "Alte Fassung." };
-
   it("legt nur den Prompt an, ohne Chat und ohne eine neue Version anzubieten", async () => {
     answers(PROMPT);
     render(<NewChat userId={ANNA} versionTarget={target} />);
@@ -216,6 +216,15 @@ describe("im Browser bleibt nichts zurück", () => {
     expect(stored()).not.toContain("Klinik");
   });
 
+  it("nimmt auch den Entwurf von eben Getipptem sofort weg, nicht erst nach der Schreibpause", () => {
+    render(<NewChat userId={ANNA} />);
+    type("Brief an die Klinik");
+    leave();
+    expect(stored()).toContain("Klinik");
+    fireEvent.click(toggle());
+    expect(stored()).not.toContain("Klinik");
+  });
+
   it("speichert privat Getipptes auch nach dem Ausschalten nicht, neuen Text danach schon", () => {
     const { unmount } = render(<NewChat userId={ANNA} />);
     fireEvent.click(toggle());
@@ -248,8 +257,32 @@ describe("\"Neuer Chat\"", () => {
     expect(screen.getByTestId("free-prompts-left")).toHaveTextContent("1");
   });
 
+  it("vergisst danach auch den Ausgangspunkt der Adresse", async () => {
+    const body = answers("Antwort", PROMPT);
+    render(<NewChat userId={ANNA} initialInput="Vorlage" fromPromptId={FROM} versionTarget={target} />);
+    fireEvent.click(toggle());
+    send();
+    await idle();
+    act(() => announceNewChat());
+    type("Frage");
+    send();
+    await idle();
+    expect(body(1)).not.toHaveProperty("temporary");
+    expect(body(1)).not.toHaveProperty("fromPromptId");
+    expect(screen.getByRole("button", { name: "Speichern" })).not.toHaveAttribute("aria-expanded");
+  });
+
+  it("Gegenprobe: ohne privaten Chat geht der Ausgangspunkt mit", async () => {
+    const body = answers(PROMPT);
+    render(<NewChat userId={ANNA} initialInput="Vorlage" fromPromptId={FROM} />);
+    send();
+    await idle();
+    expect(body(0)).toHaveProperty("fromPromptId", FROM);
+  });
+
+  // Without `userId`: a draft would bring the text back after a restart and hide it.
   it("lässt einen normalen Chat stehen", () => {
-    render(<NewChat userId={ANNA} />);
+    render(<NewChat />);
     type("Text");
     act(() => announceNewChat());
     expect(box()).toHaveValue("Text");

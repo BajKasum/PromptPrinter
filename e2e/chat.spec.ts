@@ -63,6 +63,51 @@ test.describe("Chat", () => {
     expect(await drafts()).toEqual([]);
   });
 
+  test("Ein privater Chat hinterlässt nichts: keine Zeile, nichts in der Seitenleiste, leer nach „Neuer Chat“ und nach dem Neuladen", async ({
+    signedIn: { page, account },
+  }) => {
+    await makeAdmin(account);
+    const composer = page.getByLabel("Nachricht an Finn");
+    const toggle = page.getByRole("button", { name: "Privater Chat" });
+    const reply = page.getByRole("log").getByText("Demo-Antwort");
+    const askInPrivate = async () => {
+      // A click before hydration does nothing, so it is repeated until the notice is there.
+      await expect(async () => {
+        if ((await toggle.getAttribute("aria-pressed")) !== "true") await toggle.click();
+        await expect(page.getByRole("note")).toBeVisible({ timeout: 2_000 });
+      }).toPass({ timeout: 30_000 });
+      await composer.fill(QUESTION);
+      await page.getByRole("button", { name: "Senden" }).click();
+      await expect(reply).toBeVisible({ timeout: 30_000 });
+      await expect(page).toHaveURL(/\/chats\/new$/);
+    };
+    const expectEmptyChat = async () => {
+      await expect(reply).toHaveCount(0);
+      await expect(page.getByText(QUESTION)).toHaveCount(0);
+      await expect(composer).toHaveValue("");
+      await expect(toggle).toHaveAttribute("aria-pressed", "false");
+    };
+
+    await page.goto("/chats/new");
+    await askInPrivate();
+    await page.getByRole("link", { name: "Neuer Chat" }).first().click();
+    await expectEmptyChat();
+
+    await askInPrivate();
+    await composer.fill(QUESTION);
+    await page.reload();
+    await expectEmptyChat();
+
+    for (const table of ["conversations", "messages"] as const) {
+      const { count, error } = await adminClient()
+        .from(table)
+        .select("id", { count: "exact", head: true })
+        .eq("user_id", account.id);
+      expect(error).toBeNull();
+      expect(count).toBe(0);
+    }
+  });
+
   test("Neu erzeugen ersetzt die letzte Antwort, die Frage bleibt einmal stehen", async ({
     signedIn: { page, account },
   }) => {
