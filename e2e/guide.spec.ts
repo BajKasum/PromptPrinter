@@ -1,6 +1,6 @@
 import { test, expect, type Page } from "@playwright/test";
 
-// The prompting guide in the browser. The public website's header lies fixed above the page (64 px) and its water edge hangs 18
+// The docs area (prompting guide and help) in the browser. The public website's header lies fixed above the page (64 px) and its water edge hangs 18
 // px lower: nothing of a chapter's head may lie under it, on loading, after a click in the sidebar, through "Next" and after an
 // anchor jump; on the phone also nothing under the "Contents" bar. Only a real browser measures that (Next scrolls itself after a change).
 
@@ -8,11 +8,12 @@ const HEADER_AND_WATER = 64 + 18;
 /** Visible air between header and first line. */
 const AIR = 24;
 
-/** Top edge of the topmost part in the chapter head: line "Chapter …", title or Finn's scene. */
+/** Top edge of the topmost part in the page's head: line "Chapter …" or "Step …", title or Finn's scene. A help article has no <header>. */
 const headTop = (page: Page) =>
-  page.locator("#main-content header").evaluate((header) =>
-    Math.min(...[...header.querySelectorAll("p, h1, img")].map((node) => node.getBoundingClientRect().top))
-  );
+  page.locator("#main-content").evaluate((main) => {
+    const head = main.querySelector("header") ?? main.querySelector("h1")!.parentElement!;
+    return Math.min(...[...head.querySelectorAll("p, h1, img")].map((node) => node.getBoundingClientRect().top));
+  });
 
 const top = (page: Page, selector: string) =>
   page.locator(selector).evaluate((node) => node.getBoundingClientRect().top);
@@ -88,6 +89,35 @@ test("die Seitenleiste klappt zu, der Text rückt mittig, und sie bleibt beim We
   await scrollTo(page, 100_000);
   await page.getByRole("navigation", { name: "More chapters" }).getByRole("link", { name: /^Next/ }).click();
   await expect(page.getByRole("heading", { level: 1, name: "Anatomy of a prompt" })).toBeVisible();
+  await expect(toggle).toHaveAttribute("aria-expanded", "false");
+});
+
+test("von der Hilfe zur Anleitung und zurück: Kopf frei, Teil aufgeklappt, eine zugeklappte Leiste bleibt zu", async ({ page }) => {
+  await page.goto("/docs/files");
+  const header = page.getByRole("navigation", { name: "Main navigation" });
+  const sidebar = page.getByRole("complementary", { name: "Docs contents" });
+  const heading = (name: string) => page.getByRole("heading", { level: 1, name });
+  expect(await headTop(page)).toBeGreaterThanOrEqual(HEADER_AND_WATER + AIR);
+
+  await scrollTo(page, 900);
+  await sidebar.getByText("Prompting guide", { exact: true }).click();
+  await sidebar.getByRole("link", { name: "Sources", exact: true }).click();
+  await expect(heading("Sources")).toBeVisible();
+  await settle(page);
+  expect(await headTop(page), "Anleitung nach der Hilfe").toBeGreaterThanOrEqual(HEADER_AND_WATER + AIR);
+  await expect(header.getByRole("link", { name: "Docs" })).toHaveAttribute("aria-current", "true");
+
+  const toggle = sidebar.getByRole("button", { name: "Contents" });
+  await toggle.click();
+  await expect(toggle).toHaveAttribute("aria-expanded", "false");
+  await header.getByRole("link", { name: "Docs" }).click();
+  await expect(heading("Write better prompts.")).toBeVisible();
+  await expect(toggle).toHaveAttribute("aria-expanded", "false");
+
+  await page.getByRole("main").getByRole("link", { name: /Files in a project/ }).click();
+  await expect(heading("Files in a project")).toBeVisible();
+  await settle(page);
+  expect(await headTop(page), "Hilfe nach der Anleitung").toBeGreaterThanOrEqual(HEADER_AND_WATER + AIR);
   await expect(toggle).toHaveAttribute("aria-expanded", "false");
 });
 

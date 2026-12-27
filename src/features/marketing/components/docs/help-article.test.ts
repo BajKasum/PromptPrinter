@@ -13,6 +13,11 @@ describe("HelpArticle: Codeblöcke", () => {
     expect(source).toContain("[&_pre]:overflow-x-auto");
   });
 
+  // The list of file types in "Files in a project" wraps over several lines: every line keeps its own closed border.
+  it("schliessen den Rahmen von umbrechendem Code auf jeder Zeile", () => {
+    expect(source).toContain("[&_code]:box-decoration-clone");
+  });
+
   it("geben dem Code im Block keinen zweiten Rahmen", () => {
     expect(source).toContain("[&_pre_code]:border-0");
   });
