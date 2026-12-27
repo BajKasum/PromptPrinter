@@ -6,6 +6,7 @@ import { AnimatedMascot } from "@/shared/brand/animated-mascot";
 import { Button } from "@/shared/ui/button";
 import { GithubIcon } from "@/shared/ui/github-icon";
 import { AgentSetup } from "@/features/marketing/components/agent-setup";
+import { ClosingInvite } from "@/features/marketing/components/closing-invite";
 import { PageHeader } from "@/features/marketing/components/page-header";
 import { InstallSteps } from "@/features/marketing/components/step-list";
 import {
@@ -133,24 +134,14 @@ export default function SkillPage() {
         </div>
       </section>
 
-      <section className="container-x pb-24 md:pb-32">
-        <FadeIn>
-          <div className="mx-auto flex max-w-3xl flex-col items-center gap-5 text-center">
-            <AnimatedMascot state="welcoming" motion="float" size={96} alt="" />
-            <h2 className="text-balance text-[26px] font-semibold leading-[1.15] tracking-[-0.02em] text-foreground md:text-[32px]">
-              Prefer the browser? There I ask you myself.
-            </h2>
-            <div className="flex flex-wrap justify-center gap-3">
-              <Button asChild variant="primary">
-                <Link href="/signup">Start with Finn</Link>
-              </Button>
-              <Button asChild variant="ghost">
-                <Link href="/#features">How the chat works</Link>
-              </Button>
-            </div>
-          </div>
-        </FadeIn>
-      </section>
+      <ClosingInvite mascot="welcoming" motion="float" title="Prefer the browser? There I ask you myself.">
+        <Button asChild variant="primary">
+          <Link href="/signup">Start with Finn</Link>
+        </Button>
+        <Button asChild variant="ghost">
+          <Link href="/#features">How the chat works</Link>
+        </Button>
+      </ClosingInvite>
     </>
   );
 }

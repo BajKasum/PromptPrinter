@@ -5,6 +5,7 @@ import { AnimatedMascot } from "@/shared/brand/animated-mascot";
 import { Button } from "@/shared/ui/button";
 import { GithubIcon } from "@/shared/ui/github-icon";
 import { AgentSetup } from "@/features/marketing/components/agent-setup";
+import { ClosingInvite } from "@/features/marketing/components/closing-invite";
 import { PageHeader } from "@/features/marketing/components/page-header";
 import { InstallSteps } from "@/features/marketing/components/step-list";
 import { TerminalWindow } from "@/features/marketing/components/terminal-window";
@@ -190,24 +191,14 @@ export default function TerminalPage() {
         </FadeIn>
       </section>
 
-      <section className="container-x pb-24 md:pb-32">
-        <FadeIn>
-          <div className="mx-auto flex max-w-3xl flex-col items-center gap-5 text-center">
-            <AnimatedMascot state="building" motion="bob" size={96} alt="" />
-            <h2 className="text-balance text-[26px] font-semibold leading-[1.15] tracking-[-0.02em] text-foreground md:text-[32px]">
-              Want your agent to ask me itself? That&apos;s what MCP is for.
-            </h2>
-            <div className="flex flex-wrap justify-center gap-3">
-              <Button asChild variant="primary">
-                <Link href="/mcp">Go to the MCP server</Link>
-              </Button>
-              <Button asChild variant="ghost">
-                <Link href="/signup">Create account</Link>
-              </Button>
-            </div>
-          </div>
-        </FadeIn>
-      </section>
+      <ClosingInvite mascot="building" motion="bob" title="Want your agent to ask me itself? That's what MCP is for.">
+        <Button asChild variant="primary">
+          <Link href="/mcp">Go to the MCP server</Link>
+        </Button>
+        <Button asChild variant="ghost">
+          <Link href="/signup">Create account</Link>
+        </Button>
+      </ClosingInvite>
     </>
   );
 }
