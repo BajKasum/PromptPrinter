@@ -2,6 +2,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { okWrite, failedWrite } from "@tests/support/supabase-query";
+import { claimDrafts, loadDraft, saveDraft } from "@/shared/lib/chat-drafts";
 import { ChatList, type ChatListItem } from "./chat-list";
 
 const refresh = vi.fn();
@@ -168,6 +169,23 @@ describe("ChatList", () => {
     expect(chain.eq).toHaveBeenCalledWith("id", "chat-1");
     expect(toast).toHaveBeenCalledWith(expect.objectContaining({ variant: "success" }));
     expect(refresh).toHaveBeenCalled();
+  });
+
+  it.each([
+    ["removes the chat's unsent draft with it, and only that one", okWrite, null],
+    ["keeps the draft when the chat could not be deleted", failedWrite, "for chat 1"],
+  ])("%s", async (_name, result, left) => {
+    claimDrafts("u1");
+    saveDraft("u1", "chat-1", "for chat 1");
+    saveDraft("u1", "chat-2", "for chat 2");
+    del.mockReturnValue(result());
+    const user = userEvent.setup();
+    render(<ChatList userId="u1" chats={[chat]} />);
+    await user.click(screen.getByRole("button", { name: `Chat „${chat.title}“ löschen` }));
+    await user.click(screen.getByRole("button", { name: "Löschen" }));
+    await waitFor(() => expect(toast).toHaveBeenCalled());
+    expect(loadDraft("u1", "chat-1")).toBe(left);
+    expect(loadDraft("u1", "chat-2")).toBe("for chat 2");
   });
 
   it("shows an error toast and does not refresh when delete fails", async () => {

@@ -17,6 +17,7 @@ const signOut = vi.fn();
 vi.mock("@/shared/supabase/client", () => ({ createClient: () => ({ auth: { signOut } }) }));
 
 import { SecondFactorExperience } from "./second-factor-experience";
+import { claimDrafts, saveDraft } from "@/shared/lib/chat-drafts";
 import { fillBeforeHydration, renderStaticPage, serverHtml } from "@tests/support/static-page";
 
 const fetchMock = vi.fn();
@@ -59,6 +60,15 @@ describe("SecondFactorExperience", () => {
     await waitFor(() => expect(replace).toHaveBeenCalledWith("/settings"));
     expect(lastBody()).toEqual({ action: "verify", code: "123456" });
     expect(refresh).toHaveBeenCalled();
+  });
+
+  it("nimmt beim Abmelden die ungesendeten Entwürfe dieses Browsers mit", async () => {
+    claimDrafts("u1");
+    saveDraft("u1", "new", "Entwurf");
+    signOut.mockResolvedValue({ error: null });
+    render(<SecondFactorExperience />);
+    await userEvent.setup().click(screen.getByRole("button", { name: "Sign out" }));
+    await waitFor(() => expect(window.localStorage.getItem("pp-chat-drafts:u1")).toBeNull());
   });
 
   it("zeigt die Meldung des Servers und bleibt stehen", async () => {

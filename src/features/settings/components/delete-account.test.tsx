@@ -3,6 +3,7 @@ import { render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { DeleteAccount } from "./delete-account";
 import { de } from "@/shared/i18n/messages/de";
+import { claimDrafts, saveDraft } from "@/shared/lib/chat-drafts";
 
 // #132: for "Delete account" the server demands a fresh sign-in and answers an old session with 403 and `code: "reauth_required"`.
 // The dialog then shows the reason instead of the input field and leads to signing in again. What matters here above all is that it
@@ -35,6 +36,9 @@ async function openAndConfirm() {
 
 beforeEach(() => {
   toast.mockReset();
+  window.localStorage.clear();
+  claimDrafts("u1");
+  saveDraft("u1", "new", "Entwurf");
   signOut.mockReset();
   signOut.mockResolvedValue({ error: null });
   fetchMock.mockReset();
@@ -71,6 +75,7 @@ describe("DeleteAccount: alte Sitzung", () => {
     await waitFor(() => expect(window.location.href).toBe("/login?next=%2Fsettings"));
     // "local": the other devices stay signed in.
     expect(signOut).toHaveBeenCalledWith({ scope: "local" });
+    expect(window.localStorage).toHaveLength(0);
     // Nothing was deleted, there was exactly this one call.
     expect(fetchMock).toHaveBeenCalledTimes(1);
   });
@@ -93,6 +98,21 @@ describe("DeleteAccount: alte Sitzung", () => {
     await waitFor(() => expect(screen.queryByRole("dialog")).not.toBeInTheDocument());
     await user.click(screen.getByRole("button", { name: de.common.delete }));
     expect(await screen.findByPlaceholderText(EMAIL)).toBeInTheDocument();
+  });
+});
+
+describe("DeleteAccount: ungesendete Entwürfe", () => {
+  it("sind weg, sobald das Konto gelöscht ist", async () => {
+    fetchMock.mockResolvedValue(response(200, { ok: true }));
+    await openAndConfirm();
+    await waitFor(() => expect(window.localStorage).toHaveLength(0));
+  });
+
+  it("bleiben, wenn das Löschen scheitert", async () => {
+    fetchMock.mockResolvedValue(response(500, { detail: "Kaputt." }));
+    await openAndConfirm();
+    await waitFor(() => expect(toast).toHaveBeenCalled());
+    expect(window.localStorage).toHaveLength(1);
   });
 });
 
