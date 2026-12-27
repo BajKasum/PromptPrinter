@@ -2,6 +2,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 import { render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { failedWrite, okWrite, queryChain } from "@tests/support/supabase-query";
+import { claimDrafts, loadDraft, saveDraft } from "@/shared/lib/chat-drafts";
 import { DeleteProjectButton } from "./delete-project";
 
 // Deleting a project also means taking the files in two buckets with it. The rows cascade with the project, the objects don't.
@@ -126,6 +127,24 @@ describe("DeleteProjectButton", () => {
     // The project files stay too: the project is still there.
     expect(storageRemove).not.toHaveBeenCalledWith("project-files", expect.anything());
     expect(push).not.toHaveBeenCalled();
+  });
+
+  it.each([
+    ["removes the unsent drafts of the project's chats, and no others", okWrite, null],
+    ["keeps the drafts when deleting the project failed", failedWrite, "in the project"],
+  ])("%s", async (_name, result, left) => {
+    claimDrafts("u1");
+    saveDraft("u1", "chat-1", "in the project", "proj-1");
+    saveDraft("u1", "new:proj-1", "in the project", "proj-1");
+    saveDraft("u1", "new", "elsewhere");
+    del.mockReturnValue(result());
+
+    await confirmDelete();
+
+    await waitFor(() => expect(toast).toHaveBeenCalled());
+    expect(loadDraft("u1", "chat-1")).toBe(left);
+    expect(loadDraft("u1", "new:proj-1")).toBe(left);
+    expect(loadDraft("u1", "new")).toBe("elsewhere");
   });
 
   it("still deletes the project when the attachments cannot be listed", async () => {
