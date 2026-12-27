@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import { useEffect, type ReactNode } from "react";
 import { render, screen, within } from "@testing-library/react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { rowsClient } from "@tests/support/supabase-rows";
@@ -71,5 +71,19 @@ describe("AppLayout, Seitenleiste", () => {
     await AppLayout({ children: null });
     expect(client.reads.map((read) => read.table).sort()).toEqual(["conversations", "projects"]);
     for (const read of client.reads) expect(read.filters, read.table).toContainEqual(["eq", "user_id", "user-1"]);
+  });
+
+  it("hat die Entwürfe eines anderen Kontos schon entfernt, wenn die Seite startet, die eigenen nicht", async () => {
+    window.localStorage.setItem("pp-chat-drafts:user-2", "{}");
+    window.localStorage.setItem("pp-chat-drafts:user-1", "{}");
+    let seen: string[] = [];
+    function Page() {
+      useEffect(() => {
+        seen = Object.keys(window.localStorage);
+      }, []);
+      return null;
+    }
+    render(await AppLayout({ children: <Page /> }));
+    expect(seen).toEqual(["pp-chat-drafts:user-1"]);
   });
 });
