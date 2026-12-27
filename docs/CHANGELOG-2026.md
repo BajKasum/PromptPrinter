@@ -11,6 +11,28 @@ verschobene Datei zeigt auf ihren neuen Ort (`src/server/llm.ts` → `src/server
 
 ---
 
+## 2026-12-27: Privater Chat, der nirgends gespeichert wird (#560)
+
+Wer etwas Heikles fragen will, schaltet auf `/chats/new` oben rechts "Privater Chat" ein. Der Chat lebt nur auf der offenen Seite und ist
+nach dem Neuladen, dem Verlassen oder "Neuer Chat" weg. Nur ausserhalb von Projekten (Kasums Entscheide stehen im Issue).
+
+- **Anfrage:** `temporary: true` und die Nachrichten, ohne jede ID; eine ID daneben ist ein 400. Der Server hat keine Kopie der Dateien,
+  also schickt der Browser sie bei jedem Zug wieder mit, die neueste Frage zuerst, zusammen höchstens 2 MB, den Rest nur als Name.
+- **Server:** dieselben Schritte wie sonst (Zustimmung, Limits, Gratis-Rahmen, Tagesbudget), aber nichts wird geschrieben, weder in die
+  Datenbank noch in den Speicher. Das Log zählt den Zug ohne Text.
+- **Anbieter zitieren die Eingabe manchmal in der Fehlermeldung.** Ein privater Zug und jeder gescheiterte Probelauf loggen darum nur die
+  Art des Fehlers (`server/textless-error.ts`). Der Probelauf kann nicht wissen, ob sein Prompt aus einem privaten Chat stammt.
+- **Was bleibt:** Im Gratis-Rahmen liegt wie bisher ein Hash des fertigen Prompts in Redis (kein Text), damit der Probelauf ihn erkennt.
+- **Ausschalten mit Text im Feld:** Der Text bleibt stehen, wird aber kein Entwurf, bis das Feld einmal leer war oder gesendet wurde.
+  Einschalten nimmt den schon gespeicherten Entwurf sofort weg.
+- **"Neuer Chat" führt aus einem privaten Chat auf dieselbe Adresse,** die Seite wechselt also nicht. Ein Ereignis
+  (`shared/lib/new-chat-signal.ts`) baut den Chat neu auf, ohne Startprompt und mit dem aktuellen Stand der Gratis-Prompts.
+- **Speichern** nur per Klick und nur der Prompt, `saved_prompts.conversation_id` bleibt leer. Eine neue Version wird nicht angeboten.
+- **Rechtstexte:** ein Absatz in Datenschutz Ziffer 2, Wortlaut von Kasum freigegeben.
+- **Geprüft:** 58 Mutationen, alle erkannt (sechs erst nach neuen Tests); der ganze Ablauf headless gegen ein nachgestelltes Supabase in
+  Hell, Dunkel und 375 px, der neue Test in `e2e/chat.spec.ts` ebenso. **Nicht geprüft:** gegen ein echtes Supabase (kein Docker, das
+  macht die CI) und mit einem echten Modell; fr, it und es hat kein Muttersprachler gelesen.
+
 ## 2026-12-27: Ungesendeter Text bleibt als Entwurf (#596)
 
 Wer im Chat tippte und den Chat wechselte oder neu lud, verlor den Text. Jetzt bleibt er je Chat im Browser und steht beim Zurückkommen
