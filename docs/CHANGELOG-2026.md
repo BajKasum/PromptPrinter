@@ -11,6 +11,27 @@ verschobene Datei zeigt auf ihren neuen Ort (`src/server/llm.ts` → `src/server
 
 ---
 
+## 2026-12-27: "Docs" im Kopf, Prompting-Anleitung und Hilfe zusammen
+
+Im Kopf der Website steht rechts von MCP "Docs" (Kasums Wunsch, ausdrücklich nicht "Prompting Guide"). Darunter liegen die
+Prompting-Anleitung und die Hilfe in einer gemeinsamen Navigation. Die Anleitung hat als zwölftes Kapitel eine Seite mit ihren Quellen.
+
+- **Adressen unverändert:** `/docs/…` und `/prompt-engineering/…` bleiben, es braucht keine Weiterleitung. Die Route-Gruppe
+  `(marketing)/(docs)/` legt nur ein gemeinsames Layout darum. Die Leiste bleibt darum beim Wechsel zwischen beiden stehen, auch zugeklappt.
+- **Eine Hülle** (`components/docs/docs-area.tsx`) statt `guide-shell.tsx` und `docs-shell.tsx`: links "Overview", "Prompting guide" und
+  "Using PromptPrinter". Offen ist der Teil der gelesenen Seite, auf `/docs` beide. Alles sind `<details>`, geht also ohne JavaScript.
+- **Die Hilfe sieht jetzt aus wie die Anleitung** (`.guide-prose`). Eingerahmter Code, der umbricht, hat auf jeder Zeile einen
+  geschlossenen Rahmen; vorher standen die Kanten offen.
+- **Kopf:** `within` in `MARKETING_NAV` markiert "Docs" auf jeder Seite beider Teile. Die Adressen stehen dort ausgeschrieben, damit die Daten
+  der Anleitung nicht ins Bundle jeder Seite wandern; ein Test vergleicht sie. Im Footer heisst "Help" jetzt auch "Docs".
+- **Kapitel "Sources":** neun Seiten von Anthropic, OpenAI und Google, je mit Inhalt und den Kapiteln, die sie zitieren. Alle am 27.12.
+  geöffnet (`GUIDE_SOURCES_CHECKED`). Dabei aufgefallen: OpenAI hat die Seite zum Prompt Optimizer umbenannt und archiviert. Titel
+  angepasst, und "Meta-prompting" stützt den Rat zu widersprüchlichen Anweisungen jetzt auf OpenAIs GPT-5-Anleitung.
+- **Finns Szene dazu** ist aus dem vorhandenen Bild `dolphin-researching.png` verkleinert und im Blau angeglichen, nicht neu erzeugt.
+- **Geprüft:** 29 Mutationen, alle erkannt (acht erst nach neuen Tests); sieben Seiten headless bei 1440 und 375 px, der Kopf bei 1024 bis
+  1440 px mittig und einzeilig; `e2e/guide.spec.ts` und die vier Fälle zur Barrierefreiheit gegen einen Dev-Server. **Nicht geprüft:**
+  Safari und Firefox, echte Handys und die übrigen Browser-Tests (die macht die CI).
+
 ## 2026-12-27: "Copy prompt" auf Skill, CLI und MCP
 
 Auf `/skill`, `/terminal` und `/mcp` steht mittig zwischen Überschrift und Kasten ein Knopf "Copy prompt" (Kasums Wunsch). Wer den
