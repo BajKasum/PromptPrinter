@@ -1323,7 +1323,7 @@ What the numbers say and what they do not:
 
 ## Project structure
 
-Details and layer rules: [CLAUDE.md](../CLAUDE.md) (in German).
+Details, layer rules and the data model: [ARCHITECTURE.md](ARCHITECTURE.md).
 
 ```
 src/
