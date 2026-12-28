@@ -65,7 +65,7 @@ async function run(query: string, label: string) {
 
 beforeEach(() => {
   resolvedTheme = "dark";
-  for (const mock of [push, setTheme, changeLocale]) mock.mockClear();
+  for (const mock of [push, setTheme, changeLocale, showShortcuts]) mock.mockClear();
 });
 
 describe("CommandPalette: Aktionen (#550)", () => {
@@ -76,6 +76,12 @@ describe("CommandPalette: Aktionen (#550)", () => {
     stop();
     expect(push).toHaveBeenCalledWith("/chats/new");
     expect(heard).toHaveBeenCalledTimes(1);
+  });
+
+  it("Tastenkürzel öffnet die Liste (#553)", async () => {
+    await run("tastenkürzel", de.shortcuts.title);
+    expect(showShortcuts).toHaveBeenCalledTimes(1);
+    expect(push).not.toHaveBeenCalled();
   });
 
   it("Neues Projekt öffnet den Dialog mit dem Namensfeld, Abbrechen gibt den Fokus zurück", async () => {
