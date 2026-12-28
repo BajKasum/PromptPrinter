@@ -20,7 +20,7 @@ in `cli/` is a separate package.
 | `src/app/(auth)/` | Sign-in, sign-up, password reset | The callback for links in emails: that is `src/app/auth/callback/` |
 | `src/app/api/` | Route handlers, one folder per endpoint | |
 | [`src/features/`](../src/features) | One folder per product area: `auth`, `chat`, `marketing`, `projects`, `prompts`, `settings`. Inside: `components/`, `lib/` and, where needed, `hooks/` | Code that two features need |
-| [`src/shell/`](../src/shell) | The frame around the signed-in app: sidebar, mobile navigation, command palette | The content of the pages |
+| [`src/shell/`](../src/shell) | The frame around the signed-in app: sidebar, mobile navigation, command palette, list of keyboard shortcuts | The content of the pages |
 | [`src/server/`](../src/server) | Code that must never reach the browser: secrets, model access (`llm/`), Supabase clients (`supabase/`), limits and encryption (`security/`), project memory (`brain/`) | React components |
 | [`src/shared/`](../src/shared) | Building blocks for everyone: `ui/`, `lib/`, `i18n/`, `brand/`, `motion/`, `providers/`, and the browser's Supabase client in `supabase/` | Anything that knows a feature |
 | [`tests/guards/`](../tests/guards) | Rules for the whole repository, written as tests | Tests of a single module: they sit next to it |
@@ -38,11 +38,10 @@ forged cross-origin calls, refreshes the session and sets the Content Security P
 ## 2. Layer rules
 
 ```text
-app/  ──►  features/  ──►  shared/
-  │           │              ▲
-  │        shell/ ───────────┘
-  └──────►  server/ ─────────┘
+app/  ──►  shell/  ──►  features/  ──►  server/  ──►  shared/
 ```
+
+A layer may import everything to its right, not only its neighbour, and nothing to its left.
 
 | Code in | must not import from |
 | --- | --- |
@@ -101,7 +100,7 @@ order. Each step returns either its result or a finished `Response`, which ends 
    allowance ([`free-trial.ts`](../src/server/free-trial.ts)), then the hourly limit
    ([`rate-limit.ts`](../src/server/security/rate-limit.ts)) and the daily budget of the server's key
    ([`daily-budget.ts`](../src/server/security/daily-budget.ts)). The counters are in Redis, or in memory during
-   development. The trial run of a prompt and the project memory use the same function.
+   development and in a self-hosted installation without Redis. The trial run of a prompt and the project memory use the same function.
 3. [`turn.ts`](../src/app/api/chat/turn.ts) starts from the system prompt in
    [`src/server/system-prompt.ts`](../src/server/system-prompt.ts) and adds the user's "About me" text and the project's
    context. Then it saves the question, **before** the model is asked, so that closing the tab does not lose it.
@@ -200,9 +199,9 @@ the database too ([details](SETUP.md#limits-per-account)).
 | Logic and route handlers | `name.test.ts` next to the code, runs in Node | `npm run test` |
 | Components and hooks | `name.test.tsx` next to the code, runs in jsdom | `npm run test` |
 | Rules for the whole repository | `tests/guards/` | `npm run test` |
-| Scripts, test helpers | `tests/scripts/`, `tests/support/` | `npm run test` |
+| Repository scripts, and checks across several modules | `tests/scripts/`, `tests/systematic/` (shared helpers: `tests/support/`) | `npm run test` |
 | Flows in a real browser, with a local Supabase | `e2e/`, needs Docker ([how](SETUP.md#end-to-end-tests)) | `npm run test:e2e` |
-| The production build in a browser | `e2e/prod/` ([how](SETUP.md#browser-test-against-the-production-build)) | `npm run test:e2e:prod` |
+| The production build in a browser, with a local Supabase | `e2e/prod/`, needs Docker ([how](SETUP.md#browser-test-against-the-production-build)) | `npm run test:e2e:prod` |
 | The terminal app | `cli/test/` | `npm test` in `cli/` |
 
 To run one file or folder: `npx vitest run tests/guards`. The full chain for a pull request is in
