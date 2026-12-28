@@ -11,6 +11,12 @@ verschobene Datei zeigt auf ihren neuen Ort (`src/server/llm.ts` → `src/server
 
 ---
 
+## 2026-12-28: `CLAUDE.md` nennt wieder die Ordner, die es gibt
+
+- **Anlass:** Beim Schreiben von `docs/ARCHITECTURE.md` (#568) fiel auf, dass die Kurzform der Struktur unter `src/server/` noch `billing/` nannte. Der Ordner ging mit der Bezahlung (2026-11-19).
+- **Geändert:** `billing/` ist weg, `cli-login/` und `mail/` stehen da. `docs/ARCHITECTURE.md` ist oben bei den Dokumenten und bei der Struktur verlinkt, mit dem Hinweis, dass ein Test dort nur die Links aktuell hält.
+- **Geprüft:** Ein Skript hat jeden Pfad und Link in `CLAUDE.md` gegen `git ls-files` verglichen, es fehlt keiner (übrig nur Platzhalter wie `dolphin-<state>.png`).
+
 ## 2026-12-28: Karte des Codes für Beitragende (#568)
 
 `docs/ARCHITECTURE.md` erklärt auf Englisch in rund zehn Minuten, wo was liegt, welche Schicht welche importieren darf, welchen Weg eine

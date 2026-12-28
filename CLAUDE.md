@@ -3,8 +3,8 @@
 Diese Datei wird bei jedem Session-Start automatisch geladen. Sie soll dir
 schnell Orientierung geben: was das Projekt ist, in welchem Zustand es steckt,
 und nach welchen Regeln hier gearbeitet wird. Details stehen in [README.md](README.md) (Überblick),
-[SETUP.md](docs/SETUP.md) (Setup, Deploy-Checkliste, Struktur), [DESIGN.md](docs/DESIGN.md)
-und [DOCKER.md](docs/DOCKER.md), hier nur das Wesentliche.
+[ARCHITECTURE.md](docs/ARCHITECTURE.md) (Aufbau des Codes, englisch), [SETUP.md](docs/SETUP.md) (Setup,
+Deploy-Checkliste), [DESIGN.md](docs/DESIGN.md) und [DOCKER.md](docs/DOCKER.md), hier nur das Wesentliche.
 
 ## IST-Zustand
 
@@ -284,6 +284,8 @@ npm run audit:gate && npm run typecheck && npm run lint && npm run test && npm r
 
 ## Struktur (Kurzform)
 
+Ausführlich für Beitragende, mit dem Weg einer Chat-Anfrage und dem Datenmodell: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)
+(ein Test hält dort nur die Links aktuell: wer Ordner, Schichten oder Tabellen ändert, zieht den Text mit).
 Begründung der Struktur: [docs/audits/RESTRUCTURE-2026-08-02.md](docs/audits/RESTRUCTURE-2026-08-02.md).
 
 ```
@@ -297,7 +299,8 @@ src/shell/     App-Rahmen (Sidebar, Mobile-Nav, Command-Palette). Darf
 src/server/    Nie im Browser, jede Datei mit `import "server-only"`.
                security/ (crypto, csp, rate-limit, turnstile, url-safety),
                brain/ (github.ts, analyze.ts — Projekt-Gedaechtnis),
-               billing/, observability/, http/, supabase/, llm/ (je Anbieter eine Datei), llm-retry.ts,
+               cli-login/ (Terminal-Anmeldung), mail/ (Kontaktformular), observability/, http/, supabase/,
+               llm/ (je Anbieter eine Datei), llm-retry.ts,
                llm-failover.ts, model-call.ts (Kostenkette), env.ts, byok.ts, project.ts, system-prompt.ts
 src/shared/    Von überall nutzbar, kennt niemanden über sich:
                ui/ brand/ motion/ providers/ lib/ supabase/
