@@ -11,6 +11,17 @@ verschobene Datei zeigt auf ihren neuen Ort (`src/server/llm.ts` → `src/server
 
 ---
 
+## 2026-12-28: Titel gespeicherter Prompts überall höchstens 72 Zeichen (#617)
+
+Beim Umbenennen galten 80 Zeichen, beim Speichern aus dem Chat und beim Importieren 72. Ein Titel dazwischen wurde beim Export und
+erneuten Import gekürzt. Jetzt nutzt auch das Umbenennen-Feld `TITLE_MAX` aus `shared/lib/saved-prompts.ts` (Kasums Entscheid vom 27.12.).
+
+- **Vorhandene längere Titel bleiben.** Das Feld vergleicht den eingegebenen Titel mit dem alten, bevor es kürzt: Öffnen und Schliessen
+  ohne Änderung schreibt nichts. Wer einen solchen Titel ändert, landet bei 72, mit Auslassungszeichen wie beim Import (`shortTitle`,
+  das auch kein Emoji zerschneidet).
+- **Nicht betroffen:** Titel von Chats und Namen von Projekten, dort bleiben es 80.
+- **Geprüft:** `prompt-rename-field.test.tsx`, vier Mutationen, alle erkannt.
+
 ## 2026-12-27: "Docs" im Kopf, Prompting-Anleitung und Hilfe zusammen
 
 Im Kopf der Website steht rechts von MCP "Docs" (Kasums Wunsch, ausdrücklich nicht "Prompting Guide"). Darunter liegen die
