@@ -299,8 +299,7 @@ src/shell/     App-Rahmen (Sidebar, Mobile-Nav, Command-Palette). Darf
 src/server/    Nie im Browser, jede Datei mit `import "server-only"`.
                security/ (crypto, csp, rate-limit, turnstile, url-safety),
                brain/ (github.ts, analyze.ts — Projekt-Gedaechtnis),
-               cli-login/ (Terminal-Anmeldung), mail/ (Kontaktformular), observability/, http/, supabase/,
-               llm/ (je Anbieter eine Datei), llm-retry.ts,
+               cli-login/, mail/, observability/, http/, supabase/, llm/ (je Anbieter eine Datei), llm-retry.ts,
                llm-failover.ts, model-call.ts (Kostenkette), env.ts, byok.ts, project.ts, system-prompt.ts
 src/shared/    Von überall nutzbar, kennt niemanden über sich:
                ui/ brand/ motion/ providers/ lib/ supabase/
