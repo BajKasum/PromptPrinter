@@ -24,7 +24,7 @@ import { storableText } from "@/shared/lib/storable-text";
 //
 // The new state, and who catches it. A conversation can now end with a user message. Three places carry that:
 //   * The read page renders the history as it comes: a last question without a reply is exactly what happened and is shown that way.
-//   * `collapseConsecutiveRoles` in route.ts merges two consecutive user turns before they go to a provider: Anthropic strictly
+//   * `collapseConsecutiveRoles` in lib/turn-transcript.ts merges two consecutive user turns before they go to a provider: Anthropic strictly
 //     requires alternating roles.
 //   * The usage counter counts `role = 'assistant'`, so an aborted turn still costs nothing.
 //
