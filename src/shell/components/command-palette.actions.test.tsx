@@ -13,6 +13,7 @@ import { CommandPalette } from "./command-palette";
 // The group "Actions" (#550): each action can be found by typing, does its work and closes the palette.
 
 const push = vi.fn();
+const showShortcuts = vi.fn();
 vi.mock("@/shared/ui/toast", () => ({ useToast: () => ({ toast: vi.fn() }) }));
 vi.mock("next/navigation", () => ({ useRouter: () => ({ push, refresh: vi.fn() }) }));
 
@@ -35,7 +36,7 @@ function Harness() {
   return (
     <>
       <button onClick={() => setOpen(true)}>Auslöser</button>
-      <CommandPalette open={open} onClose={() => setOpen(false)} />
+      <CommandPalette open={open} onClose={() => setOpen(false)} onShowShortcuts={showShortcuts} />
     </>
   );
 }
@@ -119,7 +120,7 @@ describe("CommandPalette: Aktionen (#550)", () => {
   it("bietet alle Sprachen ausser der aktiven an", async () => {
     render(
       <I18nProvider locale="en" messages={en}>
-        <CommandPalette open onClose={() => {}} />
+        <CommandPalette open onClose={() => {}} onShowShortcuts={showShortcuts} />
       </I18nProvider>
     );
     await act(async () => {});

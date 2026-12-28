@@ -5,6 +5,7 @@ import userEvent from "@testing-library/user-event";
 import { CommandPalette } from "./command-palette";
 
 const push = vi.fn();
+const showShortcuts = vi.fn();
 
 vi.mock("@/shared/ui/toast", () => ({ useToast: () => ({ toast: vi.fn() }) }));
 vi.mock("next/navigation", () => ({
@@ -76,7 +77,7 @@ function Harness() {
   return (
     <>
       <textarea aria-label="Nachricht an Finn" />
-      <CommandPalette open={open} onClose={() => setOpen(false)} />
+      <CommandPalette open={open} onClose={() => setOpen(false)} onShowShortcuts={showShortcuts} />
     </>
   );
 }

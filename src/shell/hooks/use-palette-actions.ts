@@ -4,8 +4,8 @@ import "client-only";
 
 import { useMemo } from "react";
 import { useTheme } from "next-themes";
-import { CircleHelp, FolderPlus, Globe, MessageSquare, Moon, Sun, type LucideIcon } from "lucide-react";
-import type { Shortcut } from "@/shell/lib/shortcuts";
+import { CircleHelp, FolderPlus, Globe, Keyboard, MessageSquare, Moon, Sun, type LucideIcon } from "lucide-react";
+import type { Shortcut } from "@/shared/lib/keyboard-shortcuts";
 import { useLocale, useT } from "@/shared/i18n/provider";
 import { announceNewChat } from "@/shared/lib/new-chat-signal";
 import { fmt } from "@/shared/i18n/format";
@@ -27,6 +27,7 @@ export function usePaletteActions({
   go,
   close,
   newProject,
+  showShortcuts,
 }: {
   /** Closes the palette and changes the page. */
   go: (href: string) => void;
@@ -34,6 +35,8 @@ export function usePaletteActions({
   close: () => void;
   /** Opens the dialog for a new project. */
   newProject: () => void;
+  /** Opens the list of keyboard shortcuts. */
+  showShortcuts: () => void;
 }): PaletteCommand[] {
   const t = useT();
   const locale = useLocale();
@@ -66,6 +69,7 @@ export function usePaletteActions({
         Icon: Globe,
         perform: stay(() => void changeLocale(other)),
       })),
+      { id: "shortcuts", label: t.shortcuts.title, Icon: Keyboard, perform: stay(showShortcuts) },
       // A tab of its own, as in the account menu: unsent text in the chat stays where it is.
       {
         id: "help",
@@ -75,5 +79,5 @@ export function usePaletteActions({
       },
     ];
     return actions.map((action) => ({ ...action, group: t.palette.groupActions }));
-  }, [t, locale, resolvedTheme, setTheme, changeLocale, go, close, newProject]);
+  }, [t, locale, resolvedTheme, setTheme, changeLocale, go, close, newProject, showShortcuts]);
 }

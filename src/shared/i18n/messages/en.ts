@@ -90,6 +90,24 @@ export const en: Messages = {
     close: "close",
   },
 
+  shortcuts: {
+    title: "Keyboard shortcuts",
+    items: {
+      palette: {
+        what: "Open the command palette",
+        detail: "Searches your chats, projects, saved prompts and pages and jumps straight there.",
+      },
+      sidebar: { what: "Collapse and expand the sidebar", detail: "It stays that way, even on your next visit." },
+      settings: { what: "Open settings", detail: "Your profile, workspace and security." },
+      usage: { what: "Open usage", detail: "Your projects, your free prompts and your own API key." },
+      savedPrompts: { what: "Open saved prompts", detail: "Every prompt you've saved or imported." },
+      overview: { what: "Show this list", detail: "Not while you're typing in a field, there it stays a question mark." },
+      send: { what: "Send message", detail: "In the chat's input field." },
+      lineBreak: { what: "Line break", detail: "For longer descriptions, without sending the message." },
+      close: { what: "Close", detail: "Closes dialogs, menus and the command palette." },
+    },
+  },
+
   chat: {
     emptyHeading: "What are we working on?",
     emptyHeadingNamed: "What are we working on, {name}?",

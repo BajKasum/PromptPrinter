@@ -7,7 +7,7 @@ import {
   type LucideIcon,
 } from "lucide-react";
 
-import type { Shortcut } from "@/shell/lib/shortcuts";
+import { MOD_SHORTCUTS, type Shortcut } from "@/shared/lib/keyboard-shortcuts";
 import type { Messages } from "@/shared/i18n/messages/de";
 
 /** A key in t.nav, the label comes from the dictionary of the active language. */
@@ -17,7 +17,7 @@ export type NavItem = {
   labelKey: NavLabelKey;
   href: string;
   Icon: LucideIcon;
-  /** Global keyboard shortcut, see shortcuts.ts. Only the account menu destinations have one. */
+  /** Global keyboard shortcut, see shared/lib/keyboard-shortcuts.ts. Only the account menu destinations have one. */
   shortcut?: Shortcut;
 };
 
@@ -36,9 +36,9 @@ export const primaryNav: NavItem[] = [
 // "Usage" stands here for all accounts; the operating figures are a section of the same page, which it renders only for is_admin,
 // so the menu needs no roles.
 export const secondaryNav: NavItem[] = [
-  { labelKey: "settings", href: "/settings", Icon: Settings, shortcut: { key: ",", shift: false } },
-  { labelKey: "usage", href: "/usage", Icon: Gauge, shortcut: { key: "u", shift: true } },
-  { labelKey: "savedPrompts", href: "/prompts", Icon: Bookmark, shortcut: { key: "s", shift: true } },
+  { labelKey: "settings", href: "/settings", Icon: Settings, shortcut: MOD_SHORTCUTS.settings },
+  { labelKey: "usage", href: "/usage", Icon: Gauge, shortcut: MOD_SHORTCUTS.usage },
+  { labelKey: "savedPrompts", href: "/prompts", Icon: Bookmark, shortcut: MOD_SHORTCUTS.savedPrompts },
 ];
 
 // "Learn more": help and all legal texts, as a side submenu in the account menu and as a collapsible group in the mobile drawer.

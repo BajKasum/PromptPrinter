@@ -15,6 +15,7 @@ import { CommandPalette } from "./command-palette";
 // The list pages show the newest LIST_LOAD_LIMIT entries and send people to this search for the rest.
 
 const push = vi.fn();
+const showShortcuts = vi.fn();
 vi.mock("@/shared/ui/toast", () => ({ useToast: () => ({ toast: vi.fn() }) }));
 vi.mock("next/navigation", () => ({ useRouter: () => ({ push }) }));
 
@@ -76,7 +77,7 @@ const marked = () => document.querySelector('[data-active="true"]')?.textContent
 const pressEnter = () => fireEvent.keyDown(screen.getByRole("textbox"), { key: "Enter" });
 
 async function openPalette() {
-  render(<CommandPalette open onClose={() => {}} />);
+  render(<CommandPalette open onClose={() => {}} onShowShortcuts={showShortcuts} />);
   await wait(0);
 }
 
