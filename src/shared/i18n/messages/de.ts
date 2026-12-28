@@ -94,6 +94,27 @@ export const de = {
     close: "schliessen",
   },
 
+  shortcuts: {
+    title: "Tastenkürzel",
+    items: {
+      palette: {
+        what: "Befehlspalette öffnen",
+        detail: "Durchsucht deine Chats, Projekte, gespeicherten Prompts und Seiten und springt direkt hin.",
+      },
+      sidebar: { what: "Seitenleiste ein- und ausklappen", detail: "Sie bleibt so, auch beim nächsten Besuch." },
+      settings: { what: "Einstellungen öffnen", detail: "Dein Profil, dein Arbeitsbereich und die Sicherheit." },
+      usage: { what: "Nutzung öffnen", detail: "Deine Projekte, deine Gratis-Prompts und dein eigener API-Key." },
+      savedPrompts: { what: "Gespeicherte Prompts öffnen", detail: "Alle Prompts, die du gespeichert oder importiert hast." },
+      overview: {
+        what: "Diese Liste zeigen",
+        detail: "Nicht, während du in ein Feld schreibst: Dort bleibt es ein Fragezeichen.",
+      },
+      send: { what: "Nachricht senden", detail: "Im Eingabefeld des Chats." },
+      lineBreak: { what: "Zeilenumbruch", detail: "Für längere Beschreibungen, ohne die Nachricht zu senden." },
+      close: { what: "Schliessen", detail: "Schliesst Dialoge, Menüs und die Befehlspalette." },
+    },
+  },
+
   chat: {
     emptyHeading: "Woran arbeiten wir?",
     emptyHeadingNamed: "Woran arbeiten wir, {name}?",

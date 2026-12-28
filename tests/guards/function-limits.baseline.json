@@ -221,12 +221,12 @@
     "AccountSubmenu": {"lines":[130]}
   },
   "src/shell/components/command-palette.tsx": {
-    "CommandPalette": {"lines":[145]}
+    "CommandPalette": {"lines":[144]}
   },
   "src/shell/components/mobile-nav.tsx": {
     "MobileNav": {"lines":[258]}
   },
   "src/shell/components/sidebar.tsx": {
-    "Sidebar": {"lines":[132]}
+    "Sidebar": {"lines":[124]}
   }
 }

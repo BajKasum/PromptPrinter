@@ -90,6 +90,24 @@ export const it: Messages = {
     close: "chiudi",
   },
 
+  shortcuts: {
+    title: "Scorciatoie da tastiera",
+    items: {
+      palette: {
+        what: "Apri la palette dei comandi",
+        detail: "Cerca tra chat, progetti, prompt salvati e pagine e ti ci porta subito.",
+      },
+      sidebar: { what: "Comprimi ed espandi la barra laterale", detail: "Resta così, anche alla prossima visita." },
+      settings: { what: "Apri le impostazioni", detail: "Il tuo profilo, il tuo spazio di lavoro e la sicurezza." },
+      usage: { what: "Apri l'utilizzo", detail: "I tuoi progetti, i tuoi prompt gratuiti e la tua chiave API." },
+      savedPrompts: { what: "Apri i prompt salvati", detail: "Tutti i prompt che hai salvato o importato." },
+      overview: { what: "Mostra questo elenco", detail: "Non mentre scrivi in un campo: lì resta un punto interrogativo." },
+      send: { what: "Invia il messaggio", detail: "Nel campo di testo della chat." },
+      lineBreak: { what: "A capo", detail: "Per descrizioni più lunghe, senza inviare il messaggio." },
+      close: { what: "Chiudi", detail: "Chiude le finestre, i menu e la palette dei comandi." },
+    },
+  },
+
   chat: {
     emptyHeading: "Su cosa lavoriamo?",
     emptyHeadingNamed: "Su cosa lavoriamo, {name}?",

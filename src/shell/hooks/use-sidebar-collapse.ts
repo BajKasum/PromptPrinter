@@ -3,6 +3,7 @@
 import "client-only";
 
 import { useCallback, useEffect, useState } from "react";
+import { MOD_SHORTCUTS } from "@/shared/lib/keyboard-shortcuts";
 import { matchesShortcut } from "@/shell/lib/shortcuts";
 
 // The sidebar's collapse state persists in a cookie so the server-rendered
@@ -26,7 +27,7 @@ export function useSidebarCollapse(initialCollapsed: boolean) {
   // on Ctrl+Shift (shell/lib/shortcuts.ts), and Ctrl+Alt+B is AltGr+B on Windows.
   useEffect(() => {
     function onKey(e: KeyboardEvent) {
-      if (matchesShortcut(e, { key: "b", shift: false })) {
+      if (matchesShortcut(e, MOD_SHORTCUTS.sidebar)) {
         e.preventDefault();
         toggle();
       }

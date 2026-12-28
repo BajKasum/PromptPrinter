@@ -129,7 +129,7 @@ export const DOCS_GROUPS: DocGroup[] = [
         title: "Keyboard shortcuts",
         summary:
           "The handful of keyboard shortcuts that get you through chats, projects and search without a mouse.",
-        updated: "2026-12-25",
+        updated: "2026-12-28",
       },
     ],
   },

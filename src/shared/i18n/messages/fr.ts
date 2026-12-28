@@ -91,6 +91,27 @@ export const fr: Messages = {
     close: "fermer",
   },
 
+  shortcuts: {
+    title: "Raccourcis clavier",
+    items: {
+      palette: {
+        what: "Ouvrir la palette de commandes",
+        detail: "Cherche dans tes conversations, tes projets, tes prompts enregistrés et les pages, et t'y emmène directement.",
+      },
+      sidebar: { what: "Réduire ou déployer la barre latérale", detail: "Elle reste ainsi, même à ta prochaine visite." },
+      settings: { what: "Ouvrir les paramètres", detail: "Ton profil, ton espace de travail et la sécurité." },
+      usage: { what: "Ouvrir l'utilisation", detail: "Tes projets, tes prompts gratuits et ta propre clé API." },
+      savedPrompts: { what: "Ouvrir les prompts enregistrés", detail: "Tous les prompts que tu as enregistrés ou importés." },
+      overview: {
+        what: "Afficher cette liste",
+        detail: "Pas pendant que tu écris dans un champ : là, il reste un point d'interrogation.",
+      },
+      send: { what: "Envoyer le message", detail: "Dans le champ de saisie de la conversation." },
+      lineBreak: { what: "Retour à la ligne", detail: "Pour les descriptions plus longues, sans envoyer le message." },
+      close: { what: "Fermer", detail: "Ferme les fenêtres, les menus et la palette de commandes." },
+    },
+  },
+
   chat: {
     emptyHeading: "Sur quoi travaille-t-on ?",
     emptyHeadingNamed: "Sur quoi travaille-t-on, {name} ?",
