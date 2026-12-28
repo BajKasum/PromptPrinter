@@ -11,6 +11,22 @@ verschobene Datei zeigt auf ihren neuen Ort (`src/server/llm.ts` → `src/server
 
 ---
 
+## 2026-12-28: Karte des Codes für Beitragende (#568)
+
+`docs/ARCHITECTURE.md` erklärt auf Englisch in rund zehn Minuten, wo was liegt, welche Schicht welche importieren darf, welchen Weg eine
+Chat-Anfrage nimmt, wer welche Tabelle schreibt und wo man was testet. Bisher stand das verteilt in `CLAUDE.md` (deutsch) und in einem Guard.
+`CONTRIBUTING.md` und der Abschnitt "Project structure" in `docs/SETUP.md` verweisen darauf.
+
+- **Diagramme als Text,** nicht als Mermaid: So liest man sie auch im Editor.
+- **Reste sind benannt:** `billing_events`, die Abo-Spalten in `profiles`, der Bucket `avatars` und `projects.idea`, `audience`, `tools`. Darauf soll
+  niemand mehr aufbauen.
+- **Die Service-Role schreibt acht Tabellen,** die Seite zählt sie einzeln auf.
+- **Beim Gegenlesen korrigiert:** Das Schichtdiagramm zeigte nicht, dass `features/` auf `server/` und `shell/` auf `features/` zugreifen darf. Die Zähler
+  liegen auch bei einer eigenen Installation ohne Redis im Arbeitsspeicher. `test:e2e:prod` braucht ein lokales Supabase.
+- **Geprüft:** Ein Skript hat jeden genannten Pfad, jede Tabelle, Spalte und jeden npm-Befehl gegen das Repo gehalten, den Rest ein Vergleich am
+  Code. **Nicht geprüft:** die Darstellung auf GitHub und ein Lauf von `test:e2e:prod`. Kein Test hält die Seite aktuell, nur ihre Links prüft
+  `doc-links.test.ts`.
+
 ## 2026-12-28: `?` zeigt alle Tastenkürzel (#553)
 
 In der App öffnet `?` eine Liste aller Tastenkürzel. Dieselbe Taste, Esc oder ein Klick daneben schliesst sie. Vorher stand die Liste nur auf
