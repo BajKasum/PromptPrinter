@@ -4,7 +4,7 @@ import { de } from "@/shared/i18n/messages/de";
 import { en } from "@/shared/i18n/messages/en";
 import { es } from "@/shared/i18n/messages/es";
 import { fr } from "@/shared/i18n/messages/fr";
-import { it } from "@/shared/i18n/messages/it";
+import { it as italian } from "@/shared/i18n/messages/it";
 import { KEYBOARD_SHORTCUTS, MOD_SHORTCUTS, OVERVIEW_KEY, listedKeys, shortcutKeys } from "./keyboard-shortcuts";
 
 const ids = KEYBOARD_SHORTCUTS.map((entry) => entry.id);
@@ -40,7 +40,7 @@ describe("KEYBOARD_SHORTCUTS", () => {
   });
 
   it.each(LOCALES)("%s has a text for each entry and none without an entry", (locale) => {
-    const { items } = { de, en, es, fr, it }[locale].shortcuts;
+    const { items } = { de, en, es, fr, it: italian }[locale].shortcuts;
     expect(Object.keys(items).sort()).toEqual([...ids].sort());
     for (const { what, detail } of Object.values(items)) {
       expect(what.trim()).not.toBe("");
