@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { m, useReducedMotion } from "framer-motion";
@@ -8,6 +8,7 @@ import { Plus, PanelLeftClose, PanelLeftOpen } from "lucide-react";
 import { Logo, LogoMark } from "@/shared/brand/logo";
 import { NewProjectButton } from "@/features/projects/components/new-project";
 import { CommandPalette } from "@/shell/components/command-palette";
+import { ShortcutsDialog } from "@/shell/components/shortcuts-dialog";
 import { AccountMenu, type AccountProps } from "@/shell/components/account-menu";
 import { Rail } from "@/shell/components/sidebar-rail";
 import { NewChatLink } from "@/shell/components/new-chat-link";
@@ -21,11 +22,12 @@ import {
   type SidebarChat,
   type SidebarProject,
 } from "@/shell/components/nav-lists";
+import { MOD_SHORTCUTS } from "@/shared/lib/keyboard-shortcuts";
 import { cn } from "@/shared/lib/utils";
-import { isModalOpen } from "@/shared/ui/dialog";
 import { useSidebarCollapse, SIDEBAR_COOKIE } from "@/shell/hooks/use-sidebar-collapse";
+import { ariaShortcut } from "@/shell/lib/shortcuts";
 import { useNavShortcuts } from "@/shell/hooks/use-nav-shortcuts";
-import { matchesShortcut } from "@/shell/lib/shortcuts";
+import { useShellDialog } from "@/shell/hooks/use-shell-dialog";
 import {
   useSidebarResize,
   SIDEBAR_WIDTH_COOKIE,
@@ -89,26 +91,13 @@ export function Sidebar({
     );
   }, [collapsed, width]);
 
-  const [cmdOpen, setCmdOpen] = useState(false);
-
-  // Ctrl/⌘ + K opens the command palette from anywhere in the app and closes the open one again, as in other programs with a
-  // palette. The bar is visible only from md, the listener doesn't need this limit anyway.
-  useEffect(() => {
-    function onKey(e: KeyboardEvent) {
-      if (!matchesShortcut(e, { key: "k", shift: false })) return;
-      e.preventDefault();
-      // Under another open dialog the palette would open hidden and take its keyboard. The open palette counts as a dialog itself, so
-      // its own state decides first.
-      const modalOpen = isModalOpen();
-      setCmdOpen((open) => (open ? false : !modalOpen));
-    }
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, []);
+  // Command palette and list of shortcuts. The bar is visible only from md, their keys don't need this limit.
+  const { dialog, show, close } = useShellDialog();
+  const showShortcuts = useCallback(() => show("shortcuts"), [show]);
 
   // Ctrl/⌘ + comma and co. for the account menu destinations. Registered here and only here: the sidebar is mounted exactly once in
   // every (app) layout (hidden by CSS on mobile, but mounted), a second listener in the mobile drawer would trigger every navigation twice.
-  useNavShortcuts();
+  useNavShortcuts(close);
 
   const t = useT();
   const accountProps = { email, isAdmin, displayName };
@@ -139,7 +128,7 @@ export function Sidebar({
           type="button"
           onClick={toggle}
           aria-label={collapsed ? t.shell.expandSidebar : t.shell.collapseSidebar}
-          aria-keyshortcuts="Control+B Meta+B"
+          aria-keyshortcuts={ariaShortcut(MOD_SHORTCUTS.sidebar)}
           title={fmt(t.shell.toggleSidebarTitle, { shortcut: `${t.shell.ctrlKey}/⌘ B` })}
           className="flex h-8 w-8 items-center justify-center rounded-lg text-muted-foreground transition-colors hover:bg-surface-hover hover:text-foreground"
         >
@@ -204,7 +193,8 @@ export function Sidebar({
         </div>
       )}
 
-      <CommandPalette open={cmdOpen} onClose={() => setCmdOpen(false)} />
+      <CommandPalette open={dialog === "palette"} onClose={close} onShowShortcuts={showShortcuts} />
+      <ShortcutsDialog open={dialog === "shortcuts"} onClose={close} />
     </aside>
   );
 }

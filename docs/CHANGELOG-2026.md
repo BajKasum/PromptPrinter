@@ -11,6 +11,23 @@ verschobene Datei zeigt auf ihren neuen Ort (`src/server/llm.ts` → `src/server
 
 ---
 
+## 2026-12-28: `?` zeigt alle Tastenkürzel (#553)
+
+In der App öffnet `?` eine Liste aller Tastenkürzel. Dieselbe Taste, Esc oder ein Klick daneben schliesst sie. Vorher stand die Liste nur auf
+der öffentlichen Hilfeseite, und dort fehlten die Kürzel für Einstellungen, Nutzung und gespeicherte Prompts.
+
+- **Eine Liste** (`shared/lib/keyboard-shortcuts.ts`) für den Dialog, die Hilfeseite, die Navigation und die Lauscher. Die Texte stehen in den fünf
+  Wörterbüchern unter `shortcuts`, die Hilfeseite liest die englischen. `shell/lib/nav.test.ts` vergleicht die Liste mit `secondaryNav`.
+- **`?` bleibt ein Zeichen,** wo jemand schreibt (Eingabefelder, Chat, `contenteditable`), und öffnet nichts über einem anderen Dialog.
+- **Auch über die Befehlspalette** ("Keyboard shortcuts"), weil `?` nicht auf jeder Tastatur gleich gut liegt.
+- **Kürzel aus der Liste wirken weiter:** Führt eines auf eine andere Seite, schliesst sich der Dialog vorher, ebenso die Befehlspalette. Strg/⌘+K
+  wechselt von der Liste zur Palette (`shell/hooks/use-shell-dialog.ts` hält fest, welcher der beiden Dialoge offen ist).
+- **Hilfeseite auf dem Handy:** Mit den längeren Kürzeln war die Tabelle bei 375 px breiter als ihr Rahmen und wurde abgeschnitten. Mac und
+  Windows stehen dort jetzt untereinander.
+- **Geprüft:** 19 Mutationen, 18 erkannt; die letzte traf eine überflüssige Zeile, die jetzt weg ist. Headless hell und dunkel bei 1280 und 375 px,
+  dazu 320 px, axe ohne Fund im Dialog. **Nicht geprüft:** `e2e/keyboard-shortcuts.spec.ts` lief nicht lokal (das macht die CI), Safari,
+  Firefox und ein echter Mac auch nicht. Französisch, Italienisch und Spanisch hat niemand mit dieser Muttersprache gelesen.
+
 ## 2026-12-28: Titel gespeicherter Prompts überall höchstens 72 Zeichen (#617)
 
 Beim Umbenennen galten 80 Zeichen, beim Speichern aus dem Chat und beim Importieren 72. Ein Titel dazwischen wurde beim Export und

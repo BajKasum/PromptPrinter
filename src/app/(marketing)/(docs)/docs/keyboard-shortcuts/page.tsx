@@ -2,72 +2,63 @@ import type { Metadata } from "next";
 import { HelpArticle } from "@/features/marketing/components/docs/help-article";
 import { docBySlug } from "@/shared/lib/docs-nav";
 import { docMetadata } from "@/features/marketing/lib/article-metadata";
+import { KEYBOARD_SHORTCUTS, listedKeys } from "@/shared/lib/keyboard-shortcuts";
+import { messagesFor } from "@/server/i18n";
 
 const doc = docBySlug("keyboard-shortcuts")!;
 
 export const metadata: Metadata = docMetadata(doc);
 
-const SHORTCUTS = [
-  {
-    keys: "⌘ K / Ctrl + K",
-    what: "Open the command palette",
-    detail: "Searches your chats, projects and pages and jumps straight there.",
-  },
-  {
-    keys: "⌘ B / Ctrl + B",
-    what: "Collapse and expand the sidebar",
-    detail: "It stays that way, even on your next visit.",
-  },
-  {
-    keys: "Enter",
-    what: "Send message",
-    detail: "In the chat's input field.",
-  },
-  {
-    keys: "Shift + Enter",
-    what: "Line break",
-    detail: "For longer descriptions, without sending the message.",
-  },
-  {
-    keys: "Esc",
-    what: "Close",
-    detail: "Closes the command palette, menus and the mobile menu.",
-  },
-];
+const { shell, shortcuts } = messagesFor("en");
+
+/** "⌘ K" and "Ctrl + K", or the keys once where both systems use the same. */
+function bothPlatforms(entry: (typeof KEYBOARD_SHORTCUTS)[number]): string[] {
+  const mac = listedKeys(entry, true, shell.ctrlKey).join(" ");
+  const others = listedKeys(entry, false, shell.ctrlKey).join(" + ");
+  return "press" in entry ? [mac, others] : [others];
+}
 
 export default function Page() {
   return (
     <HelpArticle
       slug={doc.slug}
       title="Keyboard shortcuts"
-      intro="A short list, on purpose. Five shortcuts are enough to get around without a mouse."
+      intro="A short list, on purpose, to get around without a mouse. In the app you can bring it up at any time with the ? key."
     >
       <div className="overflow-hidden rounded-xl border border-border">
         <table className="w-full text-left">
           <thead>
             <tr className="border-b border-border bg-surface">
-              <th className="px-4 py-2.5 text-[12px] font-mono uppercase tracking-[0.08em] text-tertiary">
+              <th className="px-3 py-2.5 sm:px-4 text-[12px] font-mono uppercase tracking-[0.08em] text-tertiary">
                 Shortcut
               </th>
-              <th className="px-4 py-2.5 text-[12px] font-mono uppercase tracking-[0.08em] text-tertiary">
+              <th className="px-3 py-2.5 sm:px-4 text-[12px] font-mono uppercase tracking-[0.08em] text-tertiary">
                 Action
               </th>
             </tr>
           </thead>
           <tbody>
-            {SHORTCUTS.map((s) => (
-              <tr key={s.keys} className="border-b border-border last:border-0">
-                <td className="whitespace-nowrap px-4 py-3.5 align-top">
-                  <span className="rounded-md border border-border bg-surface px-2 py-1 text-[12.5px] font-mono text-foreground/80">
-                    {s.keys}
-                  </span>
+            {KEYBOARD_SHORTCUTS.map((s) => (
+              <tr key={s.id} className="border-b border-border last:border-0">
+                {/* On the phone one system per line, side by side they would push the text out of the frame. */}
+                <td className="whitespace-nowrap px-3 py-3.5 sm:px-4 align-top">
+                  <div className="flex flex-col items-start gap-1.5 sm:flex-row">
+                    {bothPlatforms(s).map((keys) => (
+                      <kbd
+                        key={keys}
+                        className="rounded-md border border-border bg-surface px-2 py-0.5 text-[12.5px] font-mono text-foreground/80"
+                      >
+                        {keys}
+                      </kbd>
+                    ))}
+                  </div>
                 </td>
-                <td className="px-4 py-3.5">
+                <td className="px-3 py-3.5 sm:px-4">
                   <span className="block text-[14px] font-medium text-foreground">
-                    {s.what}
+                    {shortcuts.items[s.id].what}
                   </span>
                   <span className="mt-0.5 block text-[13px] leading-[1.55] text-secondary">
-                    {s.detail}
+                    {shortcuts.items[s.id].detail}
                   </span>
                 </td>
               </tr>
@@ -86,7 +77,8 @@ export default function Page() {
       <p>
         It finds pages, chats, projects and saved prompts by their title. It
         can also do a few things straight away: start a new chat or project,
-        switch between light and dark, change the language and open this help.
+        switch between light and dark, change the language, show these
+        shortcuts and open this help.
       </p>
 
       <h2>Are there keyboard shortcuts on a phone?</h2>

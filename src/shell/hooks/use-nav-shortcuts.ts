@@ -7,10 +7,12 @@ import { useRouter } from "next/navigation";
 import { secondaryNav } from "@/shell/lib/nav";
 import { matchesShortcut } from "@/shell/lib/shortcuts";
 
-// Global listener for the account menu shortcuts (Ctrl/⌘ + comma etc.), defined in shell/lib/nav.ts and shortcuts.ts. Also runs
+// Global listener for the account menu shortcuts (Ctrl/⌘ + comma etc.), defined in shell/lib/nav.ts. Also runs
 // while focus is in the chat input: none of the shortcuts produces text, and that is exactly where one mostly sits when wanting to
 // get to the settings quickly.
-export function useNavShortcuts() {
+// `onNavigate` closes what lies over the page (the sidebar stays mounted across page changes, and so does its open dialog). It must be
+// stable, otherwise the listener is registered anew on every render.
+export function useNavShortcuts(onNavigate: () => void) {
   const router = useRouter();
 
   useEffect(() => {
@@ -21,6 +23,7 @@ export function useNavShortcuts() {
       for (const item of secondaryNav) {
         if (item.shortcut && matchesShortcut(e, item.shortcut)) {
           e.preventDefault();
+          onNavigate();
           router.push(item.href);
           return;
         }
@@ -28,5 +31,5 @@ export function useNavShortcuts() {
     }
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [router]);
+  }, [router, onNavigate]);
 }

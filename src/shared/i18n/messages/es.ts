@@ -90,6 +90,27 @@ export const es: Messages = {
     close: "cerrar",
   },
 
+  shortcuts: {
+    title: "Atajos de teclado",
+    items: {
+      palette: {
+        what: "Abrir la paleta de comandos",
+        detail: "Busca en tus chats, proyectos, prompts guardados y páginas y te lleva directamente.",
+      },
+      sidebar: { what: "Contraer y desplegar la barra lateral", detail: "Se queda así, también en tu próxima visita." },
+      settings: { what: "Abrir la configuración", detail: "Tu perfil, tu espacio de trabajo y la seguridad." },
+      usage: { what: "Abrir el uso", detail: "Tus proyectos, tus prompts gratuitos y tu propia clave API." },
+      savedPrompts: { what: "Abrir los prompts guardados", detail: "Todos los prompts que has guardado o importado." },
+      overview: {
+        what: "Mostrar esta lista",
+        detail: "No mientras escribes en un campo: ahí sigue siendo un signo de interrogación.",
+      },
+      send: { what: "Enviar el mensaje", detail: "En el campo de texto del chat." },
+      lineBreak: { what: "Salto de línea", detail: "Para descripciones más largas, sin enviar el mensaje." },
+      close: { what: "Cerrar", detail: "Cierra las ventanas, los menús y la paleta de comandos." },
+    },
+  },
+
   chat: {
     emptyHeading: "¿En qué trabajamos?",
     emptyHeadingNamed: "¿En qué trabajamos, {name}?",

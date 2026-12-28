@@ -1161,6 +1161,7 @@ with `npx playwright show-report`.
 | `project-brain.spec.ts` | project memory with an own key: unknown repo, analyse repo and file, state after reload, delete (GitHub and OpenAI as stand-ins) |
 | `contact.spec.ts` | contact form: check in the browser, email to the operator, confirmation for a report, refusal by Resend |
 | `command-palette.spec.ts` | command palette: Ctrl+K, find and open chats, projects and a saved prompt, start a new project, Escape, not under a dialog |
+| `keyboard-shortcuts.spec.ts` | list of shortcuts: `?` opens and closes it, stays a question mark in the chat's input field, a shortcut from the list goes to its page and closes it |
 | `guide.spec.ts` | prompting guide: the chapter head is never under the website header including the water edge (loading, click in the sidebar, "Next", anchors, on the phone also not under the "Contents" bar), the bar collapses and stays collapsed on switching |
 
 ### What is deliberately NOT checked
