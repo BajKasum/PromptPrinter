@@ -11,11 +11,11 @@ export const metadata: Metadata = docMetadata(doc);
 
 const { shell, shortcuts } = messagesFor("en");
 
-/** "⌘ K / Ctrl + K", or the keys once where both systems use the same. */
-function bothPlatforms(entry: (typeof KEYBOARD_SHORTCUTS)[number]): string {
-  const mac = listedKeys(entry, true, shell.ctrlKey);
+/** "⌘ K" and "Ctrl + K", or the keys once where both systems use the same. */
+function bothPlatforms(entry: (typeof KEYBOARD_SHORTCUTS)[number]): string[] {
+  const mac = listedKeys(entry, true, shell.ctrlKey).join(" ");
   const others = listedKeys(entry, false, shell.ctrlKey).join(" + ");
-  return "press" in entry ? `${mac.join(" ")} / ${others}` : others;
+  return "press" in entry ? [mac, others] : [others];
 }
 
 export default function Page() {
@@ -29,10 +29,10 @@ export default function Page() {
         <table className="w-full text-left">
           <thead>
             <tr className="border-b border-border bg-surface">
-              <th className="px-4 py-2.5 text-[12px] font-mono uppercase tracking-[0.08em] text-tertiary">
+              <th className="px-3 py-2.5 sm:px-4 text-[12px] font-mono uppercase tracking-[0.08em] text-tertiary">
                 Shortcut
               </th>
-              <th className="px-4 py-2.5 text-[12px] font-mono uppercase tracking-[0.08em] text-tertiary">
+              <th className="px-3 py-2.5 sm:px-4 text-[12px] font-mono uppercase tracking-[0.08em] text-tertiary">
                 Action
               </th>
             </tr>
@@ -40,12 +40,20 @@ export default function Page() {
           <tbody>
             {KEYBOARD_SHORTCUTS.map((s) => (
               <tr key={s.id} className="border-b border-border last:border-0">
-                <td className="whitespace-nowrap px-4 py-3.5 align-top">
-                  <span className="rounded-md border border-border bg-surface px-2 py-1 text-[12.5px] font-mono text-foreground/80">
-                    {bothPlatforms(s)}
-                  </span>
+                {/* On the phone one system per line, side by side they would push the text out of the frame. */}
+                <td className="whitespace-nowrap px-3 py-3.5 sm:px-4 align-top">
+                  <div className="flex flex-col items-start gap-1.5 sm:flex-row">
+                    {bothPlatforms(s).map((keys) => (
+                      <kbd
+                        key={keys}
+                        className="rounded-md border border-border bg-surface px-2 py-0.5 text-[12.5px] font-mono text-foreground/80"
+                      >
+                        {keys}
+                      </kbd>
+                    ))}
+                  </div>
                 </td>
-                <td className="px-4 py-3.5">
+                <td className="px-3 py-3.5 sm:px-4">
                   <span className="block text-[14px] font-medium text-foreground">
                     {shortcuts.items[s.id].what}
                   </span>

@@ -22,8 +22,10 @@ import {
   type SidebarChat,
   type SidebarProject,
 } from "@/shell/components/nav-lists";
+import { MOD_SHORTCUTS } from "@/shared/lib/keyboard-shortcuts";
 import { cn } from "@/shared/lib/utils";
 import { useSidebarCollapse, SIDEBAR_COOKIE } from "@/shell/hooks/use-sidebar-collapse";
+import { ariaShortcut } from "@/shell/lib/shortcuts";
 import { useNavShortcuts } from "@/shell/hooks/use-nav-shortcuts";
 import { useShellDialog } from "@/shell/hooks/use-shell-dialog";
 import {
@@ -126,7 +128,7 @@ export function Sidebar({
           type="button"
           onClick={toggle}
           aria-label={collapsed ? t.shell.expandSidebar : t.shell.collapseSidebar}
-          aria-keyshortcuts="Control+B Meta+B"
+          aria-keyshortcuts={ariaShortcut(MOD_SHORTCUTS.sidebar)}
           title={fmt(t.shell.toggleSidebarTitle, { shortcut: `${t.shell.ctrlKey}/⌘ B` })}
           className="flex h-8 w-8 items-center justify-center rounded-lg text-muted-foreground transition-colors hover:bg-surface-hover hover:text-foreground"
         >

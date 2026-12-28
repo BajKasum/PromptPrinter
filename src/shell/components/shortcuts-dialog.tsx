@@ -1,6 +1,6 @@
 "use client";
 
-import { Fragment, useRef } from "react";
+import { Fragment } from "react";
 import { X } from "lucide-react";
 import { useT } from "@/shared/i18n/provider";
 import { KEYBOARD_SHORTCUTS, listedKeys } from "@/shared/lib/keyboard-shortcuts";
@@ -11,16 +11,14 @@ import { isMacPlatform } from "@/shell/lib/shortcuts";
 /** All keyboard shortcuts of the app, from the same list as the help page /docs/keyboard-shortcuts. */
 export function ShortcutsDialog({ open, onClose }: { open: boolean; onClose: () => void }) {
   const t = useT();
-  const closeRef = useRef<HTMLButtonElement>(null);
   // The rows stand in the tree only after mount (dialog), so without hydration risk.
   const mac = isMacPlatform();
 
   return (
-    <Dialog open={open} onClose={onClose} label={t.shortcuts.title} initialFocusRef={closeRef}>
+    <Dialog open={open} onClose={onClose} label={t.shortcuts.title}>
       <div className="flex items-center justify-between gap-3 border-b border-border py-3 pl-5 pr-3">
         <h2 className="text-[15px] font-semibold text-foreground">{t.shortcuts.title}</h2>
         <button
-          ref={closeRef}
           type="button"
           onClick={onClose}
           aria-label={t.common.close}
@@ -29,7 +27,7 @@ export function ShortcutsDialog({ open, onClose }: { open: boolean; onClose: () 
           <X className="h-4 w-4" />
         </button>
       </div>
-      <ScrollBox label={t.shortcuts.title} className="max-h-[70vh] overflow-y-auto px-5 py-1.5">
+      <ScrollBox label={t.shortcuts.title} className="max-h-[calc(100dvh-8rem)] overflow-y-auto px-5 py-1.5">
         <dl className="divide-y divide-border">
           {KEYBOARD_SHORTCUTS.map((entry) => {
             const { what, detail } = t.shortcuts.items[entry.id];
