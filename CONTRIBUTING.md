@@ -8,6 +8,8 @@ Everyone taking part is expected to follow the [Code of Conduct](CODE_OF_CONDUCT
 
 - A small fix (a bug, a typo, a missing test) can go straight into a pull request.
 - For anything bigger, open an issue first and describe the change. That saves you work on something that doesn't fit.
+- New to the code? [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) is a ten-minute map: the folders, what may import what,
+  the path of a chat request, the data model and the tests.
 - Looking for a first task? Try the issues labelled
   [`good first issue`](https://github.com/BajKasum/PromptPrinter/labels/good%20first%20issue).
 - Some things were removed on purpose and won't come back: payments and paid plans, the old generation pipeline with
@@ -17,8 +19,8 @@ Everyone taking part is expected to follow the [Code of Conduct](CODE_OF_CONDUCT
 
 ## Language
 
-The documentation for users and contributors is in English: the README, this file, [docs/SETUP.md](docs/SETUP.md),
-[docs/DOCKER.md](docs/DOCKER.md) and the terminal app's [README](cli/README.md). Code comments are English too,
+The documentation for users and contributors is in English: the README, this file, [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md),
+[docs/SETUP.md](docs/SETUP.md), [docs/DOCKER.md](docs/DOCKER.md) and the terminal app's [README](cli/README.md). Code comments are English too,
 and a guard ([`tests/guards/comment-history.test.ts`](tests/guards/comment-history.test.ts)) fails the build on a
 German one. Still in German are the design notes and the changelog in `docs/`, because that is how the project grew.
 
