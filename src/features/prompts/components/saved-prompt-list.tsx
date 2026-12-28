@@ -2,27 +2,24 @@
 
 import { useId, useState } from "react";
 import { useRouter } from "next/navigation";
-import { Copy, Check, Trash2, FileDown, Pencil, SquarePen } from "lucide-react";
 import { createClient } from "@/shared/supabase/client";
 import { useToast } from "@/shared/ui/toast";
 import { ConfirmDialog } from "@/shared/ui/confirm-dialog";
-import { useCopyToClipboard } from "@/shared/lib/use-copy-to-clipboard";
-import { cn, relativeTime } from "@/shared/lib/utils";
+import { cn } from "@/shared/lib/utils";
 import type { SavedPrompt } from "@/shared/lib/saved-prompts";
 import { writeSavedPrompt } from "@/shared/lib/saved-prompt-write";
 import type { PlaceholderFill } from "@/shared/lib/placeholders";
-import { useLocale, useT } from "@/shared/i18n/provider";
+import { useT } from "@/shared/i18n/provider";
 import { fmt } from "@/shared/i18n/format";
-import { LOCALE_TAGS } from "@/shared/i18n/locales";
 import { PlaceholderForm } from "@/shared/ui/placeholder-form";
 import { PromptTitle } from "@/features/prompts/components/prompt-title";
+import { PromptCardBar } from "@/features/prompts/components/prompt-card-bar";
 import { SharePrompt } from "@/features/prompts/components/share-prompt";
 import { PromptReuseBar } from "@/features/prompts/components/prompt-reuse-bar";
 import { PromptTextEditor } from "@/features/prompts/components/prompt-text-editor";
 import { PromptHistory } from "@/features/prompts/components/prompt-history";
 import { PromptRenameField } from "@/features/prompts/components/prompt-rename-field";
 import { ScrollPre } from "@/shared/ui/scroll-region";
-import { exportPromptPdf } from "@/features/prompts/lib/export-prompt-pdf";
 import { useShareStatus } from "@/features/prompts/hooks/use-share-status";
 import { useAskedCard } from "@/features/prompts/hooks/use-asked-card";
 import { useOlderPrompts, type OlderPrompts } from "@/features/prompts/hooks/use-older-prompts";
@@ -114,6 +111,13 @@ export function SavedPromptList({
     };
   };
 
+  // A duplicate is the newest prompt, so it lands on top. Like the asked-for prompt it stands outside the pages read so
+  // far and must not move the place where the next one begins.
+  const addCopy = (copy: ListedPrompt) => {
+    setItems((list) => newestFirst([copy, ...list]));
+    setAdded((count) => count + 1);
+  };
+
   return (
     <>
       <ul className="space-y-2">
@@ -126,6 +130,7 @@ export function SavedPromptList({
               onDelete={() => removeAt(p.id)}
               onRename={(title) => renameTo(p.id, title)}
               onTextChange={(content) => changeText(p.id, content)}
+              onDuplicate={addCopy}
               onOpened={asked?.id === p.id ? asked.onOpened : undefined}
             />
           </li>
@@ -143,6 +148,7 @@ function SavedPromptCard({
   onDelete,
   onRename,
   onTextChange,
+  onDuplicate,
   onOpened,
 }: {
   prompt: ListedPrompt;
@@ -154,14 +160,14 @@ function SavedPromptCard({
   onRename: (title: string) => () => void;
   /** Sets a new text (edited or restored) once it is written. */
   onTextChange: (content: string) => void;
+  /** Puts the copy this card made at the top of the list. */
+  onDuplicate: (copy: ListedPrompt) => void;
   /** Set while the address asks for this card (use-asked-card.ts). */
   onOpened?: () => void;
 }) {
   const t = useT();
-  const locale = useLocale();
   const router = useRouter();
   const { toast } = useToast();
-  const { copied, copy } = useCopyToClipboard();
   const panelId = useId();
   const { open, setOpen, titleRef } = useAskedCard(onOpened);
   const [renaming, setRenaming] = useState(false);
@@ -264,64 +270,15 @@ function SavedPromptCard({
             onFillChange={setFill}
             className="md:px-4"
           />
-          <div className="flex flex-wrap items-center justify-between gap-2 border-t border-border px-3 py-2">
-            <span className="px-1 text-[12px] text-tertiary">
-              {fmt(t.prompts.savedAgo, {
-                time: relativeTime(prompt.createdAt, LOCALE_TAGS[locale].intl, t.time.justNow),
-              })}
-            </span>
-            <div className="flex items-center gap-1">
-              <button
-                type="button"
-                onClick={() => copy(prompt.content)}
-                className="inline-flex items-center gap-1.5 rounded-md bg-accent-subtle px-2.5 py-1 text-[12.5px] font-medium text-accent-text transition-colors hover:bg-accent/15"
-              >
-                {copied ? (
-                  <Check className="h-3.5 w-3.5 text-success" />
-                ) : (
-                  <Copy className="h-3.5 w-3.5" />
-                )}
-                {copied ? t.common.copied : t.common.copy}
-              </button>
-              <button
-                type="button"
-                onClick={() => setRenaming(true)}
-                aria-label={fmt(t.prompts.renameLabel, { title: prompt.title })}
-                title={t.common.rename}
-                className="inline-flex items-center justify-center rounded-md p-1.5 text-tertiary transition-colors hover:bg-surface-hover hover:text-foreground"
-              >
-                <Pencil className="h-3.5 w-3.5" />
-              </button>
-              <button
-                type="button"
-                onClick={() => setEditing(true)}
-                disabled={editing}
-                aria-label={fmt(t.prompts.edit.label, { title: prompt.title })}
-                title={t.prompts.edit.open}
-                className="inline-flex items-center justify-center rounded-md p-1.5 text-tertiary transition-colors hover:bg-surface-hover hover:text-foreground disabled:opacity-50"
-              >
-                <SquarePen className="h-3.5 w-3.5" />
-              </button>
-              <button
-                type="button"
-                onClick={() => void exportPromptPdf(prompt, t, toast)}
-                aria-label={t.prompts.exportPdf}
-                title={t.prompts.exportPdf}
-                className="inline-flex items-center justify-center rounded-md p-1.5 text-tertiary transition-colors hover:bg-surface-hover hover:text-foreground"
-              >
-                <FileDown className="h-3.5 w-3.5" />
-              </button>
-              <button
-                type="button"
-                onClick={() => setConfirmingDelete(true)}
-                aria-label={t.prompts.deleteLabel}
-                title={t.common.delete}
-                className="inline-flex items-center justify-center rounded-md p-1.5 text-tertiary transition-colors hover:bg-surface-hover hover:text-destructive"
-              >
-                <Trash2 className="h-3.5 w-3.5" />
-              </button>
-            </div>
-          </div>
+          <PromptCardBar
+            prompt={prompt}
+            userId={userId}
+            editing={editing}
+            onRename={() => setRenaming(true)}
+            onEdit={() => setEditing(true)}
+            onDelete={() => setConfirmingDelete(true)}
+            onDuplicate={onDuplicate}
+          />
           <PromptReuseBar
             promptId={prompt.id}
             title={prompt.title}
