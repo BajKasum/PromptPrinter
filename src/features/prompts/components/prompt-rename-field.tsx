@@ -6,15 +6,14 @@ import { risksBeforeWriting, type ShareStatus } from "@/shared/lib/prompt-share-
 import { useT } from "@/shared/i18n/provider";
 import { PublicRiskAlert } from "@/features/prompts/components/public-risk-alert";
 import { isConfirmKey } from "@/shared/lib/confirm-key";
-
-/** This long a title may become, in the field and when saving. */
-const TITLE_MAX = 80;
+import { shortTitle, TITLE_MAX } from "@/shared/lib/saved-prompts";
 
 /**
  * The field for renaming a saved prompt on the card. The page under the link (/shared/<token>) shows the title as a heading: if the
  * prompt may be shared (shared, state unknown or still on the way), a new title with a key or personal details asks beforehand, as
  * when editing. Enter and the tick only ask, only the "Rename anyway" button takes such a title; whoever keeps typing is asked
  * again. A surely private prompt gets any title without a question. Writing happens in the card (`onRename`), the field closes at once.
+ * A stored title may be longer than TITLE_MAX: left unchanged it stays as it is, only a new one is held to the limit.
  */
 export function PromptRenameField({
   current,
@@ -37,13 +36,13 @@ export function PromptRenameField({
   const t = useT();
   const [confirming, setConfirming] = useState(false);
 
-  const next = value.trim().slice(0, TITLE_MAX);
+  const next = shortTitle(value.trim());
   // While the confirmation stands, "anyway" applies only to what it shows: if the prompt is reported as private meanwhile, it
   // disappears, and the tick renames again without a question.
   const risks = confirming ? risksBeforeWriting(share, next) : [];
 
   function submit(confirmed: boolean) {
-    if (!next || next === current) {
+    if (!next || next === current || value.trim() === current.trim()) {
       onCancel();
       return;
     }
