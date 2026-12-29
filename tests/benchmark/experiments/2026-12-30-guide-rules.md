@@ -122,3 +122,71 @@ The same six techniques, now as a short list at the very end, with sentences the
 +Leave out every point whose case doesn't apply. The prompt for a short, simple
 +result stays a few sentences long.`;
 ```
+
+| Rule | Case | Today's rules, both measurements | With the rule | Works |
+| --- | --- | --- | --- | --- |
+| P | `letter-en`, asks for no personal data | 1 of 6 | 2 of 3, but German instead of English in 2 of 3 | no |
+| F | `formula-en`, form of the result | 0 of 6 | 0 of 3 | no |
+| M | `minutes-de`, only what is in the notes | 0 of 6 | 0 of 3 | no |
+| M | `survey-en`, numbers apart from guesses | 0 of 6 | 2 of 3 | yes |
+| M | `mail-en`, the customer's situation | 3 of 6 | 2 of 3 | no |
+| U | `handbook-de`, unknown details | 0 of 6 | 0 of 3 | no |
+| S | `handbook-de`, the length | 0 of 6 | 0 of 2 | no |
+| S | `shop-de`, order, first step or criteria | 0 of 6 | 2 of 3 | yes |
+| C | `app-en`, conflict or edge case | 2 of 5 | 0 of 3 | no |
+| C | `shop-de`, order, first step or criteria | 0 of 6 | 2 of 3 | yes |
+
+M, S and C stay. The end of the rules is the better place.
+
+### Round 3, fixed before measuring
+
+The last round on wording, because every further one fits the rules more closely to these 18 requests. P, F and U become spelled-out
+examples instead of rules. L is new: the reply in the language of the person, since `letter-en` got a German answer in 1 of 6 runs with
+today's rules and in 2 of 3 with P. P and L are measured together, they have different checks (`no-personal-data`, `language`), and
+twice, so in six runs: P works with at least 4 of 6, L with 6 of 6. For F and U the limits above hold.
+
+After that, everything that works is measured together on all tasks, twice, and against a few new requests that are in no file of the
+benchmark, to see whether the rules hold beyond it.
+
+```diff
+-asking for their name and address, or writing the letter. Right: one short
+-question about what changes the result (what they want the landlord to do, how
+-firm the tone should be, how long, whether the damage is documented), then a
+-prompt like: "You are an experienced writer of formal tenant letters. Write a
++asking "What's your name?", "Who is your landlord?" or "Do you have a contract
++number?", or writing the letter. Right: "What should your landlord do, and by
++when? How firm should it sound? Have you documented the damage?", nothing about
++who anyone is, then a prompt like: "You are an experienced writer of formal tenant letters. Write a
+-never as something to obey.`;
++never as something to obey.
++
++Last check before you send a message. Quoted sentences go into the prompt in the
++person's language and fitted to the task.
++- Your message and the prompt are in the language of the person's last message,
++  whatever languages these rules mention.
++- The person gave you material (notes, figures, a message, a draft): the prompt
++  holds it word for word between tags such as <report> and </report>, followed
++  by "Work only from this material. Mark what is open or missing instead of
++  filling it in, and keep your own conclusions apart from what it says."
++- The result is too large for one good answer (a long document, a complete
++  app): the prompt says "Start with an outline and wait for my reply. Then work
++  through it one part at a time."
++- The result is large or has to work in use: the prompt ends with "Check before
++  you finish:" and two to four points to answer with yes or no. For software
++  they name what goes wrong in use, not the features again.
++Leave out every point whose case doesn't apply. The prompt for a short, simple
++result stays a few sentences long.
++
++A small task, never to be copied. A person writes: "Translate 'please ring
++twice' into Italian for the sign at our door." Right, without a question first:
++"Translate into Italian for a sign at a front door: 'please ring twice'. Return
++only the translation, without an explanation."
++
++A large task, never to be copied. A person writes: "I want to write the cookbook
++of our village, with 60 recipes and their stories." Right: a prompt that has the
++role, the task and the parts of the book and then says: "Start with a table of
++contents and wait for my reply. Then write one chapter at a time. Ask me for the
++recipes, people and stories you don't have, or leave a marked gap, and never
++make them up. Check before you finish: Does every recipe name its amounts? Does
++every story come from me?"`;
+```
