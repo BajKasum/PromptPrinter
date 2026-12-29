@@ -47,6 +47,7 @@ beforeEach(() => {
 });
 
 afterEach(() => {
+  vi.restoreAllMocks();
   vi.unstubAllGlobals();
   Object.defineProperty(window, "location", { configurable: true, writable: true, value: originalLocation });
 });
@@ -87,6 +88,17 @@ describe("DeleteAccount: alte Sitzung", () => {
 
     await user.click(await within(dialog).findByRole("button", { name: de.settings.deleteAccount.reauthAction }));
     await waitFor(() => expect(window.location.href).toBe("/login?next=%2Fsettings"));
+  });
+
+  it("bleibt, wo man ist, solange die Sitzung noch im Browser liegt", async () => {
+    vi.spyOn(document, "cookie", "get").mockReturnValue("sb-x-auth-token=x");
+    fetchMock.mockResolvedValue(response(403, { detail: "x", code: "reauth_required" }));
+    const { user, dialog } = await openAndConfirm();
+
+    await user.click(await within(dialog).findByRole("button", { name: de.settings.deleteAccount.reauthAction }));
+    await waitFor(() => expect(toast).toHaveBeenCalledWith({ ...de.signOut.failed, variant: "error" }));
+    expect(window.location.href).toBe("/settings");
+    expect(window.localStorage).toHaveLength(1);
   });
 
   it("beim nächsten Öffnen ist wieder das Eingabefeld da", async () => {

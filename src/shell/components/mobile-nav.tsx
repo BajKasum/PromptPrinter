@@ -32,6 +32,7 @@ import { NewChatLink } from "@/shell/components/new-chat-link";
 import { TabSwitcher } from "@/shell/components/tab-switcher";
 import { learnMoreLinks, secondaryNav } from "@/shell/lib/nav";
 import { useSignOut } from "@/shell/hooks/use-sign-out";
+import { SignOutNotice } from "@/shell/components/sign-out-notice";
 import { cn } from "@/shared/lib/utils";
 import { useModal } from "@/shared/ui/dialog";
 import { useLocale, useT } from "@/shared/i18n/provider";
@@ -55,7 +56,7 @@ export function MobileNav({
   const { change: changeLocale, pending: localePending } = useChangeLocale();
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
-  const { signingOut, signOut } = useSignOut();
+  const { signingOut, onlyHere, signOut } = useSignOut();
   // "Learn more" unfolds here in the list instead of at the side as on desktop: in the narrow drawer there is no room beside the menu.
   const [learnMoreOpen, setLearnMoreOpen] = useState(false);
   const [languageOpen, setLanguageOpen] = useState(false);
@@ -316,6 +317,7 @@ export function MobileNav({
       </AnimatePresence>,
       document.body
         )}
+      <SignOutNotice open={onlyHere} />
     </>
   );
 }

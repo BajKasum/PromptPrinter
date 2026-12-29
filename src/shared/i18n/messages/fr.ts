@@ -51,6 +51,15 @@ export const fr: Messages = {
     imprint: "Mentions légales",
   },
 
+  signOut: {
+    onlyHere: {
+      title: "Déconnecté dans ce navigateur",
+      body: "Le serveur n'a pas confirmé la déconnexion. D'autres appareils et terminaux sont peut-être encore connectés. Pour les déconnecter aussi, reconnecte-toi plus tard et déconnecte-toi une nouvelle fois.",
+      action: "Aller à la connexion",
+    },
+    failed: { title: "La déconnexion n'a pas fonctionné", description: "Tu es toujours connecté dans ce navigateur. Réessaie, s'il te plaît." },
+  },
+
   shell: {
     homeLink: "PromptPrinter, vers tes conversations",
     expandSidebar: "Déplier la barre latérale",

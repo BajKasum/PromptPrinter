@@ -8,6 +8,7 @@ import { learnMoreLinks, secondaryNav } from "@/shell/lib/nav";
 import { ariaShortcut, formatShortcut, isMacPlatform } from "@/shell/lib/shortcuts";
 import { AccountSubmenu, SUBMENU_ROW } from "@/shell/components/account-submenu";
 import { useSignOut } from "@/shell/hooks/use-sign-out";
+import { SignOutNotice } from "@/shell/components/sign-out-notice";
 import { cn } from "@/shared/lib/utils";
 import { useLocale, useT } from "@/shared/i18n/provider";
 import { LOCALES, LOCALE_NAMES } from "@/shared/i18n/locales";
@@ -72,7 +73,7 @@ export function AccountMenu({
   const { change: changeLocale, pending: localePending } = useChangeLocale();
   const [open, setOpen] = useState(false);
   const [submenu, setSubmenu] = useState<Submenu>(null);
-  const { signingOut, signOut } = useSignOut();
+  const { signingOut, onlyHere, signOut } = useSignOut();
   const triggerRef = useRef<HTMLButtonElement | null>(null);
   // Viewport coordinates for the open panel; null until measured, so it never
   // paints for a frame in the top-left corner before being positioned.
@@ -285,6 +286,7 @@ export function AccountMenu({
           </div>
         </>
       )}
+      <SignOutNotice open={onlyHere} />
     </div>
   );
 }

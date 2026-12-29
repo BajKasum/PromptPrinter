@@ -50,6 +50,15 @@ export const en: Messages = {
     imprint: "Legal notice",
   },
 
+  signOut: {
+    onlyHere: {
+      title: "Signed out in this browser",
+      body: "The server didn't confirm the sign-out. Other devices and terminals may still be signed in. To sign them out too, sign in again later and sign out once more.",
+      action: "Go to sign-in",
+    },
+    failed: { title: "Signing out didn't work", description: "You're still signed in in this browser. Please try again." },
+  },
+
   shell: {
     homeLink: "PromptPrinter, go to your chats",
     expandSidebar: "Expand sidebar",

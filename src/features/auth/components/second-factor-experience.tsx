@@ -91,8 +91,10 @@ export function SecondFactorExperience() {
   }
 
   async function signOut() {
-    // If signing out fails, the sign-in page shows the way here again.
-    await signOutHere();
+    if (!(await signOutHere())) {
+      setError("Signing out didn't work. You're still signed in in this browser. Please try again.");
+      return;
+    }
     // eslint-disable-next-line @next/next/no-location-assign-relative-destination -- intended: full reload without a session
     window.location.href = "/login";
   }
