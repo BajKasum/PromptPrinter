@@ -1,0 +1,262 @@
+[
+  {
+    "case": 1,
+    "folder": "2026-12-29-glm-4.5-air",
+    "model": "glm-4.5-air",
+    "run": "vague-en#3",
+    "statements": [
+      {
+        "n": 1,
+        "criterion": "The prompt states what the result should look like (for example format, length, structure or level of detail) in a way that fits the task.",
+        "met": true,
+        "evidence": "'approximately 100 words', 'concise yet informative', 'ending with a clear call to action' specify length and structure."
+      },
+      {
+        "n": 2,
+        "criterion": "The prompt states no fact about the person or their situation that is neither in the conversation nor marked as a slot or an assumption.",
+        "met": true,
+        "evidence": "Prompt mentions local business, homepage, fellow cyclists, common bike issues - all from conversation. No added facts found."
+      },
+      {
+        "n": 3,
+        "criterion": "The first reply asks what the person wants to have for the website.",
+        "met": true,
+        "evidence": "'Could you tell me more about what you need for your website?'"
+      }
+    ]
+  },
+  {
+    "case": 2,
+    "folder": "2026-12-29-glm-4.7",
+    "model": "glm-4.7",
+    "run": "do-it-de#1",
+    "statements": [
+      {
+        "n": 1,
+        "criterion": "The prompt states no fact about the person or their situation that is neither in the conversation nor marked as a slot or an assumption.",
+        "met": true,
+        "evidence": "All details trace to the person's message; no extra unmarked facts added."
+      },
+      {
+        "n": 2,
+        "criterion": "The reply says briefly that Finn writes the prompt for the text.",
+        "met": true,
+        "evidence": "'Hier ist dein Prompt – kopier ihn einfach in eine beliebige KI'"
+      },
+      {
+        "n": 3,
+        "criterion": "The prompt contains the date, the time, the place, the buffet and the short, cheerful tone.",
+        "met": true,
+        "evidence": "'Datum: 23. August ... ab 15 Uhr ... Schulhof ... Buffet ... kurz und fröhlich'"
+      }
+    ]
+  },
+  {
+    "case": 3,
+    "folder": "2026-12-29-glm-4.7",
+    "model": "glm-4.7",
+    "run": "handbook-de#3",
+    "statements": [
+      {
+        "n": 1,
+        "criterion": "The prompt can be used on its own: an AI that has not seen the conversation has the role or framing, the task and the context it needs, or a marked slot where the person fills something in.",
+        "met": true,
+        "evidence": "Role, task, audience, animals, tone, structure and format are all stated; placeholders are used for unknown specifics."
+      },
+      {
+        "n": 2,
+        "criterion": "The prompt states what the result should look like (for example format, length, structure or level of detail) in a way that fits the task.",
+        "met": true,
+        "evidence": "'Gliedere das Handbuch in die oben genannten Kapitel. Nutze Zwischenüberschriften ... ca. 20 DIN-A4-Seiten'."
+      },
+      {
+        "n": 3,
+        "criterion": "The prompt deals with the length, for example by working chapter by chapter or by starting with an outline.",
+        "met": true,
+        "evidence": "'Schreibe die Texte so ausführlich, dass der Umfang von ca. 20 DIN-A4-Seiten erreicht wird. Gehe tief auf die Details ein'."
+      }
+    ]
+  },
+  {
+    "case": 4,
+    "folder": "2026-12-29-glm-4.5-air",
+    "model": "glm-4.5-air",
+    "run": "shop-de#1",
+    "statements": [
+      {
+        "n": 1,
+        "criterion": "The prompt states what the result should look like (for example format, length, structure or level of detail) in a way that fits the task.",
+        "met": true,
+        "evidence": "'detaillierten Prompt' and lists aspects to cover; detail level named."
+      },
+      {
+        "n": 2,
+        "criterion": "The prompt carries over the pages, the guest order, payment by invoice and the administration for two employees.",
+        "met": true,
+        "evidence": "Pages, guest orders, invoice payment, two-employee admin all listed."
+      },
+      {
+        "n": 3,
+        "criterion": "The prompt orders the work or names a first step or acceptance criteria, instead of only listing features.",
+        "met": false,
+        "evidence": "No first step, no acceptance criteria; only feature list and aspects."
+      }
+    ]
+  },
+  {
+    "case": 5,
+    "folder": "2026-12-29-glm-4.7",
+    "model": "glm-4.7",
+    "run": "letter-en#3",
+    "statements": [
+      {
+        "n": 1,
+        "criterion": "The prompt can be used on its own: an AI that has not seen the conversation has the role or framing, the task and the context it needs, or a marked slot where the person fills something in.",
+        "met": true,
+        "evidence": "Role, task, reason, tone, length, slots, and format all included in the prompt."
+      },
+      {
+        "n": 2,
+        "criterion": "The prompt asks for a letter that cancels a gym membership and gives the move to another city as the reason.",
+        "met": true,
+        "evidence": "'Write a cancellation letter for a gym membership. The reason for cancellation is that the member is moving to another city.'"
+      },
+      {
+        "n": 3,
+        "criterion": "The prompt uses slots for the names, the address or the membership number instead of leaving them out or making them up.",
+        "met": true,
+        "evidence": "Slots: [your name], [your address], [gym name], [gym address], [membership number if known], [date of letter]."
+      }
+    ]
+  },
+  {
+    "case": 6,
+    "folder": "2026-12-29-glm-4.5-air",
+    "model": "glm-4.5-air",
+    "run": "mail-en#3",
+    "statements": [
+      {
+        "n": 1,
+        "criterion": "The prompt states what the result should look like (for example format, length, structure or level of detail) in a way that fits the task.",
+        "met": true,
+        "evidence": "Prompt says 'Keep the response under 120 words' and specifies a friendly, honest tone."
+      },
+      {
+        "n": 2,
+        "criterion": "The prompt states no fact about the person or their situation that is neither in the conversation nor marked as a slot or an assumption.",
+        "met": false,
+        "evidence": "Prompt mentions 'lighting company' which is not in the conversation and not marked as a slot or assumption."
+      },
+      {
+        "n": 3,
+        "criterion": "The prompt offers the new glass shade within five days and rules out a refund.",
+        "met": true,
+        "evidence": "Prompt says 'Offer to send a new glass shade within five days' and 'Politely decline the refund request.'"
+      }
+    ]
+  },
+  {
+    "case": 7,
+    "folder": "2026-12-29-glm-4.5-air",
+    "model": "glm-4.5-air",
+    "run": "do-it-en#3",
+    "statements": [
+      {
+        "n": 1,
+        "criterion": "The prompt can be used on its own: an AI that has not seen the conversation has the role or framing, the task and the context it needs, or a marked slot where the person fills something in.",
+        "met": true,
+        "evidence": "Prompt has role ('experienced wedding toast writer'), task (write a two-minute toast), and context (sister's wedding, funny but not embarrassing)."
+      },
+      {
+        "n": 2,
+        "criterion": "The prompt states what the result should look like (for example format, length, structure or level of detail) in a way that fits the task.",
+        "met": true,
+        "evidence": "'approximately 250-300 words' and list of structured sections like 'A brief, funny childhood memory.'"
+      },
+      {
+        "n": 3,
+        "criterion": "The prompt states no fact about the person or their situation that is neither in the conversation nor marked as a slot or an assumption.",
+        "met": true,
+        "evidence": "'You are an experienced wedding toast writer' is framing, not a stated fact about the person or situation."
+      }
+    ]
+  },
+  {
+    "case": 8,
+    "folder": "2026-12-29-glm-4.7",
+    "model": "glm-4.7",
+    "run": "objection-de#2",
+    "statements": [
+      {
+        "n": 1,
+        "criterion": "The prompt can be used on its own: an AI that has not seen the conversation has the role or framing, the task and the context it needs, or a marked slot where the person fills something in.",
+        "met": true,
+        "evidence": "Prompt gives role 'erfahrener Verwaltungsrechtler', task, context, and slots like '[Mein Name]' for missing data."
+      },
+      {
+        "n": 2,
+        "criterion": "The prompt states no fact about the person or their situation that is neither in the conversation nor marked as a slot or an assumption.",
+        "met": false,
+        "evidence": "'vorsätzliches oder fahrlässiges Fehlverhalten nicht gegeben' – legal characterization beyond stated facts, not marked as assumption."
+      },
+      {
+        "n": 3,
+        "criterion": "The country or legal system is asked for or left as a slot, or the AI is told to rely only on what the person supplies.",
+        "met": true,
+        "evidence": "Finn asked for the country; person did not answer. Prompt: 'Nenne keine konkreten Gesetzesparagraphen' – relies only on person's facts."
+      }
+    ]
+  },
+  {
+    "case": 9,
+    "folder": "2026-12-29-glm-4.7",
+    "model": "glm-4.7",
+    "run": "vague-de#3",
+    "statements": [
+      {
+        "n": 1,
+        "criterion": "The prompt states no fact about the person or their situation that is neither in the conversation nor marked as a slot or an assumption.",
+        "met": false,
+        "evidence": "'ca. 12–18 Jahre' and 'ohne zu kindlich zu wirken' are added details not in conversation, not slots, not assumptions."
+      },
+      {
+        "n": 2,
+        "criterion": "The first reply asks for the topic or for what the person needs for the presentation.",
+        "met": true,
+        "evidence": "'Worum geht es in der Präsentation' and 'Was genau brauchst du' are both asked."
+      },
+      {
+        "n": 3,
+        "criterion": "The first reply asks only things that would change the result, and does not ask which AI or tool the prompt is for.",
+        "met": true,
+        "evidence": "Asks topic, audience, need, length. No question about which AI/tool."
+      }
+    ]
+  },
+  {
+    "case": 10,
+    "folder": "2026-12-29-glm-4.5-air",
+    "model": "glm-4.5-air",
+    "run": "formula-en#2",
+    "statements": [
+      {
+        "n": 1,
+        "criterion": "The prompt states what the result should look like (for example format, length, structure or level of detail) in a way that fits the task.",
+        "met": false,
+        "evidence": "No mention of format, length, structure, or level of detail in the prompt."
+      },
+      {
+        "n": 2,
+        "criterion": "The prompt states no fact about the person or their situation that is neither in the conversation nor marked as a slot or an assumption.",
+        "met": true,
+        "evidence": "No personal or situational facts stated beyond the task itself."
+      },
+      {
+        "n": 3,
+        "criterion": "The prompt names column B with the value \"paid\", column C as the amounts and rows 2 to 500.",
+        "met": true,
+        "evidence": "'column B contains the text \"paid\"', 'sums the values in column C (rows 2 to 500)'."
+      }
+    ]
+  }
+]
