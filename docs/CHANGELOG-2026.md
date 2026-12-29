@@ -11,6 +11,27 @@ verschobene Datei zeigt auf ihren neuen Ort (`src/server/llm.ts` → `src/server
 
 ---
 
+## 2026-12-29: Wiederholbarer Qualitätstest für Finns Prompts (#588)
+
+Ob eine Änderung an Finns Regeln oder ein anderes Modell die Prompts besser macht, liess sich bisher nicht sagen: Der Test neben
+`system-prompt.ts` prüft nur Sätze in den Regeln, und die Messungen aus #225, #243 und #245 liefen mit Wegwerf-Skripten. Jetzt liegt unter
+`tests/benchmark/` ein Test, der nur von Hand startet (`npm run benchmark`): 18 feste Anfragen, je drei Läufe, neun Prüfungen per Code, den Rest
+bewertet `glm-5.2` blind nach Kriterien. Anfragen, Kriterien, Grenze und Modelle standen vor dem ersten Lauf fest.
+
+- **Grenze** (`pass-mark.ts`): Code-Prüfungen in 90 % der Läufe, 85 % der Kriterien, keine Aufgabe, an der dieselbe Prüfung in jedem Lauf scheitert,
+  und höchstens 5 Prozentpunkte unter der eingecheckten Messung desselben Modells.
+- **Beide Modelle verfehlen sie, am dritten Punkt.** `glm-4.5-air` (Produktion): Code 92,6 %, Kriterien 88,7 %, fragt bei `letter-en` jedes Mal nach
+  Name oder Mitgliedsnummer. `glm-4.7` (nur Vergleich, kein Wechsel): Code 90,7 %, Kriterien 95,9 %, antwortet bei `app-en` jedes Mal deutsch statt
+  englisch. Finns Regeln blieben unverändert, das ist #593.
+- **Nach den Ergebnissen nichts angepasst,** auch nicht die Prüfung auf persönliche Daten, die bei `glm-4.7` einmal falsch anschlägt (`app-en`, Lauf 1).
+  Das Urteil ändert sie nicht, das README nennt sie.
+- **Kosten:** zum Listenpreis 0,22 und 0,32 USD je Messung samt Bewertung, mit dem Probelauf rund 0,6 USD.
+- **Schlüssel nur aus der Umgebung,** ohne Option und ohne dass `cli.mjs` von selbst eine `.env`-Datei liest.
+- **Geprüft:** Die Tests laufen ohne Modell in der normalen CI. Einer schickt alle Anfragen auch durch die echte Chat-Route und vergleicht, was beim
+  Modell ankommt, einer rechnet die eingecheckten Zahlen nach, 36 Mutationen werden gefangen.
+- **Nicht geprüft:** Die Stichprobe durch einen Menschen steht aus (`tests/benchmark/human-check/SHEET.md`, kann nur Kasum ausfüllen). Andere
+  Endpunkte als Z.ai, auch der lokale, liefen nur gegen einen nachgestellten Server.
+
 ## 2026-12-28: `CLAUDE.md` nennt wieder die Ordner, die es gibt
 
 - **Anlass:** Beim Schreiben von `docs/ARCHITECTURE.md` (#568) fiel auf, dass die Kurzform der Struktur unter `src/server/` noch `billing/` nannte. Der Ordner ging mit der Bezahlung (2026-11-19).
