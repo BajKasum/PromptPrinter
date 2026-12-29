@@ -89,6 +89,13 @@ describe("evaluate", () => {
     expect(evaluate(failCriteria(measurement(), allowed + 1)).reasons[0]).toContain("the pass mark is 85 %");
   });
 
+  it("passes exactly on the mark", () => {
+    const data = measurement();
+    let left = 300;
+    for (const line of data.scores) left -= (line.verdicts = line.verdicts.slice(0, left)).length;
+    expect(evaluate(failCriteria(data, 45))).toMatchObject({ verdict: "passed", criteria: { met: 255, of: 300 } });
+  });
+
   it("allows no task in which the same check fails in every run", () => {
     const data = measurement();
     const first = data.runs.filter((line) => line.task === TASKS[0].id);
@@ -119,7 +126,8 @@ describe("evaluate", () => {
   it("reports how often the scoring model agrees with itself", () => {
     const data = measurement();
     const [first] = data.scores;
-    data.scores.push({ ...first, pass: 2, verdicts: first.verdicts.map((entry, index) => ({ ...entry, met: index > 0 })) });
+    // Before the first one: the order in the file must not decide which scoring counts.
+    data.scores.unshift({ ...first, pass: 2, verdicts: first.verdicts.map((entry, index) => ({ ...entry, met: index > 0 })) });
     const of = first.verdicts.length;
     expect(evaluate(data)).toMatchObject({ selfAgreement: { met: of - 1, of }, criteria: { met: statements } });
   });
