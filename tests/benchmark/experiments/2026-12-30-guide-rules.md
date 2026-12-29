@@ -190,3 +190,35 @@ benchmark, to see whether the rules hold beyond it.
 +make them up. Check before you finish: Does every recipe name its amounts? Does
 +every story come from me?"`;
 ```
+
+| Rule | Case | Today's rules, both measurements | With the example | Works |
+| --- | --- | --- | --- | --- |
+| P | `letter-en`, asks for no personal data | 1 of 6 | 6 of 6 | yes |
+| L | `letter-en`, answers in English | 5 of 6 | 6 of 6 | yes |
+| F | `formula-en`, form of the result | 0 of 6 | 0 of 3 | no |
+| U | `handbook-de`, unknown details | 0 of 6 | 0 of 3 | no |
+
+F and U are left out.
+
+### P, L, M, S and C together, all 18 tasks, twice
+
+Neither measurement reaches the pass mark, so this version does not go to production.
+
+| | Pass mark | Today's rules, committed | Today's rules, same day | Together, 1st | Together, 2nd |
+| --- | --- | --- | --- | --- | --- |
+| Code checks | 90 % | 92.6 % | 90.7 % | 88.9 % | 90.7 % |
+| Criteria | 85 % | 88.7 % | 88.9 % | 87.4 % | 87.3 % |
+| Tasks failing the same check in every run | 0 | 1 | 0 | 2 | 1 |
+| Words, average of `formula-en` + `change-en` + `post-fr` | | 144 | 140 | 141 | 142 |
+
+The measurement of today's rules on the same day counts as invalid: three scorings are missing, two are allowed.
+
+What worked alone does not hold in the combination: P 2 of 6 (alone 6 of 6), M in `survey-en` 1 of 6 (alone 2 of 3), S and C in
+`shop-de` 2 of 6 (alone 2 of 3 each). `do-it-de` gets worse: Finn asks back in 6 of 6 runs although nothing is missing, with today's
+rules in 2 of 6. `change-en` loses 3 criteria in the first measurement.
+
+### P and L alone on all tasks, fixed before measuring
+
+P and L are the only change with a clear effect. No new wording, only a smaller selection: the example of the letter as in round 3 and the
+list with the single point L. Measured on all 18 tasks, twice, with the limits from above. Both have to reach the pass mark, `letter-en` has
+to pass `no-personal-data` in at least 4 of 6 runs, and no task may get worse. Otherwise today's rules stay as they are.
