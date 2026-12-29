@@ -24,6 +24,7 @@ in `cli/` is a separate package.
 | [`src/server/`](../src/server) | Code that must never reach the browser: secrets, model access (`llm/`), Supabase clients (`supabase/`), limits and encryption (`security/`), project memory (`brain/`) | React components |
 | [`src/shared/`](../src/shared) | Building blocks for everyone: `ui/`, `lib/`, `i18n/`, `brand/`, `motion/`, `providers/`, and the browser's Supabase client in `supabase/` | Anything that knows a feature |
 | [`tests/guards/`](../tests/guards) | Rules for the whole repository, written as tests | Tests of a single module: they sit next to it |
+| [`tests/benchmark/`](../tests/benchmark) | The quality benchmark for Finn's prompts: requests, criteria, pass mark, measurements ([README](../tests/benchmark/README.md)) | Anything the app imports |
 | [`e2e/`](../e2e) | Browser tests (Playwright) | |
 | [`cli/`](../cli) | The terminal app and its MCP server: its own npm package without dependencies | Imports from `src/` |
 | [`skill/`](../skill) | The `/pp` skill for coding agents, no longer developed | |
@@ -200,6 +201,7 @@ the database too ([details](SETUP.md#limits-per-account)).
 | Components and hooks | `name.test.tsx` next to the code, runs in jsdom | `npm run test` |
 | Rules for the whole repository | `tests/guards/` | `npm run test` |
 | Repository scripts, and checks across several modules | `tests/scripts/`, `tests/systematic/` (shared helpers: `tests/support/`) | `npm run test` |
+| How good Finn's prompts are, with a real model | `tests/benchmark/`, started by hand, costs money ([how](../tests/benchmark/README.md#how-to-run-it)) | `npm run benchmark` |
 | Flows in a real browser, with a local Supabase | `e2e/`, needs Docker ([how](SETUP.md#end-to-end-tests)) | `npm run test:e2e` |
 | The production build in a browser, with a local Supabase | `e2e/prod/`, needs Docker ([how](SETUP.md#browser-test-against-the-production-build)) | `npm run test:e2e:prod` |
 | The terminal app | `cli/test/` | `npm test` in `cli/` |
