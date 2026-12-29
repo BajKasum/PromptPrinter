@@ -50,6 +50,15 @@ export const it: Messages = {
     imprint: "Note legali",
   },
 
+  signOut: {
+    onlyHere: {
+      title: "Disconnesso in questo browser",
+      body: "Il server non ha confermato l'uscita. Altri dispositivi e terminali potrebbero essere ancora connessi. Per disconnettere anche loro, accedi di nuovo più tardi ed esci ancora una volta.",
+      action: "Vai all'accesso",
+    },
+    failed: { title: "L'uscita non è riuscita", description: "Sei ancora connesso in questo browser. Riprova, per favore." },
+  },
+
   shell: {
     homeLink: "PromptPrinter, vai alle tue chat",
     expandSidebar: "Espandi la barra laterale",

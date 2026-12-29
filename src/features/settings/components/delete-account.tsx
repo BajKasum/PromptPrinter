@@ -76,8 +76,11 @@ export function DeleteAccount({ email }: { email: string }) {
   // the settings. The new session carries a fresh sign-in.
   async function reauthenticate() {
     setLeaving(true);
-    // If signing out fails, the proxy redirects from /login to /chats/new; the way can be repeated.
-    await signOutHere();
+    if (!(await signOutHere())) {
+      setLeaving(false);
+      toast({ ...t.signOut.failed, variant: "error" });
+      return;
+    }
     // eslint-disable-next-line @next/next/no-location-assign-relative-destination -- intended: full reload with a fresh session
     window.location.href = `/login?next=${encodeURIComponent("/settings")}`;
   }

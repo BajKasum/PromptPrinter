@@ -26,6 +26,7 @@ const testTimeout = 20_000;
 const replacesLocation = [
   "src/features/settings/components/delete-account.test.tsx",
   "src/shared/providers/fresh-document-for-third-parties.test.tsx",
+  "src/shell/hooks/use-sign-out.test.tsx",
 ];
 
 export default defineConfig({
