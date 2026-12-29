@@ -37,8 +37,9 @@ function geminiStream(text: string): string {
 }
 
 function streamFor(url: string, text: string): string {
-  if (url.includes("anthropic.com")) return anthropicStream(text);
-  return url.includes("googleapis.com") ? geminiStream(text) : openAiStream(text);
+  const { hostname } = new URL(url);
+  if (hostname === "api.anthropic.com") return anthropicStream(text);
+  return hostname === "generativelanguage.googleapis.com" ? geminiStream(text) : openAiStream(text);
 }
 
 /** Replaces `fetch` until `vi.unstubAllGlobals()`. */
