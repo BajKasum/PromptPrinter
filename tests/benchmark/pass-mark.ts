@@ -9,7 +9,7 @@ export const PASS_MARK = {
   codeChecks: 0.9,
   /** Share of criteria the second model scores as met, over all runs. */
   criteria: 0.85,
-  /** Tasks in which the same code check fails in every run. One such task is a pattern and no longer spread. */
+  /** Tasks in which the same code check fails in every run. One such task is a pattern, not spread. */
   tasksFailingEveryRun: 0,
   /** How far either share may fall below the committed baseline of the same model and the same scoring model. */
   maxDropFromBaseline: 0.05,
