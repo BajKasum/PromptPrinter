@@ -215,7 +215,7 @@
     "PlaceholderForm": {"lines":[106]}
   },
   "src/shell/components/account-menu.tsx": {
-    "AccountMenu": {"lines":[212]}
+    "AccountMenu": {"lines":[209]}
   },
   "src/shell/components/account-submenu.tsx": {
     "AccountSubmenu": {"lines":[130]}
@@ -224,7 +224,7 @@
     "CommandPalette": {"lines":[144]}
   },
   "src/shell/components/mobile-nav.tsx": {
-    "MobileNav": {"lines":[258]}
+    "MobileNav": {"lines":[255]}
   },
   "src/shell/components/sidebar.tsx": {
     "Sidebar": {"lines":[124]}

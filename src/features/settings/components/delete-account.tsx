@@ -7,7 +7,7 @@ import { Dialog } from "@/shared/ui/dialog";
 import { useToast } from "@/shared/ui/toast";
 import { useT } from "@/shared/i18n/provider";
 import { clearAllDrafts } from "@/shared/lib/chat-drafts";
-import { signOutHere } from "@/shared/supabase/sign-out-here";
+import { signOutAndLoad } from "@/shared/supabase/sign-out-here";
 import { failureText, readProblem } from "@/shared/lib/read-problem";
 import { isConfirmKey } from "@/shared/lib/confirm-key";
 
@@ -36,8 +36,7 @@ export function DeleteAccount({ email }: { email: string }) {
   }, [needsReauth]);
 
   // Require the exact email so deletion can never be a stray click.
-  const matches = confirm.trim().toLowerCase() === email.trim().toLowerCase();
-  const canDelete = matches && !deleting;
+  const canDelete = !deleting && confirm.trim().toLowerCase() === email.trim().toLowerCase();
 
   // Locked only while deleting. Not while signing out: if that hangs, Escape and the click beside remain the way out.
   function close() {
@@ -76,13 +75,9 @@ export function DeleteAccount({ email }: { email: string }) {
   // the settings. The new session carries a fresh sign-in.
   async function reauthenticate() {
     setLeaving(true);
-    if (!(await signOutHere())) {
-      setLeaving(false);
-      toast({ ...t.signOut.failed, variant: "error" });
-      return;
-    }
-    // eslint-disable-next-line @next/next/no-location-assign-relative-destination -- intended: full reload with a fresh session
-    window.location.href = `/login?next=${encodeURIComponent("/settings")}`;
+    if (await signOutAndLoad(`/login?next=${encodeURIComponent("/settings")}`)) return;
+    setLeaving(false);
+    toast({ ...t.signOut.failed, variant: "error" });
   }
 
   function onKeyDown(e: React.KeyboardEvent<HTMLInputElement>) {

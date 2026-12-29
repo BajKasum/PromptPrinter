@@ -32,7 +32,9 @@ for (const { text } of files) {
 function writtenCookieNames(): string[] {
   const names: string[] = [];
   for (const { path, text } of files) {
-    for (const m of text.matchAll(/document\.cookie\s*=\s*[`"']([^`"'=]*)=/g)) {
+    for (const m of text.matchAll(/document\.cookie\s*=\s*[`"']([^`"'=]*)=([^`"']*)/g)) {
+      // Removing a cookie stores nothing: signing out does that with the session cookies of the library.
+      if (/;\s*max-age=0(?:;|$)/i.test(m[2])) continue;
       const raw = m[1].trim();
       const ref = /^\$\{([A-Z][A-Z0-9_]*)\}$/.exec(raw);
       const name = ref ? constants.get(ref[1]) : raw;

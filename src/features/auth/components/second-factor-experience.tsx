@@ -6,7 +6,7 @@ import { useRouter } from "next/navigation";
 import { ArrowRight, Loader2 } from "lucide-react";
 import { AuthExperienceShell } from "@/features/auth/components/auth-experience-shell";
 import { FormError } from "@/shared/ui/form-error";
-import { signOutHere } from "@/shared/supabase/sign-out-here";
+import { signOutAndLoad } from "@/shared/supabase/sign-out-here";
 import { Input } from "@/shared/ui/input";
 import { nextPathFromLocation } from "@/features/auth/lib/location-search";
 import { adoptPrefilledValue } from "@/features/auth/lib/prefilled-input";
@@ -91,12 +91,8 @@ export function SecondFactorExperience() {
   }
 
   async function signOut() {
-    if (!(await signOutHere())) {
-      setError("Signing out didn't work. You're still signed in in this browser. Please try again.");
-      return;
-    }
-    // eslint-disable-next-line @next/next/no-location-assign-relative-destination -- intended: full reload without a session
-    window.location.href = "/login";
+    if (await signOutAndLoad("/login")) return;
+    setError("Signing out didn't work. You're still signed in in this browser. Please try again.");
   }
 
   const canSubmit = mode === "code" ? /^\d{6}$/.test(code) : recoveryCode.trim().length > 0;
