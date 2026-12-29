@@ -23,12 +23,12 @@ function candidates(dir: string): Candidate[] {
   });
 }
 
-/** At most one statement that was judged not met, when there is one: a sheet of nothing but met ones would show no error. */
+/** One statement that was judged not met, when there is one, and more of them only when too few were met. */
 function statements({ line, verdicts }: Candidate): Verdict[] {
   const mixed = shuffled(verdicts, `${SEED}/${line.key}`, (verdict) => String(verdict.criterion));
-  const unmet = mixed.filter((verdict) => !verdict.met).slice(0, 1);
-  const met = mixed.filter((verdict) => verdict.met).slice(0, STATEMENTS - unmet.length);
-  return [...unmet, ...met].sort((a, b) => a.criterion - b.criterion);
+  const unmet = mixed.filter((verdict) => !verdict.met);
+  const met = mixed.filter((verdict) => verdict.met);
+  return [...unmet.slice(0, 1), ...met, ...unmet.slice(1)].slice(0, STATEMENTS).sort((a, b) => a.criterion - b.criterion);
 }
 
 /** The folders take turns, and no task comes twice. */
