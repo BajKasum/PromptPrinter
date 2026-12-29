@@ -57,6 +57,7 @@
     "test:coverage": "vitest run --coverage && node scripts/coverage-summary.mjs",
     "docker:dev": "node scripts/check-env.mjs dev && docker compose up --build",
     "docker:prod": "node scripts/check-env.mjs prod && docker compose -f docker-compose.prod.yml --env-file .env.local up --build -d",
+    "benchmark": "node tests/benchmark/cli.mjs",
     "test:e2e": "playwright test",
     "test:e2e:prod": "playwright test -c playwright.prod.config.ts"
   },
