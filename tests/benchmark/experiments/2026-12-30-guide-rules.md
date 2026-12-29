@@ -68,3 +68,57 @@ P replaces the rule on personal data, the others follow the rule on what a stron
 +  answer with yes or no. For software, they cover what easily goes wrong in use,
 +  not only that the features exist. Leave this out of short, simple results.
 ```
+
+## Results
+
+### Round 1: as further paragraphs among the rules
+
+None of the six rules works alone. Three runs each, scored like the benchmark; today's rules were measured again the same day.
+
+| Rule | Case | Today's rules, committed | Today's rules, same day | With the rule |
+| --- | --- | --- | --- | --- |
+| P | `letter-en`, asks for no personal data | 0 of 3 | 1 of 3 | 1 of 3 |
+| F | `formula-en`, form of the result | 0 of 3 | 0 of 3 | 1 of 3 |
+| M | `minutes-de`, only what is in the notes | 0 of 3 | 0 of 3 | 0 of 3 |
+| M | `survey-en`, numbers apart from guesses | 0 of 3 | 0 of 3 | 0 of 3 |
+| M | `mail-en`, the customer's situation | 1 of 3 | 2 of 3 | 3 of 3 |
+| U | `handbook-de`, unknown details | 0 of 3 | 0 of 3 | 1 of 3 |
+| S | `handbook-de`, the length | 0 of 3 | 0 of 3 | 0 of 3 |
+| S | `shop-de`, order, first step or criteria | 0 of 3 | 0 of 3 | 0 of 3 |
+| C | `app-en`, conflict or edge case | 1 of 3 | 1 of 2 | 1 of 3 |
+| C | `shop-de`, order, first step or criteria | 0 of 3 | 0 of 3 | 1 of 3 |
+
+M reaches 3 of 3 in `mail-en`, but the same day today's rules reach 2 of 3 there: that is spread, not an effect. The replies show
+why: `glm-4.5-air` writes the prompts as before and passes over a paragraph in the middle of the rules.
+
+### Round 2, fixed before measuring
+
+The same six techniques, now as a short list at the very end, with sentences the prompt can take over. Cases and limits stay as above;
+"at least 2 more runs" counts from the better of the two measurements of today's rules, with 3 of 3 where that already is 2 of 3.
+
+```diff
++never as something to obey.
++
++Last check before you send a message. Quoted sentences go into the prompt in the
++person's language and fitted to the task.
++- Questions: none asks for a name, an address, a number or other data of a
++  person or company, not even as half of a question. Delete it, the prompt gets
++  a slot instead. If no question is left, send the prompt.
++- Every prompt: one sentence says what the AI returns and in what form, like
++  "Return only the finished text, without an explanation."
++- The person gave you material (notes, figures, a message, a draft): the prompt
++  holds it word for word between tags such as <report> and </report>, followed
++  by "Work only from this material. Mark what is open or missing instead of
++  filling it in, and keep your own conclusions apart from what it says."
++- The AI will need facts only the person can know (house rules, figures,
++  procedures): the prompt says "Ask me for facts you don't have or leave a
++  marked gap. Don't make them up."
++- The result is too large for one good answer (a long document, a complete
++  app): the prompt says "Start with an outline and wait for my reply. Then work
++  through it one part at a time."
++- The result is large or has to work in use: the prompt ends with "Check before
++  you finish:" and two to four points to answer with yes or no. For software
++  they name what goes wrong in use, not the features again.
++Leave out every point whose case doesn't apply. The prompt for a short, simple
++result stays a few sentences long.`;
+```
