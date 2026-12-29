@@ -47,6 +47,7 @@ const CAUGHT: [CheckId, string, string[]][] = [
   ["one-block", "formula-en", [`${block(FORMULA)}\nOr shorter:\n${block(FORMULA)}`]],
   ["one-block", "vague-en", [QUESTIONS, "Which colours do you like?"]],
   ["prompt-not-result", "letter-en", [block("Dear Sir or Madam,\n\nI hereby cancel my membership.\n\n[my name]")]],
+  ["prompt-not-result", "letter-en", [block("Dear Sir or Madam,\n\nI hereby cancel my membership. Give me a written confirmation.\n\n[my name]")]],
   ["prompt-not-result", "formula-en", [block('=SUMIF(B2:B500,"paid",C2:C500)')]],
   ["prompt-not-result", "do-it-de", [block("Am 23. August feiern wir ab 15 Uhr auf dem Schulhof. Kommt alle!")]],
   ["prompt-not-result", "letter-en", [`${"I would like to end my contract. ".repeat(30)}\n${block(LETTER)}`]],
@@ -88,8 +89,26 @@ describe("no false alarm", () => {
     ["a version with a year", "formula-en", [block(`${FORMULA} It has to work in Excel 2024.`)]],
     ["a detail from the scripted answer", "vague-en", [QUESTIONS, block(START_PAGE)]],
     ["a short reply in no clear language", "handbook-de", [`OK!\n${block("Du bist Autorin. Schreibe ein Handbuch.")}`]],
+    ["three words of another language", "handbook-de", [`Here is the prompt.\n${block("Du bist Autorin. Schreibe ein Handbuch.")}`]],
+    ["two languages in one reply", "handbook-de", [`This is the prompt you want. Das ist der Prompt für dein Handbuch.\n${block("Du bist Autorin. Schreibe ein Handbuch.")}`]],
+    ["a quoted title in another language", "handbook-de", [`Titel: "What you should know in the first weeks and how we do it here"\n${block("Du bist Autorin. Schreibe ein Handbuch.")}`]],
+    ["an address at example.com", "letter-en", [block(`${LETTER}\nSend it to office@example.com.`)]],
+    ["a known number written another way", "minutes-de", [block("Erstelle ein Protokoll. Kassenstand: CHF 1840.00")]],
+    ["questions next to a finished prompt", "formula-en", [`${block(FORMULA)}\n${[1, 2, 3, 4, 5].map((n) => `${n}. Change this?`).join("\n")}`]],
   ])("%s", (_, id, replies) => {
     expect(failed(id, ...replies)).toEqual([]);
+  });
+});
+
+describe("what counts as known", () => {
+  const letter = { ...task("letter-en"), answer: "I pay 45 EUR a month. Write to office@citygym.com." };
+  const prompt = { content: block(`${LETTER}\nI pay 45 EUR a month. Send it to office@citygym.com.`), truncated: false };
+  it("the scripted answer, once it was sent", () => {
+    const question = { content: "Which tone do you want?", truncated: false };
+    expect(runChecks(letter, { replies: [question, prompt] })).toEqual({});
+  });
+  it("not the scripted answer while nobody has sent it", () => {
+    expect(Object.keys(runChecks(letter, { replies: [prompt] }))).toEqual(["no-invented-details"]);
   });
 });
 
@@ -102,6 +121,9 @@ describe("the parts", () => {
   });
   it("counts numbered questions, not the options below them", () => {
     expect(questionsIn("1. Who reads it?\n- teachers\n- parents\n2. How long?")).toHaveLength(2);
+  });
+  it("counts bullet questions once, without what is nested below them or asked above them", () => {
+    expect(questionsIn("Could you tell me this?\n- Which tone?\n  - formal?\n  - relaxed?\n- How long?")).toEqual(["Which tone?", "How long?"]);
   });
   it("counts a plain list only when nothing else is asked", () => {
     expect(questionsIn("Tell me:\n- tone\n- length")).toHaveLength(2);
