@@ -52,6 +52,13 @@ export async function signOutHere(): Promise<boolean> {
   return dropSession();
 }
 
+/** Ends this browser's session and loads `href` as a full page, so nothing of the account stays in memory. `false`: still signed in, no change of page. */
+export async function signOutAndLoad(href: string): Promise<boolean> {
+  if (!(await signOutHere())) return false;
+  window.location.href = href;
+  return true;
+}
+
 /** Ends every session of the account. If the server does not confirm that, at least this browser's. Never throws. */
 export async function signOutEverywhere(): Promise<SignOutResult> {
   if (await confirmed("global", EVERYWHERE_LIMIT_MS)) return dropSession() ? "everywhere" : "failed";
