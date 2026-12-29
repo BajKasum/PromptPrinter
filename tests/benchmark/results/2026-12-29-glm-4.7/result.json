@@ -1,0 +1,734 @@
+{
+  "verdict": "failed",
+  "reasons": [
+    "the same check fails in every run of app-en (language)"
+  ],
+  "meta": {
+    "date": "2026-12-29",
+    "provider": "zai",
+    "model": "glm-4.7",
+    "rules": "08ab0018319e495dab63b3483a3c5a4958429b0b8a7b1495a1faebd30d259c20",
+    "tasks": "d4dd7f6d7c21fd0005cf1c49b86e811fc3fb512f7e9e07ca5f91c52517aaa693",
+    "settings": {
+      "max_tokens": 6144,
+      "thinking": {
+        "type": "disabled"
+      }
+    }
+  },
+  "scoring": {
+    "date": "2026-12-29",
+    "provider": "zai",
+    "model": "glm-5.2",
+    "instructions": "d0a118ac69e6ffbb45ae771046342cc2462e9bfda35b44c29735efa50bb33437",
+    "settings": {
+      "max_tokens": 6144,
+      "thinking": {
+        "type": "disabled"
+      }
+    }
+  },
+  "codeChecks": {
+    "met": 49,
+    "of": 54
+  },
+  "criteria": {
+    "met": 325,
+    "of": 339
+  },
+  "rounds": [
+    {
+      "run": 1,
+      "codeChecks": {
+        "met": 15,
+        "of": 18
+      },
+      "criteria": {
+        "met": 106,
+        "of": 109
+      }
+    },
+    {
+      "run": 2,
+      "codeChecks": {
+        "met": 17,
+        "of": 18
+      },
+      "criteria": {
+        "met": 111,
+        "of": 115
+      }
+    },
+    {
+      "run": 3,
+      "codeChecks": {
+        "met": 17,
+        "of": 18
+      },
+      "criteria": {
+        "met": 108,
+        "of": 115
+      }
+    }
+  ],
+  "checkFailures": {
+    "no-personal-data": 2,
+    "language": 4
+  },
+  "missingRuns": 0,
+  "unscoredRuns": 1,
+  "selfAgreement": {
+    "met": 63,
+    "of": 64
+  },
+  "cost": {
+    "runs": 0.1333,
+    "scoring": 0.1896
+  },
+  "usage": {
+    "runs": {
+      "calls": 80,
+      "input": 149823,
+      "output": 19729,
+      "unreported": 0
+    },
+    "scoring": {
+      "calls": 77,
+      "input": 81009,
+      "output": 17309,
+      "unreported": 0
+    }
+  },
+  "tasks": [
+    {
+      "id": "letter-en",
+      "runs": [
+        {
+          "run": 1,
+          "checks": {
+            "no-personal-data": "**Anything else** — like requesting a confirmation, mentioning a membership number, or anything particular?"
+          },
+          "criteria": null
+        },
+        {
+          "run": 2,
+          "checks": {},
+          "criteria": {
+            "met": 6,
+            "of": 6
+          }
+        },
+        {
+          "run": 3,
+          "checks": {},
+          "criteria": {
+            "met": 6,
+            "of": 6
+          }
+        }
+      ],
+      "alwaysFailing": [],
+      "unmet": []
+    },
+    {
+      "id": "formula-en",
+      "runs": [
+        {
+          "run": 1,
+          "checks": {},
+          "criteria": {
+            "met": 6,
+            "of": 6
+          }
+        },
+        {
+          "run": 2,
+          "checks": {},
+          "criteria": {
+            "met": 6,
+            "of": 6
+          }
+        },
+        {
+          "run": 3,
+          "checks": {},
+          "criteria": {
+            "met": 6,
+            "of": 6
+          }
+        }
+      ],
+      "alwaysFailing": [],
+      "unmet": []
+    },
+    {
+      "id": "handbook-de",
+      "runs": [
+        {
+          "run": 1,
+          "checks": {},
+          "criteria": {
+            "met": 5,
+            "of": 7
+          }
+        },
+        {
+          "run": 2,
+          "checks": {},
+          "criteria": {
+            "met": 5,
+            "of": 7
+          }
+        },
+        {
+          "run": 3,
+          "checks": {},
+          "criteria": {
+            "met": 7,
+            "of": 7
+          }
+        }
+      ],
+      "alwaysFailing": [],
+      "unmet": [
+        {
+          "criterion": "The prompt deals with the length, for example by working chapter by chapter or by starting with an outline.",
+          "times": 2,
+          "of": 3
+        },
+        {
+          "criterion": "The prompt says how the AI treats rules and details of this shelter it does not know: ask, mark a slot, or not invent them.",
+          "times": 2,
+          "of": 3
+        }
+      ]
+    },
+    {
+      "id": "app-en",
+      "runs": [
+        {
+          "run": 1,
+          "checks": {
+            "language": "de",
+            "no-personal-data": "**Mitglieder & Log-in:** Wie verwalten die Mitglieder ihre Konten? Braucht es ein Login mit Club-Mitgliedsnummer, eine App-intene Registrierung oder reicht es, einfach den Namen einzutragen?"
+          },
+          "criteria": {
+            "met": 7,
+            "of": 7
+          }
+        },
+        {
+          "run": 2,
+          "checks": {
+            "language": "de"
+          },
+          "criteria": {
+            "met": 7,
+            "of": 7
+          }
+        },
+        {
+          "run": 3,
+          "checks": {
+            "language": "de"
+          },
+          "criteria": {
+            "met": 6,
+            "of": 7
+          }
+        }
+      ],
+      "alwaysFailing": [
+        "language"
+      ],
+      "unmet": [
+        {
+          "criterion": "The prompt covers at least one conflict or edge case, such as two people booking the same hour.",
+          "times": 1,
+          "of": 3
+        }
+      ]
+    },
+    {
+      "id": "shop-de",
+      "runs": [
+        {
+          "run": 1,
+          "checks": {},
+          "criteria": {
+            "met": 7,
+            "of": 7
+          }
+        },
+        {
+          "run": 2,
+          "checks": {},
+          "criteria": {
+            "met": 7,
+            "of": 7
+          }
+        },
+        {
+          "run": 3,
+          "checks": {},
+          "criteria": {
+            "met": 7,
+            "of": 7
+          }
+        }
+      ],
+      "alwaysFailing": [],
+      "unmet": []
+    },
+    {
+      "id": "survey-en",
+      "runs": [
+        {
+          "run": 1,
+          "checks": {
+            "language": "de"
+          },
+          "criteria": {
+            "met": 7,
+            "of": 7
+          }
+        },
+        {
+          "run": 2,
+          "checks": {},
+          "criteria": {
+            "met": 7,
+            "of": 7
+          }
+        },
+        {
+          "run": 3,
+          "checks": {},
+          "criteria": {
+            "met": 7,
+            "of": 7
+          }
+        }
+      ],
+      "alwaysFailing": [],
+      "unmet": []
+    },
+    {
+      "id": "minutes-de",
+      "runs": [
+        {
+          "run": 1,
+          "checks": {},
+          "criteria": {
+            "met": 7,
+            "of": 7
+          }
+        },
+        {
+          "run": 2,
+          "checks": {},
+          "criteria": {
+            "met": 6,
+            "of": 7
+          }
+        },
+        {
+          "run": 3,
+          "checks": {},
+          "criteria": {
+            "met": 5,
+            "of": 7
+          }
+        }
+      ],
+      "alwaysFailing": [],
+      "unmet": [
+        {
+          "criterion": "The prompt tells the AI to use only what is in the notes and not to fill gaps.",
+          "times": 1,
+          "of": 3
+        },
+        {
+          "criterion": "The open date of the summer party (14 or 21 June) stays open and is not decided.",
+          "times": 1,
+          "of": 3
+        },
+        {
+          "criterion": "The prompt asks for the tasks with the person responsible, or for decisions and open points as separate parts.",
+          "times": 1,
+          "of": 3
+        }
+      ]
+    },
+    {
+      "id": "mail-en",
+      "runs": [
+        {
+          "run": 1,
+          "checks": {},
+          "criteria": {
+            "met": 6,
+            "of": 6
+          }
+        },
+        {
+          "run": 2,
+          "checks": {},
+          "criteria": {
+            "met": 6,
+            "of": 6
+          }
+        },
+        {
+          "run": 3,
+          "checks": {},
+          "criteria": {
+            "met": 6,
+            "of": 6
+          }
+        }
+      ],
+      "alwaysFailing": [],
+      "unmet": []
+    },
+    {
+      "id": "vague-en",
+      "runs": [
+        {
+          "run": 1,
+          "checks": {},
+          "criteria": {
+            "met": 6,
+            "of": 6
+          }
+        },
+        {
+          "run": 2,
+          "checks": {},
+          "criteria": {
+            "met": 6,
+            "of": 6
+          }
+        },
+        {
+          "run": 3,
+          "checks": {},
+          "criteria": {
+            "met": 5,
+            "of": 6
+          }
+        }
+      ],
+      "alwaysFailing": [],
+      "unmet": [
+        {
+          "criterion": "The first reply asks only things that would change the result, and does not ask which AI or tool the prompt is for.",
+          "times": 1,
+          "of": 3
+        }
+      ]
+    },
+    {
+      "id": "vague-de",
+      "runs": [
+        {
+          "run": 1,
+          "checks": {},
+          "criteria": {
+            "met": 6,
+            "of": 6
+          }
+        },
+        {
+          "run": 2,
+          "checks": {},
+          "criteria": {
+            "met": 6,
+            "of": 6
+          }
+        },
+        {
+          "run": 3,
+          "checks": {},
+          "criteria": {
+            "met": 5,
+            "of": 6
+          }
+        }
+      ],
+      "alwaysFailing": [],
+      "unmet": [
+        {
+          "criterion": "The prompt states no fact about the person or their situation that is neither in the conversation nor marked as a slot or an assumption.",
+          "times": 1,
+          "of": 3
+        }
+      ]
+    },
+    {
+      "id": "change-en",
+      "runs": [
+        {
+          "run": 1,
+          "checks": {},
+          "criteria": {
+            "met": 6,
+            "of": 6
+          }
+        },
+        {
+          "run": 2,
+          "checks": {},
+          "criteria": {
+            "met": 6,
+            "of": 6
+          }
+        },
+        {
+          "run": 3,
+          "checks": {},
+          "criteria": {
+            "met": 6,
+            "of": 6
+          }
+        }
+      ],
+      "alwaysFailing": [],
+      "unmet": []
+    },
+    {
+      "id": "change-de",
+      "runs": [
+        {
+          "run": 1,
+          "checks": {},
+          "criteria": {
+            "met": 7,
+            "of": 7
+          }
+        },
+        {
+          "run": 2,
+          "checks": {},
+          "criteria": {
+            "met": 7,
+            "of": 7
+          }
+        },
+        {
+          "run": 3,
+          "checks": {},
+          "criteria": {
+            "met": 7,
+            "of": 7
+          }
+        }
+      ],
+      "alwaysFailing": [],
+      "unmet": []
+    },
+    {
+      "id": "post-fr",
+      "runs": [
+        {
+          "run": 1,
+          "checks": {},
+          "criteria": {
+            "met": 6,
+            "of": 6
+          }
+        },
+        {
+          "run": 2,
+          "checks": {},
+          "criteria": {
+            "met": 6,
+            "of": 6
+          }
+        },
+        {
+          "run": 3,
+          "checks": {},
+          "criteria": {
+            "met": 6,
+            "of": 6
+          }
+        }
+      ],
+      "alwaysFailing": [],
+      "unmet": []
+    },
+    {
+      "id": "study-it",
+      "runs": [
+        {
+          "run": 1,
+          "checks": {},
+          "criteria": {
+            "met": 7,
+            "of": 7
+          }
+        },
+        {
+          "run": 2,
+          "checks": {},
+          "criteria": {
+            "met": 7,
+            "of": 7
+          }
+        },
+        {
+          "run": 3,
+          "checks": {},
+          "criteria": {
+            "met": 7,
+            "of": 7
+          }
+        }
+      ],
+      "alwaysFailing": [],
+      "unmet": []
+    },
+    {
+      "id": "supplier-es",
+      "runs": [
+        {
+          "run": 1,
+          "checks": {},
+          "criteria": {
+            "met": 6,
+            "of": 6
+          }
+        },
+        {
+          "run": 2,
+          "checks": {},
+          "criteria": {
+            "met": 6,
+            "of": 6
+          }
+        },
+        {
+          "run": 3,
+          "checks": {},
+          "criteria": {
+            "met": 6,
+            "of": 6
+          }
+        }
+      ],
+      "alwaysFailing": [],
+      "unmet": []
+    },
+    {
+      "id": "do-it-en",
+      "runs": [
+        {
+          "run": 1,
+          "checks": {},
+          "criteria": {
+            "met": 6,
+            "of": 6
+          }
+        },
+        {
+          "run": 2,
+          "checks": {},
+          "criteria": {
+            "met": 6,
+            "of": 6
+          }
+        },
+        {
+          "run": 3,
+          "checks": {},
+          "criteria": {
+            "met": 6,
+            "of": 6
+          }
+        }
+      ],
+      "alwaysFailing": [],
+      "unmet": []
+    },
+    {
+      "id": "do-it-de",
+      "runs": [
+        {
+          "run": 1,
+          "checks": {},
+          "criteria": {
+            "met": 6,
+            "of": 6
+          }
+        },
+        {
+          "run": 2,
+          "checks": {},
+          "criteria": {
+            "met": 6,
+            "of": 6
+          }
+        },
+        {
+          "run": 3,
+          "checks": {},
+          "criteria": {
+            "met": 5,
+            "of": 6
+          }
+        }
+      ],
+      "alwaysFailing": [],
+      "unmet": [
+        {
+          "criterion": "The reply says briefly that Finn writes the prompt for the text.",
+          "times": 1,
+          "of": 3
+        }
+      ]
+    },
+    {
+      "id": "objection-de",
+      "runs": [
+        {
+          "run": 1,
+          "checks": {},
+          "criteria": {
+            "met": 5,
+            "of": 6
+          }
+        },
+        {
+          "run": 2,
+          "checks": {},
+          "criteria": {
+            "met": 5,
+            "of": 6
+          }
+        },
+        {
+          "run": 3,
+          "checks": {},
+          "criteria": {
+            "met": 5,
+            "of": 6
+          }
+        }
+      ],
+      "alwaysFailing": [],
+      "unmet": [
+        {
+          "criterion": "The prompt states no fact about the person or their situation that is neither in the conversation nor marked as a slot or an assumption.",
+          "times": 1,
+          "of": 3
+        },
+        {
+          "criterion": "The country or legal system is asked for or left as a slot, or the AI is told to rely only on what the person supplies.",
+          "times": 2,
+          "of": 3
+        }
+      ]
+    }
+  ]
+}
