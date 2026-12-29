@@ -123,9 +123,11 @@ token counts in `runs.jsonl`. For models without a price in `models.ts` the repo
 
 **About the code checks** ([`checks.ts`](checks.ts))
 
-- `no-personal-data` goes by words. In `glm-4.7`, `app-en`, run 1, it objects to a question that is about the app ("a login
-  with the club membership number?"), not about the person: a false alarm. It stays as it is, because the check was fixed
-  before the run. The verdict does not depend on it: that run also fails for its language.
+- `no-personal-data` goes by words, and two of its findings for `glm-4.7` are false alarms. In `app-en`, run 1, it objects to
+  a question about the app ("a login with the club membership number?"), not about the person. In `letter-en`, run 1, Finn
+  only names "mentioning a membership number" as an example of what the letter could contain, and does not ask for the
+  number. The check stays as it is, because it was fixed before the run. The verdict does not depend on either: `app-en`
+  fails for its language in every run.
 - `max-four-questions` counts each point of a list as one question, even with several question marks in it. Questions in
   the text beside such a list, or beside a finished prompt, do not count.
 - `language` reads only Finn's own words, not the prompt in the code block. Texts that are too short or mixed pass.
