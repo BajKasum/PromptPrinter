@@ -120,6 +120,13 @@ function Outro() {
         .
       </p>
       <p>
+        Curious what has changed lately? The{" "}
+        <Link href="/whats-new" className={outroLink}>
+          What&apos;s new
+        </Link>{" "}
+        page lists it in plain English, newest first.
+      </p>
+      <p>
         Can&apos;t find something, or spotted a mistake?{" "}
         <Link href="/contact" className={outroLink}>
           Write to me

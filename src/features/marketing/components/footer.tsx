@@ -31,6 +31,7 @@ export const FOOTER_GROUPS = [
       { href: "/docs", label: "Docs" },
       { href: "/prompt-engineering", label: "Prompting guide" },
       { href: "/compare", label: "Comparisons" },
+      { href: "/whats-new", label: "What's new" },
       { href: "/about", label: "About PromptPrinter" },
       { href: "/contact", label: "Contact" },
     ],
