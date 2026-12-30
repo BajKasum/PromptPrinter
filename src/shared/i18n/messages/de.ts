@@ -53,6 +53,15 @@ export const de = {
     imprint: "Impressum",
   },
 
+  signOut: {
+    onlyHere: {
+      title: "In diesem Browser abgemeldet",
+      body: "Der Server hat das Abmelden nicht bestätigt. Andere Geräte und Terminals sind vielleicht noch angemeldet. Um auch sie abzumelden, melde dich später wieder an und noch einmal ab.",
+      action: "Zur Anmeldung",
+    },
+    failed: { title: "Abmelden hat nicht geklappt", description: "Du bist in diesem Browser noch angemeldet. Bitte versuch es noch einmal." },
+  },
+
   shell: {
     homeLink: "PromptPrinter, zu deinen Chats",
     expandSidebar: "Seitenleiste ausklappen",

@@ -9,8 +9,6 @@ import {
   Menu,
   X,
   Plus,
-  LogOut,
-  Loader2,
   Info,
   ChevronDown,
   ArrowUpRight,
@@ -32,6 +30,8 @@ import { NewChatLink } from "@/shell/components/new-chat-link";
 import { TabSwitcher } from "@/shell/components/tab-switcher";
 import { learnMoreLinks, secondaryNav } from "@/shell/lib/nav";
 import { useSignOut } from "@/shell/hooks/use-sign-out";
+import { SignOutIcon } from "@/shell/components/sign-out-icon";
+import { SignOutNotice } from "@/shell/components/sign-out-notice";
 import { cn } from "@/shared/lib/utils";
 import { useModal } from "@/shared/ui/dialog";
 import { useLocale, useT } from "@/shared/i18n/provider";
@@ -55,7 +55,7 @@ export function MobileNav({
   const { change: changeLocale, pending: localePending } = useChangeLocale();
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
-  const { signingOut, signOut } = useSignOut();
+  const { signingOut, onlyHere, signOut } = useSignOut();
   // "Learn more" unfolds here in the list instead of at the side as on desktop: in the narrow drawer there is no room beside the menu.
   const [learnMoreOpen, setLearnMoreOpen] = useState(false);
   const [languageOpen, setLanguageOpen] = useState(false);
@@ -301,11 +301,7 @@ export function MobileNav({
                     disabled={signingOut}
                     className="flex h-10 w-full items-center gap-3 rounded-md px-3 text-[14px] text-destructive transition-colors hover:bg-destructive/10 disabled:opacity-60"
                   >
-                    {signingOut ? (
-                      <Loader2 className="h-4 w-4 animate-spin" />
-                    ) : (
-                      <LogOut className="h-4 w-4" strokeWidth={1.8} />
-                    )}
+                    <SignOutIcon busy={signingOut} />
                     <span>{t.nav.signOut}</span>
                   </button>
                 </nav>
@@ -316,6 +312,7 @@ export function MobileNav({
       </AnimatePresence>,
       document.body
         )}
+      <SignOutNotice open={onlyHere} />
     </>
   );
 }

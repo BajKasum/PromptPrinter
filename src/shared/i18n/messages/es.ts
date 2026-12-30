@@ -50,6 +50,15 @@ export const es: Messages = {
     imprint: "Aviso legal",
   },
 
+  signOut: {
+    onlyHere: {
+      title: "Sesión cerrada en este navegador",
+      body: "El servidor no confirmó el cierre de sesión. Es posible que otros dispositivos y terminales sigan conectados. Para cerrar también esas sesiones, inicia sesión más tarde y vuelve a cerrarla.",
+      action: "Ir al inicio de sesión",
+    },
+    failed: { title: "No se pudo cerrar la sesión", description: "Tu sesión sigue abierta en este navegador. Inténtalo de nuevo, por favor." },
+  },
+
   shell: {
     homeLink: "PromptPrinter, ir a tus chats",
     expandSidebar: "Expandir la barra lateral",

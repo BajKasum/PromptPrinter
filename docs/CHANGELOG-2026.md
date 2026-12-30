@@ -11,6 +11,22 @@ verschobene Datei zeigt auf ihren neuen Ort (`src/server/llm.ts` → `src/server
 
 ---
 
+## 2026-12-30: Abmelden beendet die Sitzung im Browser immer (#632)
+
+Konnte der Auth-Server ein Abmelden nicht bestätigen (offline, 5xx, 429), blieb die Sitzung im Browser stehen, ohne dass es jemand erfuhr, und die
+ungesendeten Entwürfe waren trotzdem weg. `signOut()` von Supabase wirft in diesen Fällen nicht, es gibt `{ error }` zurück, und das las niemand.
+
+- **Ein Weg für alle** (`shared/supabase/sign-out-here.ts`): Beide Menüs melden zuerst überall ab. Bestätigt der Server das nicht innert 8 Sekunden,
+  endet wenigstens die Sitzung in diesem Browser. Lässt die Bibliothek das Cookie stehen (abgelaufener Token und hängende Verbindung), entfernt die
+  App es selbst.
+- **Es wird gesagt:** Ein Dialog erklärt, dass andere Geräte vielleicht noch angemeldet sind, und führt zur Anmeldung. Er ist kein Toast, weil der
+  mit dem Seitenwechsel verschwände. Ist die Sitzung ausnahmsweise noch da, bleibt man auf der Seite und liest es dort.
+- **Entwürfe** verschwinden erst, wenn das Cookie weg ist. Dasselbe gilt für "Erneut anmelden" vor dem Löschen des Kontos und für den zweiten Faktor.
+- **Geprüft:** Die Tests laufen gegen die echte Bibliothek mit nachgestellten Antworten (Netzwerkfehler, 503, 429, hängende Verbindung), 10
+  Mutationen werden gefangen. Die Terminal-App und das Löschen des Kontos brauchten keine Änderung.
+- **Grenze:** Antwortet der Auth-Server mit 401, 403 oder 404, gilt das für die Bibliothek als abgemeldet, dann erscheint kein Hinweis.
+- **Nicht geprüft:** der Ablauf in einem echten Browser. Französisch, Italienisch und Spanisch hat niemand mit dieser Muttersprache gelesen.
+
 ## 2026-12-29: Wiederholbarer Qualitätstest für Finns Prompts (#588)
 
 Ob eine Änderung an Finns Regeln oder ein anderes Modell die Prompts besser macht, liess sich bisher nicht sagen: Der Test neben

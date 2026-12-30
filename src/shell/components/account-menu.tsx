@@ -2,12 +2,14 @@
 
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { ArrowUpRight, Check, ChevronDown, Globe, Info, LogOut, Loader2 } from "lucide-react";
+import { ArrowUpRight, Check, ChevronDown, Globe, Info } from "lucide-react";
 import { AdminBadge } from "@/shared/ui/admin-badge";
 import { learnMoreLinks, secondaryNav } from "@/shell/lib/nav";
 import { ariaShortcut, formatShortcut, isMacPlatform } from "@/shell/lib/shortcuts";
 import { AccountSubmenu, SUBMENU_ROW } from "@/shell/components/account-submenu";
 import { useSignOut } from "@/shell/hooks/use-sign-out";
+import { SignOutIcon } from "@/shell/components/sign-out-icon";
+import { SignOutNotice } from "@/shell/components/sign-out-notice";
 import { cn } from "@/shared/lib/utils";
 import { useLocale, useT } from "@/shared/i18n/provider";
 import { LOCALES, LOCALE_NAMES } from "@/shared/i18n/locales";
@@ -72,7 +74,7 @@ export function AccountMenu({
   const { change: changeLocale, pending: localePending } = useChangeLocale();
   const [open, setOpen] = useState(false);
   const [submenu, setSubmenu] = useState<Submenu>(null);
-  const { signingOut, signOut } = useSignOut();
+  const { signingOut, onlyHere, signOut } = useSignOut();
   const triggerRef = useRef<HTMLButtonElement | null>(null);
   // Viewport coordinates for the open panel; null until measured, so it never
   // paints for a frame in the top-left corner before being positioned.
@@ -274,17 +276,14 @@ export function AccountMenu({
                 disabled={signingOut}
                 className="flex w-full items-center gap-2.5 rounded-md px-3 py-2 text-[13px] text-destructive transition-colors hover:bg-destructive/10 disabled:opacity-60"
               >
-                {signingOut ? (
-                  <Loader2 className="h-4 w-4 animate-spin" />
-                ) : (
-                  <LogOut className="h-4 w-4" strokeWidth={1.8} />
-                )}
+                <SignOutIcon busy={signingOut} />
                 {t.nav.signOut}
               </button>
             </div>
           </div>
         </>
       )}
+      <SignOutNotice open={onlyHere} />
     </div>
   );
 }

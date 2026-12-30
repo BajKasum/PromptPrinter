@@ -71,6 +71,15 @@ describe("SecondFactorExperience", () => {
     await waitFor(() => expect(window.localStorage.getItem("pp-chat-drafts:u1")).toBeNull());
   });
 
+  it("sagt es, wenn die Sitzung nach dem Abmelden noch im Browser liegt", async () => {
+    signOut.mockResolvedValue({ error: null });
+    const cookie = vi.spyOn(document, "cookie", "get").mockReturnValue("sb-x-auth-token=x");
+    render(<SecondFactorExperience />);
+    await userEvent.setup().click(screen.getByRole("button", { name: "Sign out" }));
+    expect(await screen.findByRole("alert")).toHaveTextContent("You're still signed in in this browser.");
+    cookie.mockRestore();
+  });
+
   it("zeigt die Meldung des Servers und bleibt stehen", async () => {
     fetchMock.mockImplementation(async (_url: string, init?: RequestInit) =>
       init ? reply(400, { detail: "That code isn't right." }) : needsCode
