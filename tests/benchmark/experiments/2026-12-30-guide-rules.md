@@ -3,6 +3,9 @@
 Does Finn write better prompts when his rules carry techniques the [prompting guide](https://promptprinter.app/prompt-engineering)
 teaches? Everything up to "Results" was committed before the first call to a model.
 
+**Outcome: no. Finn's rules stay as they were.** Two versions were measured on all 18 tasks, twice each, and all four measurements miss
+the pass mark. Every technique that seemed to work in three or six runs was weaker or gone in the full measurements.
+
 ## The rules and what each has to improve
 
 Each rule is measured alone first, against today's rules, on `glm-4.5-air` with three runs per task.
@@ -222,3 +225,36 @@ rules in 2 of 6. `change-en` loses 3 criteria in the first measurement.
 P and L are the only change with a clear effect. No new wording, only a smaller selection: the example of the letter as in round 3 and the
 list with the single point L. Measured on all 18 tasks, twice, with the limits from above. Both have to reach the pass mark, `letter-en` has
 to pass `no-personal-data` in at least 4 of 6 runs, and no task may get worse. Otherwise today's rules stay as they are.
+
+**Result: not passed, today's rules stay.**
+
+| | Pass mark | Today's rules, committed | Today's rules, same day | P and L, 1st | P and L, 2nd |
+| --- | --- | --- | --- | --- | --- |
+| Code checks | 90 % | 92.6 % | 90.7 % | 87.0 % | 85.2 % |
+| Criteria | 85 % | 88.7 % | 88.9 % | 85.3 % | 85.9 % |
+| Tasks failing the same check in every run | 0 | 1 | 0 | 0 | 0 |
+| Words, average of `formula-en` + `change-en` + `post-fr` | | 144 | 140 | 147 | 149 |
+
+- **P:** `letter-en` passes `no-personal-data` in 3 of 6 runs, one short of the limit. In round 3 it was 6 of 6.
+- **L** does the opposite of what it says: English requests got a German answer in 3 of 48 runs (`vague-en` twice, `app-en` once), with today's rules
+  in 1 of 48.
+- **`do-it-de` gets much worse:** in 3 of 6 runs Finn writes the invitation himself, which the rules forbid and which never happened with
+  today's rules. In the other 3 he asks back although nothing is missing.
+
+## What this shows
+
+- **Three runs of one task are too few to choose a rule by.** P went from 6 of 6 to 2 of 6 and 3 of 6 with the same wording. Results in rounds 1
+  to 3 can be luck, in both directions, so "works" and "does not work" there are weak statements. Only the full measurements decided.
+- **A change to the rules can move other tasks.** With this model, it seems, a changed example about a letter to a landlord is enough to change how Finn
+  answers a request for an invitation.
+- **`glm-4.5-air` hardly follows an extra rule in these long instructions,** wherever it stands. A shorter version of today's rules, or another
+  way to give the hint (with the message instead of in the rules), has not been tried.
+- **Small tasks hardly got longer:** 141 to 149 words for the three together, against 140 and 144 with today's rules.
+
+## Limits
+
+- The scoring model is not checked by a person yet, see the README.
+- The planned comparison with new requests outside the benchmark was dropped, because no version passed.
+- The recorded replies of the four full measurements and of today's rules on the same day are in [`results/`](../results), under the date in
+  UTC. Those of the single rules (rounds 1 to 3) are not in the repository, only the counts above.
+- All calls together cost 1.53 USD at list price.

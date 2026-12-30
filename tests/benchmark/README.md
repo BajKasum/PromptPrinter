@@ -24,6 +24,10 @@ Measured on 29 December 2026 with the same rules, 54 runs per model. **Neither m
 
 `glm-4.7` is there to compare with. Production stays on `glm-4.5-air`.
 
+**Tried since:** rules for marked material, steps and success criteria from the prompting guide. No version reached the pass mark, so
+the rules are unchanged. [`experiments/2026-12-30-guide-rules.md`](experiments/2026-12-30-guide-rules.md) has the numbers, and the
+reason not to pick a rule by three runs of one task.
+
 **Not done yet: the check by a person.** [`human-check/SHEET.md`](human-check/SHEET.md) is still empty, so nobody knows
 how often a person would agree with the scoring model. Until then, read the criteria row as the opinion of one model.
 
@@ -164,4 +168,5 @@ statements judged as not met than the average (5 of 30), so the agreement on it 
 | [`conversation.ts`](conversation.ts), [`measure.ts`](measure.ts) | Asking Finn. `conversation.test.ts` compares each request with what the chat route sends |
 | [`scoring-request.ts`](scoring-request.ts), [`score.ts`](score.ts) | The blind scoring |
 | [`result.ts`](result.ts), [`report.ts`](report.ts) | From the recorded lines to the verdict |
+| `experiments/` | Changes to the rules that were tried: what they had to improve, fixed before measuring, and what came out |
 | `results/` | One folder per measurement: every reply, every verdict, date, model and the hash of the rules. `results.test.ts` calculates the committed numbers again |
