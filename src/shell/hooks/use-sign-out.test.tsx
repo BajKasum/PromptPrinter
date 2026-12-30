@@ -47,12 +47,15 @@ describe.each(menus)("Abmelden im %s", (_name, opener, menu) => {
   }
 
   it("entfernt die ungesendeten Entwürfe und führt zur Anmeldung", async () => {
-    let atNavigation = -1;
-    push.mockImplementation(() => void (atNavigation = window.localStorage.length));
+    const loaded: { href: string; drafts: number }[] = [];
+    Object.defineProperty(window.location, "href", {
+      get: () => "http://localhost:3000/chats",
+      set: (href: string) => void loaded.push({ href, drafts: window.localStorage.length }),
+    });
     await clickSignOut();
-    await waitFor(() => expect(push).toHaveBeenCalledWith("/login"));
-    expect(atNavigation).toBe(0);
-    expect(refresh).toHaveBeenCalled();
+    await waitFor(() => expect(loaded).toEqual([{ href: "/login", drafts: 0 }]));
+    // A soft change first would load the page twice: its policy differs from the app's.
+    expect(push).not.toHaveBeenCalled();
   });
 
   // As the library reports it: resolved with `{ error }`, not thrown.
