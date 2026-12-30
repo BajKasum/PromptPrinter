@@ -2,7 +2,6 @@
 
 import "client-only";
 import { useState } from "react";
-import { useRouter } from "next/navigation";
 import { useT } from "@/shared/i18n/provider";
 import { signOutEverywhere } from "@/shared/supabase/sign-out-here";
 import { useOptionalToast } from "@/shared/ui/toast-context";
@@ -13,7 +12,6 @@ import { useOptionalToast } from "@/shared/ui/toast-context";
  */
 export function useSignOut(): { signingOut: boolean; onlyHere: boolean; signOut: () => Promise<void> } {
   const t = useT();
-  const router = useRouter();
   const toaster = useOptionalToast();
   const [signingOut, setSigningOut] = useState(false);
   const [onlyHere, setOnlyHere] = useState(false);
@@ -22,8 +20,9 @@ export function useSignOut(): { signingOut: boolean; onlyHere: boolean; signOut:
     setSigningOut(true);
     const result = await signOutEverywhere();
     if (result === "everywhere") {
-      router.push("/login");
-      router.refresh();
+      // Not `router.push`: the sign-in page needs another policy, so FreshDocumentForThirdParties would load it a second time.
+      // eslint-disable-next-line @next/next/no-location-assign-relative-destination -- intended: full reload, nothing of the account stays in memory
+      window.location.href = "/login";
     } else if (result === "here") {
       setOnlyHere(true);
     } else {

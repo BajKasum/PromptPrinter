@@ -11,6 +11,16 @@ verschobene Datei zeigt auf ihren neuen Ort (`src/server/llm.ts` → `src/server
 
 ---
 
+## 2026-12-30: Nach dem Abmelden lädt die Anmeldeseite nur noch einmal
+
+Seit #632 war `e2e/chat.spec.ts` auf `main` rot: Der Test liest nach dem Abmelden den Browser-Speicher, und dabei lud die Seite noch einmal.
+
+- **Ursache:** Das Abmelden wechselte weich zu `/login`. Diese Seite braucht für das Captcha eine andere Policy als die App, deshalb lädt
+  `FreshDocumentForThirdParties` sie danach ganz neu. Diese zwei Seitenwechsel gab es schon vor #632, der Test traf die Lücke nur nicht. Warum sich der
+  Zeitpunkt mit #632 verschob, ist nicht geklärt.
+- **Geändert:** `use-sign-out.ts` lädt `/login` gleich ganz, wie die anderen Wege, die abmelden. Der Browser-Test bleibt unverändert.
+- **Geprüft:** Lokal gegen einen eigenen Supabase-Stack scheiterte der Test mit dem alten Weg in 1 von 6 Läufen, mit dem neuen in keinem von 6.
+
 ## 2026-12-30: Techniken der Anleitung in Finns Regeln, gemessen und nicht übernommen (#593)
 
 Die Prompting-Anleitung empfiehlt Dinge, die in Finns Regeln fehlen: Material kennzeichnen, grosse Aufgaben in Schritte teilen, prüfbare
