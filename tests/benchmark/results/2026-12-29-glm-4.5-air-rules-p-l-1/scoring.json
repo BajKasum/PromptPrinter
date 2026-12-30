@@ -1,0 +1,12 @@
+{
+  "date": "2026-12-30",
+  "provider": "zai",
+  "model": "glm-5.2",
+  "instructions": "d0a118ac69e6ffbb45ae771046342cc2462e9bfda35b44c29735efa50bb33437",
+  "settings": {
+    "max_tokens": 6144,
+    "thinking": {
+      "type": "disabled"
+    }
+  }
+}

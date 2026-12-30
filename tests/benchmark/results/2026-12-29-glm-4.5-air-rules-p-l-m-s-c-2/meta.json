@@ -1,0 +1,13 @@
+{
+  "date": "2026-12-29",
+  "provider": "zai",
+  "model": "glm-4.5-air",
+  "rules": "df2cd15453a54cbd37a28f559df03fdbec1438a9d2b6ecaeedd2beb91f25a51f",
+  "tasks": "d4dd7f6d7c21fd0005cf1c49b86e811fc3fb512f7e9e07ca5f91c52517aaa693",
+  "settings": {
+    "max_tokens": 6144,
+    "thinking": {
+      "type": "disabled"
+    }
+  }
+}
