@@ -11,6 +11,24 @@ verschobene Datei zeigt auf ihren neuen Ort (`src/server/llm.ts` → `src/server
 
 ---
 
+## 2026-12-30: Techniken der Anleitung in Finns Regeln, gemessen und nicht übernommen (#593)
+
+Die Prompting-Anleitung empfiehlt Dinge, die in Finns Regeln fehlen: Material kennzeichnen, grosse Aufgaben in Schritte teilen, prüfbare
+Erfolgskriterien. Der Qualitätstest aus #588 sollte zeigen, ob Finns Prompts damit besser werden. **Sie werden es nicht, `system-prompt.ts` bleibt
+unverändert, #593 bleibt offen.** Alles steht in `tests/benchmark/experiments/2026-12-30-guide-rules.md`, Regeln, Zielfälle und Grenzen jeweils
+vor der Messung committet.
+
+- **Ablauf:** Sieben Regeln einzeln in drei Fassungen (Absatz, Prüfliste am Ende, ausformuliertes Beispiel), dann zwei Auswahlen über alle 18
+  Aufgaben, je zweimal. Danach Schluss, damit die Regeln nicht auf die Testaufgaben zugeschnitten werden.
+- **Ergebnis auf `glm-4.5-air`:** Alle vier Gesamtmessungen verfehlen die Grenze. Code-Prüfungen 85,2 bis 90,7 % (heutige Regeln 92,6 und 90,7 %),
+  Kriterien 85,3 bis 87,4 % (88,7 und 88,9 %). Mit der kleineren Auswahl schreibt Finn bei `do-it-de` in 3 von 6 Läufen die Einladung selbst.
+- **Lehre:** Drei Läufe einer Aufgabe reichen nicht, um eine Regel zu wählen. Das Verbot, nach persönlichen Daten zu fragen, hielt mit einem neuen
+  Beispiel einzeln in 6 von 6 Läufen, in den Gesamtmessungen noch in 2 und 3 von 6.
+- **Kosten:** 1,53 USD zum Listenpreis.
+- **Nicht geprüft:** Ob kürzere Regeln oder ein Hinweis direkt bei der Nachricht mehr bringen. Kasums Stichprobe zum Bewertungsmodell steht weiter aus.
+- **Berichtigung zu #588:** Der Eintrag vom 2026-12-29 nennt einen Fehlalarm der Prüfung auf persönliche Daten bei `glm-4.7`. Es sind zwei: `app-en`,
+  Lauf 1, und `letter-en`, Lauf 1. Am Urteil ändert das nichts.
+
 ## 2026-12-30: Abmelden beendet die Sitzung im Browser immer (#632)
 
 Konnte der Auth-Server ein Abmelden nicht bestätigen (offline, 5xx, 429), blieb die Sitzung im Browser stehen, ohne dass es jemand erfuhr, und die
