@@ -11,6 +11,16 @@ verschobene Datei zeigt auf ihren neuen Ort (`src/server/llm.ts` → `src/server
 
 ---
 
+## 2026-12-30: Prompt importieren auch auf der Ergebnis-Seite eines Projekts (#616)
+
+"Prompt importieren" gab es nur auf `/prompts`, der neue Prompt gehörte dort zu keinem Projekt.
+
+- **Neu:** Derselbe Knopf steht auf der Ergebnis-Seite eines Projekts, auch wenn sie noch leer ist. Vorschau, Grenzen und Meldungen sind dieselben, gespeichert wird
+  erst mit "Speichern". Der Prompt gehört dann zum Projekt und steht dort aufgeklappt in der Liste, die Seite bleibt im Projekt.
+- **Technik:** `ImportPrompt` und `saveImportedPrompt` nehmen eine Projekt-ID (auf `/prompts` leer). `?open=<id>` gilt jetzt auch für die Liste eines Projekts
+  (`savedPromptsPath` in `shared/lib/open-prompt.ts`). Keine Migration: Ob das Projekt zum Konto gehört, prüft die Policy aus 0061.
+- **Geprüft:** Unit-Tests für beide Orte (sechs Mutationen, alle erkannt), ein Browser-Test auf der leeren Seite und über der Liste.
+
 ## 2026-12-30: Nach dem Abmelden lädt die Anmeldeseite nur noch einmal
 
 Seit #632 war `e2e/chat.spec.ts` auf `main` rot: Der Test liest nach dem Abmelden den Browser-Speicher, und dabei lud die Seite noch einmal.
