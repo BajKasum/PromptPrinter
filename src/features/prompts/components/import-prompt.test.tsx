@@ -8,7 +8,7 @@ import { TITLE_MAX } from "@/shared/lib/saved-prompts";
 import { de } from "@/shared/i18n/messages/de";
 import { ImportPrompt } from "./import-prompt";
 
-// Importing a prompt file on /prompts (#558): the preview shows what is saved, only "Speichern" writes, every unusable file gets
+// Importing a prompt file on /prompts and in a project (#558, #616): the preview shows what is saved, only "Speichern" writes, every unusable file gets
 // its reason. The parser itself is covered by shared/lib/prompt-import.test.ts.
 
 const replace = vi.fn();
@@ -49,10 +49,13 @@ const saveButton = () => screen.getByRole("button", { name: de.common.save });
 beforeEach(() => {
   for (const mock of [replace, insert, table, answer]) mock.mockReset();
   answer.mockResolvedValue({ data: [{ id: "neu-1" }], error: null });
-  render(<ImportPrompt userId="user-1" />);
 });
 
 describe("ImportPrompt", () => {
+  beforeEach(() => {
+    render(<ImportPrompt userId="user-1" />);
+  });
+
   it("öffnet mit dem Knopf die Dateiauswahl", async () => {
     const click = vi.spyOn(input() as HTMLInputElement, "click");
     await user.click(screen.getByRole("button", { name: t.open }));
@@ -216,5 +219,21 @@ describe("ImportPrompt", () => {
     expect(insert).toHaveBeenCalledOnce();
     await act(async () => finish({ data: [{ id: "neu-1" }], error: null }));
     expect(replace).toHaveBeenCalledOnce();
+  });
+});
+
+describe("ImportPrompt in einem Projekt", () => {
+  it("speichert erst mit dem Knopf, in dieses Projekt, und bleibt auf dessen Seite", async () => {
+    render(<ImportPrompt userId="user-1" projectId="p-1" />);
+    await choose(file(EXPORTED, "brief.prompt.md"));
+    expect(table).not.toHaveBeenCalled();
+    await user.click(saveButton());
+
+    expect(insert).toHaveBeenCalledExactlyOnceWith({
+      project_id: "p-1",
+      user_id: "user-1",
+      outputs: { prompt: PROMPT, title: "Brief" },
+    });
+    expect(replace).toHaveBeenCalledExactlyOnceWith("/projects/p-1/results?open=neu-1");
   });
 });

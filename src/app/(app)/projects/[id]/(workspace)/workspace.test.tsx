@@ -21,6 +21,7 @@ let client = tablesClient();
 const rail = vi.fn();
 const chatList = vi.fn();
 const savedList = vi.fn();
+const importPrompt = vi.fn();
 
 vi.mock("next/navigation", () => ({
   redirect: (to: string) => {
@@ -29,6 +30,7 @@ vi.mock("next/navigation", () => ({
   notFound: () => {
     throw new Error("NEXT_NOT_FOUND");
   },
+  useSearchParams: () => new URLSearchParams(),
 }));
 vi.mock("next/link", () => ({
   default: ({ href, children }: { href: string; children: ReactNode }) => <a href={href}>{children}</a>,
@@ -63,6 +65,13 @@ vi.mock("@/features/prompts/components/saved-prompt-list", () => ({
   SavedPromptList: (props: Record<string, unknown>) => {
     savedList(props);
     return <ul aria-label="Gespeicherte Prompts" />;
+  },
+}));
+
+vi.mock("@/features/prompts/components/import-prompt", () => ({
+  ImportPrompt: (props: Record<string, unknown>) => {
+    importPrompt(props);
+    return <button type="button">Importieren</button>;
   },
 }));
 
@@ -371,6 +380,18 @@ describe("Ergebnisse", () => {
     expect(screen.getByText(de.pages.results.noneTitle)).toBeInTheDocument();
     expect(screen.getByRole("link", { name: label })).toHaveAttribute("href", href);
     expect(savedList).not.toHaveBeenCalled();
+  });
+
+  it.each([
+    ["ohne gespeicherte Prompts", []],
+    ["über der Liste", [saved(1)]],
+  ])("bietet %s den Import an, für dieses Projekt und Konto", async (_name, saved_prompts) => {
+    withTables({ tables: { saved_prompts } });
+
+    await open();
+
+    expect(screen.getAllByRole("button", { name: "Importieren" })).toHaveLength(1);
+    expect(importPrompt.mock.lastCall?.[0]).toEqual({ userId: "user-1", projectId: PROJECT });
   });
 
   it("zeigt nur die eigenen Prompts dieses Projekts, neueste zuerst", async () => {

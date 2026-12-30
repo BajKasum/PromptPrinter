@@ -161,6 +161,10 @@ function ImportSection() {
         <strong>Save</strong>. The file is read in your browser and isn&apos;t sent to a model.
       </p>
       <p>
+        A project has the same button above its own saved prompts. A prompt you import there belongs to that
+        project.
+      </p>
+      <p>
         From a <code>.prompt.md</code> file, PromptPrinter takes the title from the header, turns variables
         such as <code>{"{{your_name}}"}</code> back into placeholders in square brackets, and puts a system
         message in front of the prompt as its first paragraph. Without a header, the whole file is the

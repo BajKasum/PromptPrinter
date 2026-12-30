@@ -125,6 +125,33 @@ test.describe("Gespeicherten Prompt wiederverwenden", () => {
     ]);
   });
 
+  test("Im Projekt importieren: gehört zum Projekt und steht dort aufgeklappt", async ({ signedIn: { page, account } }) => {
+    const project = await adminClient().from("projects").insert({ user_id: account.id, name: "Umzug" }).select("id").single();
+    expect(project.error).toBeNull();
+    const projectId = project.data!.id as string;
+    const results = `/projects/${projectId}/results`;
+    const importAs = async (title: string) => {
+      const [chooser] = await Promise.all([
+        page.waitForEvent("filechooser"),
+        page.getByRole("button", { name: "Prompt importieren", exact: true }).click(),
+      ]);
+      await chooser.setFiles({ name: "brief.md", mimeType: "text/markdown", buffer: Buffer.from(PROMPT) });
+      const dialog = page.getByRole("dialog", { name: "Prompt importieren", exact: true });
+      await dialog.getByLabel("Titel", { exact: true }).fill(title);
+      await dialog.getByRole("button", { name: "Speichern", exact: true }).click();
+      await expect(page.getByRole("button", { name: title, exact: true })).toHaveAttribute("aria-expanded", "true");
+      await expect(page).toHaveURL(new RegExp(`${results}$`));
+    };
+
+    await page.goto(results);
+    await expect(page.getByText("Noch keine Prompts gespeichert")).toBeVisible();
+    // Once from the empty page, once above the list that then stands there.
+    await importAs("Erster Brief");
+    await importAs("Zweiter Brief");
+    const { data } = await adminClient().from("saved_prompts").select("project_id").eq("user_id", account.id);
+    expect(data).toEqual([{ project_id: projectId }, { project_id: projectId }]);
+  });
+
   test("Als Ausgangspunkt im globalen Chat: nur ins Eingabefeld, nichts gesendet", async ({ signedIn: { page, account } }) => {
     // For the counter-check at the end: a sent turn without limit on the server key (stub mode).
     await makeAdmin(account);
