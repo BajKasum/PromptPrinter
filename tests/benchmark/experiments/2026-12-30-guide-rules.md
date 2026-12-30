@@ -236,9 +236,9 @@ to pass `no-personal-data` in at least 4 of 6 runs, and no task may get worse. O
 | Words, average of `formula-en` + `change-en` + `post-fr` | | 144 | 140 | 147 | 149 |
 
 - **P:** `letter-en` passes `no-personal-data` in 3 of 6 runs, one short of the limit. In round 3 it was 6 of 6.
-- **L** does the opposite of what it says: English requests got a German answer in 3 of 48 runs (`vague-en` twice, `app-en` once), with today's rules
-  in 1 of 48.
-- **`do-it-de` gets much worse:** in 3 of 6 runs Finn writes the invitation himself, which the rules forbid and which never happened with
+- **L** shows no effect: English requests got a German answer in 3 of 48 runs (`vague-en` twice, `app-en` once), with today's rules
+  in 1 of 48. Both are rare enough to be chance.
+- **`do-it-de` gets much worse:** in 3 of 6 runs Finn writes the invitation himself, which the rules forbid and which did not happen in 6 runs with
   today's rules. In the other 3 he asks back although nothing is missing.
 
 ## What this shows
