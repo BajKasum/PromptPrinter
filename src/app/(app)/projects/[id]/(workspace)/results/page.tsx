@@ -3,7 +3,8 @@ import { ArrowLeft, MessageSquare } from "lucide-react";
 import { Button } from "@/shared/ui/button";
 import { AnimatedMascot } from "@/shared/brand/animated-mascot";
 import { FadeIn } from "@/shared/motion/fade-in";
-import { SavedPromptList } from "@/features/prompts/components/saved-prompt-list";
+import { ImportPrompt } from "@/features/prompts/components/import-prompt";
+import { SavedPromptLibrary } from "@/features/prompts/components/saved-prompt-library";
 import { getProject } from "@/server/project";
 import { createClient } from "@/server/supabase/server";
 import { mapSavedPromptRows } from "@/shared/lib/saved-prompts";
@@ -22,7 +23,7 @@ type Params = Promise<{ id: string }>;
 
 // A saved prompt = a row in `saved_prompts` with outputs = { prompt, title } (see save-prompt-button.tsx).
 // The results area of a project workspace (REDESIGN.md, phase 3): the prompts the user chose to keep out of their chats, newest
-// first. Saving happens in the chat (chat-result-panel.tsx's "Save"); this page reads, copies, exports and deletes them.
+// first. They are saved in the chat (chat-result-panel.tsx's "Save") or imported here from a file.
 export default async function ProjectResultsPage({ params }: { params: Params }) {
   const { id } = await params;
   // Resolves + ownership-scopes the project (404s otherwise), shared request
@@ -70,13 +71,17 @@ export default async function ProjectResultsPage({ params }: { params: Params })
     </Link>
   );
 
+  const importPrompt = <ImportPrompt userId={userId} projectId={id} />;
+
   if (prompts.length === 0 && !hasMore) {
-    // Nothing saved yet. The chat is where prompts are created and saved, so
-    // point there without claiming this page produces anything itself.
+    // Nothing saved yet: prompts are created in the chat, so the card points there.
     const hasChats = (chatCount ?? 0) > 0;
     return (
       <FadeIn>
-        {backLink}
+        <div className="mb-4 flex flex-wrap items-start justify-between gap-x-4 gap-y-2">
+          {backLink}
+          {importPrompt}
+        </div>
         <div className="card-surface p-8 text-center">
           <AnimatedMascot state="waiting" size={72} priority className="mx-auto mb-3" />
           <p className="text-[14px] font-semibold text-foreground">
@@ -99,19 +104,22 @@ export default async function ProjectResultsPage({ params }: { params: Params })
   return (
     <div>
       <FadeIn>
-        <div className="mb-4">
-          {backLink}
-          <h2 className="text-[18px] font-semibold leading-[1.2] tracking-[-0.01em] text-foreground">
-            {t.pages.results.title}
-          </h2>
-          <p className="mt-1 text-[12.5px] text-muted-foreground">
-            {plural(t.pages.results.count, hasMore ? (count ?? prompts.length) : prompts.length, locale)}
-          </p>
+        <div className="mb-4 flex flex-wrap items-start justify-between gap-x-4 gap-y-2">
+          <div>
+            {backLink}
+            <h2 className="text-[18px] font-semibold leading-[1.2] tracking-[-0.01em] text-foreground">
+              {t.pages.results.title}
+            </h2>
+            <p className="mt-1 text-[12.5px] text-muted-foreground">
+              {plural(t.pages.results.count, hasMore ? (count ?? prompts.length) : prompts.length, locale)}
+            </p>
+          </div>
+          {importPrompt}
         </div>
       </FadeIn>
 
       <FadeIn>
-        <SavedPromptList prompts={prompts} userId={userId} older={{ hasMore, rowsRead: rows.length, projectId: id }} />
+        <SavedPromptLibrary prompts={prompts} userId={userId} older={{ hasMore, rowsRead: rows.length, projectId: id }} />
       </FadeIn>
     </div>
   );

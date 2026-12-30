@@ -89,6 +89,12 @@ describe("SavedPromptLibrary", () => {
     expect(address).toBe("/prompts");
   });
 
+  it("bleibt im Projekt, wenn es die Adresse dort aufräumt", async () => {
+    await visit(openPromptHref("s-1", "p-1"), { older: { hasMore: false, rowsRead: 3, projectId: "p-1" } });
+    expect(opened()).toEqual(["Titel 1"]);
+    expect(address).toBe("/projects/p-1/results");
+  });
+
   it("öffnet denselben Prompt ein zweites Mal, nachdem er zugeklappt wurde", async () => {
     const view = await visit(openPromptHref("s-1"));
     fireEvent.click(title(1));

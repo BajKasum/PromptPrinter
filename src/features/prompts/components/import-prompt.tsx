@@ -15,10 +15,10 @@ import { ImportFailed, ImportPreview, type ImportProblem } from "@/features/prom
 type Opened = { ok: true; title: string; prompt: string } | { ok: false; reason: ImportProblem };
 
 /**
- * "Import prompt" on /prompts: a file becomes a preview, and only its button saves. The file stays in the browser, type and size are
+ * "Import prompt" on /prompts and on a project's results page: a file becomes a preview, and only its button saves. The file stays in the browser, type and size are
  * checked before it is read (shared/lib/prompt-import.ts). Once saved, the page opens the new prompt in its list.
  */
-export function ImportPrompt({ userId }: { userId: string }) {
+export function ImportPrompt({ userId, projectId }: { userId: string; projectId?: string }) {
   const t = useT();
   const router = useRouter();
   const inputRef = useRef<HTMLInputElement>(null);
@@ -55,14 +55,14 @@ export function ImportPrompt({ userId }: { userId: string }) {
   async function save(title: string, prompt: string) {
     setSaving(true);
     setSaveError(null);
-    const result = await saveImportedPrompt(createClient(), { userId, title, prompt });
+    const result = await saveImportedPrompt(createClient(), { userId, projectId, title, prompt });
     setSaving(false);
     if (result.status !== "written") {
       setSaveError(result.status);
       return;
     }
     setOpened(null);
-    router.replace(openPromptHref(result.id));
+    router.replace(openPromptHref(result.id, projectId));
   }
 
   const close = () => {
