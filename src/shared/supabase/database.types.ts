@@ -251,6 +251,56 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
+                },"prompt_tags": {
+                  Row: {
+                    "color": string,"created_at": string,"id": string,"name": string,"user_id": string
+                  }
+                  Insert: {
+                    "color": string,"created_at"?: string,"id"?: string,"name": string,"user_id": string
+                  }
+                  Update: {
+                    "color"?: string,"created_at"?: string,"id"?: string,"name"?: string,"user_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "prompt_tags_user_id_fkey"
+      columns: ["user_id"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"saved_prompt_tags": {
+                  Row: {
+                    "created_at": string,"prompt_id": string,"tag_id": string,"user_id": string
+                  }
+                  Insert: {
+                    "created_at"?: string,"prompt_id": string,"tag_id": string,"user_id": string
+                  }
+                  Update: {
+                    "created_at"?: string,"prompt_id"?: string,"tag_id"?: string,"user_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "saved_prompt_tags_prompt_fkey"
+      columns: ["prompt_id","user_id"]
+isOneToOne: false
+      referencedRelation: "saved_prompts"
+      referencedColumns: ["id","user_id"]
+    },{
+      foreignKeyName: "saved_prompt_tags_tag_fkey"
+      columns: ["tag_id","user_id"]
+isOneToOne: false
+      referencedRelation: "prompt_tags"
+      referencedColumns: ["id","user_id"]
+    },{
+      foreignKeyName: "saved_prompt_tags_user_id_fkey"
+      columns: ["user_id"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    }
+                  ]
                 },"saved_prompt_versions": {
                   Row: {
                     "content": string,"created_at": string,"id": string,"prompt_id": string,"user_id": string,"version": number

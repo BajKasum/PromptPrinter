@@ -1,7 +1,7 @@
 import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { ACCOUNT_CEILINGS, PLAN_LIMITS } from "@/shared/lib/plans";
+import { ACCOUNT_CEILINGS, PLAN_LIMITS, TAGS_PER_PROMPT } from "@/shared/lib/plans";
 
 // The per-account limits stand twice: in the migration that enforces them, and in plans.ts, from where docs and browser tests read
 // them. SQL can't import TypeScript, so this test keeps both together. A later migration that changes a number must be named here too.
@@ -23,6 +23,7 @@ const sql = migrationSql();
 const onUpdate = migrationSql("_saved_prompts_ceiling_on_update.sql");
 // The versions of saved prompts count with the same function, in a migration of its own.
 const versions = migrationSql("_saved_prompt_versions.sql");
+const tags = migrationSql("_prompt_tags.sql");
 const ACCOUNT_LOCK = "pg_advisory_xact_lock(hashtextextended(tg_table_name || ':' || account::text, 0))";
 
 /** The arguments with which the table's trigger calls enforce_account_ceiling. */
@@ -57,6 +58,20 @@ describe("Grenzen je Konto", () => {
       "content",
       String(ACCOUNT_CEILINGS.savedPromptVersions.bytes),
     ]);
+    expect(triggerArgs("prompt_tags", tags)).toEqual([String(ACCOUNT_CEILINGS.promptTags.rows)]);
+  });
+
+  it("begrenzt die Tags je Prompt mit der Zahl aus plans.ts, Sperre vor dem Zählen", () => {
+    expect(tags).toMatch(
+      new RegExp(
+        "create trigger saved_prompt_tags_per_prompt after insert on public\\.saved_prompt_tags\\s+" +
+          "referencing new table as new_rows\\s+" +
+          `for each statement execute function public\\.enforce_tags_per_prompt\\('${TAGS_PER_PROMPT}'\\)`
+      )
+    );
+    const lock = tags.indexOf("pg_advisory_xact_lock(hashtextextended(tg_table_name || ':' || prompt::text, 0))");
+    expect(lock).toBeGreaterThan(-1);
+    expect(lock).toBeLessThan(tags.indexOf("count(*)"));
   });
 
   it("setzt die Projekt-Grenze von Free aus PLAN_LIMITS durch, Admins ausgenommen", () => {

@@ -155,7 +155,9 @@ profiles  (one row per account)
  │         └─ message_attachments
  ├─ saved_prompts
  │    ├─ saved_prompt_versions
+ │    ├─ saved_prompt_tags     joins a prompt and a tag of the same account
  │    └─ prompt_shares         at most one per prompt
+ ├─ prompt_tags
  └─ user_api_keys
 ```
 
@@ -169,6 +171,7 @@ profiles  (one row per account)
 | `message_attachments` | Details of photos and files; the content is in the bucket `chat-attachments` | Service role |
 | `saved_prompts` | The current text and title of a saved prompt | The user |
 | `saved_prompt_versions` | Its history | Only a database trigger |
+| `prompt_tags`, `saved_prompt_tags` | An account's own labels, and which prompt carries which | The user |
 | `prompt_shares` | The link of a shared prompt | Service role |
 | `user_api_keys` | The user's own model keys, encrypted | Service role |
 

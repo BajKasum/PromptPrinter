@@ -176,6 +176,21 @@ export const EXPORT_SECTIONS: readonly Section[] = [
     }),
   },
   {
+    // The account's own labels (migration 0066), below which prompt carries which.
+    key: "promptTags",
+    table: "prompt_tags",
+    columns: "id, name, color, created_at",
+    orderBy: ["created_at", "id"],
+    map: (r) => ({ id: r.id, name: r.name, color: r.color, createdAt: r.created_at }),
+  },
+  {
+    key: "savedPromptTags",
+    table: "saved_prompt_tags",
+    columns: "prompt_id, tag_id, created_at",
+    orderBy: ["prompt_id", "tag_id"],
+    map: (r) => ({ promptId: r.prompt_id, tagId: r.tag_id, createdAt: r.created_at }),
+  },
+  {
     // Which saved prompts are public at /shared/<token>, and since when. Without the token: it is the key to the link, and a
     // forwarded file would otherwise give the prompt away. The app shows the link at the prompt.
     key: "promptShares",

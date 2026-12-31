@@ -37,7 +37,7 @@ const MIB = 1024 * 1024;
 /**
  * Ceilings per account, also for admins. They protect the shared database and storage from a single account, normal use never
  * reaches them. They are enforced in the database (migration `*_account_ceilings.sql`, for the versions
- * `*_saved_prompt_versions.sql`), the numbers here are their mirror for tests and docs. Calculation and behaviour at the limit:
+ * `*_saved_prompt_versions.sql`, for the tags `*_prompt_tags.sql`), the numbers here are their mirror for tests and docs. Calculation and behaviour at the limit:
  * docs/SETUP.md, "Limits per account".
  */
 export const ACCOUNT_CEILINGS = {
@@ -45,9 +45,13 @@ export const ACCOUNT_CEILINGS = {
   messages: { rows: 50_000, bytes: 50 * MIB },
   savedPrompts: { rows: 5_000, bytes: 20 * MIB },
   savedPromptVersions: { rows: 20_000, bytes: 40 * MIB },
+  promptTags: { rows: 50 },
   projectFiles: { rows: 500 },
   projectFileStorage: { objects: 500, bytes: 100 * MIB },
 } as const;
+
+/** Tags on one saved prompt, enforced by the trigger `saved_prompt_tags_per_prompt` in the same migration. */
+export const TAGS_PER_PROMPT = 10;
 
 /**
  * Admin is a role (`profiles.is_admin`), not a plan: an admin account has no project limit and the server key without limit (hourly
