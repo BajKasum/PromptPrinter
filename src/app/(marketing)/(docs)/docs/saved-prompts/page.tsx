@@ -114,6 +114,8 @@ export default function Page() {
         system message; otherwise the whole prompt is in one message, just as Finn wrote it.
       </p>
 
+      <TranslateSection />
+
       <ImportSection />
 
       <h2>Can I export a prompt as a PDF?</h2>
@@ -147,6 +149,29 @@ export default function Page() {
         also download any answer as a Markdown file.
       </p>
     </HelpArticle>
+  );
+}
+
+function TranslateSection() {
+  return (
+    <>
+      <h2>Can I translate a prompt?</h2>
+      <p>
+        Yes, with <strong>Translate</strong> on the expanded prompt, and in the chat below a finished prompt.
+        Choose English, German, French, Italian or Spanish, and the translation appears underneath. The
+        original stays as it is, and nothing is saved until you click <strong>Save as new prompt</strong>.
+      </p>
+      <p>
+        Code, web addresses, file names and variable names stay exactly the same, and so do the placeholders
+        in square brackets, including their wording. What you enter in the form for the original therefore
+        appears in the translation as well. If something got lost on the way or the answer was cut off,
+        PromptPrinter says so instead of showing half a translation.
+      </p>
+      <p>
+        A translation doesn&apos;t count as a free prompt. Without your own key you can translate prompts Finn
+        wrote for you, up to three times in total; with your own key, any saved prompt.
+      </p>
+    </>
   );
 }
 

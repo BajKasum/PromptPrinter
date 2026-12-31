@@ -101,7 +101,7 @@ order. Each step returns either its result or a finished `Response`, which ends 
    allowance ([`free-trial.ts`](../src/server/free-trial.ts)), then the hourly limit
    ([`rate-limit.ts`](../src/server/security/rate-limit.ts)) and the daily budget of the server's key
    ([`daily-budget.ts`](../src/server/security/daily-budget.ts)). The counters are in Redis, or in memory during
-   development and in a self-hosted installation without Redis. The trial run of a prompt and the project memory use the same function.
+   development and in a self-hosted installation without Redis. The trial run of a prompt, its translation and the project memory use the same function.
 3. [`turn.ts`](../src/app/api/chat/turn.ts) starts from the system prompt in
    [`src/server/system-prompt.ts`](../src/server/system-prompt.ts) and adds the user's "About me" text and the project's
    context. Then it saves the question, **before** the model is asked, so that closing the tab does not lose it.

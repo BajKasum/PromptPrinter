@@ -119,7 +119,7 @@ How good the prompts get depends on the model you pick. Small local models have 
   prompt. After every change you get the whole prompt again, never a fragment.
 - **For any AI.** The prompt works in any AI that takes text. Name the AI it's for, and Finn tailors it where that
   changes the prompt. One button copies it and opens ChatGPT or Claude, another gives it a test run right in the
-  chat.
+  chat, a third translates it into one of five languages and leaves code and placeholders alone.
 - **Photos and files.** Attach a screenshot or a list of requirements, Finn builds on it. Attachments stay in the
   chat.
 - **Projects.** Instructions, structure, files and several chats in one place, so you don't explain the same
