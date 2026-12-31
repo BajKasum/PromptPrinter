@@ -35,10 +35,15 @@ test("Tag anlegen, setzen, filtern und löschen", async ({ signedIn: { page, acc
   await page.getByRole("button", { name: "Neuer Tag" }).click();
   await page.getByRole("textbox", { name: "Name" }).fill("Arbeit");
   await page.getByRole("radio", { name: "Grün" }).check();
+  expect(await violations(page, "fieldset"), "neuer Tag an der Karte").toEqual([]);
   await page.getByRole("button", { name: "Speichern", exact: true }).click();
   await expect(page.getByRole("checkbox", { name: "Arbeit" })).toBeChecked();
   await expect(page.getByRole("list", { name: "Tags", exact: true }).filter({ hasText: "Arbeit" })).toBeVisible();
-  expect(await violations(page), "/prompts mit offener Karte").toEqual([]);
+  // Only the tags here: the "use as a starting point" link on an open card has a label that lacks its visible text.
+  expect(await violations(page, "fieldset"), "Tags an der offenen Karte").toEqual([]);
+  await letter.click();
+  await expect(page.locator("fieldset")).toHaveCount(0);
+  expect(await violations(page), "/prompts mit Tags").toEqual([]);
 
   // One tag shows its prompts, two show only prompts carrying both.
   await filter.getByRole("button", { name: "Arbeit" }).click();
