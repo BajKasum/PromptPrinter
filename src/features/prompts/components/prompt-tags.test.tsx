@@ -16,6 +16,8 @@ type Call = { table: string; action: string; values?: unknown; filters: [string,
 let calls: Call[] = [];
 /** The error code the next write answers with. */
 let code: string | undefined;
+/** The next write finds no row, as after a deletion in another tab. */
+let gone = false;
 
 vi.mock("@/shared/supabase/client", () => ({
   createClient: () => ({
@@ -42,7 +44,7 @@ vi.mock("@/shared/supabase/client", () => ({
         },
         single: async () => ({ data: answer().row, error: answer().error }),
         maybeSingle: async () => ({ data: null, error: null }),
-        then: (resolve: (value: unknown) => unknown) => Promise.resolve({ data: [answer().row], error: answer().error }).then(resolve),
+        then: (resolve: (value: unknown) => unknown) => Promise.resolve({ data: gone ? [] : [answer().row], error: answer().error }).then(resolve),
       };
       return chain;
     },
@@ -85,6 +87,7 @@ function openManager(wanted: string[] = []) {
 beforeEach(() => {
   calls = [];
   code = undefined;
+  gone = false;
   vi.clearAllMocks();
 });
 
@@ -115,6 +118,15 @@ describe("Tags an der Karte", () => {
     fireEvent.click(box("Briefe"));
     expect(await screen.findByRole("alert")).toHaveTextContent(message);
     expect(chips()).toEqual(["Arbeit"]);
+  });
+
+  it("schreibt bei einem Doppelklick nur einmal", async () => {
+    openCard();
+    fireEvent.click(box("Briefe"));
+    fireEvent.click(box("Briefe"));
+    await waitFor(() => expect(router.refresh).toHaveBeenCalled());
+    expect(writes().map((call) => call.action)).toEqual(["insert"]);
+    expect(box("Briefe")).toBeChecked();
   });
 
   it("sperrt weitere Tags an der Grenze, die gesetzten bleiben abwählbar", () => {
@@ -171,6 +183,14 @@ describe("Filterleiste und Verwaltung", () => {
     save("Neu");
     expect(await screen.findByRole("alert")).toHaveTextContent(message);
     expect(screen.getByLabelText(de.tags.name)).toHaveValue("Neu");
+  });
+
+  it("sagt es, wenn der Tag beim Umbenennen schon gelöscht ist", async () => {
+    gone = true;
+    openManager();
+    fireEvent.click(await screen.findByRole("button", { name: fmt(de.tags.edit, { name: "Arbeit" }) }));
+    save("Büro");
+    expect(await screen.findByRole("alert")).toHaveTextContent(de.tags.problems.failed);
   });
 
   it("löscht erst nach der Rückfrage und nimmt den Tag aus dem Filter", async () => {
