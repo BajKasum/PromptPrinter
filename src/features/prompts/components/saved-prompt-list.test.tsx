@@ -9,6 +9,7 @@ const refresh = vi.fn();
 const toast = vi.fn();
 const update = vi.fn();
 const del = vi.fn();
+const insert = vi.fn();
 const writeText = vi.fn().mockResolvedValue(undefined);
 
 vi.mock("next/navigation", () => ({
@@ -59,7 +60,7 @@ vi.mock("@/shared/supabase/client", () => ({
     from: (table: string) =>
       table === "saved_prompt_versions"
         ? { select: (_columns: string, options?: { head?: boolean }) => readChain(options) }
-        : { select: () => storedRow(), update, delete: del },
+        : { select: () => storedRow(), update, delete: del, insert },
   }),
 }));
 
@@ -95,6 +96,13 @@ describe("SavedPromptList", () => {
     toast.mockReset();
     update.mockReset();
     del.mockReset();
+    insert.mockReset();
+    insert.mockReturnValue({
+      select: async () => ({
+        data: [{ id: "p-copy", created_at: new Date().toISOString() }],
+        error: null,
+      }),
+    });
     writeText.mockClear();
     update.mockReturnValue(writtenRow());
     del.mockReturnValue(okWrite());
@@ -423,6 +431,72 @@ describe("SavedPromptList", () => {
 
       expect(toast).toHaveBeenCalledWith(expect.objectContaining({ variant: "error" }));
       expect(screen.getByText("Alter Name")).toBeInTheDocument();
+    });
+  });
+
+  describe("duplicating", () => {
+    it("inserts a copy with the same text and project, puts it on top and says so", async () => {
+      const user = userEvent.setup();
+      render(
+        <SavedPromptList userId="u1" prompts={[{ ...prompt, projectId: "proj1" }]} />
+      );
+
+      await openPrompt(user);
+      await user.click(screen.getByRole("button", { name: "„Alter Name“ duplizieren" }));
+
+      expect(insert).toHaveBeenCalledWith({
+        project_id: "proj1",
+        conversation_id: null,
+        user_id: "u1",
+        outputs: { prompt: prompt.content, title: "Alter Name (Kopie)" },
+      });
+      // The copy stands above the original, closed, and the toast names it.
+      const titles = screen.getAllByRole("button", { name: /Alter Name/ });
+      expect(titles[0]).toHaveAccessibleName("Alter Name (Kopie)");
+      expect(toast).toHaveBeenCalledWith(
+        expect.objectContaining({
+          title: "„Alter Name (Kopie)“ steht oben in der Liste",
+          variant: "success",
+        })
+      );
+      expect(refresh).toHaveBeenCalled();
+    });
+
+    it("shows the ceiling message and creates nothing when the account is full", async () => {
+      insert.mockReturnValue({
+        select: async () => ({ data: null, error: { code: "P0001" } }),
+      });
+      const user = userEvent.setup();
+      render(<SavedPromptList userId="u1" prompts={[prompt]} />);
+
+      await openPrompt(user);
+      await user.click(screen.getByRole("button", { name: "„Alter Name“ duplizieren" }));
+
+      expect(toast).toHaveBeenCalledWith(
+        expect.objectContaining({
+          title: "Duplizieren fehlgeschlagen",
+          description: expect.stringContaining("Kein Platz für weitere Prompts"),
+          variant: "error",
+        })
+      );
+      expect(screen.queryByText("Alter Name (Kopie)")).not.toBeInTheDocument();
+      expect(refresh).not.toHaveBeenCalled();
+    });
+
+    it("shows a plain error toast when the insert fails otherwise", async () => {
+      insert.mockReturnValue({
+        select: async () => ({ data: null, error: { code: "42501" } }),
+      });
+      const user = userEvent.setup();
+      render(<SavedPromptList userId="u1" prompts={[prompt]} />);
+
+      await openPrompt(user);
+      await user.click(screen.getByRole("button", { name: "„Alter Name“ duplizieren" }));
+
+      expect(toast).toHaveBeenCalledWith(
+        expect.objectContaining({ title: "Duplizieren fehlgeschlagen", variant: "error" })
+      );
+      expect(screen.queryByText("Alter Name (Kopie)")).not.toBeInTheDocument();
     });
   });
 
