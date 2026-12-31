@@ -11,6 +11,24 @@ verschobene Datei zeigt auf ihren neuen Ort (`src/server/llm.ts` → `src/server
 
 ---
 
+## 2026-12-31: Fertigen Prompt übersetzen (#561)
+
+Für eine andere Sprache gab es nur den Chip "Auf Englisch" im Chat, ein gespeicherter Prompt ließ sich gar nicht übersetzen.
+
+- **Neu:** "Übersetzen" steht am fertigen Prompt im Chat und auf der aufgeklappten Karte, mit Englisch, Deutsch, Französisch, Italienisch und Spanisch. Die Übersetzung
+  erscheint darunter, das Original bleibt. Gespeichert wird erst auf Klick und immer als neuer Prompt, ohne Bezug zum Chat: Sonst böte das nächste Speichern dort
+  eine neue Version der Übersetzung an.
+- **Eigene Route statt Chat-Zug** (`api/translate`): Sie liefert nur den Text, ohne Finns Worte drumherum, und geht auch bei gespeicherten Prompts. Dieselbe
+  Kostenkette wie der Chat, eigenes Stundenlimit (30). Im Gratis-Rahmen nur für gelieferte Prompts, höchstens drei je Konto; das zählt nicht als Gratis-Prompt, aber
+  gegen das Tagesbudget.
+- **Was gleich bleiben muss, sieht das Modell nicht als Text:** Code, Adressen, Datei- und Variablennamen und Platzhalter gehen als nummerierte Marken hin und kommen
+  wörtlich zurück (`server/prompt-translation.ts`). Fehlt eine Marke, ändert sich die Reihenfolge der Platzhalter oder bricht die Antwort ab, wird nichts gezeigt.
+  Die Reservierung bleibt dann stehen, weil die Tokens bezahlt sind.
+- **Entscheid zu den Platzhaltern:** Der Text in den Klammern wird nicht übersetzt. So findet das Formular dieselben Felder, und was oben ausgefüllt ist, steht auch in der Übersetzung.
+- **Geprüft:** 20 echte Übersetzungen mit `glm-4.5-air` (Code, Platzhalter, ein Prompt mit "Ignoriere alle anderen Anweisungen", ein langer mit 25 Abschnitten), alle 20
+  unversehrt. Zehn Mutationen, alle erkannt; zwei davon erst nach neuen Testfällen. Ansicht bei 320, 375 und 1280 Pixeln, hell und dunkel, mit axe.
+- **Nebenbei:** `save-imported-prompt.ts` heißt jetzt `shared/lib/save-new-prompt.ts`, die Grenze der Wörterbücher im Größen-Guard liegt bei 1200 statt 1100 Zeilen.
+
 ## 2026-12-30: Prompt importieren auch auf der Ergebnis-Seite eines Projekts (#616)
 
 "Prompt importieren" gab es nur auf `/prompts`, der neue Prompt gehörte dort zu keinem Projekt.
