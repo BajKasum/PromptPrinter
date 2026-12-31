@@ -612,6 +612,19 @@ export const de = {
     saveFailed: "Konnte nicht speichern. Versuch es gleich noch einmal.",
   },
   // Sharing by link: a saved prompt as a public page (server/prompt-share.ts).
+  translate: {
+    button: "Übersetzen",
+    choose: "In welche Sprache?",
+    running: "Übersetze in {language}…",
+    done: "Die Übersetzung ist fertig.",
+    title: "Übersetzung: {language}",
+    hint: "Das Original bleibt, wie es ist. Hier ist noch nichts gespeichert.",
+    placeholders: "Die Platzhalter behalten ihren Wortlaut. Was du oben ausfüllst, steht auch hier.",
+    save: "Als neuen Prompt speichern",
+    open: "Gespeicherten Prompt öffnen",
+    close: "Übersetzung schliessen",
+    failed: "Die Übersetzung hat nicht geklappt.",
+  },
   share: {
     action: "Per Link teilen",
     privateHint: "Nur für dich sichtbar.",
@@ -863,6 +876,12 @@ export const de = {
       "Im Gratis-Rahmen sind deine Probeläufe aufgebraucht. Mit eigenem KI-Key geht es weiter.",
     testRunNotDelivered:
       "Im Gratis-Rahmen lässt sich nur ein Prompt ausprobieren, den ich dir geliefert habe. Mit eigenem KI-Key geht jeder Text.",
+    translateUnavailable: "Übersetzen geht gerade nicht, bitte versuch es später erneut.",
+    translateTooLong: "Dieser Prompt ist zu lang zum Übersetzen.",
+    translateTruncated: "Die Übersetzung wurde nicht fertig, deshalb zeige ich sie dir nicht. Versuch es noch einmal oder mit einem kürzeren Prompt.",
+    translateUnfaithful: "In der Übersetzung wäre etwas verloren gegangen, zum Beispiel ein Platzhalter. Deshalb zeige ich sie dir nicht. Versuch es bitte noch einmal.",
+    translationsUsed: "Du hast alle Übersetzungen im Gratis-Rahmen gebraucht. Mit eigenem KI-Key geht es weiter.",
+    translationNotDelivered: "Im Gratis-Rahmen übersetze ich nur einen Prompt, den ich dir geliefert habe. Mit eigenem KI-Key geht jeder Text.",
     chatNotConfigured:
       "Der Chat ist gerade nicht richtig eingerichtet. Das liegt nicht an dir, bitte versuch es später erneut.",
     chatPersistFailed: "Dein Chat konnte nicht gespeichert werden. Versuch es nochmal.",

@@ -107,7 +107,7 @@
     "ChatRow": {"lines":[141]}
   },
   "src/features/chat/components/chat-result-panel.tsx": {
-    "ChatResultPanel": {"complexity":[21]}
+    "ChatResultPanel": {"complexity":[18]}
   },
   "src/features/chat/components/chat-thread.tsx": {
     "ChatThread": {"lines":[126]}
@@ -204,9 +204,6 @@
   "src/server/llm/http.ts": {
     "readCompletion": {"complexity":[19]},
     "readOpenAiCompatibleSse": {"complexity":[31],"depth":[6]}
-  },
-  "src/server/model-call.ts": {
-    "reserveFreeTrialSlot": {"complexity":[19]}
   },
   "src/shared/lib/zod.ts": {
     "zod3Message": {"complexity":[31]}

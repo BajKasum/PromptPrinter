@@ -254,14 +254,14 @@ describe.each([
 });
 
 /** A route's `maxDuration` in milliseconds, from its source. */
-function maxDurationOf(route: "chat" | "test-run"): number {
+function maxDurationOf(route: "chat" | "test-run" | "translate"): number {
   const source = readFileSync(new URL(`../../app/api/${route}/route.ts`, import.meta.url), "utf8");
   return Number(/export const maxDuration = (\d+)/.exec(source)?.[1]) * 1000;
 }
 
 describe("Gesamtgrenze", () => {
-  it("liegt unter maxDuration beider Routen, die streamen, auch mit Überschreibung", async () => {
-    for (const route of ["chat", "test-run"] as const) {
+  it("liegt unter maxDuration aller Routen, die streamen, auch mit Überschreibung", async () => {
+    for (const route of ["chat", "test-run", "translate"] as const) {
       expect(maxDurationOf(route)).toBeGreaterThan(0);
       expect(STREAM_TOTAL_TIMEOUT_MS).toBeLessThan(maxDurationOf(route));
       expect(STREAM_TOTAL_TIMEOUT_CEILING_MS).toBeLessThan(maxDurationOf(route));

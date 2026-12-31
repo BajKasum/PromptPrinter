@@ -609,6 +609,19 @@ export const fr: Messages = {
     saveFailed: "Impossible d'enregistrer. Réessaie dans un instant.",
   },
   // Partager par lien : un prompt enregistré comme page publique (server/prompt-share.ts).
+  translate: {
+    button: "Traduire",
+    choose: "Dans quelle langue ?",
+    running: "Traduction en cours ({language})…",
+    done: "La traduction est prête.",
+    title: "Traduction : {language}",
+    hint: "L'original reste tel quel. Rien n'est encore enregistré ici.",
+    placeholders: "Les champs entre crochets gardent leur texte. Ce que tu remplis plus haut apparaît aussi ici.",
+    save: "Enregistrer comme nouveau prompt",
+    open: "Ouvrir le prompt enregistré",
+    close: "Fermer la traduction",
+    failed: "La traduction n'a pas marché.",
+  },
   share: {
     action: "Partager par lien",
     privateHint: "Visible par toi seul.",
@@ -855,6 +868,12 @@ export const fr: Messages = {
       "Tu as utilisé tous les essais du quota gratuit. Avec ta propre clé d'IA, tu peux continuer.",
     testRunNotDelivered:
       "Dans le quota gratuit, tu ne peux essayer qu'un prompt que je t'ai fourni. Avec ta propre clé d'IA, n'importe quel texte fonctionne.",
+    translateUnavailable: "La traduction n'est pas possible pour l'instant, réessaie plus tard.",
+    translateTooLong: "Ce prompt est trop long pour être traduit.",
+    translateTruncated: "La traduction n'est pas allée jusqu'au bout, je ne te la montre donc pas. Réessaie, ou prends un prompt plus court.",
+    translateUnfaithful: "Quelque chose se serait perdu dans la traduction, par exemple un champ entre crochets, je ne te la montre donc pas. Réessaie, s'il te plaît.",
+    translationsUsed: "Tu as utilisé toutes les traductions du quota gratuit. Avec ta propre clé d'IA, tu peux continuer.",
+    translationNotDelivered: "Dans le quota gratuit, je ne traduis qu'un prompt que je t'ai fourni. Avec ta propre clé d'IA, n'importe quel texte fonctionne.",
     chatNotConfigured:
       "La conversation n'est pas correctement configurée pour l'instant. Ce n'est pas de ta faute, réessaie plus tard.",
     chatPersistFailed: "Ta conversation n'a pas pu être enregistrée. Réessaie.",

@@ -9,7 +9,7 @@ import { useT } from "@/shared/i18n/provider";
 import { createClient } from "@/shared/supabase/client";
 import { openPromptHref } from "@/shared/lib/open-prompt";
 import { importPromptFile, rejectBeforeReading } from "@/shared/lib/prompt-import";
-import { saveImportedPrompt } from "@/features/prompts/lib/save-imported-prompt";
+import { saveNewPrompt } from "@/shared/lib/save-new-prompt";
 import { ImportFailed, ImportPreview, type ImportProblem } from "@/features/prompts/components/import-prompt-dialog";
 
 type Opened = { ok: true; title: string; prompt: string } | { ok: false; reason: ImportProblem };
@@ -55,7 +55,7 @@ export function ImportPrompt({ userId, projectId }: { userId: string; projectId?
   async function save(title: string, prompt: string) {
     setSaving(true);
     setSaveError(null);
-    const result = await saveImportedPrompt(createClient(), { userId, projectId, title, prompt });
+    const result = await saveNewPrompt(createClient(), { userId, projectId, title, prompt });
     setSaving(false);
     if (result.status !== "written") {
       setSaveError(result.status);

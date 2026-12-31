@@ -239,6 +239,28 @@ export async function reserveFreeTrialTurn(req: Request, userId: string): Promis
   };
 }
 
+// ─── Translation (api/translate) ───────────────────────────────────────────────
+
+const translationsKey = (userId: string) => `free-trial:translations:${userId}`;
+
+/** `notDelivered`: Finn did not deliver this prompt to this account. `accountUsed`: as many translations as free prompts. */
+export type FreeTrialTranslationRefusal = Exclude<FreeTrialTestRunRefusal, "used">;
+
+/**
+ * A translation in the free allowance: only of a prompt Finn delivered, and at most as many as free prompts. Like the trial run it
+ * counts neither as a free prompt nor as a turn, but against the limit per IP and the allowance's daily budget. The same prompt may
+ * go into several languages.
+ */
+export async function reserveFreeTrialTranslation(
+  req: Request,
+  userId: string,
+  promptHash: string
+): Promise<FreeTrialSlot | FreeTrialTranslationRefusal> {
+  return reserveForDelivered(req, userId, promptHash, [
+    { key: translationsKey(userId), limit: FREE_TRIAL.prompts, ttl: ACCOUNT_TTL_SECONDS, refusal: "accountUsed" },
+  ]);
+}
+
 // ─── Probelauf (api/test-run) ─────────────────────────────────────────────────
 
 const testRunKey = (userId: string, promptHash: string) => `free-trial:test-run:${userId}:${promptHash}`;
@@ -260,14 +282,23 @@ export async function reserveFreeTrialTestRun(
   userId: string,
   promptHash: string
 ): Promise<FreeTrialSlot | FreeTrialTestRunRefusal> {
+  return reserveForDelivered<FreeTrialTestRunRefusal>(req, userId, promptHash, [
+    { key: testRunKey(userId, promptHash), limit: 1, ttl: ACCOUNT_TTL_SECONDS, refusal: "used" },
+    { key: testRunsKey(userId), limit: FREE_TRIAL.prompts, ttl: ACCOUNT_TTL_SECONDS, refusal: "accountUsed" },
+  ]);
+}
+
+/** One call for a prompt Finn delivered to this account: its own counters first, then the ones everything shares. */
+async function reserveForDelivered<R extends string>(
+  req: Request,
+  userId: string,
+  promptHash: string,
+  steps: Step<R>[]
+): Promise<FreeTrialSlot | R | "notDelivered" | "budget" | "unavailable"> {
   const delivered = await wasDelivered(userId, promptHash);
   if (delivered === null) return "unavailable";
   if (!delivered) return "notDelivered";
-  const held = await reserveAll<FreeTrialTestRunRefusal>([
-    { key: testRunKey(userId, promptHash), limit: 1, ttl: ACCOUNT_TTL_SECONDS, refusal: "used" },
-    { key: testRunsKey(userId), limit: FREE_TRIAL.prompts, ttl: ACCOUNT_TTL_SECONDS, refusal: "accountUsed" },
-    ...sharedSteps(req),
-  ]);
+  const held = await reserveAll<R | "budget">([...steps, ...sharedSteps(req)]);
   if (typeof held === "string") {
     logBudgetRefusal(held);
     return held;

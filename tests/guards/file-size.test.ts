@@ -25,7 +25,7 @@ const GENERATED = new Set(["src/shared/supabase/database.types.ts"]);
 const DICTIONARY_DIR = "src/shared/i18n/messages/";
 // The limit grew with the consent texts (voice mode, Z.ai), the prompt check, placeholders, the quality line, refining and
 // suggestions, "About me", sharing saved prompts, the free prompts, "Open in ChatGPT/Claude" and the trial run, each in five languages.
-const MAX_DICTIONARY_LINES = 1100;
+const MAX_DICTIONARY_LINES = 1200;
 
 function sourceFiles(dir: string): string[] {
   return readdirSync(dir, { withFileTypes: true }).flatMap((entry) => {

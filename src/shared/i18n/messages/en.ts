@@ -603,6 +603,19 @@ export const en: Messages = {
     saveFailed: "Couldn't save. Please try again in a moment.",
   },
   // Share by link: a saved prompt as a public page (server/prompt-share.ts).
+  translate: {
+    button: "Translate",
+    choose: "Into which language?",
+    running: "Translating into {language}…",
+    done: "The translation is ready.",
+    title: "Translation: {language}",
+    hint: "The original stays as it is. Nothing is saved here yet.",
+    placeholders: "The placeholders keep their wording. What you fill in above also appears here.",
+    save: "Save as new prompt",
+    open: "Open saved prompt",
+    close: "Close translation",
+    failed: "The translation didn't work.",
+  },
   share: {
     action: "Share by link",
     privateHint: "Only visible to you.",
@@ -847,6 +860,12 @@ export const en: Messages = {
       "You've used all test runs in the free allowance. With your own AI key you can keep going.",
     testRunNotDelivered:
       "In the free allowance you can only test a prompt I delivered to you. With your own AI key, any text works.",
+    translateUnavailable: "Translating isn't possible right now, please try again later.",
+    translateTooLong: "This prompt is too long to translate.",
+    translateTruncated: "The translation didn't get finished, so I'm not showing it. Try again, or use a shorter prompt.",
+    translateUnfaithful: "Something would have been lost in the translation, a placeholder for example, so I'm not showing it. Please try again.",
+    translationsUsed: "You've used all translations in the free allowance. With your own AI key you can keep going.",
+    translationNotDelivered: "In the free allowance I only translate a prompt I delivered to you. With your own AI key, any text works.",
     chatNotConfigured:
       "The chat isn't set up properly right now. It's not your fault, please try again later.",
     chatPersistFailed: "Your chat couldn't be saved. Please try again.",
