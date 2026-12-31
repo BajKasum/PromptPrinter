@@ -114,9 +114,7 @@ export default function Page() {
         system message; otherwise the whole prompt is in one message, just as Finn wrote it.
       </p>
 
-      <TranslateSection />
-
-      <ImportSection />
+      <TranslateAndImportSections />
 
       <h2>Can I export a prompt as a PDF?</h2>
       <p>
@@ -149,6 +147,15 @@ export default function Page() {
         also download any answer as a Markdown file.
       </p>
     </HelpArticle>
+  );
+}
+
+function TranslateAndImportSections() {
+  return (
+    <>
+      <TranslateSection />
+      <ImportSection />
+    </>
   );
 }
 
