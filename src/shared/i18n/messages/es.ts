@@ -1061,6 +1061,30 @@ export const es: Messages = {
     tryAgain: "Inténtalo de nuevo, por favor.",
   },
 
+  tags: {
+    title: "Etiquetas",
+    add: "Nueva etiqueta",
+    name: "Nombre",
+    color: "Color",
+    colors: { neutral: "Gris", accent: "Azul", success: "Verde", warning: "Naranja", destructive: "Rojo" },
+    problems: {
+      taken: "Ya tienes una etiqueta con este nombre.",
+      full: "Has llegado al límite de 50 etiquetas. Elimina una para hacer sitio.",
+      failed: "No ha funcionado. Inténtalo de nuevo.",
+    },
+    promptFull: "Un prompt puede llevar como máximo {count} etiquetas.",
+    manage: "Gestionar etiquetas",
+    filter: "Filtrar por etiqueta",
+    filterHint: "Con varias etiquetas solo ves los prompts que las llevan todas.",
+    clear: "Quitar filtro",
+    noMatch: "Ningún prompt lleva todas estas etiquetas.",
+    edit: "Editar la etiqueta «{name}»",
+    remove: "Eliminar la etiqueta «{name}»",
+    removeTitle: "¿Eliminar la etiqueta?",
+    removeBody: "«{name}» desaparece de todos los prompts. Los prompts se quedan.",
+    none: "Todavía no tienes etiquetas.",
+  },
+
   cliLogin: {
     title: "Conectar un terminal",
     intro: "Introduce el código que muestra tu terminal.",

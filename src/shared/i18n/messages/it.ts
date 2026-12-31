@@ -1057,6 +1057,30 @@ export const it: Messages = {
     tryAgain: "Riprova, per favore.",
   },
 
+  tags: {
+    title: "Tag",
+    add: "Nuovo tag",
+    name: "Nome",
+    color: "Colore",
+    colors: { neutral: "Grigio", accent: "Blu", success: "Verde", warning: "Arancione", destructive: "Rosso" },
+    problems: {
+      taken: "Hai già un tag con questo nome.",
+      full: "Hai raggiunto il limite di 50 tag. Eliminane uno per fare spazio.",
+      failed: "Non ha funzionato. Riprova.",
+    },
+    promptFull: "Un prompt può avere al massimo {count} tag.",
+    manage: "Gestisci i tag",
+    filter: "Filtra per tag",
+    filterHint: "Con più tag vedi solo i prompt che li hanno tutti.",
+    clear: "Rimuovi filtro",
+    noMatch: "Nessun prompt ha tutti questi tag.",
+    edit: "Modifica il tag “{name}”",
+    remove: "Elimina il tag “{name}”",
+    removeTitle: "Eliminare il tag?",
+    removeBody: "“{name}” sparisce da tutti i prompt. I prompt restano.",
+    none: "Non hai ancora nessun tag.",
+  },
+
   cliLogin: {
     title: "Collega un terminale",
     intro: "Inserisci il codice che mostra il tuo terminale.",
