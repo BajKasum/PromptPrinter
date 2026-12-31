@@ -902,7 +902,7 @@ settings guide through the setup, sign-in asks for it (`/login/second-factor`), 
 |---|---|---|
 | Delete account | requires AAL2, in addition to the fresh sign-in | `api/account` |
 | Save, switch, remove own keys | requires AAL2 | `api/settings/api-key` |
-| Chat, export, projects and memory, sharing, test run, consent, terminal list | require AAL2 with the cookie; a registered terminal may chat at AAL1 | the routes, `server/supabase/second-factor-refusal.ts` |
+| Chat, export, projects and memory, sharing, test run, translation, consent, terminal list | require AAL2 with the cookie; a registered terminal may chat at AAL1 | the routes, `server/supabase/second-factor-refusal.ts` |
 | Approve a terminal | requires AAL2. Looking up and denying do not, they give nothing away | `api/cli/approve` |
 | App pages | redirect to the verification, the target is kept | `server/supabase/middleware.ts` |
 | Change password | Supabase Auth requires AAL2, `/reset-password/update` sends to the verification first | `app/(auth)/reset-password/update` |
@@ -1479,8 +1479,8 @@ The switch "Private chat" on `/chats/new` starts a chat that is stored nowhere. 
 - **Server.** The same steps as every turn (consent, limits, free trial, daily budget), but no turn is opened: nothing is
   written to `conversations`, `messages`, `message_attachments` or storage, and the reply carries no IDs.
 - **What remains.** The log line `chat.turn` with counters and `temporary`, the counters in Redis, and in the free trial
-  the hash of a delivered prompt, which the test run checks. No text: providers sometimes quote the request in their error
-  message, so a failed private turn and every failed test run log only the kind of failure
+  the hash of a delivered prompt, which the test run and the translation check. No text: providers sometimes quote the request in their error
+  message, so a failed private turn and every failed test run or translation log only the kind of failure
   ([`textless-error.ts`](../src/server/textless-error.ts)).
 - **Browser.** Messages and files live in the memory of the page. No draft is kept, and text typed before switching off
   stays in the field without becoming a draft until the field was empty or sent once. "New chat" out of a running private

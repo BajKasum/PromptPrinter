@@ -110,6 +110,10 @@ describe("restorePrompt", () => {
     expect(translate("Hello [name] [place]", () => reply)).toBeNull();
   });
 
+  it.each([["is lost", "Öffne ⟦1⟧"], ["comes twice", "Öffne ⟦1⟧, ⟦2⟧ und ⟦2⟧"]])("is no translation if a file name %s", (_name, reply) => {
+    expect(translate("Open a.ts and b.ts", () => reply)).toBeNull();
+  });
+
   it("does not mistake the marks' own characters in a prompt for marks", () => {
     expect(translate("Set ⟦1⟧ here")).toBe("SET ⟦1⟧ HERE");
   });
