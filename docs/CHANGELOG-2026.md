@@ -11,6 +11,22 @@ verschobene Datei zeigt auf ihren neuen Ort (`src/server/llm.ts` → `src/server
 
 ---
 
+## 2026-12-31: Tags für gespeicherte Prompts (#557)
+
+Gespeicherte Prompts waren eine einzige lange Liste ohne Filter.
+
+- **Neu:** eigene Tags mit Name und Farbe, mehrere je Prompt. Gesetzt und angelegt werden sie an der aufgeklappten Karte (auf `/prompts` und auf der Ergebnis-Seite eines
+  Projekts), umbenannt, umgefärbt und gelöscht unter "Tags verwalten" auf `/prompts`. Dort steht auch der Filter, die Auswahl liegt in der Adresse (`?tag=<id>`).
+- **Entscheid: mehrere Tags heißen "alle davon".** So engt jeder weitere Tag ein. Der Filter läuft in der Datenbank und nicht im Browser, weil die Liste seitenweise lädt.
+  `?open=<id>` schaltet ihn ab, er könnte sonst gerade den gesuchten Prompt verstecken.
+- **Zwei Tabellen statt einer Spalte an `saved_prompts`** (Migration 0066, `prompt_tags` und `saved_prompt_tags`): Umbenennen und Löschen passieren an einer Stelle, und ein
+  Tag erzeugt keine neue Version des Prompts. Zusammengesetzte Fremdschlüssel halten eine Verknüpfung in einem Konto, auch ohne RLS.
+- **Grenzen:** 50 Tags je Konto, 10 je Prompt, beide in der Datenbank. Beide Tabellen stehen im Kontoexport und gehen mit dem Konto.
+- **Farben** sind fünf feste Schlüssel, die auf Design-Tokens zeigen. Die Farbe ist nur ein Punkt, der Name steht immer daneben in Textfarbe.
+- **Reihenfolge:** erst 0066 in Produktion, dann der Code. Ohne die Tabellen schlägt `/prompts` fehl.
+- **Geprüft:** 19 Mutationen, alle erkannt; zwei davon (Doppelklick, Umbenennen eines schon gelöschten Tags) erst nach neuen Testfällen. Browser-Tests für Oberfläche und
+  Datenbank. Französisch, Italienisch und Spanisch sind nicht von Muttersprachlern geprüft.
+
 ## 2026-12-31: Fertigen Prompt übersetzen (#561)
 
 Für eine andere Sprache gab es nur den Chip "Auf Englisch" im Chat, ein gespeicherter Prompt ließ sich gar nicht übersetzen.

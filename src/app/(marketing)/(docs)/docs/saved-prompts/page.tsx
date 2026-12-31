@@ -114,7 +114,7 @@ export default function Page() {
         system message; otherwise the whole prompt is in one message, just as Finn wrote it.
       </p>
 
-      <TranslateAndImportSections />
+      <MoreSections />
 
       <h2>Can I export a prompt as a PDF?</h2>
       <p>
@@ -150,11 +150,30 @@ export default function Page() {
   );
 }
 
-function TranslateAndImportSections() {
+function MoreSections() {
   return (
     <>
+      <TagsSection />
       <TranslateSection />
       <ImportSection />
+    </>
+  );
+}
+
+function TagsSection() {
+  return (
+    <>
+      <h2>Can I sort my prompts with tags?</h2>
+      <p>
+        Yes. Expand a prompt and tick the tags it should carry, or create one there with{" "}
+        <strong>New tag</strong>: a name and one of five colours. A prompt can carry up to ten tags, an
+        account can have fifty.
+      </p>
+      <p>
+        Under <strong>Saved prompts</strong> the tags stand above the list. Click one to see only its prompts;
+        if you choose several, you see the prompts that carry all of them. <strong>Manage tags</strong>{" "}
+        renames, recolours and deletes them. Deleting a tag never deletes a prompt.
+      </p>
     </>
   );
 }
