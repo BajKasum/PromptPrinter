@@ -6,16 +6,16 @@ const AXE = readFileSync(createRequire(__filename).resolve("axe-core/axe.min.js"
 const RULES = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"];
 
 type Violation = { id: string; nodes: { target: unknown[] }[] };
-type AxeWindow = { axe: { run: (root: Document, options: object) => Promise<{ violations: Violation[] }> } };
+type AxeWindow = { axe: { run: (root: Document | string, options: object) => Promise<{ violations: Violation[] }> } };
 
-/** Every violation as "rule: element", an empty list if the page is clean. */
-export async function violations(page: Page): Promise<string[]> {
+/** Every violation as "rule: element", an empty list if the page is clean. `within` (a CSS selector) limits the check to those parts. */
+export async function violations(page: Page, within?: string): Promise<string[]> {
   // Through the debugging protocol and not as a <script>, the page's policy would block that.
   await page.evaluate(AXE);
-  return page.evaluate(async (tags) => {
+  return page.evaluate(async ({ tags, within }) => {
     // A text that is still fading in has less contrast than the finished page.
     await Promise.all(document.getAnimations().filter((a) => a.effect?.getTiming().iterations !== Infinity).map((a) => a.finished));
-    const { violations: found } = await (window as unknown as AxeWindow).axe.run(document, { runOnly: tags });
+    const { violations: found } = await (window as unknown as AxeWindow).axe.run(within ?? document, { runOnly: tags });
     return found.flatMap((v) => v.nodes.map((node) => `${v.id}: ${node.target.join(" ")}`));
-  }, RULES);
+  }, { tags: RULES, within });
 }
