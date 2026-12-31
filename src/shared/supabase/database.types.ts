@@ -262,13 +262,7 @@ isOneToOne: false
                     "color"?: string,"created_at"?: string,"id"?: string,"name"?: string,"user_id"?: string
                   }
                   Relationships: [
-                    {
-      foreignKeyName: "prompt_tags_user_id_fkey"
-      columns: ["user_id"]
-isOneToOne: false
-      referencedRelation: "profiles"
-      referencedColumns: ["id"]
-    }
+                    
                   ]
                 },"saved_prompt_tags": {
                   Row: {
@@ -293,12 +287,6 @@ isOneToOne: false
 isOneToOne: false
       referencedRelation: "prompt_tags"
       referencedColumns: ["id","user_id"]
-    },{
-      foreignKeyName: "saved_prompt_tags_user_id_fkey"
-      columns: ["user_id"]
-isOneToOne: false
-      referencedRelation: "profiles"
-      referencedColumns: ["id"]
     }
                   ]
                 },"saved_prompt_versions": {
