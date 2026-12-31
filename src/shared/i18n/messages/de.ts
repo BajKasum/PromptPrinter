@@ -1076,6 +1076,30 @@ export const de = {
   },
 
   /** Confirmation page of the terminal sign-in (/cli) and the errors of its route. */
+  tags: {
+    title: "Tags",
+    add: "Neuer Tag",
+    name: "Name",
+    color: "Farbe",
+    colors: { neutral: "Grau", accent: "Blau", success: "Grün", warning: "Orange", destructive: "Rot" },
+    problems: {
+      taken: "Einen Tag mit diesem Namen hast du schon.",
+      full: "Mehr als 50 Tags gehen nicht. Lösche einen, um Platz zu schaffen.",
+      failed: "Das hat nicht geklappt. Bitte versuch es noch einmal.",
+    },
+    promptFull: "Ein Prompt kann höchstens {count} Tags tragen.",
+    manage: "Tags verwalten",
+    filter: "Nach Tag filtern",
+    filterHint: "Mehrere Tags zeigen nur Prompts, die alle davon tragen.",
+    clear: "Filter löschen",
+    noMatch: "Kein Prompt trägt alle diese Tags.",
+    edit: "Tag „{name}“ bearbeiten",
+    remove: "Tag „{name}“ löschen",
+    removeTitle: "Tag löschen?",
+    removeBody: "„{name}“ verschwindet von allen Prompts. Die Prompts selbst bleiben.",
+    none: "Du hast noch keine Tags.",
+  },
+
   cliLogin: {
     title: "Terminal verbinden",
     intro: "Gib den Code ein, den dein Terminal anzeigt.",

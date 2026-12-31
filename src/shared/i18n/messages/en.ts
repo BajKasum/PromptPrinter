@@ -1056,6 +1056,30 @@ export const en: Messages = {
     tryAgain: "Please try again.",
   },
 
+  tags: {
+    title: "Tags",
+    add: "New tag",
+    name: "Name",
+    color: "Colour",
+    colors: { neutral: "Grey", accent: "Blue", success: "Green", warning: "Orange", destructive: "Red" },
+    problems: {
+      taken: "You already have a tag with this name.",
+      full: "You've reached the limit of 50 tags. Delete one to make room.",
+      failed: "That didn't work. Please try again.",
+    },
+    promptFull: "A prompt can carry {count} tags at most.",
+    manage: "Manage tags",
+    filter: "Filter by tag",
+    filterHint: "Several tags show only prompts that carry all of them.",
+    clear: "Clear filter",
+    noMatch: "No prompt carries all of these tags.",
+    edit: "Edit tag “{name}”",
+    remove: "Delete tag “{name}”",
+    removeTitle: "Delete tag?",
+    removeBody: "“{name}” disappears from every prompt. The prompts themselves stay.",
+    none: "You don't have any tags yet.",
+  },
+
   cliLogin: {
     title: "Connect a terminal",
     intro: "Enter the code your terminal shows.",
