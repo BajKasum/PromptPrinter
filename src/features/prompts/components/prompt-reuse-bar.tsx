@@ -4,6 +4,7 @@ import { useId, useState } from "react";
 import { Code2, MessageSquarePlus } from "lucide-react";
 import { HoverPrefetchLink } from "@/shared/ui/hover-prefetch-link";
 import { startFromHref, startFromText } from "@/shared/lib/start-from-prompt";
+import { PromptTranslation } from "@/shared/ui/prompt-translation";
 import type { PlaceholderFill } from "@/shared/lib/placeholders";
 import { PromptExportPanel } from "@/features/prompts/components/prompt-export-panel";
 import { fmt } from "@/shared/i18n/format";
@@ -11,7 +12,8 @@ import { useT } from "@/shared/i18n/provider";
 
 // Reusing a saved prompt, as a bar of its own under copy, rename, PDF and delete. "Use as starting point" opens a new chat (in the
 // prompt's project, otherwise global) with `?from=<id>`; the page loads the text on the server. If the prompt plus a line for the
-// change doesn't fit in one message, the path is missing. "Export for developers" unfolds the export field below.
+// change doesn't fit in one message, the path is missing. "Export for developers" unfolds the export field below,
+// "Translate" the choice of language (shared/ui/prompt-translation.tsx).
 const ACTION =
   "touch-hit-y relative inline-flex items-center gap-1.5 rounded-md px-2 py-1 text-[12.5px] font-medium text-accent-text transition-colors hover:bg-accent-subtle focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring/50";
 
@@ -58,6 +60,15 @@ export function PromptReuseBar({
           {t.prompts.export.open}
         </button>
       </div>
+      <PromptTranslation
+        key={content}
+        prompt={content}
+        fill={fill}
+        title={title}
+        projectId={projectId}
+        className="px-3 pb-2"
+        buttonClassName="font-medium text-accent-text hover:bg-accent-subtle"
+      />
       {exportOpen && <PromptExportPanel id={panelId} prompt={content} title={title} fill={fill} />}
     </>
   );

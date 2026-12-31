@@ -9,6 +9,7 @@ const getUserOverride = vi.fn();
 const freePromptsLeft = vi.fn();
 const reserveFreeTrialTurn = vi.fn();
 const reserveFreeTrialTestRun = vi.fn();
+const reserveFreeTrialTranslation = vi.fn();
 
 vi.mock("@/server/security/rate-limit", () => ({ reserveServerKeyCall: () => reserveServerKeyCall() }));
 vi.mock("@/server/llm", () => ({ llmConfig: () => llmConfig(), selfHostedEndpointActive: () => selfHostedEndpointActive() }));
@@ -17,6 +18,7 @@ vi.mock("@/server/free-trial", () => ({
   freePromptsLeft: () => freePromptsLeft(),
   reserveFreeTrialTurn: () => reserveFreeTrialTurn(),
   reserveFreeTrialTestRun: () => reserveFreeTrialTestRun(),
+  reserveFreeTrialTranslation: (...a: unknown[]) => reserveFreeTrialTranslation(...a),
 }));
 vi.mock("@/shared/lib/observability", () => ({ captureError: vi.fn() }));
 
@@ -62,6 +64,8 @@ async function refusal(result: Awaited<ReturnType<typeof reserveModelCall>>) {
 
 const testRunOf = { promptHash: "h", used: "used", accountUsed: "account used", notDelivered: "not delivered" };
 const testRun = { freeTrial: { req: new Request("http://localhost"), budget: "trial budget", testRunOf } };
+const translationOf = { promptHash: "h", accountUsed: "all used", notDelivered: "not mine" };
+const translation = { freeTrial: { req: new Request("http://localhost"), budget: "trial budget", translationOf } };
 
 beforeEach(() => {
   vi.unstubAllEnvs();
@@ -117,6 +121,9 @@ describe("refusals: status, reason, and nothing stays reserved", () => {
     ["trial run already used", () => reserveFreeTrialTestRun.mockResolvedValue("used"), testRun, { status: 403, kind: "testRunUsed", detail: "used" }],
     ["trial runs of the account used", () => reserveFreeTrialTestRun.mockResolvedValue("accountUsed"), testRun, { status: 403, kind: "testRunsUsed", detail: "account used" }],
     ["trial run of a foreign prompt", () => reserveFreeTrialTestRun.mockResolvedValue("notDelivered"), testRun, { status: 403, kind: "testRunNotDelivered", detail: "not delivered" }],
+    ["translations of the account used", () => reserveFreeTrialTranslation.mockResolvedValue("accountUsed"), translation, { status: 403, kind: "translationsUsed", detail: "all used" }],
+    ["translation of a foreign prompt", () => reserveFreeTrialTranslation.mockResolvedValue("notDelivered"), translation, { status: 403, kind: "translationNotDelivered", detail: "not mine" }],
+    ["translation without consent", () => {}, { ...translation, appMetadata: {} }, { status: 403, kind: "consentRequired" }],
     ["hourly limit", () => checkHourlyLimit.mockResolvedValue({ allowed: false, remaining: 0, resetAt: Date.now() }), {}, { status: 429, detail: "too many" }],
     ["daily budget", () => reserveServerKeyCall.mockImplementation(async () => budget(false)), {}, { status: 503, detail: "budget" }],
     ["no provider, no stub allowed", () => llmConfig.mockReturnValue(null), { stubOutsideProduction: false }, { status: 503, detail: "not configured" }],
@@ -133,6 +140,15 @@ describe("the edges of the rules", () => {
     freePromptsLeft.mockResolvedValue(0);
     expect(await call(testRun)).not.toBeInstanceOf(Response);
     expect(reserveFreeTrialTurn).not.toHaveBeenCalled();
+  });
+
+  it("a translation needs no free prompt either and counts in its own counter", async () => {
+    freePromptsLeft.mockResolvedValue(0);
+    reserveFreeTrialTranslation.mockImplementation(async () => slot());
+    expect(await call(translation)).not.toBeInstanceOf(Response);
+    expect(reserveFreeTrialTranslation).toHaveBeenCalledWith(translation.freeTrial.req, "u1", "h");
+    expect(reserveFreeTrialTurn).not.toHaveBeenCalled();
+    expect(reserveFreeTrialTestRun).not.toHaveBeenCalled();
   });
 
   it("the last free prompt still counts, also while the daily budget cannot be read", async () => {

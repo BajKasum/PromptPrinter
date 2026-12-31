@@ -58,6 +58,7 @@ const REQUIRED: Record<string, Record<string, { query?: string; body?: unknown }
   "prompts/[id]/share": { GET: {}, POST: {}, DELETE: {} },
   "settings/api-key": { POST: { body: {} }, PATCH: { body: {} }, DELETE: { query: "?provider=openai" } },
   "test-run": { POST: { body: { prompt: "Hallo" } } },
+  translate: { POST: { body: { prompt: "Hallo", language: "en" } } },
 };
 
 const EXEMPT: Record<string, string> = {
@@ -98,6 +99,7 @@ const MODULES: Record<string, () => Promise<object>> = {
   "prompts/[id]/share": () => import("./prompts/[id]/share/route"),
   "settings/api-key": () => import("./settings/api-key/route"),
   "test-run": () => import("./test-run/route"),
+  translate: () => import("./translate/route"),
 };
 
 const load = async (route: string) => (await MODULES[route]()) as Record<string, Handler>;

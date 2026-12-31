@@ -205,7 +205,8 @@ export type RateLimitScope =
   | "prompt-share-read"
   | "prompt-share-revoke"
   | "share-view"
-  | "test-run";
+  | "test-run"
+  | "translate";
 
 /**
  * The counter a request counts against, always within a `scope`: the signed-in account, otherwise the connection

@@ -606,6 +606,19 @@ export const es: Messages = {
     saveFailed: "No se pudo guardar. Inténtalo de nuevo en un momento.",
   },
   // Compartir por enlace: un prompt guardado como página pública (server/prompt-share.ts).
+  translate: {
+    button: "Traducir",
+    choose: "¿A qué idioma?",
+    running: "Traduciendo ({language})…",
+    done: "La traducción está lista.",
+    title: "Traducción: {language}",
+    hint: "El original se queda como está. Aquí todavía no se ha guardado nada.",
+    placeholders: "Los campos entre corchetes conservan su texto. Lo que rellenes arriba aparece también aquí.",
+    save: "Guardar como prompt nuevo",
+    open: "Abrir el prompt guardado",
+    close: "Cerrar la traducción",
+    failed: "La traducción no funcionó.",
+  },
   share: {
     action: "Compartir por enlace",
     privateHint: "Solo lo ves tú.",
@@ -852,6 +865,12 @@ export const es: Messages = {
       "Ya usaste todas las pruebas del cupo gratuito. Con tu propia clave de IA puedes seguir.",
     testRunNotDelivered:
       "En el cupo gratuito solo puedes probar un prompt que yo te haya dado. Con tu propia clave de IA sirve cualquier texto.",
+    translateUnavailable: "Ahora mismo no se puede traducir, inténtalo de nuevo más tarde.",
+    translateTooLong: "Este prompt es demasiado largo para traducirlo.",
+    translateTruncated: "La traducción no llegó al final, así que no te la muestro. Inténtalo otra vez o usa un prompt más corto.",
+    translateUnfaithful: "En la traducción se habría perdido algo, por ejemplo un campo entre corchetes, así que no te la muestro. Inténtalo otra vez, por favor.",
+    translationsUsed: "Has usado todas las traducciones del cupo gratuito. Con tu propia clave de IA puedes seguir.",
+    translationNotDelivered: "En el cupo gratuito solo traduzco un prompt que yo te haya dado. Con tu propia clave de IA sirve cualquier texto.",
     chatNotConfigured:
       "El chat no está bien configurado ahora mismo. No es culpa tuya, inténtalo de nuevo más tarde.",
     chatPersistFailed: "No se ha podido guardar tu chat. Inténtalo de nuevo.",

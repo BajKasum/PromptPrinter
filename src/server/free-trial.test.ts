@@ -215,6 +215,28 @@ describe.each(backends)("Gratis-Rahmen $name", ({ open }) => {
     expect(typeof (await backend.ft.reserveFreeTrialTestRun(req("192.0.2.7"), "t3", "h"))).toBe("object");
     expect(await turn("t4", "192.0.2.8")).toBe("budget");
   });
+
+  it("translation: only a delivered prompt, as many as free prompts, into several languages, beside the trial runs", async () => {
+    const { ft } = backend;
+    expect(await ft.reserveFreeTrialTranslation(req(), "tr1", "h")).toBe("notDelivered");
+    backend.markDelivered("tr1", "h");
+    const failed = await ft.reserveFreeTrialTranslation(req(), "tr1", "h");
+    if (typeof failed === "string") throw new Error(failed);
+    await failed.release();
+    for (let i = 0; i < FREE_TRIAL.prompts; i++) {
+      expect(typeof (await ft.reserveFreeTrialTranslation(req(), "tr1", "h")), String(i)).toBe("object");
+    }
+    expect(await ft.reserveFreeTrialTranslation(req(), "tr1", "h")).toBe("accountUsed");
+    expect(await ft.freePromptsLeft("tr1")).toBe(FREE_TRIAL.prompts);
+    expect(typeof (await ft.reserveFreeTrialTestRun(req(), "tr1", "h"))).toBe("object");
+  });
+
+  it("translation: counts against the allowance's daily budget", async () => {
+    vi.stubEnv("FREE_TRIAL_DAILY_CALLS", "1");
+    backend.markDelivered("tr2", "h");
+    expect(typeof (await backend.ft.reserveFreeTrialTranslation(req("192.0.2.7"), "tr2", "h"))).toBe("object");
+    expect(await turn("tr3", "192.0.2.8")).toBe("budget");
+  });
 });
 
 describe("Gratis-Rahmen in Produktion", () => {

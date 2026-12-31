@@ -29,10 +29,11 @@ function isPlaceholderText(inner: string): boolean {
 
 const keyOf = (label: string) => label.replace(/\s+/g, " ").trim().toLowerCase();
 
-type Hit = { index: number; length: number; label: string };
+type PlaceholderHit = { index: number; length: number; label: string };
 
-function scan(prompt: string): Hit[] {
-  const hits: Hit[] = [];
+/** Every place a placeholder stands in the prompt, brackets included, in order and with repetitions. */
+export function placeholderHits(prompt: string): PlaceholderHit[] {
+  const hits: PlaceholderHit[] = [];
   for (const m of prompt.matchAll(BRACKET)) {
     if (isPlaceholderText(m[1])) {
       hits.push({ index: m.index ?? 0, length: m[0].length, label: m[1].replace(/\s+/g, " ").trim() });
@@ -44,7 +45,7 @@ function scan(prompt: string): Hit[] {
 /** The prompt's placeholders, each only once, in the order of first appearance. */
 export function findPlaceholders(prompt: string): Placeholder[] {
   const seen = new Map<string, Placeholder>();
-  for (const hit of scan(prompt)) {
+  for (const hit of placeholderHits(prompt)) {
     const key = keyOf(hit.label);
     if (!seen.has(key)) seen.set(key, { key, label: hit.label });
   }
@@ -55,7 +56,7 @@ export function findPlaceholders(prompt: string): Placeholder[] {
 export function mapPlaceholders(prompt: string, replace: (placeholder: Placeholder) => string | null): string {
   let out = "";
   let cursor = 0;
-  for (const hit of scan(prompt)) {
+  for (const hit of placeholderHits(prompt)) {
     const next = replace({ key: keyOf(hit.label), label: hit.label });
     if (next === null) continue;
     out += prompt.slice(cursor, hit.index) + next;
@@ -90,7 +91,7 @@ export function fillPlaceholders(
  * differently, that does no harm.
  */
 export function isFilledFrom(original: string, filled: string): boolean {
-  const hits = scan(original);
+  const hits = placeholderHits(original);
   if (hits.length === 0) return filled === original;
   const pieces: string[] = [];
   let cursor = 0;

@@ -7,6 +7,8 @@ import { MarkdownMessage } from "@/features/chat/components/chat-markdown";
 import { ChatReplyActions } from "@/features/chat/components/chat-transcript";
 import { RefineChips } from "@/features/chat/components/refine-chips";
 import { PlaceholderForm } from "@/shared/ui/placeholder-form";
+import { PromptTranslation } from "@/shared/ui/prompt-translation";
+import type { PlaceholderFill } from "@/shared/lib/placeholders";
 import { SavePromptButton } from "@/features/chat/components/save-prompt-button";
 import { PromptActions } from "@/features/chat/components/prompt-actions";
 import { TruncatedNote } from "@/features/chat/components/truncated-note";
@@ -61,8 +63,6 @@ export const ChatResultPanel = memo(function ChatResultPanel({
   const t = useT();
   const savablePrompt = extractPrompt(content);
   const alreadySaved = savablePrompt ? (savedPrompts?.includes(savablePrompt) ?? false) : false;
-  // Once placeholders are filled in, open and trial run take this version (what is saved is still the one with placeholders).
-  const [filled, setFilled] = useState<string | null>(null);
   // Finn at the result: thinks while a turn runs, delivers at the finished prompt and is briefly happy after copying.
   const [celebrating, setCelebrating] = useState(false);
   const celebrateTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -108,18 +108,7 @@ export const ChatResultPanel = memo(function ChatResultPanel({
         <MarkdownMessage content={content} typed={typed} />
       </div>
 
-      {/* Two siblings, two key spaces: without filled-in placeholders the text would be the same for both, and React matches children with equal keys wrongly (the form would lose its state while typing). */}
-      {savablePrompt && (
-        <PlaceholderForm key={`platzhalter:${savablePrompt}`} prompt={savablePrompt} onFilledChange={setFilled} />
-      )}
-
-      {savablePrompt && (
-        <PromptActions
-          key={`aktionen:${filled ?? savablePrompt}`}
-          prompt={filled ?? savablePrompt}
-          original={savablePrompt}
-        />
-      )}
+      {savablePrompt && <PromptTools key={savablePrompt} prompt={savablePrompt} projectId={projectId} />}
 
       {/* Same actions as under an older reply (#150): the prompt that just got
           finished is the moment you most want to export it. */}
@@ -134,3 +123,25 @@ export const ChatResultPanel = memo(function ChatResultPanel({
     </PromptCopiedContext.Provider>
   );
 });
+
+/** What can be done with the finished prompt: fill in, open or try, translate. */
+function PromptTools({ prompt, projectId }: { prompt: string; projectId?: string | null }) {
+  // Once placeholders are filled in, open and trial run take this version (what is saved is still the one with placeholders).
+  const [filled, setFilled] = useState<string | null>(null);
+  // The translation keeps the placeholders and takes the same inputs.
+  const [fill, setFill] = useState<PlaceholderFill>();
+  return (
+    <>
+      <PlaceholderForm prompt={prompt} onFilledChange={setFilled} onFillChange={setFill} />
+      <PromptActions key={filled ?? prompt} prompt={filled ?? prompt} original={prompt} />
+      {/* Beside the actions, not inside: those start over with every filled-in placeholder, a finished translation has to stay. */}
+      <PromptTranslation
+        prompt={prompt}
+        fill={fill}
+        projectId={projectId}
+        className="px-3 pb-2 md:px-7"
+        buttonClassName="text-secondary hover:bg-surface hover:text-foreground"
+      />
+    </>
+  );
+}

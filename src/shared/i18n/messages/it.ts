@@ -603,6 +603,19 @@ export const it: Messages = {
     saveFailed: "Impossibile salvare. Riprova tra un attimo.",
   },
   // Condividere tramite link: un prompt salvato come pagina pubblica (server/prompt-share.ts).
+  translate: {
+    button: "Traduci",
+    choose: "In quale lingua?",
+    running: "Traduzione in corso ({language})…",
+    done: "La traduzione è pronta.",
+    title: "Traduzione: {language}",
+    hint: "L'originale resta com'è. Qui non è ancora stato salvato nulla.",
+    placeholders: "I segnaposto mantengono il loro testo. Quello che compili qui sopra compare anche qui.",
+    save: "Salva come nuovo prompt",
+    open: "Apri il prompt salvato",
+    close: "Chiudi la traduzione",
+    failed: "La traduzione non è riuscita.",
+  },
   share: {
     action: "Condividi tramite link",
     privateHint: "Visibile solo a te.",
@@ -848,6 +861,12 @@ export const it: Messages = {
       "Hai usato tutte le prove della quota gratuita. Con la tua chiave IA puoi continuare.",
     testRunNotDelivered:
       "Nella quota gratuita puoi provare solo un prompt che ti ho fornito io. Con la tua chiave IA va bene qualsiasi testo.",
+    translateUnavailable: "Al momento non è possibile tradurre, riprova più tardi.",
+    translateTooLong: "Questo prompt è troppo lungo da tradurre.",
+    translateTruncated: "La traduzione non è arrivata alla fine, quindi non te la mostro. Riprova, oppure usa un prompt più corto.",
+    translateUnfaithful: "Nella traduzione si sarebbe perso qualcosa, per esempio un segnaposto, quindi non te la mostro. Riprova, per favore.",
+    translationsUsed: "Hai usato tutte le traduzioni della quota gratuita. Con la tua chiave IA puoi continuare.",
+    translationNotDelivered: "Nella quota gratuita traduco solo un prompt che ti ho fornito io. Con la tua chiave IA va bene qualsiasi testo.",
     chatNotConfigured:
       "La chat al momento non è configurata correttamente. Non dipende da te, riprova più tardi.",
     chatPersistFailed: "Non è stato possibile salvare la tua chat. Riprova.",
