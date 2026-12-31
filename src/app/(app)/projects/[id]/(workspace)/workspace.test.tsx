@@ -135,7 +135,9 @@ const withTables = (options: TablesClientOptions = {}) => {
 
 /** Every query except that of the project itself narrows to project and account. */
 function expectScoped(...tables: string[]) {
-  const reads = client.reads.filter((read) => read.table !== "projects");
+  // Tags belong to the account, not to a project.
+  for (const read of client.reads.filter((read) => read.table === "prompt_tags")) expect(read.filters).toEqual([["eq", "user_id", "user-1"]]);
+  const reads = client.reads.filter((read) => !["projects", "prompt_tags"].includes(read.table));
   expect(reads.map((read) => read.table).sort()).toEqual([...tables].sort());
   for (const read of reads) {
     expect(read.filters, read.table).toEqual(

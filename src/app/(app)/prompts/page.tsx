@@ -8,12 +8,16 @@ import { ImportPrompt } from "@/features/prompts/components/import-prompt";
 import { SavedPromptLibrary } from "@/features/prompts/components/saved-prompt-library";
 import { createClient } from "@/server/supabase/server";
 import { getSessionUser } from "@/server/session";
-import { mapSavedPromptRows } from "@/shared/lib/saved-prompts";
+import { PromptTagsProvider } from "@/features/prompts/components/prompt-tags-provider";
+import { TagFilter } from "@/features/prompts/components/tag-filter";
+import { listedPrompts } from "@/features/prompts/lib/listed-prompts";
+import { listedColumns, TAG_PARAM, wantedTags, whereTagged } from "@/shared/lib/prompt-tags";
 import { OPEN_PROMPT_PARAM } from "@/shared/lib/open-prompt";
 import { isSavedPromptId } from "@/shared/lib/start-from-prompt";
 import { SAVED_PROMPTS_LOAD_LIMIT, splitAtLimit } from "@/shared/lib/chat-limits";
 import { getLocale, getT } from "@/server/i18n";
 import { plural } from "@/shared/i18n/format";
+import { readPromptTags } from "@/server/prompt-tags";
 import { orThrow } from "@/server/supabase/query";
 
 export const dynamic = "force-dynamic";
@@ -46,23 +50,30 @@ function PageHeader({ title, line, userId }: { title: string; line: string; user
 //
 // `?open=<id>` unfolds one prompt (shared/lib/open-prompt.ts, from the command palette). If it is older than the rows of the first
 // page, it is read on its own; an id that is foreign, deleted or nonsense just shows the list.
+//
+// `?tag=<id>&tag=<id>` shows only prompts carrying all of these tags. The database filters, because the list loads in pages. An
+// address that opens a prompt ignores the filter, which could hide just that prompt.
 export default async function SavedPromptsPage({
   searchParams,
 }: {
-  searchParams: Promise<{ [OPEN_PROMPT_PARAM]?: string | string[] }>;
+  searchParams: Promise<{ [OPEN_PROMPT_PARAM]?: string | string[]; [TAG_PARAM]?: string | string[] }>;
 }) {
   const user = await getSessionUser();
   if (!user) redirect("/login");
   const supabase = await createClient();
+  const { [OPEN_PROMPT_PARAM]: asked, [TAG_PARAM]: askedTags } = await searchParams;
+
+  const tags = await readPromptTags(supabase, user.id);
+  const wanted = asked ? [] : wantedTags(askedTags, tags);
 
   // Explicit user_id on top of RLS (defense in depth, same as every other
   // user-scoped query here), not project-scoped at all — that's the point.
   // Over-fetched by one (.range, not .limit) so splitAtLimit below can tell "exactly at the cap" from "there are more"; the
   // list loads the rest on request. The count names the true total above a capped list.
-  const rowsRawResult = await supabase
-    .from("saved_prompts")
-    .select("id, created_at, outputs, project_id", { count: "exact" })
-    .eq("user_id", user.id)
+  const rowsRawResult = await whereTagged(
+    supabase.from("saved_prompts").select(listedColumns(wanted), { count: "exact" }).eq("user_id", user.id),
+    wanted
+  )
     .order("created_at", { ascending: false })
     .order("id")
     .range(0, SAVED_PROMPTS_LOAD_LIMIT);
@@ -72,12 +83,11 @@ export default async function SavedPromptsPage({
     rowsRaw ?? [],
     SAVED_PROMPTS_LOAD_LIMIT
   );
-  const asked = (await searchParams)[OPEN_PROMPT_PARAM];
   const isOlder = hasMore && isSavedPromptId(asked) && !rows.some((row) => row.id === asked);
   const olderResult = isOlder
     ? await supabase
         .from("saved_prompts")
-        .select("id, created_at, outputs, project_id")
+        .select(listedColumns())
         .eq("user_id", user.id)
         .eq("id", asked)
         .maybeSingle()
@@ -87,13 +97,10 @@ export default async function SavedPromptsPage({
 
   const [t, locale] = await Promise.all([getT(), getLocale()]);
   // The project per prompt: "Use as starting point" opens the new chat where the prompt was saved.
-  const projectOf = new Map(listed.map((row) => [row.id, row.project_id]));
-  const prompts = mapSavedPromptRows(listed, t.prompts.fallbackTitle).map((p) => ({
-    ...p,
-    projectId: projectOf.get(p.id) ?? null,
-  }));
+  const prompts = listedPrompts(listed, t.prompts.fallbackTitle);
+  const total = plural(t.pages.results.count, hasMore ? (count ?? prompts.length) : prompts.length, locale);
 
-  if (prompts.length === 0 && !hasMore) {
+  if (prompts.length === 0 && !hasMore && wanted.length === 0) {
     return (
       <div className="mx-auto max-w-[900px]">
         <FadeIn>
@@ -123,13 +130,22 @@ export default async function SavedPromptsPage({
       <FadeIn>
         <PageHeader
           title={t.pages.savedPrompts.title}
-          line={plural(t.pages.results.count, hasMore ? (count ?? prompts.length) : prompts.length, locale)}
+          line={wanted.length ? t.pages.savedPrompts.subtitle : total}
           userId={user.id}
         />
       </FadeIn>
 
       <FadeIn delay={0.06}>
-        <SavedPromptLibrary prompts={prompts} userId={user.id} older={{ hasMore, rowsRead: rows.length }} heading="h2" />
+        <PromptTagsProvider initial={tags} userId={user.id}>
+          <TagFilter wanted={wanted} total={total} />
+          <SavedPromptLibrary
+            key={wanted.join()}
+            prompts={prompts}
+            userId={user.id}
+            older={{ hasMore, rowsRead: rows.length, tagIds: wanted }}
+            heading="h2"
+          />
+        </PromptTagsProvider>
       </FadeIn>
     </div>
   );
