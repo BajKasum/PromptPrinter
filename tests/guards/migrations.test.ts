@@ -291,6 +291,34 @@ describe("Migrations-Konventionen", () => {
     expect(writable, "Diese Migrationen vergeben Schreibrechte am Verlauf:\n  " + writable.join("\n  ")).toEqual([]);
   });
 
+  // Tags on saved prompts: the composite foreign keys keep a link within one account, whoever writes it. The owner is not updatable.
+  it("hält prompt_tags und saved_prompt_tags beim eigenen Konto", () => {
+    const sql = withoutComments(read("0066_prompt_tags.sql")).replace(/\s+/g, " ");
+    const grants = [...sql.matchAll(/grant (.+?) on public\.(\w+) to ([^;]+);/g)].map(
+      ([, rights, table, role]) => `${table} ${role}: ${rights}`
+    );
+    expect(grants.sort()).toEqual([
+      "prompt_tags authenticated: select, insert, delete",
+      "prompt_tags authenticated: update (name, color)",
+      "saved_prompt_tags authenticated: select, insert, delete",
+    ]);
+    for (const table of ["prompt_tags", "saved_prompt_tags"]) {
+      expect(sql).toContain(`alter table public.${table} enable row level security;`);
+      expect(sql).toContain(`revoke all on public.${table} from anon, authenticated;`);
+    }
+    // Every policy compares the owner with the caller, and nothing else.
+    const own = "(user_id = (select auth.uid()))";
+    expect([...sql.matchAll(/create policy \w+ on public\.(\w+) for ([^;]+);/g)].map((m) => `${m[1]} ${m[2]}`)).toEqual([
+      `prompt_tags all to authenticated using ${own} with check ${own}`,
+      `saved_prompt_tags select to authenticated using ${own}`,
+      `saved_prompt_tags insert to authenticated with check ${own}`,
+      `saved_prompt_tags delete to authenticated using ${own}`,
+    ]);
+    expect(sql).toContain("foreign key (prompt_id, user_id) references public.saved_prompts (id, user_id) on delete cascade");
+    expect(sql).toContain("foreign key (tag_id, user_id) references public.prompt_tags (id, user_id) on delete cascade");
+    expect(sql).toContain("on public.prompt_tags (user_id, lower(name))");
+  });
+
   // plpgsql keeps the plan of a fixed query per connection, planned at the first call with the row counts of that call's
   // transition tables. If that was a statement over one row, the same plan later joins thousands of rows row by row (measured for
   // 0062: an update over 5,000 prompts many times slower). A join over transition tables therefore runs through EXECUTE, which plans

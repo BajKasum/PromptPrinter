@@ -108,6 +108,29 @@ describe("accountExportStream", () => {
     expect(queries.find((q) => q.table === "prompt_shares")?.orders).toEqual(["created_at", "prompt_id"]);
   });
 
+  it("nennt die eigenen Tags und an welchem Prompt sie hängen, keine fremden", async () => {
+    const { client, queries } = fakeClient({
+      prompt_tags: [
+        { id: "t1", user_id: USER, name: "Arbeit", color: "accent", created_at: "2026-12-31T08:00:00Z" },
+        { id: "t9", user_id: OTHER, name: "FREMDER-TAG", color: "neutral", created_at: "2026-12-31T08:00:00Z" },
+      ],
+      saved_prompt_tags: [
+        { prompt_id: "g1", tag_id: "t1", user_id: USER, created_at: "2026-12-31T09:00:00Z" },
+        { prompt_id: "g9", tag_id: "t9", user_id: OTHER, created_at: "2026-12-31T09:00:00Z" },
+      ],
+    });
+    const text = await readAll(accountExportStream(options(client)));
+
+    expect(JSON.parse(text).promptTags).toEqual([
+      { id: "t1", name: "Arbeit", color: "accent", createdAt: "2026-12-31T08:00:00Z" },
+    ]);
+    expect(JSON.parse(text).savedPromptTags).toEqual([
+      { promptId: "g1", tagId: "t1", createdAt: "2026-12-31T09:00:00Z" },
+    ]);
+    expect(text).not.toContain("FREMDER-TAG");
+    expect(queries.find((q) => q.table === "saved_prompt_tags")?.orders).toEqual(["prompt_id", "tag_id"]);
+  });
+
   it("nennt die angemeldeten Terminals mit Namen und Zeiten, ohne die Kennung ihrer Sitzung", async () => {
     const { client } = fakeClient({});
     const terminalSessions = [

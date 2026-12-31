@@ -1007,7 +1007,8 @@ still gets the exact address.
 The browser writes to the database directly with the user's JWT, past the API routes and their rate limit. That is
 why the limits are in the database (migration `*_account_ceilings.sql`, for changing saved prompts
 `*_saved_prompts_ceiling_on_update.sql` with the function in the version from
-`*_saved_prompts_ceiling_execute.sql`, for their versions `*_saved_prompt_versions.sql`), as triggers and in the
+`*_saved_prompts_ceiling_execute.sql`, for their versions `*_saved_prompt_versions.sql`, for tags
+`*_prompt_tags.sql`), as triggers and in the
 storage policy. They apply on every path, including the service-role client. The numbers are also in
 `src/shared/lib/plans.ts`; `tests/guards/account-ceilings.test.ts` keeps both equal, and
 `e2e/account-limits.spec.ts` checks the effect against the local stack.
@@ -1019,6 +1020,7 @@ storage policy. They apply on every path, including the service-role client. The
 | Messages (`messages`) | 50,000 rows, 50 MiB | everyone |
 | Saved prompts (`saved_prompts`) | 5,000 rows, 20 MiB | everyone |
 | Versions of saved prompts (`saved_prompt_versions`) | 20,000 rows, 40 MiB | everyone |
+| Tags (`prompt_tags`) | 50 rows, and 10 on one prompt (`saved_prompt_tags`) | everyone |
 | File rows (`project_files`) | 500 rows | everyone |
 | Objects in the bucket `project-files` | 500 objects, 100 MiB | everyone |
 
@@ -1047,7 +1049,7 @@ text fails together with its version, and the text stays as it was; renaming sti
 version. The database answers with an error (`P0001`, "Obergrenze des Kontos erreicht" or "Projekt-Limit des
 Plans erreicht", the German messages raised by the triggers), for files in the bucket with a policy error. The
 interface shows the general error message of the respective place; there is deliberately no own text, because
-normal use never hits it. Only `/api/projects` answers kindly beforehand. In the chat: if saving the question
+normal use never hits it. Tags are the exception: 50 and 10 are within reach, so the page says which limit it is. Only `/api/projects` answers kindly beforehand. In the chat: if saving the question
 fails, the route answers with 503 and returns the reservation; if only the reply no longer fits, it arrives in the
 browser but is not saved.
 
@@ -1058,7 +1060,8 @@ count costs about 8 ms per insert (measured locally).
 
 **Whoever changes a number:** a new migration with `create or replace` or a new trigger, `ACCOUNT_CEILINGS` in
 `plans.ts`, this section, and point the guard at the new file. The byte limit of saved prompts is in two triggers
-(insert and update), change both. The version limit is in the trigger `saved_prompt_versions_account_ceiling`.
+(insert and update), change both. The version limit is in the trigger `saved_prompt_versions_account_ceiling`, those of
+the tags in `prompt_tags_account_ceiling` and `saved_prompt_tags_per_prompt`.
 
 ## Versions of saved prompts
 
