@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef, useState } from "react";
+import { useRouter } from "next/navigation";
 import { Plus } from "lucide-react";
 import { createClient } from "@/shared/supabase/client";
 import { fmt } from "@/shared/i18n/format";
@@ -21,6 +22,7 @@ export function PromptTagEditor({
   onTag: (tagId: string, on: boolean) => void;
 }) {
   const t = useT();
+  const router = useRouter();
   const account = usePromptTags();
   const [adding, setAdding] = useState(false);
   const [problem, setProblem] = useState<TagProblem | null>(null);
@@ -41,7 +43,7 @@ export function PromptTagEditor({
       : await links.delete().eq("prompt_id", promptId).eq("tag_id", tagId).eq("user_id", userId);
     writing.current.delete(tagId);
     // "Taken" means the tag is on the prompt already, set in another tab.
-    if (!error || tagProblem(error) === "taken") return;
+    if (!error || tagProblem(error) === "taken") return router.refresh();
     onTag(tagId, !on);
     setProblem(tagProblem(error));
   }

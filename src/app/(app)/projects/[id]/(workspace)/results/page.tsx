@@ -7,10 +7,13 @@ import { ImportPrompt } from "@/features/prompts/components/import-prompt";
 import { SavedPromptLibrary } from "@/features/prompts/components/saved-prompt-library";
 import { getProject } from "@/server/project";
 import { createClient } from "@/server/supabase/server";
-import { mapSavedPromptRows } from "@/shared/lib/saved-prompts";
+import { PromptTagsProvider } from "@/features/prompts/components/prompt-tags-provider";
+import { listedPrompts } from "@/features/prompts/lib/listed-prompts";
+import { listedColumns } from "@/shared/lib/prompt-tags";
 import { SAVED_PROMPTS_LOAD_LIMIT, splitAtLimit } from "@/shared/lib/chat-limits";
 import { getLocale, getT } from "@/server/i18n";
 import { plural } from "@/shared/i18n/format";
+import { readPromptTags } from "@/server/prompt-tags";
 import { orThrow } from "@/server/supabase/query";
 
 export const dynamic = "force-dynamic";
@@ -36,10 +39,10 @@ export default async function ProjectResultsPage({ params }: { params: Params })
   // Capped, because every row carries its full text (200 prompts are about 800 KB), and over-fetched by one (.range, not
   // .limit) so splitAtLimit below can tell "exactly at the cap" from "there are more"; the list loads the rest on request.
   // The count names the project's true total above a capped list.
-  const [rowsRawResult, chatCountResult] = await Promise.all([
+  const [rowsRawResult, chatCountResult, tags] = await Promise.all([
     supabase
       .from("saved_prompts")
-      .select("id, created_at, outputs", { count: "exact" })
+      .select(listedColumns(), { count: "exact" })
       .eq("project_id", id)
       .eq("user_id", userId)
       .order("created_at", { ascending: false })
@@ -50,6 +53,7 @@ export default async function ProjectResultsPage({ params }: { params: Params })
       .select("id", { count: "exact", head: true })
       .eq("project_id", id)
       .eq("user_id", userId),
+    readPromptTags(supabase, userId),
   ]);
   const { data: rowsRaw, count } = orThrow(rowsRawResult, "saved_prompts");
   const { count: chatCount } = orThrow(chatCountResult, "conversations");
@@ -59,7 +63,7 @@ export default async function ProjectResultsPage({ params }: { params: Params })
     SAVED_PROMPTS_LOAD_LIMIT
   );
   const [t, locale] = await Promise.all([getT(), getLocale()]);
-  const prompts = mapSavedPromptRows(rows, t.prompts.fallbackTitle).map((p) => ({ ...p, projectId: id }));
+  const prompts = listedPrompts(rows, t.prompts.fallbackTitle);
 
   const backLink = (
     <Link
@@ -119,7 +123,9 @@ export default async function ProjectResultsPage({ params }: { params: Params })
       </FadeIn>
 
       <FadeIn>
-        <SavedPromptLibrary prompts={prompts} userId={userId} older={{ hasMore, rowsRead: rows.length, projectId: id }} />
+        <PromptTagsProvider initial={tags} userId={userId}>
+          <SavedPromptLibrary prompts={prompts} userId={userId} older={{ hasMore, rowsRead: rows.length, projectId: id }} />
+        </PromptTagsProvider>
       </FadeIn>
     </div>
   );

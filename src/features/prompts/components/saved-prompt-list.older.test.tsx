@@ -5,6 +5,7 @@ import { SAVED_PROMPTS_LOAD_LIMIT } from "@/shared/lib/chat-limits";
 import { mapSavedPromptRows } from "@/shared/lib/saved-prompts";
 import { fmt } from "@/shared/i18n/format";
 import { de } from "@/shared/i18n/messages/de";
+import { PromptTagsProvider } from "./prompt-tags-provider";
 import { SavedPromptList } from "./saved-prompt-list";
 
 vi.mock("next/navigation", () => ({ useRouter: () => ({ refresh: vi.fn(), push: vi.fn() }) }));
@@ -99,5 +100,35 @@ describe("SavedPromptList: ältere Prompts", () => {
     client = tablesClient({ tables });
     await load(PAGE + 1);
     expect(shown().at(-1)).toBe(name(PAGE));
+  }, 30_000);
+
+  it("überspringt unter einem Filter nichts, wenn eine sichtbare Karte den gefilterten Tag verliert", async () => {
+    const links = [{ tag_id: "w" }];
+    const rows = Array.from({ length: PAGE + 5 }, (_, i) => saved(i, { saved_prompt_tags: links }));
+    client = tablesClient({ tables: { saved_prompts: rows } });
+    const from = client.from;
+    // Taking the tag off removes the row from the filtered order, as in the database.
+    client.from = ((table: string) => {
+      if (table !== "saved_prompt_tags") return from(table);
+      const chain = { delete: () => chain, eq: () => chain, then: (done: (value: unknown) => unknown) => {
+        rows[0].saved_prompt_tags = [];
+        return Promise.resolve({ error: null }).then(done);
+      } };
+      return chain;
+    }) as unknown as typeof from;
+    const prompts = rows.slice(0, PAGE).map((row, i) => ({
+      id: String(row.id), title: name(i), content: `Text ${i}`, createdAt: String(row.created_at), tagIds: ["w"],
+    }));
+    render(
+      <PromptTagsProvider initial={[{ id: "w", name: "Arbeit", color: "accent" }]} userId={USER}>
+        <SavedPromptList prompts={prompts} userId={USER} older={{ hasMore: true, rowsRead: PAGE, tagIds: ["w"] }} />
+      </PromptTagsProvider>
+    );
+    fireEvent.click(screen.getByRole("button", { name: new RegExp(name(0)) }));
+    fireEvent.click(screen.getByRole("checkbox", { name: "Arbeit" }));
+    await waitFor(() => expect(rows[0].saved_prompt_tags).toEqual([]));
+
+    await load(PAGE + 5);
+    expect(shown()).toEqual(names(PAGE + 5));
   }, 30_000);
 });

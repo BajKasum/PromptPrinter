@@ -1,7 +1,7 @@
 /**
  * A Supabase client over fixed rows, without RLS, with the part of the query language the pages and server modules read: `select`
  * (also `{ count: "exact", head: true }`), `eq`, `is`, `gte`, `ilike`, `order`, `limit`, `range`, `maybeSingle`, `rpc` and the `await` on
- * the chain. It filters, sorts, caps and counts like PostgREST, so `count` counts all matching rows regardless of `limit` and
+ * the chain, also `eq` on an embedded relation under an alias with `!inner`. It filters, sorts, caps and counts like PostgREST, so `count` counts all matching rows regardless of `limit` and
  * `range`, and a row carries only the columns `select` names: a forgotten column is missing in the test too. Because no policy
  * takes part, a test shows whether a query narrows to the account itself. `errors` lets a table or function answer with an error,
  * like supabase-js: `data` and `count` are null, nothing is thrown. `reads` records per query what was asked.
@@ -27,7 +27,16 @@ function valueOf(row: Row, column: string): unknown {
   return key === undefined ? row[name] : ((row[name] as Row | null)?.[key] ?? null);
 }
 
-const matches = (row: Row, [operator, column, value]: Filter) => {
+/** Whether an embedded row fulfils `alias.column`, with the alias as `select` names it (`alias:relation!inner(column)`). */
+function embeddedMatches(row: Row, columns: string, column: string, value: unknown): boolean {
+  const [alias, name] = column.split(".");
+  const relation = new RegExp(`(?:^|[\\s,])${alias}:(\\w+)!inner\\(`).exec(columns)?.[1];
+  if (!relation) throw new Error(`"${alias}" is not embedded with !inner in "${columns}"`);
+  return ((row[relation] as Row[] | undefined) ?? []).some((embedded) => embedded[name] === value);
+}
+
+const matches = (row: Row, [operator, column, value]: Filter, columns: string) => {
+  if (/^\w+\.\w+$/.test(column)) return embeddedMatches(row, columns, column, value);
   const actual = valueOf(row, column);
   if (operator === "gte") return String(actual) >= String(value);
   if (operator === "ilike") return actual !== null && ilike(String(actual), String(value));
@@ -90,7 +99,7 @@ export function tablesClient({ tables = {}, rpc = {}, errors = {} }: TablesClien
     let counted = false;
 
     const matching = () => {
-      const rows = (tables[table] ?? []).filter((row) => read.filters.every((filter) => matches(row, filter)));
+      const rows = (tables[table] ?? []).filter((row) => read.filters.every((filter) => matches(row, filter, read.columns)));
       // The first `order` decides, later ones only on a tie.
       return [...rows].sort((a, b) => {
         for (const { column, ascending } of order) {

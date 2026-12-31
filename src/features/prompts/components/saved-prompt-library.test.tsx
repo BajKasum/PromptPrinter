@@ -5,7 +5,7 @@ import { tablesClient, type Row } from "@tests/support/supabase-tables";
 import { openPromptHref } from "@/shared/lib/open-prompt";
 import { SAVED_PROMPTS_LOAD_LIMIT } from "@/shared/lib/chat-limits";
 import { de } from "@/shared/i18n/messages/de";
-import type { ListedPrompt } from "./saved-prompt-list";
+import type { ListedPrompt } from "@/features/prompts/lib/listed-prompts";
 import { SavedPromptLibrary } from "./saved-prompt-library";
 
 // `/prompts?open=<id>` (#551): the card unfolds, comes into view and takes the focus, also when the page is already open.

@@ -8,7 +8,7 @@ import { useToast } from "@/shared/ui/toast";
 import { ConfirmDialog } from "@/shared/ui/confirm-dialog";
 import { useCopyToClipboard } from "@/shared/lib/use-copy-to-clipboard";
 import { cn, relativeTime } from "@/shared/lib/utils";
-import type { SavedPrompt } from "@/shared/lib/saved-prompts";
+import { hasAllTags } from "@/shared/lib/prompt-tags";
 import { writeSavedPrompt } from "@/shared/lib/saved-prompt-write";
 import type { PlaceholderFill } from "@/shared/lib/placeholders";
 import { useLocale, useT } from "@/shared/i18n/provider";
@@ -18,6 +18,8 @@ import { PlaceholderForm } from "@/shared/ui/placeholder-form";
 import { PromptTitle } from "@/features/prompts/components/prompt-title";
 import { SharePrompt } from "@/features/prompts/components/share-prompt";
 import { PromptReuseBar } from "@/features/prompts/components/prompt-reuse-bar";
+import { PromptTagChips } from "@/features/prompts/components/tag-chip";
+import { PromptTagEditor } from "@/features/prompts/components/prompt-tag-editor";
 import { PromptTextEditor } from "@/features/prompts/components/prompt-text-editor";
 import { PromptHistory } from "@/features/prompts/components/prompt-history";
 import { PromptRenameField } from "@/features/prompts/components/prompt-rename-field";
@@ -25,11 +27,9 @@ import { ScrollPre } from "@/shared/ui/scroll-region";
 import { exportPromptPdf } from "@/features/prompts/lib/export-prompt-pdf";
 import { useShareStatus } from "@/features/prompts/hooks/use-share-status";
 import { useAskedCard } from "@/features/prompts/hooks/use-asked-card";
+import type { ListedPrompt } from "@/features/prompts/lib/listed-prompts";
 import { useOlderPrompts, type OlderPrompts } from "@/features/prompts/hooks/use-older-prompts";
 import { LoadMore } from "@/shared/ui/load-more";
-
-/** A saved prompt in the list, with the project in which a new chat takes it as a starting point. */
-export type ListedPrompt = SavedPrompt & { projectId?: string | null };
 
 /** The database's order. Equal times keep their place. */
 const newestFirst = (list: ListedPrompt[]) =>
@@ -68,7 +68,8 @@ export function SavedPromptList({
   }
   const more = useOlderPrompts({
     older,
-    shown: items.length - added,
+    // A card that lost a filtered tag stays visible, but takes up no place in the filtered order.
+    shown: items.filter((p) => hasAllTags(p.tagIds, older.tagIds ?? [])).length - added,
     userId,
     onPrompts: (next) =>
       setItems((list) => newestFirst([...list, ...next.filter((p) => !list.some((shown) => shown.id === p.id))])),
@@ -98,6 +99,15 @@ export function SavedPromptList({
   const changeText = (id: string, content: string) =>
     setItems((list) => list.map((it) => (it.id === id ? { ...it, content } : it)));
 
+  const setTag = (id: string, tagId: string, on: boolean) =>
+    setItems((list) =>
+      list.map((it) => {
+        if (it.id !== id) return it;
+        const rest = (it.tagIds ?? []).filter((other) => other !== tagId);
+        return { ...it, tagIds: on ? [...rest, tagId] : rest };
+      })
+    );
+
   const renameTo = (id: string, title: string) => {
     let previous: string | null = null;
     setItems((list) =>
@@ -116,6 +126,9 @@ export function SavedPromptList({
 
   return (
     <>
+      {items.length === 0 && !!older.tagIds?.length && (
+        <p className="card-surface p-6 text-center text-[14px] text-secondary">{t.tags.noMatch}</p>
+      )}
       <ul className="space-y-2">
         {items.map((p) => (
           <li key={p.id}>
@@ -126,6 +139,7 @@ export function SavedPromptList({
               onDelete={() => removeAt(p.id)}
               onRename={(title) => renameTo(p.id, title)}
               onTextChange={(content) => changeText(p.id, content)}
+              onTag={(tagId, on) => setTag(p.id, tagId, on)}
               onOpened={asked?.id === p.id ? asked.onOpened : undefined}
             />
           </li>
@@ -136,6 +150,12 @@ export function SavedPromptList({
   );
 }
 
+function SavedAgo({ createdAt }: { createdAt: string }) {
+  const t = useT();
+  const time = relativeTime(createdAt, LOCALE_TAGS[useLocale()].intl, t.time.justNow);
+  return <span className="px-1 text-[12px] text-tertiary">{fmt(t.prompts.savedAgo, { time })}</span>;
+}
+
 function SavedPromptCard({
   prompt,
   userId,
@@ -143,6 +163,7 @@ function SavedPromptCard({
   onDelete,
   onRename,
   onTextChange,
+  onTag,
   onOpened,
 }: {
   prompt: ListedPrompt;
@@ -154,11 +175,11 @@ function SavedPromptCard({
   onRename: (title: string) => () => void;
   /** Sets a new text (edited or restored) once it is written. */
   onTextChange: (content: string) => void;
+  onTag: (tagId: string, on: boolean) => void;
   /** Set while the address asks for this card (use-asked-card.ts). */
   onOpened?: () => void;
 }) {
   const t = useT();
-  const locale = useLocale();
   const router = useRouter();
   const { toast } = useToast();
   const { copied, copy } = useCopyToClipboard();
@@ -240,6 +261,8 @@ function SavedPromptCard({
         <PromptTitle ref={titleRef} as={heading} title={prompt.title} open={open} panelId={panelId} onToggle={() => setOpen((v) => !v)} />
       )}
 
+      <PromptTagChips tagIds={prompt.tagIds} />
+
       {open && (
         <div id={panelId} className="border-t border-border">
           {editing ? (
@@ -265,11 +288,7 @@ function SavedPromptCard({
             className="md:px-4"
           />
           <div className="flex flex-wrap items-center justify-between gap-2 border-t border-border px-3 py-2">
-            <span className="px-1 text-[12px] text-tertiary">
-              {fmt(t.prompts.savedAgo, {
-                time: relativeTime(prompt.createdAt, LOCALE_TAGS[locale].intl, t.time.justNow),
-              })}
-            </span>
+            <SavedAgo createdAt={prompt.createdAt} />
             <div className="flex items-center gap-1">
               <button
                 type="button"
@@ -322,6 +341,7 @@ function SavedPromptCard({
               </button>
             </div>
           </div>
+          <PromptTagEditor promptId={prompt.id} tagIds={prompt.tagIds} onTag={onTag} />
           <PromptReuseBar
             promptId={prompt.id}
             title={prompt.title}

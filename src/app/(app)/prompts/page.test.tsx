@@ -14,7 +14,7 @@ const list = vi.fn();
 
 vi.mock("next/navigation", () => ({
   redirect: vi.fn(),
-  useRouter: () => ({ replace: vi.fn() }),
+  useRouter: () => ({ replace: vi.fn(), push: vi.fn(), refresh: vi.fn() }),
   useSearchParams: () => new URLSearchParams(),
 }));
 vi.mock("next/link", () => ({
@@ -47,7 +47,8 @@ function saved(number: number, overrides: Row = {}): Row {
 
 const prompts = () => (list.mock.lastCall?.[0] as { prompts: Record<string, unknown>[] }).prompts;
 
-const openPage = (open?: string) => SavedPromptsPage({ searchParams: Promise.resolve({ open }) });
+const openPage = (open?: string, tag?: string | string[]) => SavedPromptsPage({ searchParams: Promise.resolve({ open, tag }) });
+const promptReads = () => client.reads.filter((read) => read.table === "saved_prompts");
 
 beforeEach(() => {
   list.mockClear();
@@ -92,7 +93,7 @@ describe("SavedPromptsPage", () => {
     expect(prompts()).toHaveLength(SAVED_PROMPTS_LOAD_LIMIT);
     expect(screen.getByText(plural(de.pages.results.count, total, "de"))).toBeInTheDocument();
     expect(list.mock.lastCall?.[0]).toMatchObject({ older: { hasMore: capped, rowsRead: SAVED_PROMPTS_LOAD_LIMIT } });
-    expect(client.reads[0].range).toEqual([0, SAVED_PROMPTS_LOAD_LIMIT]);
+    expect(promptReads()[0].range).toEqual([0, SAVED_PROMPTS_LOAD_LIMIT]);
   });
 
   it.each([
@@ -121,7 +122,7 @@ describe("SavedPromptsPage", () => {
       expect(prompts()).toHaveLength(SAVED_PROMPTS_LOAD_LIMIT + 1);
       expect(prompts().at(-1)).toMatchObject({ id: uuid(0), title: "Titel 0", projectId: "p-1" });
       expect(list.mock.lastCall?.[0]).toMatchObject({ older: { hasMore: true, rowsRead: SAVED_PROMPTS_LOAD_LIMIT } });
-      expect(client.reads[1].filters).toEqual([["eq", "user_id", "user-1"], ["eq", "id", uuid(0)]]);
+      expect(promptReads()[1].filters).toEqual([["eq", "user_id", "user-1"], ["eq", "id", uuid(0)]]);
     });
 
     it("zeigt für einen fremden Prompt nur die eigene Liste", async () => {
@@ -138,7 +139,54 @@ describe("SavedPromptsPage", () => {
     ])("fragt nicht nach, wenn der Wert %s", async (_case, total, open) => {
       client = tablesClient({ tables: { saved_prompts: rows(total) } });
       render(await openPage(open));
-      expect(client.reads).toHaveLength(1);
+      expect(promptReads()).toHaveLength(1);
+    });
+  });
+
+  describe("mit ?tag=<id> (#557)", () => {
+    const tag = (id: string, user_id = "user-1"): Row => ({ id, user_id, name: `Tag ${id}`, color: "accent" });
+    const tagged = (...ids: string[]) => ({ saved_prompt_tags: ids.map((tag_id) => ({ tag_id })) });
+    const tables = {
+      prompt_tags: [tag("a"), tag("b"), tag("x", "user-2")],
+      saved_prompts: [saved(1, tagged("a")), saved(2, tagged("a", "b")), saved(3), saved(4, { ...tagged("a"), user_id: "user-2" })],
+    };
+    const ids = () => prompts().map((p) => p.id);
+
+    beforeEach(() => {
+      client = tablesClient({ tables });
+    });
+
+    it.each([
+      ["einem Tag", "a", ["s-2", "s-1"]],
+      ["mehreren Tags nur, was alle trägt", ["a", "b"], ["s-2"]],
+      ["einem fremden Tag die ganze Liste", "x", ["s-3", "s-2", "s-1"]],
+    ])("zeigt bei %s", async (_case, asked, expected) => {
+      render(await openPage(undefined, asked));
+      expect(ids()).toEqual(expected);
+    });
+
+    it("sagt der Liste den Filter für «Mehr laden» und nennt die Trefferzahl", async () => {
+      render(await openPage(undefined, "a"));
+      expect(list.mock.lastCall?.[0]).toMatchObject({ older: { tagIds: ["a"] } });
+      expect(screen.getByRole("status")).toHaveTextContent(plural(de.pages.results.count, 2, "de"));
+    });
+
+    it("behält bei null Treffern Filter und Liste, statt 'noch nichts gespeichert' zu zeigen", async () => {
+      client = tablesClient({ tables: { ...tables, saved_prompts: [saved(3)] } });
+      render(await openPage(undefined, "a"));
+      expect(screen.queryByText(de.pages.results.noneTitle)).not.toBeInTheDocument();
+      expect(screen.getByRole("button", { name: "Tag a", pressed: true })).toBeInTheDocument();
+    });
+
+    it("lässt den Filter weg, wenn die Adresse einen Prompt öffnet", async () => {
+      render(await openPage("s-3", "a"));
+      expect(ids()).toEqual(["s-3", "s-2", "s-1"]);
+    });
+
+    it("liest nur die Tags des Kontos", async () => {
+      render(await openPage());
+      expect(client.reads.find((read) => read.table === "prompt_tags")?.filters).toEqual([["eq", "user_id", "user-1"]]);
+      expect(screen.queryByRole("button", { name: "Tag x" })).not.toBeInTheDocument();
     });
   });
 });
