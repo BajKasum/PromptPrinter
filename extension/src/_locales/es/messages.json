@@ -1,0 +1,8 @@
+{
+  "extensionDescription": {
+    "message": "Selecciona un texto: se abre como idea en un chat nuevo de PromptPrinter. Nada se envía por sí solo."
+  },
+  "menuEntry": {
+    "message": "Crear un prompt con PromptPrinter"
+  }
+}

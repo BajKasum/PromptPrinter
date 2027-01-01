@@ -148,6 +148,8 @@ How good the prompts get depends on the model you pick. Small local models have 
 - **Five languages, light and dark.** English, German, French, Italian, Spanish.
 - **Terminal and MCP.** The app in [`cli/`](cli/) runs Finn in the terminal; with an account it also serves your
   saved prompts to MCP clients.
+- **Browser extension.** [`extension/`](extension/) turns selected text on any page into the idea of a new chat, in
+  Chrome and Firefox. It is in no store yet, you build and load it yourself.
 - **Skill `/pp` for Claude Code.** [`skill/`](skill/) holds an Agent Skill that turns your next step into a
   checked work order for your coding agent. It was measured three times and missed its own bar each time; it stays
   as it is and is no longer developed ([the measurement](skill/eval/README.md)).
@@ -198,6 +200,7 @@ src/shared/      usable everywhere: UI, brand, i18n, small libraries
 tests/guards/    repo-wide rules
 cli/             the terminal app (own package without dependencies, on npm as promptprinter)
 skill/           the Agent Skill /pp (skill/pp), its installer and the measurement
+extension/       the browser extension for Chrome and Firefox (own package, in no store yet)
 e2e/             browser smoke tests
 supabase/        migrations, local stack config, mail templates
 ```
@@ -211,8 +214,8 @@ The source code is under the [MIT License](LICENSE): use it, change it, run it y
 
 Not covered are the name PromptPrinter, the logo ([`docs/brand/`](docs/brand/)) and the pictures of Finn
 ([`public/mascot/`](public/mascot/) and [`public/guide/`](public/guide/), also visible in the screenshots in
-[`docs/readme/`](docs/readme/) and in the logos in [`cli/assets/`](cli/assets/) and
-[`skill/assets/`](skill/assets/)). A fork may
+[`docs/readme/`](docs/readme/) and in the logos in [`cli/assets/`](cli/assets/),
+[`skill/assets/`](skill/assets/) and [`extension/src/icons/`](extension/src/icons/)). A fork may
 keep them for trying things out; a release of your own gets its own name and its own pictures.
 
 The state as a paid service (with Pro and payments through Lemon Squeezy) is kept as the tag

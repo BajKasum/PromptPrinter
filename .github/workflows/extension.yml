@@ -1,0 +1,52 @@
+name: Extension
+
+# The browser extension in extension/: tests with node:test, mutations, and the packages for both browsers build. It publishes
+# nothing. Node only runs its tools here, so one version is enough (.nvmrc).
+
+# The path list stands twice (push, pull_request) and not as a YAML anchor, as in docker.yml.
+on:
+  # push only on main, every branch with a PR runs through pull_request: one run per commit (ci.yml, #222).
+  push:
+    branches: [main]
+    paths:
+      - extension/**
+      - .github/workflows/extension.yml
+  pull_request:
+    paths:
+      - extension/**
+      - .github/workflows/extension.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: extension-${{ github.ref == 'refs/heads/main' && github.sha || github.ref }}
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
+
+defaults:
+  run:
+    working-directory: extension
+
+jobs:
+  test:
+    name: Tests, Mutationen, Pakete
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+
+      - name: Node
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+        with:
+          node-version-file: .nvmrc
+
+      - name: Tests
+        run: npm test
+
+      - name: Jede Schranke wird von einem Test bemerkt
+        run: npm run mutation
+
+      - name: Pakete für Chrome und Firefox
+        run: npm run build

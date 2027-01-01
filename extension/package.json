@@ -1,0 +1,14 @@
+{
+  "name": "promptprinter-extension",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Browser extension for Chrome and Firefox: selected text becomes the idea of a new PromptPrinter chat.",
+  "license": "MIT",
+  "type": "module",
+  "engines": { "node": ">=24" },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "node --test \"test/*.test.mjs\"",
+    "mutation": "node test/mutation.mjs"
+  }
+}
