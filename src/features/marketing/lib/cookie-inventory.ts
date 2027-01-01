@@ -12,7 +12,7 @@
 export type StorageEntry = {
   /** Name as the browser shows it in the developer tools. */
   name: string;
-  kind: "Cookie" | "Local storage (localStorage)";
+  kind: "Cookie" | "Local storage (localStorage)" | "Session storage (sessionStorage)";
   /** Who sets the entry. */
   setBy: string;
   purpose: string;
@@ -92,6 +92,16 @@ export const FIRST_PARTY_STORAGE: StorageEntry[] = [
     when: "Only once you type in a chat in the app.",
     duration:
       "Until you send the message, empty the input box, delete the chat or sign out. Drafts older than 7 days are removed the next time you open the app.",
+  },
+  {
+    // shared/lib/idea-handoff.ts
+    name: "pp-idea",
+    kind: "Session storage (sessionStorage)",
+    setBy: "PromptPrinter",
+    purpose:
+      "Keeps a text that a link brought along for a new chat while you sign in, so that it is in the input box afterwards. Contains only the text and the time, is visible only in this tab and is never sent to us until you send the message.",
+    when: "Only if you open a link with a text for a new chat while you are signed out.",
+    duration: "Until the new chat opens, you sign out or close the tab. After one hour it is no longer used.",
   },
   {
     // next-themes' default storageKey, (app)/layout.tsx sets none of its own.
