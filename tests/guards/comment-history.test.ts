@@ -29,7 +29,8 @@ const QUOTED = /"[^"]*"|`[^`]*`|'[^']*'|„[^“]*“/g;
 
 function walk(dir: string): string[] {
   return readdirSync(dir, { withFileTypes: true }).flatMap((entry) => {
-    if (entry.name === "node_modules" || entry.name === ".next") return [];
+    // `dist` is build output, a copy of files that are checked at their own place.
+    if (["node_modules", ".next", "dist"].includes(entry.name)) return [];
     const full = join(dir, entry.name);
     return entry.isDirectory() ? walk(full) : [full];
   });
@@ -38,7 +39,7 @@ function walk(dir: string): string[] {
 const CODE = /\.(tsx?|[cm]?js)$/;
 
 function checkedFiles(): string[] {
-  const dirs = ["src", "tests", "e2e", "cli", "skill", "extension", "scripts", ".github", "supabase"];
+  const dirs = ["src", "tests", "e2e", "cli", "skill", "extension", "vscode", "scripts", ".github", "supabase"];
   const all = dirs.flatMap((d) => {
     try {
       return walk(join(ROOT, d));
@@ -140,6 +141,7 @@ describe("Comments: English, no history", () => {
     expect(checked.some((f) => f.startsWith("tests/guards/"))).toBe(true);
     expect(checked.some((f) => f.startsWith("cli/src/"))).toBe(true);
     expect(checked).toContain("extension/src/background.js");
+    expect(checked).toContain("vscode/src/app.mjs");
   });
 
   it("has no German comment anywhere", () => {

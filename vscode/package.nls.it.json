@@ -1,0 +1,14 @@
+{
+  "description": "I tuoi prompt salvati nell'editor, e un prompt finito da un'idea abbozzata.",
+  "setting.serverUrl": "Indirizzo della tua installazione di PromptPrinter, per esempio `https://prompts.example.com`. Vuoto: promptprinter.app. Solo https, http soltanto su questo computer.",
+  "view.saved": "Prompt salvati",
+  "welcome": "Accedi per vedere qui i tuoi prompt salvati.\n[Accedi](command:promptprinter.signIn)\nConfermi l'accesso nel browser. Questa estensione non chiede mai una password o una chiave. Se usi l'app da terminale di PromptPrinter, le due condividono lo stesso accesso.",
+  "command.create": "Trasforma idea o selezione in un prompt",
+  "command.insert": "Inserisci un prompt salvato al cursore",
+  "command.copy": "Copia un prompt salvato",
+  "command.show": "Mostra un prompt salvato",
+  "command.search": "Cerca nei prompt salvati",
+  "command.refresh": "Aggiorna i prompt salvati",
+  "command.signIn": "Accedi",
+  "command.signOut": "Esci"
+}

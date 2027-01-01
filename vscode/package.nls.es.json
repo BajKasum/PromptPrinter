@@ -1,0 +1,14 @@
+{
+  "description": "Tus prompts guardados en el editor, y un prompt terminado a partir de una idea.",
+  "setting.serverUrl": "Dirección de tu propia instalación de PromptPrinter, por ejemplo `https://prompts.example.com`. Vacío: promptprinter.app. Solo https, http únicamente en este ordenador.",
+  "view.saved": "Prompts guardados",
+  "welcome": "Inicia sesión para ver aquí tus prompts guardados.\n[Iniciar sesión](command:promptprinter.signIn)\nConfirmas el inicio de sesión en tu navegador. Esta extensión nunca pide una contraseña ni una clave. Si usas la aplicación de terminal de PromptPrinter, ambas comparten la misma sesión.",
+  "command.create": "Convertir idea o selección en un prompt",
+  "command.insert": "Insertar un prompt guardado en el cursor",
+  "command.copy": "Copiar un prompt guardado",
+  "command.show": "Mostrar un prompt guardado",
+  "command.search": "Buscar en los prompts guardados",
+  "command.refresh": "Actualizar los prompts guardados",
+  "command.signIn": "Iniciar sesión",
+  "command.signOut": "Cerrar sesión"
+}

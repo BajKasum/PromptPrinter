@@ -6,7 +6,7 @@ what happens when a message is sent. It takes about ten minutes to read. How to 
 
 PromptPrinter is one Next.js app (App Router, React, strict TypeScript) with Supabase for sign-in, database and file
 storage, and Redis (Upstash) for counters. Finn, the assistant, turns an idea into a finished prompt. The terminal app
-in `cli/` and the browser extension in `extension/` are separate packages.
+in `cli/`, the browser extension in `extension/` and the VS Code extension in `vscode/` are separate packages.
 
 ## 1. Folder map
 
@@ -29,6 +29,7 @@ in `cli/` and the browser extension in `extension/` are separate packages.
 | [`cli/`](../cli) | The terminal app and its MCP server: its own npm package without dependencies | Imports from `src/` |
 | [`skill/`](../skill) | The `/pp` skill for coding agents, no longer developed | |
 | [`extension/`](../extension) | The browser extension for Chrome and Firefox: its own package without dependencies. It only opens `/chats/new#idea=…`, which `src/shared/lib/idea-handoff.ts` reads | Imports from `src/`, requests to the API |
+| [`vscode/`](../vscode) | The VS Code extension: saved prompts in the side bar, and new ones from an idea. It uses the terminal app's modules from `cli/src/`, its build copies them into the package | Imports from `src/`, a second copy of sign-in or requests |
 | [`supabase/migrations/`](../supabase/migrations) | The database schema as numbered SQL files, with access rules | Changes to a file that has already been applied: add a new one |
 
 Folders in brackets, such as `(app)`, group pages and do not appear in the address.
@@ -210,6 +211,7 @@ the database too ([details](SETUP.md#limits-per-account)).
 | The production build in a browser, with a local Supabase | `e2e/prod/`, needs Docker ([how](SETUP.md#browser-test-against-the-production-build)) | `npm run test:e2e:prod` |
 | The terminal app | `cli/test/` | `npm test` in `cli/` |
 | The browser extension | `extension/test/` | `npm test` in `extension/` |
+| The VS Code extension | `vscode/test/`, in CI also inside a real VS Code (`vscode/test/host/`) | `npm test` in `vscode/` |
 
 To run one file or folder: `npx vitest run tests/guards`. The full chain for a pull request is in
 [CONTRIBUTING.md](../CONTRIBUTING.md#checks).

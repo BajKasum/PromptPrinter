@@ -1,0 +1,14 @@
+{
+  "description": "Your saved prompts in the editor, and a finished prompt from a rough idea.",
+  "setting.serverUrl": "Address of your own PromptPrinter installation, such as `https://prompts.example.com`. Empty: promptprinter.app. Must use https, http only on this computer.",
+  "view.saved": "Saved prompts",
+  "welcome": "Sign in to see your saved prompts here.\n[Sign in](command:promptprinter.signIn)\nYou confirm the sign-in in your browser. This extension never asks for a password or a key. If you use the PromptPrinter terminal app, both share one sign-in.",
+  "command.create": "Turn Idea or Selection into a Prompt",
+  "command.insert": "Insert Saved Prompt at Cursor",
+  "command.copy": "Copy Saved Prompt",
+  "command.show": "Show Saved Prompt",
+  "command.search": "Search Saved Prompts",
+  "command.refresh": "Refresh Saved Prompts",
+  "command.signIn": "Sign In",
+  "command.signOut": "Sign Out"
+}

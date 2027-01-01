@@ -69,7 +69,7 @@ Zielmodell des Workspace-Umbaus bleibt [REDESIGN.md](docs/REDESIGN.md).
   ohne URL (Entscheid 2026-10-15). `GITHUB_TOKEN` ist gesetzt. Sicherheitsprotokoll: Tabelle `security_events`, nur zum Anhängen, 180 Tage per `pg_cron` (`docs/SETUP.md`). Sicherheitsmeldungen: `SECURITY.md`, per Mail an die Adresse aus `legal.ts`.
 - **Terminal-Anmeldung (Server-Teil der Terminal-App):** Geräte-Code unter `src/app/api/cli/`, Bestätigungsseite `/cli`,
   Bearer neben dem Cookie nur im Chat, in `api/cli/me` und in den Leserouten `GET /api/cli/prompts` und `/api/cli/prompts/[id]` für den MCP-Server des Programms (gespeicherte Prompts; `createClientForRequest`, Guard `bearer-routes.test.ts`); das Programm liegt in `cli/` (eigenes Paket, CI `cli.yml`; ändert sich eine Datei aus `cli/contract/pins.json`, schlägt `cli-contract.test.ts` an: `cli/` nachziehen, dann `node cli/scripts/check-contract.mjs --update`). Migration 0050
-  und Code sind in Produktion. Entscheid #228: echte Supabase-Sitzung, kein eigener Token-Typ; `cli_sessions` macht sie sichtbar, einzeln widerrufbar und höchstens 30 Tage gültig. Verlauf: Changelog 2026-10-29 und 2026-11-02.
+  und Code sind in Produktion. Entscheid #228: echte Supabase-Sitzung, kein eigener Token-Typ; `cli_sessions` macht sie sichtbar, einzeln widerrufbar und höchstens 30 Tage gültig. Verlauf: Changelog 2026-10-29 und 2026-11-02. **VS-Code-Erweiterung (`vscode/`):** gespeicherte Prompts in der Seitenleiste, am Cursor einfügen, aus Idee oder Auswahl ein fertiger Prompt. Ohne Abhängigkeiten, nutzt Anmeldung, Sitzung und Anfragen aus `cli/src/` (eine Anmeldung für beide; wer dort etwas ändert, lässt auch `npm test` in `vscode/` laufen). Nennt vor dem ersten Senden den Empfänger. In keinem Marketplace, CI `vscode.yml` startet das Paket in einem echten VS Code.
 - **Ladezeit-Messung:** Vercel Speed Insights, `<SiteSpeedInsights />` im Root-Layout (`src/shared/providers/site-speed-insights.tsx`),
   nur im Produktions-Build auf Vercel (`measuresSpeed`: `VERCEL` gesetzt, eine eigene Installation lädt nichts). Adressen werden vor dem Senden gekürzt (`src/shared/lib/speed-insights-event.ts`: Query und
   Fragment weg, jede UUID wird `[id]`, der Link-Code geteilter Prompts `[token]`). Skript und Messwerte laufen über `'self'`; **wer `scriptSrc` oder `endpoint` auf einen
@@ -308,7 +308,7 @@ tests/guards/  Repo-weite Invarianten (Kontrast, server-only, Schichtgrenzen,
                Node-Version, Mail-Vorlagen, Dependabot, Migrationen)
 e2e/           Browser-Smoketests (Playwright, lokaler Supabase-Stack, Postfach)
 cli/           Terminal-App, eigenes npm-Paket ohne Abhängigkeiten (node:test, Mutationen; ESLint und tsc lassen es aus)
-skill/, extension/  Skill /pp (nicht mehr weiterentwickelt) und Browser-Erweiterung, je eigenes Paket mit Tests
+skill/, extension/, vscode/  Skill /pp (nicht mehr weiterentwickelt), Browser- und VS-Code-Erweiterung (nutzt cli/src/), je eigenes Paket mit Tests
 supabase/migrations/  SQL, Schema, RLS, Grants, gehärtete Funktionen (0001→)
 ```
 

@@ -1,0 +1,75 @@
+name: VS Code
+
+# The VS Code extension in vscode/: tests with node:test, mutations, the package, and the package inside a real VS Code. It publishes
+# nothing. Node only runs its tools here, so one version is enough (.nvmrc).
+
+# The path list stands twice (push, pull_request) and not as a YAML anchor, as in docker.yml. cli/src is in it because the package contains
+# modules of the terminal app, and the ZIP writer comes from extension/.
+on:
+  # push only on main, every branch with a PR runs through pull_request: one run per commit (ci.yml, #222).
+  push:
+    branches: [main]
+    paths:
+      - vscode/**
+      - cli/src/**
+      - cli/test/support/**
+      - extension/scripts/zip.mjs
+      - .github/workflows/vscode.yml
+  pull_request:
+    paths:
+      - vscode/**
+      - cli/src/**
+      - cli/test/support/**
+      - extension/scripts/zip.mjs
+      - .github/workflows/vscode.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: vscode-${{ github.ref == 'refs/heads/main' && github.sha || github.ref }}
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
+
+defaults:
+  run:
+    working-directory: vscode
+
+jobs:
+  test:
+    name: Tests, Mutationen, Paket, echter Editor
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+
+      - name: Node
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+        with:
+          node-version-file: .nvmrc
+
+      - name: Tests
+        run: npm test
+
+      - name: Jede Schranke wird von einem Test bemerkt
+        run: npm run mutation
+
+      - name: Paket
+        run: npm run build
+
+      # The oldest version package.json allows, fixed by address and checksum
+      # (https://update.code.visualstudio.com/api/versions/1.101.0/linux-x64/stable).
+      - name: VS Code 1.101.0 holen
+        run: |
+          curl --fail --silent --show-error --location --retry 3 --output "$RUNNER_TEMP/code.tar.gz" \
+            https://vscode.download.prss.microsoft.com/dbazure/download/stable/dfaf44141ea9deb3b4096f7cd6d24e00c147a4b1/code-stable-x64-1749655159.tar.gz
+          echo "5db54c1638f83c44b7bc96be53292e2595d84e4272540479e57f1264432386fd  $RUNNER_TEMP/code.tar.gz" | sha256sum --check
+          tar -xzf "$RUNNER_TEMP/code.tar.gz" -C "$RUNNER_TEMP"
+
+      - name: Das Paket in diesem VS Code
+        run: bash test/host/run.sh "$RUNNER_TEMP/VSCode-linux-x64" 2>&1 | tee "$RUNNER_TEMP/host.log"
+
+      # The exit code of the editor alone would also be 0 if it never ran the tests.
+      - name: Die Prüfungen im Editor liefen wirklich
+        run: grep -q "all checks inside VS Code passed" "$RUNNER_TEMP/host.log"

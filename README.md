@@ -150,6 +150,8 @@ How good the prompts get depends on the model you pick. Small local models have 
   saved prompts to MCP clients.
 - **Browser extension.** [`extension/`](extension/) turns selected text on any page into the idea of a new chat, in
   Chrome and Firefox. It is in no store yet, you build and load it yourself.
+- **VS Code extension.** [`vscode/`](vscode/) lists your saved prompts in the side bar, inserts one at the cursor and turns an idea
+  or a selection into a prompt. It is in no marketplace yet, you build and install it yourself.
 - **Skill `/pp` for Claude Code.** [`skill/`](skill/) holds an Agent Skill that turns your next step into a
   checked work order for your coding agent. It was measured three times and missed its own bar each time; it stays
   as it is and is no longer developed ([the measurement](skill/eval/README.md)).
@@ -201,6 +203,7 @@ tests/guards/    repo-wide rules
 cli/             the terminal app (own package without dependencies, on npm as promptprinter)
 skill/           the Agent Skill /pp (skill/pp), its installer and the measurement
 extension/       the browser extension for Chrome and Firefox (own package, in no store yet)
+vscode/          the VS Code extension (own package, in no marketplace yet)
 e2e/             browser smoke tests
 supabase/        migrations, local stack config, mail templates
 ```
@@ -215,7 +218,7 @@ The source code is under the [MIT License](LICENSE): use it, change it, run it y
 Not covered are the name PromptPrinter, the logo ([`docs/brand/`](docs/brand/)) and the pictures of Finn
 ([`public/mascot/`](public/mascot/) and [`public/guide/`](public/guide/), also visible in the screenshots in
 [`docs/readme/`](docs/readme/) and in the logos in [`cli/assets/`](cli/assets/),
-[`skill/assets/`](skill/assets/) and [`extension/src/icons/`](extension/src/icons/)). A fork may
+[`skill/assets/`](skill/assets/), [`extension/src/icons/`](extension/src/icons/) and [`vscode/media/`](vscode/media/)). A fork may
 keep them for trying things out; a release of your own gets its own name and its own pictures.
 
 The state as a paid service (with Pro and payments through Lemon Squeezy) is kept as the tag

@@ -11,6 +11,25 @@ verschobene Datei zeigt auf ihren neuen Ort (`src/server/llm.ts` → `src/server
 
 ---
 
+## 2027-01-02: Erweiterung für VS Code (#564)
+
+Gespeicherte Prompts stehen in der Seitenleiste von VS Code, mit Suche. Sie lassen sich lesen, am Cursor einfügen und kopieren. Aus einer Auswahl oder einer getippten
+Idee macht Finn einen fertigen Prompt, der in einem Tab daneben erscheint.
+
+Die offenen Fragen des Issues sind damit so beantwortet:
+
+- **Erweiterung oder nur MCP?** Erweiterung. Der MCP-Server hilft nur im KI-Chat des Editors, Liste und Einfügen am Cursor kann er nicht. Beides zusammen in VS Code ist nicht getestet.
+- **Weg zum Server:** direkt, ohne das Programm `promptprinter` zu starten, sonst müssten alle Node und das npm-Paket installiert haben. Anmeldung, Sitzung, Anfragen und
+  Antwortstrom kommen aus `cli/src/`, der Build kopiert die nötigen Module ins Paket. So gibt es die Erneuerung des Tokens nur einmal.
+- **Anmeldung:** per Code im Browser, dieselbe Sitzung wie die Terminal-App. Abmelden gilt deshalb für beide, das sagt der Dialog vorher.
+- **Datenschutz:** Vor dem ersten Senden nennt die Erweiterung den Empfänger und fragt, danach erst wieder, wenn sich Empfänger oder Konto ändern.
+- **Sprachen:** alle fünf der App. Französisch, Italienisch und Spanisch sind nicht von Muttersprachlern geprüft.
+- **Entscheid: Einfügen ersetzt nie eine Auswahl** und läuft als reiner Text, nicht als Snippet. Sonst ginge markierter Code verloren, und `$1` im Prompt verschwände.
+- **Entscheid: Die Serveradresse lässt sich nicht pro Projekt setzen.** Ein fremdes Projekt könnte sonst Auswahl und Anmeldung auf einen anderen Server lenken.
+- **Geprüft:** 42 Tests gegen den Stub der Terminal-App, 25 Mutationen. Das gebaute Paket nimmt VS Code 1.148 unter Windows an, in der CI läuft es in VS Code 1.101
+  (Liste, Einfügen, Kopieren, Anzeigen). **Nicht geprüft:** Anmeldung und Chat gegen promptprinter.app, die Oberfläche von Hand, andere Editoren auf VS-Code-Basis.
+- **Offen bei Kasum:** der Datenschutztext und die Konten bei Marketplace und Open VSX. Das Issue bleibt deshalb offen.
+
 ## 2027-01-01: Browser-Erweiterung für markierten Text (#563)
 
 Text auf einer beliebigen Seite markieren, Rechtsklick, "Prompt mit PromptPrinter erstellen": Ein neuer Tab öffnet einen neuen Chat, der Text steht im Eingabefeld.

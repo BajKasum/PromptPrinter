@@ -14,7 +14,7 @@ import { describe, expect, it } from "vitest";
 // that name; under `src/` it stays unchecked (there many short names stand like `llm.ts` for a module).
 
 const ROOT = process.cwd();
-const SCANNED = ["src", "tests", "e2e", "scripts", "docs", "supabase", ".github", "cli", "skill", "extension"];
+const SCANNED = ["src", "tests", "e2e", "scripts", "docs", "supabase", ".github", "cli", "skill", "extension", "vscode"];
 
 // Files in the root directory and directories outside `src/` whose comments are checked too.
 const CHECKED_ROOT = /^[\w-]+(?:\.[\w-]+)*\.config\.(?:ts|mjs)$|^Dockerfile$|^docker-compose[\w.-]*\.yml$/;
