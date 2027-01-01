@@ -1,5 +1,6 @@
 import "client-only";
 import { MAX_USER_MESSAGE_CHARS } from "@/shared/lib/chat-limits";
+import { clearIdea } from "@/shared/lib/idea-handoff";
 
 // Unsent chat text, kept in this browser only (localStorage, one entry per account, listed in cookie-inventory.ts). It lives in
 // shared/ because the shell, the settings and the sign-in clear it when someone signs out. Never attachments, never sent, never
@@ -120,9 +121,10 @@ export function claimDrafts(userId: string) {
   }
 }
 
-/** Signing out: no draft stays in this browser, whichever account it belonged to. */
+/** Signing out: no draft stays in this browser, whichever account it belonged to, and no idea waiting for the chat. */
 export function clearAllDrafts() {
   signedOut = true;
+  clearIdea();
   try {
     for (const key of draftEntries()) window.localStorage.removeItem(key);
   } catch {

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { KeepIdea } from "@/features/auth/components/keep-idea";
 
 // Forms don't belong in the search index: whoever searches for "PromptPrinter" should land on the start page, not on a login
 // field. `follow` stays on, the links on these pages (terms, privacy, start page) may be followed by a crawler. Applies to all four
@@ -9,7 +10,12 @@ export const metadata: Metadata = {
 };
 
 // Pass-through: every auth page (login, signup, password reset) renders its own
-// full-bleed experience, so the group layout stays minimal.
+// full-bleed experience, so the group layout stays minimal. KeepIdea has to run on each of them.
 export default function AuthLayout({ children }: { children: React.ReactNode }) {
-  return <>{children}</>;
+  return (
+    <>
+      <KeepIdea />
+      {children}
+    </>
+  );
 }
