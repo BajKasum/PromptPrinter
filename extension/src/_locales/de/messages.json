@@ -1,0 +1,8 @@
+{
+  "extensionDescription": {
+    "message": "Text auf einer Seite markieren und daraus einen Prompt machen: Er steht als Idee in einem neuen Chat, gesendet wird nichts."
+  },
+  "menuEntry": {
+    "message": "Prompt mit PromptPrinter erstellen"
+  }
+}

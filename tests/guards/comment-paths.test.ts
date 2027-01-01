@@ -7,14 +7,14 @@ import { describe, expect, it } from "vitest";
 // moves a file.
 // Checked are paths in comment lines under `src/` and in the configuration and operations files (CHECKED_ROOT, CHECKED_DIRS; #218):
 // a path with at least one slash and an extension like .ts, .tsx, .mjs, .sql, .md, .json or .yml. It counts as present if any file
-// in the repository (src, tests, e2e, scripts, docs, supabase, .github, cli, skill) has that name or ends in it: `lib/plans.ts`
+// in the repository (src, tests, e2e, scripts, docs, supabase, .github, cli, skill, extension) has that name or ends in it: `lib/plans.ts`
 // matches `src/shared/lib/plans.ts`, `server/consent.ts` matches `src/server/consent.ts`. What is meant is the way "path relative
 // to `src/`" from CLAUDE.md.
 // A file name without a directory (.ts, .tsx, .mjs) in the configuration and operations files counts as present if any file has
 // that name; under `src/` it stays unchecked (there many short names stand like `llm.ts` for a module).
 
 const ROOT = process.cwd();
-const SCANNED = ["src", "tests", "e2e", "scripts", "docs", "supabase", ".github", "cli", "skill"];
+const SCANNED = ["src", "tests", "e2e", "scripts", "docs", "supabase", ".github", "cli", "skill", "extension"];
 
 // Files in the root directory and directories outside `src/` whose comments are checked too.
 const CHECKED_ROOT = /^[\w-]+(?:\.[\w-]+)*\.config\.(?:ts|mjs)$|^Dockerfile$|^docker-compose[\w.-]*\.yml$/;

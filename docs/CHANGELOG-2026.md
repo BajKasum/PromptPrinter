@@ -11,6 +11,22 @@ verschobene Datei zeigt auf ihren neuen Ort (`src/server/llm.ts` → `src/server
 
 ---
 
+## 2027-01-01: Browser-Erweiterung für markierten Text (#563)
+
+Text auf einer beliebigen Seite markieren, Rechtsklick, "Prompt mit PromptPrinter erstellen": Ein neuer Tab öffnet einen neuen Chat, der Text steht im Eingabefeld.
+
+- **Übergabe:** `/chats/new#idea=…` (`shared/lib/idea-handoff.ts`), füllt nur das Feld und sendet nie. **Entscheid: Fragment statt Query**, weil Browser das Fragment nicht an
+  den Server schicken: Der Text steht in keiner Anfrage, keinem Log und keinem `next`. Danach verschwindet er aus der Adresse. Die App kürzt auf 8000 Zeichen mit sichtbarem
+  "[…]" und entfernt unsichtbare Zeichen, in denen ein Link Anweisungen verstecken könnte.
+- **Nicht angemeldet:** Der Text wartet im Speicher des Tabs (`pp-idea`, höchstens eine Stunde, einmal lesbar) und übersteht so auch den Weg über Google oder GitHub. Ein
+  vorhandener Entwurf geht nicht verloren, `?from=` gewinnt.
+- **Erweiterung in `extension/`:** eigenes Paket ohne Abhängigkeiten, Manifest V3, eine Quelle für Chrome (ab 121) und Firefox (ab 140, nur Desktop). Einziges Recht ist
+  `contextMenus`. `activeTab` aus dem Issue braucht es nicht, weil der Browser den markierten Text beim Klick mitgibt. Ein Test hält die Rechte und alle Schlüssel des Manifests fest.
+- **Entscheid: Firefox bekommt `websiteContent` als Datenangabe** statt `none`. Der Text verlässt die Erweiterung, auch wenn erst der Mensch ihn absendet.
+- **Geprüft:** in Chromium 1254 ohne Fenster geladen (Rechte, Eintrag auf Deutsch und Englisch, ausgelöster Klick, keine Anfrage mit dem Text), das Firefox-Paket mit `web-ext lint`
+  (0 Fehler). **Nicht geprüft:** ein echter Rechtsklick, Firefox selbst, private Fenster, die Übersetzungen fr/it/es durch Muttersprachler.
+- **Offen bei Kasum:** der Datenschutztext (Erweiterung und Tab-Speicher) und die beiden Stores. Das Issue bleibt deshalb offen.
+
 ## 2026-12-31: Tags für gespeicherte Prompts (#557)
 
 Gespeicherte Prompts waren eine einzige lange Liste ohne Filter.

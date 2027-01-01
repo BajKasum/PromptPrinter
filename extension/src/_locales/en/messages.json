@@ -1,0 +1,8 @@
+{
+  "extensionDescription": {
+    "message": "Select text on any page and turn it into a prompt: it opens as an idea in a new PromptPrinter chat. Nothing is sent by itself."
+  },
+  "menuEntry": {
+    "message": "Make a prompt with PromptPrinter"
+  }
+}

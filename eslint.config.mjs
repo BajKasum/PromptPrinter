@@ -18,9 +18,10 @@ const eslintConfig = [
       "screenshots_Docs/**",
       "public/**",
       "next-env.d.ts",
-      // Own packages without dependencies, with their own checks (node --check, node:test, mutations) in .github/workflows/cli.yml and skill.yml.
+      // Own packages without dependencies, with their own checks (node --check, node:test, mutations) in .github/workflows/cli.yml, skill.yml and extension.yml.
       "cli/**",
       "skill/**",
+      "extension/**",
     ],
   },
   ...coreWebVitals,

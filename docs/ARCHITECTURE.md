@@ -6,7 +6,7 @@ what happens when a message is sent. It takes about ten minutes to read. How to 
 
 PromptPrinter is one Next.js app (App Router, React, strict TypeScript) with Supabase for sign-in, database and file
 storage, and Redis (Upstash) for counters. Finn, the assistant, turns an idea into a finished prompt. The terminal app
-in `cli/` is a separate package.
+in `cli/` and the browser extension in `extension/` are separate packages.
 
 ## 1. Folder map
 
@@ -28,6 +28,7 @@ in `cli/` is a separate package.
 | [`e2e/`](../e2e) | Browser tests (Playwright) | |
 | [`cli/`](../cli) | The terminal app and its MCP server: its own npm package without dependencies | Imports from `src/` |
 | [`skill/`](../skill) | The `/pp` skill for coding agents, no longer developed | |
+| [`extension/`](../extension) | The browser extension for Chrome and Firefox: its own package without dependencies. It only opens `/chats/new#idea=…`, which `src/shared/lib/idea-handoff.ts` reads | Imports from `src/`, requests to the API |
 | [`supabase/migrations/`](../supabase/migrations) | The database schema as numbered SQL files, with access rules | Changes to a file that has already been applied: add a new one |
 
 Folders in brackets, such as `(app)`, group pages and do not appear in the address.
@@ -208,6 +209,7 @@ the database too ([details](SETUP.md#limits-per-account)).
 | Flows in a real browser, with a local Supabase | `e2e/`, needs Docker ([how](SETUP.md#end-to-end-tests)) | `npm run test:e2e` |
 | The production build in a browser, with a local Supabase | `e2e/prod/`, needs Docker ([how](SETUP.md#browser-test-against-the-production-build)) | `npm run test:e2e:prod` |
 | The terminal app | `cli/test/` | `npm test` in `cli/` |
+| The browser extension | `extension/test/` | `npm test` in `extension/` |
 
 To run one file or folder: `npx vitest run tests/guards`. The full chain for a pull request is in
 [CONTRIBUTING.md](../CONTRIBUTING.md#checks).

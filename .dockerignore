@@ -66,3 +66,4 @@ e2e/*
 # Own packages next to the web app, they don't belong in the image
 cli
 skill
+extension

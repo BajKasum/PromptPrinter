@@ -35,10 +35,10 @@ function walk(dir: string): string[] {
   });
 }
 
-const CODE = /\.(tsx?|mjs|cjs)$/;
+const CODE = /\.(tsx?|[cm]?js)$/;
 
 function checkedFiles(): string[] {
-  const dirs = ["src", "tests", "e2e", "cli", "skill", "scripts", ".github", "supabase"];
+  const dirs = ["src", "tests", "e2e", "cli", "skill", "extension", "scripts", ".github", "supabase"];
   const all = dirs.flatMap((d) => {
     try {
       return walk(join(ROOT, d));
@@ -139,6 +139,7 @@ describe("Comments: English, no history", () => {
     }
     expect(checked.some((f) => f.startsWith("tests/guards/"))).toBe(true);
     expect(checked.some((f) => f.startsWith("cli/src/"))).toBe(true);
+    expect(checked).toContain("extension/src/background.js");
   });
 
   it("has no German comment anywhere", () => {
