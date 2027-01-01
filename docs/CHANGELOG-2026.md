@@ -29,6 +29,8 @@ Text auf einer beliebigen Seite markieren, Rechtsklick, "Prompt mit PromptPrinte
 
 ## 2026-12-31: Tags für gespeicherte Prompts (#557)
 
+**Nachtrag 2027-01-01:** Der Code (PR 644) war seit dem 2026-12-31 live, Migration 0066 ist erst seit dem 2027-01-01 in Produktion.
+
 Gespeicherte Prompts waren eine einzige lange Liste ohne Filter.
 
 - **Neu:** eigene Tags mit Name und Farbe, mehrere je Prompt. Gesetzt und angelegt werden sie an der aufgeklappten Karte (auf `/prompts` und auf der Ergebnis-Seite eines
