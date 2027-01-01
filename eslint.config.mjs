@@ -22,6 +22,7 @@ const eslintConfig = [
       "cli/**",
       "skill/**",
       "extension/**",
+      "vscode/**",
     ],
   },
   ...coreWebVitals,

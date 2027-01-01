@@ -1,0 +1,14 @@
+{
+  "description": "Tes prompts enregistrés dans l'éditeur, et un prompt terminé à partir d'une simple idée.",
+  "setting.serverUrl": "Adresse de ta propre installation de PromptPrinter, par exemple `https://prompts.example.com`. Vide : promptprinter.app. https obligatoire, http seulement sur cet ordinateur.",
+  "view.saved": "Prompts enregistrés",
+  "welcome": "Connecte-toi pour voir ici tes prompts enregistrés.\n[Se connecter](command:promptprinter.signIn)\nTu confirmes la connexion dans ton navigateur. Cette extension ne demande jamais de mot de passe ni de clé. Si tu utilises l'application de terminal PromptPrinter, les deux partagent la même connexion.",
+  "command.create": "Transformer l'idée ou la sélection en prompt",
+  "command.insert": "Insérer un prompt enregistré au curseur",
+  "command.copy": "Copier un prompt enregistré",
+  "command.show": "Afficher un prompt enregistré",
+  "command.search": "Rechercher dans les prompts enregistrés",
+  "command.refresh": "Actualiser les prompts enregistrés",
+  "command.signIn": "Se connecter",
+  "command.signOut": "Se déconnecter"
+}

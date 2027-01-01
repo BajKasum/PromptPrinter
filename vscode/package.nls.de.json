@@ -1,0 +1,14 @@
+{
+  "description": "Deine gespeicherten Prompts im Editor, und aus einer groben Idee ein fertiger Prompt.",
+  "setting.serverUrl": "Adresse deiner eigenen PromptPrinter-Installation, zum Beispiel `https://prompts.example.com`. Leer: promptprinter.app. Nur https, http nur auf diesem Rechner.",
+  "view.saved": "Gespeicherte Prompts",
+  "welcome": "Melde dich an, dann siehst du hier deine gespeicherten Prompts.\n[Anmelden](command:promptprinter.signIn)\nDu bestätigst die Anmeldung im Browser. Die Erweiterung fragt nie nach einem Passwort oder Key. Nutzt du die Terminal-App von PromptPrinter, teilen sich beide eine Anmeldung.",
+  "command.create": "Idee oder Auswahl in einen Prompt verwandeln",
+  "command.insert": "Gespeicherten Prompt am Cursor einfügen",
+  "command.copy": "Gespeicherten Prompt kopieren",
+  "command.show": "Gespeicherten Prompt anzeigen",
+  "command.search": "Gespeicherte Prompts durchsuchen",
+  "command.refresh": "Gespeicherte Prompts neu laden",
+  "command.signIn": "Anmelden",
+  "command.signOut": "Abmelden"
+}

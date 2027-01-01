@@ -1,0 +1,82 @@
+{
+  "name": "promptprinter",
+  "displayName": "PromptPrinter",
+  "version": "0.1.0",
+  "private": true,
+  "publisher": "promptprinter",
+  "description": "%description%",
+  "license": "MIT",
+  "type": "module",
+  "main": "./src/extension.mjs",
+  "icon": "media/icon.png",
+  "homepage": "https://promptprinter.app",
+  "repository": { "type": "git", "url": "https://github.com/BajKasum/PromptPrinter.git", "directory": "vscode" },
+  "bugs": { "url": "https://github.com/BajKasum/PromptPrinter/issues" },
+  "engines": { "vscode": "^1.101.0" },
+  "categories": ["AI", "Other"],
+  "keywords": ["prompt", "prompts", "prompt engineering", "ai", "snippets"],
+  "extensionKind": ["ui"],
+  "capabilities": {
+    "untrustedWorkspaces": { "supported": true },
+    "virtualWorkspaces": true
+  },
+  "contributes": {
+    "configuration": {
+      "title": "PromptPrinter",
+      "properties": {
+        "promptprinter.serverUrl": {
+          "type": "string",
+          "default": "",
+          "scope": "application",
+          "markdownDescription": "%setting.serverUrl%"
+        }
+      }
+    },
+    "viewsContainers": {
+      "activitybar": [{ "id": "promptprinter", "title": "PromptPrinter", "icon": "media/view.svg" }]
+    },
+    "views": {
+      "promptprinter": [{ "id": "promptprinter.saved", "name": "%view.saved%", "icon": "media/view.svg" }]
+    },
+    "viewsWelcome": [
+      { "view": "promptprinter.saved", "contents": "%welcome%", "when": "!promptprinter.signedIn" }
+    ],
+    "commands": [
+      { "command": "promptprinter.create", "title": "%command.create%", "category": "PromptPrinter", "icon": "$(sparkle)" },
+      { "command": "promptprinter.insert", "title": "%command.insert%", "category": "PromptPrinter", "icon": "$(insert)" },
+      { "command": "promptprinter.copy", "title": "%command.copy%", "category": "PromptPrinter", "icon": "$(copy)" },
+      { "command": "promptprinter.show", "title": "%command.show%", "category": "PromptPrinter" },
+      { "command": "promptprinter.search", "title": "%command.search%", "category": "PromptPrinter", "icon": "$(search)" },
+      { "command": "promptprinter.refresh", "title": "%command.refresh%", "category": "PromptPrinter", "icon": "$(refresh)" },
+      { "command": "promptprinter.signIn", "title": "%command.signIn%", "category": "PromptPrinter" },
+      { "command": "promptprinter.signOut", "title": "%command.signOut%", "category": "PromptPrinter" }
+    ],
+    "menus": {
+      "commandPalette": [
+        { "command": "promptprinter.signOut", "when": "promptprinter.signedIn" }
+      ],
+      "editor/context": [
+        { "command": "promptprinter.create", "when": "editorHasSelection && resourceScheme != promptprinter", "group": "9_promptprinter" }
+      ],
+      "editor/title": [
+        { "command": "promptprinter.insert", "when": "resourceScheme == promptprinter", "group": "navigation@1" },
+        { "command": "promptprinter.copy", "when": "resourceScheme == promptprinter", "group": "navigation@2" }
+      ],
+      "view/title": [
+        { "command": "promptprinter.create", "when": "view == promptprinter.saved", "group": "navigation@1" },
+        { "command": "promptprinter.search", "when": "view == promptprinter.saved && promptprinter.signedIn", "group": "navigation@2" },
+        { "command": "promptprinter.refresh", "when": "view == promptprinter.saved", "group": "navigation@3" },
+        { "command": "promptprinter.signOut", "when": "view == promptprinter.saved && promptprinter.signedIn", "group": "9_account" }
+      ],
+      "view/item/context": [
+        { "command": "promptprinter.insert", "when": "view == promptprinter.saved", "group": "inline@1" },
+        { "command": "promptprinter.copy", "when": "view == promptprinter.saved", "group": "inline@2" }
+      ]
+    }
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "node --test \"test/*.test.mjs\"",
+    "mutation": "node test/mutation.mjs"
+  }
+}
