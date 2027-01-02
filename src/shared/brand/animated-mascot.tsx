@@ -54,9 +54,11 @@ export function AnimatedMascot({
   const swap = reduce ? 0 : 0.28;
 
   // Outer wrapper carries the idle loop + caller layout (hidden md:block,
-  // mx-auto, shrink-0, …). Inner AnimatePresence crossfades on state change.
+  // mx-auto, shrink-0, …). It is only as wide as Finn himself (w-fit), so a
+  // caller's mx-auto actually centres him instead of a full-width block.
+  // Inner AnimatePresence crossfades on state change.
   return (
-    <div className={cn(preset !== "none" && IDLE_CLASS[preset], className)}>
+    <div className={cn("w-fit", preset !== "none" && IDLE_CLASS[preset], className)}>
       <AnimatePresence mode="wait" initial={false}>
         <m.div
           key={state}

@@ -67,6 +67,11 @@ describe("Finns Leerlauf in CSS", () => {
     expect(wrapper.querySelector("img")).not.toBeNull();
   });
 
+  it("is only as wide as Finn, so a caller's mx-auto centres him", () => {
+    const { container } = render(<AnimatedMascot state="waiting" className="mx-auto" />);
+    expect(container.firstElementChild!.className).toContain("w-fit");
+  });
+
   it("übersteuert das Preset mit `motion` und lässt bei `none` jede Bewegung weg", () => {
     const { container: bob } = render(<AnimatedMascot state="welcoming" motion="bob" />);
     expect(bob.firstElementChild!.className).toContain("finn-idle-bob");
