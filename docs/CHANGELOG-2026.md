@@ -11,6 +11,12 @@ verschobene Datei zeigt auf ihren neuen Ort (`src/server/llm.ts` → `src/server
 
 ---
 
+## 2027-01-02: Copyright-Jahr 2027 in den Lizenzen
+
+Die fünf MIT-Lizenzen (`LICENSE`, `cli/`, `extension/`, `skill/`, `vscode/`) und die Vorlage im Design-Skill nennen 2027 statt 2026, auf Kasums Wunsch. Der Footer der Website
+rechnet das Jahr selbst aus. Fremde Lizenzen (Schrift DejaVu Sans, Lucide-Icons) bleiben unverändert. **Bewusst nicht geändert:** das Skill-ZIP 0.4.1 in `public/skill/`. Die Fassung ist
+mit ihrer Prüfsumme veröffentlicht, ein anderer Inhalt unter derselben Nummer wäre irreführend. Das neue Jahr kommt dort mit der nächsten Version.
+
 ## 2027-01-02: Erweiterung für VS Code (#564)
 
 Gespeicherte Prompts stehen in der Seitenleiste von VS Code, mit Suche. Sie lassen sich lesen, am Cursor einfügen und kopieren. Aus einer Auswahl oder einer getippten
