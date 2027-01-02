@@ -2,6 +2,7 @@ import type { MetadataRoute } from "next";
 import { COMPARISONS, COMPARISONS_UPDATED, comparisonHref } from "@/features/marketing/lib/comparisons";
 import { TASK_GUIDES, TASK_GUIDES_UPDATED, taskGuideHref } from "@/features/marketing/lib/task-guides";
 import { GUIDE_CHAPTERS, GUIDE_INDEX, GUIDE_PATH, guideHref } from "@/features/marketing/lib/guide-nav";
+import { WHATS_NEW_PATH, WHATS_NEW_UPDATED } from "@/features/marketing/lib/whats-new";
 import { DOCS_ORDER, docHref } from "@/shared/lib/docs-nav";
 import { isoFromEnglishDate } from "@/shared/lib/english-date";
 import { LEGAL } from "@/shared/lib/legal";
@@ -29,6 +30,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${BASE}/compare`, lastModified: COMPARISONS_UPDATED, changeFrequency: "monthly", priority: 0.7 },
     { url: `${BASE}/tasks`, lastModified: TASK_GUIDES_UPDATED, changeFrequency: "monthly", priority: 0.7 },
     { url: `${BASE}${GUIDE_PATH}`, lastModified: GUIDE_INDEX.updated, changeFrequency: "monthly", priority: 0.8 },
+    { url: `${BASE}${WHATS_NEW_PATH}`, lastModified: WHATS_NEW_UPDATED, changeFrequency: "monthly", priority: 0.6 },
     { url: `${BASE}/about`, changeFrequency: "yearly", priority: 0.5 },
     { url: `${BASE}/contact`, changeFrequency: "yearly", priority: 0.5 },
   ];

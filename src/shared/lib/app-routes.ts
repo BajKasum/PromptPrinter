@@ -57,6 +57,7 @@ export const PUBLIC_PREFIXES = [
   "/compare",
   "/tasks", // What an AI must know for a task, one page per task (features/marketing/lib/task-guides.ts)
   "/prompt-engineering", // the prompting guide (features/marketing/lib/guide-nav.ts)
+  "/whats-new", // the public changelog (features/marketing/lib/whats-new.ts)
   "/fonts", // the PDF export's font (features/prompts/lib/pdf-export.ts); the proxy's matcher only skips images
 ] as const;
 
